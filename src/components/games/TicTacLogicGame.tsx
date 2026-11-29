@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { gridView, tierName } from '../../lib/gridview'
+import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type TtLevel, type TtTier } from '../../content/tictaclogic'
 import { BLANK, O, X, analyze, deduce, nextMark, parseProgress, parsePuzzle, startMarks, type ConflictKind, type Mark, type Progress } from '../../lib/tictaclogic'
 
@@ -50,13 +52,17 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   const [flash, setFlash] = useState<number | null>(null)
   const [note, setNote] = useState<{ n: number; text: string; info: boolean } | null>(null)
   const [cell, setCell] = useState(48)
+  const wide = useWideScreen()
+  // what is drawn: the puzzle as it is stored, or on its side. The marks, the hints and the rules stay in the puzzle's own cells
+  const view = useMemo(() => gridView(w, h, wide), [w, h, wide])
+  const { cols, rows } = view
+  const gap = Math.max(cols, rows) > 8 ? 3 : 4
   const wrapRef = useRef<HTMLDivElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
   const paint = useRef<{ from: Mark; to: Mark } | null>(null)
   const said = useRef(0)
   const reported = useRef(false)
-  const gap = w > 8 ? 3 : 4
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
@@ -84,8 +90,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     const fit = () => {
       const width = el.getBoundingClientRect().width
       if (width === 0) return
-      const byW = (width - 16 - gap * (w - 1)) / w
-      const byH = (Math.max(320, window.innerHeight - 300) - 16 - gap * (h - 1)) / h
+      const byW = (width - 16 - gap * (cols - 1)) / cols
+      const byH = (Math.max(320, window.innerHeight - 300) - 16 - gap * (rows - 1)) / rows
       setCell(Math.max(26, Math.min(60, Math.floor(Math.min(byW, byH)))))
     }
     fit()
@@ -96,7 +102,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
       ro.disconnect()
       window.removeEventListener('resize', fit)
     }
-  }, [w, h, gap])
+  }, [cols, rows, gap])
   useEffect(() => {
     wrapRef.current?.focus({ preventScroll: true })
   }, [data.id])
@@ -215,9 +221,11 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
-      const x = Math.max(0, Math.min(w - 1, (cur % w) + dir[0]))
-      const y = Math.max(0, Math.min(h - 1, Math.floor(cur / w) + dir[1]))
-      setCur(y * w + x)
+      // the arrows move on the screen
+      const at = view.screenOf(cur)
+      const x = Math.max(0, Math.min(cols - 1, (at % cols) + dir[0]))
+      const y = Math.max(0, Math.min(rows - 1, Math.floor(at / cols) + dir[1]))
+      setCur(view.cellAt(y * cols + x))
       return
     }
     if (e.key === ' ' || e.key === 'Enter') {
@@ -245,8 +253,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   for (const c of analysis.conflicts) for (const i of c.cells) bad.add(i)
 
   const markName = (i: number): string => (given[i] !== BLANK ? t(`given ${SYMBOL(given[i])}`, `diberikan ${SYMBOL(given[i])}`) : marks.current[i] === BLANK ? t('empty', 'kosong') : SYMBOL(marks.current[i]))
-  const announcement = `${t('Row', 'Baris')} ${Math.floor(cur / w) + 1}, ${t('column', 'kolom')} ${(cur % w) + 1}: ${markName(cur)}.`
-  const style = { '--cols': w, '--cell': `${cell}px`, '--gap': `${gap}px` } as CSSProperties
+  const announcement = `${t('Row', 'Baris')} ${Math.floor(view.screenOf(cur) / cols) + 1}, ${t('column', 'kolom')} ${(view.screenOf(cur) % cols) + 1}: ${markName(cur)}.`
+  const style = { '--cols': cols, '--cell': `${cell}px`, '--gap': `${gap}px` } as CSSProperties
   const empty = marks.current.filter((m) => m === BLANK).length
 
   return (
@@ -256,7 +264,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           {t('All puzzles', 'Semua teka-teki')}
         </button>
         <span className="pill brand">
-          {tc(tier.name)} · {index + 1}
+          {tc(tierName(tier, wide))} · {index + 1}
         </span>
       </div>
 
@@ -295,8 +303,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           tabIndex={0}
           role="application"
           aria-label={t(
-            `The puzzle, ${w} columns by ${h} rows. Arrow keys move, Space or Enter changes a cell: X, O, empty. X and O put that symbol, C clears, Z undoes, H gives a hint.`,
-            `Teka-teki, ${w} kolom kali ${h} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: X, O, kosong. X dan O menaruh simbol itu, C menghapus, Z membatalkan, H memberi petunjuk.`,
+            `The puzzle, ${cols} columns by ${rows} rows. Arrow keys move, Space or Enter changes a cell: X, O, empty. X and O put that symbol, C clears, Z undoes, H gives a hint.`,
+            `Teka-teki, ${cols} kolom kali ${rows} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: X, O, kosong. X dan O menaruh simbol itu, C menghapus, Z membatalkan, H memberi petunjuk.`,
           )}
           style={style}
           onKeyDown={onKey}
@@ -305,7 +313,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           onPointerUp={up}
           onPointerCancel={up}
         >
-          {Array.from({ length: w * h }, (_, i) => {
+          {Array.from({ length: cols * rows }, (_, s) => {
+            const i = view.cellAt(s)
             const m = marks.current[i]
             const cls = ['ttc', given[i] !== BLANK ? 'ttgiven' : '', m === X ? 'x' : m === O ? 'o' : '', bad.has(i) ? 'bad' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
             return (
@@ -353,6 +362,7 @@ export default function TicTacLogicGame() {
   const [progress, setProgress] = useState<Progress>(readProgress)
   const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
   const topRef = useRef<HTMLElement>(null)
+  const wide = useWideScreen()
 
   useEffect(() => {
     if (stage.k === 'play') topRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -365,7 +375,7 @@ export default function TicTacLogicGame() {
     const data = tier.levels[stage.index]
     const hasNext = stage.index + 1 < tier.levels.length
     return (
-      <section className="dmgame ttgame" ref={topRef} aria-label="Tic-Tac-Logic">
+      <section className={`dmgame ttgame${wide && tier.w !== tier.h ? ' wide' : ''}`} ref={topRef} aria-label="Tic-Tac-Logic">
         <Board
           key={data.id}
           data={data}
@@ -396,10 +406,10 @@ export default function TicTacLogicGame() {
         return (
           <div key={tier.id} className="tttier">
             <h2 className="dmh">
-              {tc(tier.name)} <span className="small muted">{done}/{tier.levels.length}</span>
+              {tc(tierName(tier, wide))} <span className="small muted">{done}/{tier.levels.length}</span>
             </h2>
             <p className="small muted">{tc(tier.subtitle)}</p>
-            <div className="ttlevels" role="group" aria-label={tc(tier.name)}>
+            <div className="ttlevels" role="group" aria-label={tc(tierName(tier, wide))}>
               {tier.levels.map((l, li) => {
                 const p = progress[l.id] === true
                 return (

@@ -1,5 +1,5 @@
-// Makes Tic-Tac-Logic puzzles with one answer.   node tools/tictaclogic-generate.mjs <size> <seconds> <seed>
-// Writes tmp/tt-<size>-<seed>.json, a list of { w, h, rows, sol, nodes, givens }; tools/tictaclogic-build.mjs chooses from these and writes src/content/tictaclogic-levels.ts.
+// Makes Tic-Tac-Logic puzzles with one answer.   node tools/tictaclogic-generate.mjs <size or WxH> <seconds> <seed>
+// Writes tmp/tt-<size>-<seed>.json (a rectangle: tmp/tt-<W>x<H>-<seed>.json), a list of { w, h, rows, sol, nodes, givens }; tools/tictaclogic-build.mjs chooses from these and writes src/content/tictaclogic-levels.ts.
 //
 // How: a random full grid that keeps the rules is built row by row. Then the given cells are taken away one at a time, in random order, for as long as the solver of
 // src/lib/tictaclogic.ts still finds exactly one answer; a puzzle is saved at several stages of that (many given cells: easy, few: hard).
@@ -16,9 +16,12 @@ await build({ entryPoints: [path.join(tmp, 'e.ts')], bundle: true, format: 'esm'
 const N = await import('file://' + path.join(tmp, 'e.mjs').split(path.sep).join('/'))
 fs.rmSync(tmp, { recursive: true, force: true })
 
-const [S, SECS, SEED] = process.argv.slice(2).map(Number)
-if (!S || !SECS || S % 2) {
-  console.error('usage: node tools/tictaclogic-generate.mjs <even size> <seconds> <seed>')
+const [SHAPE = '', ...rest] = process.argv.slice(2)
+const [W, H = W] = SHAPE.split('x').map(Number)
+const [SECS, SEED] = rest.map(Number)
+const NAME = W === H ? String(W) : `${W}x${H}`
+if (!W || !H || !SECS || W % 2 || H % 2) {
+  console.error('usage: node tools/tictaclogic-generate.mjs <even size or WxH> <seconds> <seed>')
   process.exit(1)
 }
 const seed = SEED || 1
@@ -39,8 +42,6 @@ const shuffle = (list) => {
   return a
 }
 
-const W = S
-const H = S
 const n = W * H
 /** every row that has as many X as O and no three of a symbol in a row */
 const patterns = []
@@ -98,7 +99,7 @@ function randomGrid() {
 const SYM = { 0: '.', 1: 'X', 2: 'O' }
 const FRACTIONS = [0.62, 0.55, 0.5, 0.45, 0.41, 0.37, 0.34, 0.31, 0.28, 0.25, 0.22, 0.2]
 const found = new Map()
-const out = `tmp/tt-${S}-${seed}.json`
+const out = `tmp/tt-${NAME}-${seed}.json`
 const save = () => fs.writeFileSync(out, JSON.stringify([...found.values()]))
 const t0 = Date.now()
 let grids = 0
@@ -140,4 +141,4 @@ while ((Date.now() - t0) / 1000 < SECS) {
   if (found.size % 10 < 4) save()
 }
 save()
-console.log(`${S}x${S} seed ${seed}: ${grids} grids, ${found.size} puzzles with one answer`)
+console.log(`${W}x${H} seed ${seed}: ${grids} grids, ${found.size} puzzles with one answer`)

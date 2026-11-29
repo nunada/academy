@@ -23,6 +23,7 @@ fs.writeFileSync(
   [
     `export * from '${q('src/lib/hashi.ts')}'`,
     `export * from '${q('src/content/hashi.ts')}'`,
+    `export * from '${q('src/lib/gridview.ts')}'`,
     `export { GAMES } from '${q('src/content/games.ts')}'`,
     `export { COVER_IDS, gameCoverSvg } from '${q('src/content/gamecovers.ts')}'`,
   ].join('\n'),
@@ -196,9 +197,9 @@ const linksOf = (map, counts) => map.places.map((p, i) => [p.a, p.b, counts[i]])
 /* ------------------------------------------------------------------------------------------- the puzzles */
 const TIERS = N.TIER_LIST
 {
-  ok(TIERS.length === 5 && TIERS.every((t) => t.levels.length === 8), `five sizes of 8 puzzles (${TIERS.map((t) => t.levels.length)})`)
-  ok(N.ALL_PUZZLES.length === 40 && new Set(N.PUZZLE_IDS).size === 40, 'forty puzzles with ids of their own')
-  ok(N.PUZZLE_IDS.every((id) => /^h(5|7|9|11|13)-0[1-8]$/.test(id)), 'the ids are h5-01 .. h13-08')
+  ok(TIERS.length === 8 && TIERS.every((t) => t.levels.length === 8), `eight sizes of 8 puzzles (${TIERS.map((t) => t.levels.length)})`)
+  ok(N.ALL_PUZZLES.length === 64 && new Set(N.PUZZLE_IDS).size === 64, 'sixty-four puzzles with ids of their own')
+  ok(N.PUZZLE_IDS.every((id) => /^h(5|7|9|11|13|7x10|9x13|11x16)-0[1-8]$/.test(id)), 'the ids are h5-01 .. h11x16-08')
   const seenRows = new Set()
   let search = 0
   for (const tier of TIERS) {
@@ -212,7 +213,7 @@ const TIERS = N.TIER_LIST
         ok(false, `${lv.id}: cannot be read: ${e.message}`)
         continue
       }
-      ok(p.w === tier.size && p.h === tier.size, `${lv.id}: ${p.w}x${p.h} in a tier of ${tier.size}x${tier.size}`)
+      ok(p.w === tier.w && p.h === tier.h, `${lv.id}: ${p.w}x${p.h} in a tier of ${tier.w}x${tier.h}`)
       ok(!seenRows.has(lv.rows.join('|')), `${lv.id}: a puzzle that is not a copy of another`)
       seenRows.add(lv.rows.join('|'))
       const map = readMap(lv.rows)
@@ -314,7 +315,7 @@ lap('solvers vs plain count')
   const kinds = new Set()
   let boards = 0
   let solvedBoards = 0
-  for (const tier of TIERS.slice(0, 4)) {
+  for (const tier of TIERS.filter((t) => t.id !== 'h13')) {
     for (const lv of tier.levels) {
       const p = N.parsePuzzle(lv.id, lv.rows, lv.links)
       const map = readMap(lv.rows)
@@ -435,7 +436,7 @@ lap('hint')
 /* ------------------------------------------------------------------------------------------- the saved progress */
 {
   const ids = N.PUZZLE_IDS
-  ok(JSON.stringify(N.parseProgress(['h5-01', 'h13-08'], ids)) === JSON.stringify({ 'h5-01': true, 'h13-08': true }), 'saved progress (a list of ids) is read back')
+  ok(JSON.stringify(N.parseProgress(['h5-01', 'h13-08', 'h11x16-08'], ids)) === JSON.stringify({ 'h5-01': true, 'h13-08': true, 'h11x16-08': true }), 'saved progress (a list of ids) is read back')
   ok(JSON.stringify(N.parseProgress(['zz', 7, null, { a: 1 }, 'h5-01', 'h5-01'], ids)) === JSON.stringify({ 'h5-01': true }), 'what is malformed is dropped, and so are ids that do not exist')
   ok(Object.keys(N.parseProgress(null, ids)).length === 0 && Object.keys(N.parseProgress({ 'h5-01': true }, ids)).length === 0 && Object.keys(N.parseProgress('h5-01', ids)).length === 0, 'nothing from what is not a list')
 }
@@ -463,6 +464,69 @@ lap('hint')
 }
 
 lap('reading')
+/* ------------------------------------------------------------------------------------------- rectangles: upright on a narrow screen, on their side on a wide one */
+{
+  const squares = TIERS.filter((t) => t.w === t.h)
+  const rects = TIERS.filter((t) => t.w !== t.h)
+  ok(squares.length === 5 && rects.length === 3 && rects.every((t) => t.w < t.h), 'five squares, and three rectangles that are stored upright')
+  ok(N.WIDE_QUERY === '(min-width: 641px)', 'a rectangle lies on its side from 641 pixels on')
+  for (const t of TIERS) {
+    for (const wide of [false, true]) {
+      const v = N.gridView(t.w, t.h, wide)
+      const turned = wide && t.w !== t.h
+      ok(v.turned === turned && v.cols === (turned ? t.h : t.w) && v.rows === (turned ? t.w : t.h), `${t.id} wide=${wide}: ${v.cols}x${v.rows} turned=${v.turned}`)
+      ok(wide ? v.cols >= v.rows : v.cols <= v.rows, `${t.id} wide=${wide}: lies the way the screen does`)
+      const n = t.w * t.h
+      const seen = new Set()
+      let inverse = true
+      let near = true
+      for (let s = 0; s < n; s++) {
+        const c = v.cellAt(s)
+        seen.add(c)
+        if (v.screenOf(c) !== s) inverse = false
+        const at = v.toScreen(c % t.w, Math.floor(c / t.w))
+        if (at.x !== s % v.cols || at.y !== Math.floor(s / v.cols)) inverse = false
+        // cells that touch on the screen touch in the puzzle
+        for (const d of [s % v.cols < v.cols - 1 ? s + 1 : -1, s + v.cols < n ? s + v.cols : -1]) {
+          if (d < 0) continue
+          const o = v.cellAt(d)
+          if (Math.abs((o % t.w) - (c % t.w)) + Math.abs(Math.floor(o / t.w) - Math.floor(c / t.w)) !== 1) near = false
+        }
+      }
+      ok(seen.size === n && [...seen].every((c) => c >= 0 && c < n) && inverse && near, `${t.id} wide=${wide}: every cell is drawn once, in its place, next to its neighbors`)
+      for (const loc of ['en', 'id']) {
+        const name = N.tierName(t, wide)[loc]
+        ok(t.w === t.h ? name === t.name[loc] : name === `${t.name[loc]}, ${v.cols}×${v.rows}`, `${t.id} wide=${wide} ${loc}: the name ${name}`)
+        ok(name.includes(`${v.cols}×${v.rows}`), `${t.id} wide=${wide} ${loc}: the name gives the size as drawn`)
+      }
+    }
+  }
+  // the puzzle turned over its diagonal, read and solved by the engine as a puzzle of its own: one answer, the turned one
+  for (const t of rects) {
+    for (const lv of t.levels) {
+      const p = N.parsePuzzle(lv.id, lv.rows, lv.links)
+      const cells = lv.rows.map((r) => r.split(' '))
+      const rows = Array.from({ length: t.w }, (_, y) => Array.from({ length: t.h }, (_, x) => cells[x][y]).join(' '))
+      const v = N.gridView(p.w, p.h, true)
+      // the islands are counted in reading order, so the turned map numbers them anew
+      const turnedMap = readMap(rows)
+      const newIndex = p.islands.map((is) => {
+        const at = v.toScreen(is.x, is.y)
+        return turnedMap.islands.findIndex((o) => o.x === at.x && o.y === at.y)
+      })
+      ok(newIndex.every((i) => i >= 0) && new Set(newIndex).size === p.islands.length && turnedMap.islands.length === p.islands.length && p.islands.every((is, i) => turnedMap.islands[newIndex[i]].n === is.n), `${lv.id}: what is drawn on its side is the map turned over`)
+      const links = lv.links.map(([a, b, k]) => [newIndex[a], newIndex[b], k])
+      const q2 = N.parsePuzzle(lv.id + 't', rows, links)
+      const e = N.solvePuzzle(q2, 2, 500_000)
+      ok(q2.edges.length === p.edges.length && e.count === 1 && !e.exhausted && e.solution.join() === q2.solution.join(), `${lv.id}: on its side it has one answer, the turned one (${e.count})`)
+    }
+  }
+  const screen = read('src/components/games/HashiGame.tsx')
+  ok(/useWideScreen\(\)/.test(screen) && /gridView\(w, h, wide\)/.test(screen) && /tierName\(tier, wide\)/.test(screen), 'the screen draws a rectangle through the view')
+  ok(read('src/styles.css').includes('.hsgame.wide, .gamepage .article-body > .hsgame.wide { max-width: 960px; }'), 'a rectangle on its side has the wider box')
+}
+
+lap('rectangles')
 /* ------------------------------------------------------------------------------------------- texts and wiring */
 {
   const game = N.GAMES.find((g) => g.id === 'hashi')
@@ -472,13 +536,13 @@ lap('reading')
     const section = (id) => game.sections.find((s) => s.id === id)
     for (const loc of ['en', 'id']) {
       const all = [game.answer, game.description, ...game.sections.map((s) => s.text), ...game.faq.map((f) => f.a)].map((x) => x[loc]).join('\n')
-      ok(/\b40\b/.test(all), `${loc}: the text says 40 puzzles`)
+      ok(/\b64\b/.test(all) && !/\b40\b/.test(all), `${loc}: the text says 64 puzzles`)
       ok(!/(^|[^*\w])\*[^*\s][^*\n]*\*([^*]|$)/m.test(all), `${loc}: no *word* emphasis`)
       ok(!/\b(red|merah)\b/i.test(all.replace(/lingkaran merah/gi, '')), `${loc}: no red in the text apart from the ring of a mistake`)
       ok(!/\b(stars?|bintang)\b/i.test(all), `${loc}: no stars (a puzzle is solved or not)`)
     }
     const sizes = section('sizes')
-    for (const t of TIERS) for (const loc of ['en', 'id']) ok(new RegExp(`\\| ${t.size}×${t.size} [^|]+\\| ${t.levels.length} \\|`).test(sizes.text[loc]), `the sizes table: ${t.size}×${t.size} with ${t.levels.length} puzzles (${loc})`)
+    for (const t of TIERS) for (const loc of ['en', 'id']) ok(new RegExp(`\\| ${t.w}×${t.h} [^|]+\\| ${t.levels.length} \\|`).test(sizes.text[loc]) && (t.w === t.h || sizes.text[loc].includes(`${t.h}×${t.w}`)), `the sizes table: ${t.w}×${t.h} with ${t.levels.length} puzzles (${loc})`)
     ok(section('how-to-play') && section('the-rules') && section('how-to-solve') && game.faq.length >= 6 && game.teaches.length >= 4 && game.keywords.en.split(',').length >= 8, 'the sections, the FAQ and what it teaches')
     ok(game.seoTitle.en.length <= 72 && game.seoTitle.id.length <= 80 && game.description.en.length <= 420 && game.description.id.length <= 450 && /^\*\*/.test(game.answer.en) && /^\*\*/.test(game.answer.id), 'titles and descriptions are of a sensible length')
     const rules = section('the-rules').text.en

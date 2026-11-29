@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { gridView, tierName } from '../../lib/gridview'
+import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type HsLevel, type HsTier } from '../../content/hashi'
 import { analyze, canBuild, deduce, degrees, emptyBridges, nextCount, parseProgress, parsePuzzle, type ConflictKind, type Progress } from '../../lib/hashi'
 
@@ -56,6 +58,11 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   const [checked, setChecked] = useState(false)
   const [flash, setFlash] = useState<number | null>(null)
   const [note, setNote] = useState<{ n: number; text: string; info: boolean } | null>(null)
+  const wide = useWideScreen()
+  // what is drawn: the map as it is stored, or on its side. Only the places on the screen change; the bridges, the hints and the rules stay with the puzzle
+  const view = useMemo(() => gridView(w, h, wide), [w, h, wide])
+  const { cols, rows } = view
+  const spots = useMemo(() => islands.map((is) => view.toScreen(is.x, is.y)), [islands, view])
   const wrapRef = useRef<SVGSVGElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
   const said = useRef(0)
@@ -191,10 +198,10 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
 
   /** the island nearest to `from` in a direction (the others in that direction that are far to the side count for less) */
   const neighborIsland = (from: number, dx: number, dy: number): number | null => {
-    const a = islands[from]
+    const a = spots[from]
     let best: number | null = null
     let bestScore = Infinity
-    islands.forEach((o, j) => {
+    spots.forEach((o, j) => {
       if (j === from) return
       const along = (o.x - a.x) * dx + (o.y - a.y) * dy
       const side = Math.abs((o.x - a.x) * dy) + Math.abs((o.y - a.y) * dx)
@@ -211,9 +218,9 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
       e.preventDefault()
       if (e.shiftKey) {
         // a bridge from this island toward that direction
-        const a = islands[cur]
+        const a = spots[cur]
         const k = puzzle.incident[cur].find((f) => {
-          const o = islands[edges[f].a === cur ? edges[f].b : edges[f].a]
+          const o = spots[edges[f].a === cur ? edges[f].b : edges[f].a]
           return Math.sign(o.x - a.x) === dir[0] && Math.sign(o.y - a.y) === dir[1]
         })
         if (k !== undefined) cycle(k)
@@ -242,8 +249,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     if (checked || LIVE.includes(c.kind)) for (const x of c.items) (c.kind === 'cross' ? badEdges : badIslands).add(x)
 
   const done = deg.filter((d, i) => d === islands[i].n).length
-  const here = islands[cur]
-  const announcement = `${t('Island', 'Pulau')} ${t('row', 'baris')} ${here.y + 1}, ${t('column', 'kolom')} ${here.x + 1}: ${t('number', 'angka')} ${here.n}, ${t('bridges', 'jembatan')} ${deg[cur]}.`
+  const here = spots[cur]
+  const announcement = `${t('Island', 'Pulau')} ${t('row', 'baris')} ${here.y + 1}, ${t('column', 'kolom')} ${here.x + 1}: ${t('number', 'angka')} ${islands[cur].n}, ${t('bridges', 'jembatan')} ${deg[cur]}.`
   const cx = (x: number) => x * U + U / 2
 
   return (
@@ -253,7 +260,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           {t('All puzzles', 'Semua teka-teki')}
         </button>
         <span className="pill brand">
-          {tc(tier.name)} · {index + 1}
+          {tc(tierName(tier, wide))} · {index + 1}
         </span>
       </div>
 
@@ -289,56 +296,59 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
         <svg
           className="hsboard"
           ref={wrapRef}
-          viewBox={`0 0 ${w * U} ${h * U}`}
-          style={{ maxWidth: `${w * 56}px` }}
+          viewBox={`0 0 ${cols * U} ${rows * U}`}
+          // a map on its side is also kept from growing taller than the window
+          style={{ maxWidth: view.turned ? `min(${cols * 56}px, max(560px, calc((100vh - 230px) * ${cols / rows})))` : `${cols * 56}px` }}
           tabIndex={0}
           role="application"
           aria-label={t(
-            `The map, ${w} columns by ${h} rows, ${islands.length} islands. Arrow keys move to the next island, Space picks an island, and a second Space on another island in line with it builds a bridge. Shift and an arrow builds a bridge in that direction. Z undoes, H gives a hint.`,
-            `Peta, ${w} kolom kali ${h} baris, ${islands.length} pulau. Tombol panah berpindah ke pulau berikutnya, Spasi memilih sebuah pulau, dan Spasi kedua di pulau lain yang sebaris membangun jembatan. Shift dan panah membangun jembatan ke arah itu. Z membatalkan, H memberi petunjuk.`,
+            `The map, ${cols} columns by ${rows} rows, ${islands.length} islands. Arrow keys move to the next island, Space picks an island, and a second Space on another island in line with it builds a bridge. Shift and an arrow builds a bridge in that direction. Z undoes, H gives a hint.`,
+            `Peta, ${cols} kolom kali ${rows} baris, ${islands.length} pulau. Tombol panah berpindah ke pulau berikutnya, Spasi memilih sebuah pulau, dan Spasi kedua di pulau lain yang sebaris membangun jembatan. Shift dan panah membangun jembatan ke arah itu. Z membatalkan, H memberi petunjuk.`,
           )}
           onKeyDown={onKey}
           onPointerDown={down}
         >
           {/* the grid, as dots */}
-          {Array.from({ length: w * h }, (_, i) => (
-            <circle key={i} className="hsdot" cx={cx(i % w)} cy={cx(Math.floor(i / w))} r={1.6} />
+          {Array.from({ length: cols * rows }, (_, i) => (
+            <circle key={i} className="hsdot" cx={cx(i % cols)} cy={cx(Math.floor(i / cols))} r={1.6} />
           ))}
           {/* the places where a bridge can go: wide, invisible, pressable */}
           {edges.map((e, k) => {
             if (e.cells.length === 0) return null
-            const a = islands[e.a]
-            const b = islands[e.b]
+            const a = spots[e.a]
+            const b = spots[e.b]
+            const flat = e.horizontal !== view.turned // does it lie flat on the screen
             const blocked = bridges.current[k] === 0 && !canBuild(puzzle, bridges.current, k)
-            const x1 = cx(a.x) + (e.horizontal ? R : -13)
-            const y1 = cx(a.y) + (e.horizontal ? -13 : R)
-            const x2 = cx(b.x) + (e.horizontal ? -R : 13)
-            const y2 = cx(b.y) + (e.horizontal ? 13 : -R)
+            const x1 = cx(a.x) + (flat ? R : -13)
+            const y1 = cx(a.y) + (flat ? -13 : R)
+            const x2 = cx(b.x) + (flat ? -R : 13)
+            const y2 = cx(b.y) + (flat ? 13 : -R)
             return <rect key={`h${k}`} data-e={k} className={`hshit${blocked ? ' blocked' : ''}${flash === k ? ' flash' : ''}`} x={x1} y={y1} width={x2 - x1} height={y2 - y1} rx={6} />
           })}
           {/* the bridges */}
           {edges.map((e, k) => {
             const n = bridges.current[k]
             if (n === 0) return null
-            const a = islands[e.a]
-            const b = islands[e.b]
+            const a = spots[e.a]
+            const b = spots[e.b]
+            const flat = e.horizontal !== view.turned
             const offs = n === 1 ? [0] : [-4, 4]
             return offs.map((o) => (
               <line
                 key={`b${k}${o}`}
                 className={`hsbridge${badEdges.has(k) ? ' bad' : ''}`}
-                x1={cx(a.x) + (e.horizontal ? R : o)}
-                y1={cx(a.y) + (e.horizontal ? o : R)}
-                x2={cx(b.x) - (e.horizontal ? R : -o)}
-                y2={cx(b.y) - (e.horizontal ? -o : R)}
+                x1={cx(a.x) + (flat ? R : o)}
+                y1={cx(a.y) + (flat ? o : R)}
+                x2={cx(b.x) - (flat ? R : -o)}
+                y2={cx(b.y) - (flat ? -o : R)}
               />
             ))
           })}
           {/* the islands */}
           {islands.map((is, i) => (
             <g key={`i${i}`} data-i={i} className={`hsi${deg[i] === is.n ? ' full' : ''}${badIslands.has(i) ? ' bad' : ''}${i === cur ? ' cur' : ''}${picked === i ? ' picked' : ''}`}>
-              <circle cx={cx(is.x)} cy={cx(is.y)} r={R} />
-              <text x={cx(is.x)} y={cx(is.y) + 7} textAnchor="middle">
+              <circle cx={cx(spots[i].x)} cy={cx(spots[i].y)} r={R} />
+              <text x={cx(spots[i].x)} y={cx(spots[i].y) + 7} textAnchor="middle">
                 {is.n}
               </text>
             </g>
@@ -382,6 +392,7 @@ export default function HashiGame() {
   const [progress, setProgress] = useState<Progress>(readProgress)
   const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
   const topRef = useRef<HTMLElement>(null)
+  const wide = useWideScreen()
 
   useEffect(() => {
     if (stage.k === 'play') topRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -394,7 +405,7 @@ export default function HashiGame() {
     const data = tier.levels[stage.index]
     const hasNext = stage.index + 1 < tier.levels.length
     return (
-      <section className="dmgame hsgame" ref={topRef} aria-label="Hashi">
+      <section className={`dmgame hsgame${wide && tier.w !== tier.h ? ' wide' : ''}`} ref={topRef} aria-label="Hashi">
         <Board
           key={data.id}
           data={data}
@@ -425,10 +436,10 @@ export default function HashiGame() {
         return (
           <div key={tier.id} className="hstier">
             <h2 className="dmh">
-              {tc(tier.name)} <span className="small muted">{done}/{tier.levels.length}</span>
+              {tc(tierName(tier, wide))} <span className="small muted">{done}/{tier.levels.length}</span>
             </h2>
             <p className="small muted">{tc(tier.subtitle)}</p>
-            <div className="hslevels" role="group" aria-label={tc(tier.name)}>
+            <div className="hslevels" role="group" aria-label={tc(tierName(tier, wide))}>
               {tier.levels.map((l, li) => {
                 const p = progress[l.id] === true
                 return (

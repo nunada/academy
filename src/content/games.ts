@@ -1308,8 +1308,8 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
     title: L('Nurikabe: Shade the Sea Around the Islands', 'Nurikabe: Warnai Laut di Sekitar Pulau'),
     seoTitle: L('Nurikabe: a Free Logic Puzzle Game', 'Nurikabe: Game Teka-teki Logika Gratis'),
     description: L(
-      'A free Nurikabe logic puzzle with 40 puzzles in five sizes, 5×5 to 9×9. Each number is an island of that many cells; shade the sea around them so the sea stays in one piece with no 2×2 block. Every puzzle has exactly one answer, found by reasoning alone.',
-      'Teka-teki logika Nurikabe gratis dengan 40 teka-teki dalam lima ukuran, 5×5 sampai 9×9. Setiap angka adalah pulau dengan sebanyak itu petak; warnai laut di sekitarnya sehingga laut tetap satu bagian tanpa blok 2×2. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
+      'A free Nurikabe logic puzzle with 64 puzzles: five square sizes, 5×5 to 9×9, and three rectangles up to 7×11. Each number is an island of that many cells; shade the sea around them so the sea stays in one piece with no 2×2 block. Every puzzle has exactly one answer, found by reasoning alone.',
+      'Teka-teki logika Nurikabe gratis dengan 64 teka-teki: lima ukuran persegi, 5×5 sampai 9×9, dan tiga persegi panjang sampai 7×11. Setiap angka adalah pulau dengan sebanyak itu petak; warnai laut di sekitarnya sehingga laut tetap satu bagian tanpa blok 2×2. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
     ),
     keywords: L(
       'nurikabe, nurikabe puzzle, free nurikabe online, logic puzzle game, japanese logic puzzle, islands and sea puzzle, grid logic puzzle, deduction puzzle, brain teaser, puzzle with one solution, learn logic by playing',
@@ -1317,11 +1317,11 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
     ),
     tagline: L('Shade the sea so every number is an island of that size.', 'Warnai laut sehingga setiap angka menjadi pulau seukuran itu.'),
     answer: L(
-      '**Nurikabe is a logic puzzle on a grid: each number is an island of that many cells, and you shade all the other cells as sea so that the sea is one connected piece and has no 2×2 block.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 40 puzzles in five sizes, and you play with a tap, a drag or the keyboard.',
-      '**Nurikabe adalah teka-teki logika di atas kotak: setiap angka adalah pulau dengan sebanyak itu petak, dan kamu mewarnai semua petak lain sebagai laut sehingga laut menjadi satu bagian yang tersambung dan tidak punya blok 2×2.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 40 teka-teki dalam lima ukuran, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
+      '**Nurikabe is a logic puzzle on a grid: each number is an island of that many cells, and you shade all the other cells as sea so that the sea is one connected piece and has no 2×2 block.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 64 puzzles in eight sizes, five square and three rectangular, and you play with a tap, a drag or the keyboard.',
+      '**Nurikabe adalah teka-teki logika di atas kotak: setiap angka adalah pulau dengan sebanyak itu petak, dan kamu mewarnai semua petak lain sebagai laut sehingga laut menjadi satu bagian yang tersambung dan tidak punya blok 2×2.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
     ),
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'how-to-play',
@@ -1400,6 +1400,11 @@ Kerjakan angka terbesar paling akhir, dan cari tempat di mana dua aturan bersama
 | 7×7 Medium | 8 | the sea has to stay in one piece |
 | 8×8 Large | 8 | long chains of reasoning |
 | 9×9 Huge | 8 | the big ones |
+| 5×7 or 7×5, small rectangle | 8 | upright on a phone, on its side on a computer |
+| 6×9 or 9×6, medium rectangle | 8 | more room for the sea to be cut |
+| 7×11 or 11×7, large rectangle | 8 | the longest grids |
+
+The three rectangles stand upright on a narrow screen such as a phone held upright (5 columns and 7 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (7 columns and 5 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your marks.
 
 Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
           `| Ukuran | Teka-teki | Rasanya |
@@ -1409,6 +1414,11 @@ Inside each size the puzzles climb: the first needs only the simplest rules, the
 | 7×7 Sedang | 8 | laut harus tetap satu bagian |
 | 8×8 Besar | 8 | rantai penalaran yang panjang |
 | 9×9 Raksasa | 8 | yang besar |
+| 5×7 atau 7×5, persegi panjang kecil | 8 | tegak di HP, melebar di komputer |
+| 6×9 atau 9×6, persegi panjang sedang | 8 | lebih banyak tempat laut bisa terpotong |
+| 7×11 atau 11×7, persegi panjang besar | 8 | kotak yang paling panjang |
+
+Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (5 kolom dan 7 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (7 kolom dan 5 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu.
 
 Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
         ),
@@ -1446,8 +1456,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
         a: L(
-          'Yes. Tap a cell to shade it and drag across cells to mark several. On a computer you can also use the arrow keys, Space, Z to undo, R to restart and H for a hint.',
-          'Bisa. Ketuk sebuah petak untuk mewarnainya dan geser melintasi petak untuk menandai beberapa sekaligus. Di komputer kamu juga bisa memakai tombol panah, Spasi, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
+          'Yes. Tap a cell to shade it and drag across cells to mark several. The rectangle puzzles stand upright there. On a computer you can also use the arrow keys, Space, Z to undo, R to restart and H for a hint.',
+          'Bisa. Ketuk sebuah petak untuk mewarnainya dan geser melintasi petak untuk menandai beberapa sekaligus. Teka-teki persegi panjang tampil tegak di sana. Di komputer kamu juga bisa memakai tombol panah, Spasi, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
         ),
       },
       {
@@ -1472,8 +1482,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
     title: L('Hashi: Connect the Islands with Bridges', 'Hashi: Hubungkan Pulau dengan Jembatan'),
     seoTitle: L('Hashi (Bridges): a Free Logic Puzzle Game', 'Hashi (Jembatan): Game Teka-teki Logika Gratis'),
     description: L(
-      'A free Hashi (Hashiwokakero, bridges) logic puzzle with 40 puzzles in five sizes, 5×5 to 13×13. Each number says how many bridges end at its island; join all the islands into one network without crossing bridges. Every puzzle has exactly one answer, found by reasoning alone.',
-      'Teka-teki logika Hashi (Hashiwokakero, jembatan) gratis dengan 40 teka-teki dalam lima ukuran, 5×5 sampai 13×13. Setiap angka menyatakan berapa jembatan yang berujung di pulaunya; sambungkan semua pulau menjadi satu jaringan tanpa jembatan yang bersilang. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
+      'A free Hashi (Hashiwokakero, bridges) logic puzzle with 64 puzzles: five square sizes, 5×5 to 13×13, and three rectangles up to 11×16. Each number says how many bridges end at its island; join all the islands into one network without crossing bridges. Every puzzle has exactly one answer, found by reasoning alone.',
+      'Teka-teki logika Hashi (Hashiwokakero, jembatan) gratis dengan 64 teka-teki: lima ukuran persegi, 5×5 sampai 13×13, dan tiga persegi panjang sampai 11×16. Setiap angka menyatakan berapa jembatan yang berujung di pulaunya; sambungkan semua pulau menjadi satu jaringan tanpa jembatan yang bersilang. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
     ),
     keywords: L(
       'hashi, hashiwokakero, bridges puzzle, hashi puzzle online, free hashi game, logic puzzle game, japanese logic puzzle, connect the islands, deduction puzzle, brain teaser, puzzle with one solution, learn logic by playing',
@@ -1481,11 +1491,11 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
     ),
     tagline: L('Join the islands with bridges so every number is met.', 'Sambungkan pulau dengan jembatan sehingga setiap angka terpenuhi.'),
     answer: L(
-      '**Hashi is a logic puzzle on a map of islands: each number says how many bridges end at that island, and you build bridges along rows and columns, at most two between a pair of islands and never crossing, until all the islands are one connected network.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 40 puzzles in five sizes, and you play with a tap or the keyboard.',
-      '**Hashi adalah teka-teki logika di atas peta pulau: setiap angka menyatakan berapa jembatan yang berujung di pulau itu, dan kamu membangun jembatan sepanjang baris dan kolom, paling banyak dua di antara sepasang pulau dan tidak pernah bersilang, sampai semua pulau menjadi satu jaringan yang tersambung.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 40 teka-teki dalam lima ukuran, dan kamu bermain dengan ketukan atau keyboard.',
+      '**Hashi is a logic puzzle on a map of islands: each number says how many bridges end at that island, and you build bridges along rows and columns, at most two between a pair of islands and never crossing, until all the islands are one connected network.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 64 puzzles in eight sizes, five square and three rectangular, and you play with a tap or the keyboard.',
+      '**Hashi adalah teka-teki logika di atas peta pulau: setiap angka menyatakan berapa jembatan yang berujung di pulau itu, dan kamu membangun jembatan sepanjang baris dan kolom, paling banyak dua di antara sepasang pulau dan tidak pernah bersilang, sampai semua pulau menjadi satu jaringan yang tersambung.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan atau keyboard.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'how-to-play',
@@ -1564,6 +1574,11 @@ Kerjakan dari sudut dan tepi dulu, dan bila buntu, cari pulau yang angkanya hany
 | 9×9 Medium | 8 | every island must join the network |
 | 11×11 Large | 8 | long chains of reasoning |
 | 13×13 Huge | 8 | the big ones |
+| 7×10 or 10×7, small rectangle | 8 | upright on a phone, on its side on a computer |
+| 9×13 or 13×9, medium rectangle | 8 | a longer map, longer chains |
+| 11×16 or 16×11, large rectangle | 8 | the widest maps |
+
+The three rectangles stand upright on a narrow screen such as a phone held upright (7 columns and 10 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (10 columns and 7 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your bridges.
 
 Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
           `| Ukuran | Teka-teki | Rasanya |
@@ -1573,6 +1588,11 @@ Inside each size the puzzles climb: the first needs only the simplest rules, the
 | 9×9 Sedang | 8 | setiap pulau harus tersambung ke jaringan |
 | 11×11 Besar | 8 | rantai penalaran yang panjang |
 | 13×13 Raksasa | 8 | yang besar |
+| 7×10 atau 10×7, persegi panjang kecil | 8 | tegak di HP, melebar di komputer |
+| 9×13 atau 13×9, persegi panjang sedang | 8 | peta lebih panjang, rantai lebih panjang |
+| 11×16 atau 16×11, persegi panjang besar | 8 | peta yang paling luas |
+
+Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (7 kolom dan 10 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (10 kolom dan 7 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus jembatanmu.
 
 Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
         ),
@@ -1610,8 +1630,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
         a: L(
-          'Yes. Tap the space between two islands to build a bridge. On a computer you can also use the arrow keys, Space, Shift with an arrow, Z to undo, R to restart and H for a hint.',
-          'Bisa. Ketuk ruang di antara dua pulau untuk membangun jembatan. Di komputer kamu juga bisa memakai tombol panah, Spasi, Shift dengan panah, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
+          'Yes. Tap the space between two islands to build a bridge. The rectangle puzzles stand upright there. On a computer you can also use the arrow keys, Space, Shift with an arrow, Z to undo, R to restart and H for a hint.',
+          'Bisa. Ketuk ruang di antara dua pulau untuk membangun jembatan. Teka-teki persegi panjang tampil tegak di sana. Di komputer kamu juga bisa memakai tombol panah, Spasi, Shift dengan panah, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
         ),
       },
       {
@@ -1636,8 +1656,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
     title: L('Tic-Tac-Logic: Fill the Grid with X and O', 'Tic-Tac-Logic: Isi Kotak dengan X dan O'),
     seoTitle: L('Tic-Tac-Logic: a Free X and O Logic Puzzle', 'Tic-Tac-Logic: Teka-teki Logika X dan O Gratis'),
     description: L(
-      'A free Tic-Tac-Logic puzzle with 40 puzzles in five sizes, 4×4 to 12×12. Fill the grid with X and O so that no three of a kind sit in a row, every row and column has as many X as O, and no two rows or columns are the same. Every puzzle has exactly one answer, found by reasoning alone.',
-      'Teka-teki Tic-Tac-Logic gratis dengan 40 teka-teki dalam lima ukuran, 4×4 sampai 12×12. Isi kotak dengan X dan O sehingga tidak ada tiga yang sama berurutan, setiap baris dan kolom punya X dan O sama banyak, dan tidak ada dua baris atau kolom yang sama. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
+      'A free Tic-Tac-Logic puzzle with 64 puzzles: five square sizes, 4×4 to 12×12, and three rectangles up to 10×14. Fill the grid with X and O so that no three of a kind sit in a row, every row and column has as many X as O, and no two rows or columns are the same. Every puzzle has exactly one answer, found by reasoning alone.',
+      'Teka-teki Tic-Tac-Logic gratis dengan 64 teka-teki: lima ukuran persegi, 4×4 sampai 12×12, dan tiga persegi panjang sampai 10×14. Isi kotak dengan X dan O sehingga tidak ada tiga yang sama berurutan, setiap baris dan kolom punya X dan O sama banyak, dan tidak ada dua baris atau kolom yang sama. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan penalaran saja.',
     ),
     keywords: L(
       'tic-tac-logic, tic tac logic puzzle, x and o puzzle, binary puzzle, takuzu, binairo, logic puzzle game, free logic puzzle online, deduction puzzle, brain teaser, puzzle with one solution, learn logic by playing',
@@ -1645,11 +1665,11 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
     ),
     tagline: L('Fill the grid with X and O without three in a row.', 'Isi kotak dengan X dan O tanpa tiga berurutan.'),
     answer: L(
-      '**Tic-Tac-Logic is a logic puzzle on a grid: some X and O are given, and you fill every other cell with X or O so that no three of a kind are next to each other, every row and column has as many X as O, and no two rows or two columns are the same.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 40 puzzles in five sizes, and you play with a tap, a drag or the keyboard.',
-      '**Tic-Tac-Logic adalah teka-teki logika di atas kotak: beberapa X dan O sudah diberikan, dan kamu mengisi setiap petak lain dengan X atau O sehingga tidak ada tiga yang sama berdampingan, setiap baris dan kolom punya X dan O sama banyak, dan tidak ada dua baris atau dua kolom yang sama.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 40 teka-teki dalam lima ukuran, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
+      '**Tic-Tac-Logic is a logic puzzle on a grid: some X and O are given, and you fill every other cell with X or O so that no three of a kind are next to each other, every row and column has as many X as O, and no two rows or two columns are the same.** Every puzzle here has exactly one answer, and you can always reach it by reasoning, without guessing. There are 64 puzzles in eight sizes, five square and three rectangular, and you play with a tap, a drag or the keyboard.',
+      '**Tic-Tac-Logic adalah teka-teki logika di atas kotak: beberapa X dan O sudah diberikan, dan kamu mengisi setiap petak lain dengan X atau O sehingga tidak ada tiga yang sama berdampingan, setiap baris dan kolom punya X dan O sama banyak, dan tidak ada dua baris atau dua kolom yang sama.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-11-29',
     sections: [
       {
         id: 'how-to-play',
@@ -1724,6 +1744,11 @@ Bila buntu, tekan **Petunjuk**: ia tidak pernah mengisi petak untukmu, hanya men
 | 8×8 Medium | 8 | counting a whole row or column |
 | 10×10 Large | 8 | rows that must not be the same |
 | 12×12 Huge | 8 | the big ones |
+| 6×8 or 8×6, small rectangle | 8 | upright on a phone, on its side on a computer |
+| 8×12 or 12×8, medium rectangle | 8 | rows and columns of different lengths |
+| 10×14 or 14×10, large rectangle | 8 | the most cells |
+
+The three rectangles stand upright on a narrow screen such as a phone held upright (6 columns and 8 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (8 columns and 6 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your marks. In a rectangle every row and every column still holds half X and half O, so a row and a column need different counts.
 
 Inside each size the puzzles climb: the first has many given cells and needs only the simplest rules, the last has few and needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
           `| Ukuran | Teka-teki | Rasanya |
@@ -1733,6 +1758,11 @@ Inside each size the puzzles climb: the first has many given cells and needs onl
 | 8×8 Sedang | 8 | menghitung satu baris atau kolom penuh |
 | 10×10 Besar | 8 | baris yang tidak boleh sama |
 | 12×12 Raksasa | 8 | yang besar |
+| 6×8 atau 8×6, persegi panjang kecil | 8 | tegak di HP, melebar di komputer |
+| 8×12 atau 12×8, persegi panjang sedang | 8 | panjang baris dan kolom berbeda |
+| 10×14 atau 14×10, persegi panjang besar | 8 | petak yang paling banyak |
+
+Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (6 kolom dan 8 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (8 kolom dan 6 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu. Di persegi panjang setiap baris dan kolom tetap berisi separuh X dan separuh O, jadi jumlah untuk baris dan untuk kolom berbeda.
 
 Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang diberikan dan hanya butuh aturan paling sederhana, yang terakhir punya sedikit dan butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
         ),
@@ -1770,8 +1800,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
       {
         q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
         a: L(
-          'Yes. Tap a cell to put an X, tap again for an O, and drag across cells to mark several. On a computer you can also use the arrow keys, Space, X, O, Z to undo, R to restart and H for a hint.',
-          'Bisa. Ketuk sebuah petak untuk menaruh X, ketuk lagi untuk O, dan geser melintasi petak untuk menandai beberapa sekaligus. Di komputer kamu juga bisa memakai tombol panah, Spasi, X, O, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
+          'Yes. Tap a cell to put an X, tap again for an O, and drag across cells to mark several. The rectangle puzzles stand upright there. On a computer you can also use the arrow keys, Space, X, O, Z to undo, R to restart and H for a hint.',
+          'Bisa. Ketuk sebuah petak untuk menaruh X, ketuk lagi untuk O, dan geser melintasi petak untuk menandai beberapa sekaligus. Teka-teki persegi panjang tampil tegak di sana. Di komputer kamu juga bisa memakai tombol panah, Spasi, X, O, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
         ),
       },
       {

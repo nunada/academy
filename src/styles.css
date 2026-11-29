@@ -2203,6 +2203,7 @@ main:focus, .page:focus { outline: none; }
 }
 :root[data-theme="dark"] { --nk-sea: #35648f; --nk-sea-edge: #5d93c4; }
 .nkgame { max-width: 640px; }
+.nkgame.wide, .gamepage .article-body > .nkgame.wide { max-width: 960px; }
 .nktier { margin: 14px 0 20px; }
 .nktier h2 { margin-bottom: 2px; }
 .nklevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 8px; }
@@ -2233,6 +2234,7 @@ main:focus, .page:focus { outline: none; }
 /* ---- Hashi. The map is drawn as an SVG; an island that has all its bridges is filled, a bridge is a line (two lines for a double one), so the count is told without color. Red is only
    for a mistake (a ring around an island with too many bridges, or one cut off). ---- */
 .hsgame { max-width: 640px; }
+.hsgame.wide, .gamepage .article-body > .hsgame.wide { max-width: 960px; }
 .hstier { margin: 14px 0 20px; }
 .hstier h2 { margin-bottom: 2px; }
 .hslevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 8px; }
@@ -2271,6 +2273,7 @@ main:focus, .page:focus { outline: none; }
 /* ---- Tic-Tac-Logic. X and O are told apart by the letter AND by color (blue and gold, the colors of the two players of the Houses); the given cells sit in a lighter box. Red is only for
    a mistake (a ring around the cells that break a rule), never for a symbol. ---- */
 .ttgame { max-width: 640px; }
+.ttgame.wide, .gamepage .article-body > .ttgame.wide { max-width: 960px; }
 .tttier { margin: 14px 0 20px; }
 .tttier h2 { margin-bottom: 2px; }
 .ttlevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 8px; }

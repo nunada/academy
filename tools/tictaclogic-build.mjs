@@ -1,6 +1,6 @@
 // Chooses the Tic-Tac-Logic puzzles of the game from what tools/tictaclogic-generate.mjs made, and writes src/content/tictaclogic-levels.ts (do not edit that file by hand).
 //   node tools/tictaclogic-build.mjs
-// Per size, PER_TIER puzzles, spread over how hard they are (the positions the solver had to look at, then fewer given cells), the easiest first, so that a size climbs.
+// A tier is a square (key t<size>) or a rectangle that stands upright (key t<W>x<H>). Per tier, PER_TIER puzzles, spread over how hard they are (the positions the solver had to look at, then fewer given cells), the easiest first, so that a size climbs.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -22,11 +22,12 @@ const measure = (p) => {
 }
 
 const PER_TIER = 8
-const SIZES = [4, 6, 8, 10, 12]
+const SHAPES = [[4, 4], [6, 6], [8, 8], [10, 10], [12, 12], [6, 8], [8, 12], [10, 14]]
 const out = {}
 let report = ''
-for (const size of SIZES) {
-  const files = fs.readdirSync('tmp').filter((f) => new RegExp(`^tt-${size}-\\d+\\.json$`).test(f))
+for (const [w, h] of SHAPES) {
+  const shape = w === h ? String(w) : `${w}x${h}`
+  const files = fs.readdirSync('tmp').filter((f) => new RegExp(`^tt-${shape}-\\d+\\.json$`).test(f))
   const seen = new Set()
   const pool = files
     .flatMap((f) => JSON.parse(fs.readFileSync(`tmp/${f}`, 'utf8')))
@@ -34,14 +35,14 @@ for (const size of SIZES) {
     .map((p) => ({ ...p, nodes: measure(p) }))
     .filter((p) => p.nodes !== null)
     // a puzzle that has a given cell in every other cell is not a puzzle
-    .filter((p) => p.givens <= Math.ceil(size * size * 0.5))
+    .filter((p) => p.givens <= Math.ceil(w * h * 0.5))
     // and not one so hard that proving it has one answer takes the second solver of the checker a minute
     .filter((p) => p.nodes <= 1200)
     // (a puzzle with very few given cells takes a solver that fits whole rows together far too long)
-    .filter((p) => p.givens >= Math.floor(size * size * 0.27))
+    .filter((p) => p.givens >= Math.floor(w * h * 0.27))
     .sort((a, b) => a.nodes - b.nodes || b.givens - a.givens || a.rows.join('|').localeCompare(b.rows.join('|')))
   if (pool.length < PER_TIER) {
-    report += `${size}x${size}: only ${pool.length} puzzles, ${PER_TIER} are needed\n`
+    report += `${w}x${h}: only ${pool.length} puzzles, ${PER_TIER} are needed\n`
     continue
   }
   const picked = []
@@ -54,8 +55,8 @@ for (const size of SIZES) {
     picked.push(pool[at])
   }
   picked.sort((a, b) => a.nodes - b.nodes || b.givens - a.givens)
-  out[`t${size}`] = picked.map((p) => ({ rows: p.rows, sol: p.sol }))
-  report += `${size}x${size}: ${pool.length} puzzles; nodes of the ones chosen ${picked.map((p) => p.nodes).join(' ')}; given cells ${picked.map((p) => p.givens).join(' ')}\n`
+  out[`t${shape}`] = picked.map((p) => ({ rows: p.rows, sol: p.sol }))
+  report += `${w}x${h}: ${pool.length} puzzles; nodes of the ones chosen ${picked.map((p) => p.nodes).join(' ')}; given cells ${picked.map((p) => p.givens).join(' ')}\n`
 }
 const body = Object.entries(out)
   .map(([k, list]) => `  ${k}: [\n${list.map((p) => `    { rows: ${JSON.stringify(p.rows)}, sol: ${JSON.stringify(p.sol)} },`).join('\n')}\n  ],`)
