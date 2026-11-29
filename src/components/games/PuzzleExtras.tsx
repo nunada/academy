@@ -7,7 +7,7 @@ import { formatClock, formatTime, isNewBest, toTenths, type Records } from '../.
 import type { SaveState } from '../../lib/usePuzzleProgress'
 import type { Stopwatch } from '../../lib/useStopwatch'
 
-/** What Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku share around their boards: the clock, the time of a solve, the offer to sign in, where progress is kept, and the marks
+/** What Nurikabe, Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku share around their boards: the clock, the time of a solve, the offer to sign in, where progress is kept, and the marks
  *  on the buttons of the puzzles. */
 
 type T = (en: string, id: string) => string

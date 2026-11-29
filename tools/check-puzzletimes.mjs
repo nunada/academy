@@ -1,11 +1,11 @@
-/** Solved puzzles and fastest times (Hashi, Tic-Tac-Logic, Sudoku, Sum Sudoku), the parts that run in the browser:
+/** Solved puzzles and fastest times (Nurikabe, Hashi, Tic-Tac-Logic, Sudoku, Sum Sudoku), the parts that run in the browser:
  *
  *   - the times and records of src/lib/puzzletimes.ts: the faster time wins, joining is the same in any order, what an account has leaves the browser's list and nothing else,
  *     damaged storage is read without failing, the clock and the times are written as each language writes them (compared with a version written here);
  *   - the local backend answers like the database function: only for the account that is signed in, apart by account and game, the faster time kept, a database made before
  *     the times were kept still works, and a broken one gives null instead of an error;
  *   - the address after signing in can only be a path of this site;
- *   - the four games use all of it, and their pages say so.
+ *   - the five games use all of it, and their pages say so.
  *
  *  Run: npm run check:puzzletimes   Exit 1 on any failure. */
 
@@ -47,6 +47,7 @@ fs.writeFileSync(
     `export * from '${q('src/lib/nextpath.ts')}'`,
     `export { createLocalBackend } from '${q('src/lib/backends/local.ts')}'`,
     `export { GAMES } from '${q('src/content/games.ts')}'`,
+    `export { PUZZLE_IDS as NURIKABE } from '${q('src/content/nurikabe.ts')}'`,
     `export { PUZZLE_IDS as HASHI } from '${q('src/content/hashi.ts')}'`,
     `export { PUZZLE_IDS as TICTAC } from '${q('src/content/tictaclogic.ts')}'`,
     `export { PUZZLE_IDS as SUDOKU } from '${q('src/content/sudoku.ts')}'`,
@@ -134,8 +135,8 @@ for (let k = 0; k < 500; k++) {
   const r = randomRecords()
   ok(same(M.readRecords(JSON.parse(JSON.stringify(Object.keys(r))), JSON.parse(JSON.stringify(M.timesOf(r))), ids), r), `stored and read back: ${show(r)}`)
 }
-ok(M.PUZZLE_GAMES.join() === 'hashi,tic-tac-logic,sudoku,sum-sudoku' && M.isPuzzleGame('hashi') && !M.isPuzzleGame('nurikabe') && !M.isPuzzleGame(5), 'the four games')
-for (const [name, list] of [['hashi', M.HASHI], ['tic-tac-logic', M.TICTAC], ['sudoku', M.SUDOKU], ['sum-sudoku', M.SUMS]]) {
+ok(M.PUZZLE_GAMES.join() === 'nurikabe,hashi,tic-tac-logic,sudoku,sum-sudoku' && M.isPuzzleGame('hashi') && M.isPuzzleGame('nurikabe') && !M.isPuzzleGame('number-maze') && !M.isPuzzleGame(5), 'the five games')
+for (const [name, list] of [['nurikabe', M.NURIKABE], ['hashi', M.HASHI], ['tic-tac-logic', M.TICTAC], ['sudoku', M.SUDOKU], ['sum-sudoku', M.SUMS]]) {
   ok(list.length >= 40 && list.length <= 500 && list.every((id) => M.PUZZLE_ID.test(id)), `${name}: every puzzle id is one the database takes, and they fit its ceiling`)
   ok(M.GAMES.some((g) => g.id === name), `${name} is a game`)
 }
@@ -155,7 +156,7 @@ ok(same(await b.syncPuzzles(ana.id, 'hashi', {}), {}), 'a new account has nothin
 ok(same(await b.syncPuzzles(ana.id, 'hashi', { 'h5-01': 40, 'h5-02': null }), { 'h5-01': 40, 'h5-02': null }), 'saved and returned')
 ok(same(await b.syncPuzzles(ana.id, 'hashi', { 'h5-01': 90, 'h5-02': 30, 'BAD ID': 3, 'h5-03': 'x' }), { 'h5-01': 40, 'h5-02': 30, 'h5-03': null }), 'the faster time stays, a bad id is left out, what is no time is none')
 ok(same(await b.syncPuzzles(ana.id, 'sudoku', {}), {}), 'games are apart')
-ok((await b.syncPuzzles(ana.id, 'nurikabe', { a: 1 })) === null, 'an unknown game')
+ok((await b.syncPuzzles(ana.id, 'number-maze', { a: 1 })) === null, 'an unknown game')
 ok((await b.syncPuzzles('someone-else', 'hashi', {})) === null, 'only for the account that is signed in')
 await b.signOut()
 ok((await b.syncPuzzles(ana.id, 'hashi', {})) === null, 'nothing for a visitor')
@@ -175,6 +176,7 @@ broken = false
 // ------------------------------------------------------------------------------------------------ the games and the pages
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n')
 for (const [file, use] of [
+  ['NurikabeGame', /usePuzzleProgress\('nurikabe', 'nunada\.nurikabe\.v1', PUZZLE_IDS\)/],
   ['HashiGame', /usePuzzleProgress\('hashi', 'nunada\.hashi\.v1', PUZZLE_IDS\)/],
   ['TicTacLogicGame', /usePuzzleProgress\('tic-tac-logic', 'nunada\.tictaclogic\.v1', PUZZLE_IDS\)/],
   ['SudokuGame', /usePuzzleProgress\(STORE\[kind\]\.game, STORE\[kind\]\.key, book\.PUZZLE_IDS\)/],

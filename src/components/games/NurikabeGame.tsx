@@ -3,25 +3,10 @@ import { useI18n } from '../../i18n'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NkLevel, type NkTier } from '../../content/nurikabe'
-import { BLANK, DOT, SEA, analyze, deduce, emptyMarks, nextMark, parseProgress, parsePuzzle, type ConflictKind, type Mark, type Progress } from '../../lib/nurikabe'
-
-/* ------------------------------------------------------------------------------------------------ progress */
-
-const PROGRESS_KEY = 'nunada.nurikabe.v1'
-const readProgress = (): Progress => {
-  try {
-    return parseProgress(JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? 'null'), PUZZLE_IDS)
-  } catch {
-    return {}
-  }
-}
-const writeProgress = (p: Progress) => {
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(Object.keys(p)))
-  } catch {
-    /* a private window: the game works the same without saved progress */
-  }
-}
+import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
+import { useStopwatch } from '../../lib/useStopwatch'
+import { BLANK, DOT, SEA, analyze, deduce, emptyMarks, nextMark, parsePuzzle, type ConflictKind, type Mark } from '../../lib/nurikabe'
 
 type T = (en: string, id: string) => string
 
@@ -43,7 +28,7 @@ const MOVE_KEYS: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDow
 
 /* ------------------------------------------------------------------------------------------------ one puzzle */
 
-function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data: NkLevel; tier: NkTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: () => void }) {
+function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, save }: { data: NkLevel; tier: NkTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: (time: number | null) => void; best: number | null; save: SaveState }) {
   const { lang, tc } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const puzzle = useMemo(() => parsePuzzle(data.id, data.rows, data.sea), [data])
@@ -68,9 +53,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   const paint = useRef<{ from: Mark; to: Mark } | null>(null)
   const said = useRef(0)
   const reported = useRef(false)
+  // the time: counted while the puzzle is not solved; a solve with a hint is a solve, but its time is not a record
+  const hinted = useRef(false)
+  const [result, setResult] = useState<Result | null>(null)
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
+  const watch = useStopwatch(!won)
 
   const say = (text: string, info = false) => {
     said.current += 1
@@ -115,7 +104,9 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      onSolved()
+      const r = resultOf(watch.elapsed(), hinted.current, best)
+      setResult(r)
+      onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
@@ -174,7 +165,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     bump()
   }
   const doReset = () => {
-    if (marks.current.some((m) => m !== BLANK)) remember()
+    if (won) {
+      // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
+      history.current = []
+      watch.reset()
+      hinted.current = false
+      setResult(null)
+    } else if (marks.current.some((m) => m !== BLANK)) remember()
     marks.current = emptyMarks(puzzle)
     reported.current = false
     setChecked(false)
@@ -193,6 +190,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   }
   const doHint = () => {
     if (won) return
+    hinted.current = true
     const m = marks.current
     // a mark that is not right
     for (let i = 0; i < m.length; i++)
@@ -271,6 +269,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
         <span className="pill brand">
           {tc(tierName(tier, wide))} · {index + 1}
         </span>
+        <Clock watch={watch} running={!won} best={best} />
       </div>
 
       {won && (
@@ -281,6 +280,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
             ))}
           </span>
           <h3>🎉 {t('Solved!', 'Selesai!')}</h3>
+          <Solved result={result} save={save} />
           <div className="chips">
             {hasNext ? (
               <button type="button" className="btn" onClick={onNext}>
@@ -364,7 +364,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
 export default function NurikabeGame() {
   const { tc, lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
-  const [progress, setProgress] = useState<Progress>(readProgress)
+  const { records, record, save } = usePuzzleProgress('nurikabe', 'nunada.nurikabe.v1', PUZZLE_IDS)
   const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
   const topRef = useRef<HTMLElement>(null)
   const wide = useWideScreen()
@@ -373,7 +373,7 @@ export default function NurikabeGame() {
     if (stage.k === 'play') topRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [stage])
 
-  const solvedCount = PUZZLE_IDS.filter((id) => progress[id]).length
+  const solvedCount = PUZZLE_IDS.filter((id) => id in records).length
 
   if (stage.k === 'play') {
     const tier = TIER_LIST[stage.tier]
@@ -389,13 +389,9 @@ export default function NurikabeGame() {
           hasNext={hasNext}
           onExit={() => setStage({ k: 'menu' })}
           onNext={() => setStage({ k: 'play', tier: stage.tier, index: stage.index + 1 })}
-          onSolved={() =>
-            setProgress((p) => {
-              const next: Progress = { ...p, [data.id]: true }
-              writeProgress(next)
-              return next
-            })
-          }
+          onSolved={(time) => record(data.id, time)}
+          best={records[data.id] ?? null}
+          save={save}
         />
       </section>
     )
@@ -407,7 +403,7 @@ export default function NurikabeGame() {
         {t(`${TIER_LIST.length} sizes, ${ALL_PUZZLES.length} puzzles.`, `${TIER_LIST.length} ukuran, ${ALL_PUZZLES.length} teka-teki.`)} {solvedCount > 0 ? t(`${solvedCount} solved.`, `${solvedCount} selesai.`) : ''}
       </p>
       {TIER_LIST.map((tier, ti) => {
-        const done = tier.levels.filter((l) => progress[l.id]).length
+        const done = tier.levels.filter((l) => l.id in records).length
         return (
           <div key={tier.id} className="nktier">
             <h2 className="dmh">
@@ -416,13 +412,11 @@ export default function NurikabeGame() {
             <p className="small muted">{tc(tier.subtitle)}</p>
             <div className="nklevels" role="group" aria-label={tc(tierName(tier, wide))}>
               {tier.levels.map((l, li) => {
-                const p = progress[l.id] === true
+                const p = l.id in records
                 return (
-                  <button key={l.id} type="button" className={`nklevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${p ? t(', solved', ', selesai') : ''}`}>
+                  <button key={l.id} type="button" className={`nklevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${levelSpoken(records, l.id, lang)}`}>
                     <b>{li + 1}</b>
-                    <span className="nklmark" aria-hidden="true">
-                      {p ? '✓' : ' '}
-                    </span>
+                    <LevelTime records={records} id={l.id} />
                   </button>
                 )
               })}
@@ -430,7 +424,7 @@ export default function NurikabeGame() {
           </div>
         )
       })}
-      <p className="small muted">{t('Your progress is kept in this browser.', 'Progresmu disimpan di browser ini.')}</p>
+      <SaveNote save={save} />
     </section>
   )
 }

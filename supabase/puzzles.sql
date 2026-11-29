@@ -1,7 +1,7 @@
 -- Nunada Academy — migration: solved puzzles and fastest times, kept with the account
 --
--- Run this ONCE in the Supabase SQL editor (Dashboard > SQL Editor > New query).
--- Safe to re-run. Until it has been run, the puzzle games keep progress in the browser only, signed in or not.
+-- Run this in the Supabase SQL editor (Dashboard > SQL Editor > New query), and run it again after it changes (the last change added
+-- Nurikabe). Safe to re-run: nothing that is saved is touched. Until it has been run, the puzzle games keep progress in the browser only, signed in or not.
 --
 -- What it adds:
 --   puzzle_progress       one row per account, game and puzzle that was solved, with the fastest time; closed to every client role
@@ -16,13 +16,19 @@
 
 create table if not exists public.puzzle_progress (
   user_id    uuid not null references auth.users (id) on delete cascade,
-  game       text not null check (game in ('hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku')),
+  game       text not null,
   puzzle     text not null check (puzzle ~ '^[a-z0-9][a-z0-9-]{0,39}$'),
   best_time  integer check (best_time between 1 and 864000),
   solved_at  timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   primary key (user_id, game, puzzle)
 );
+
+-- The games that can be saved. Set apart from the table, so that running the file again also brings a table made by an earlier
+-- version up to date.
+alter table public.puzzle_progress drop constraint if exists puzzle_progress_game_check;
+alter table public.puzzle_progress
+  add constraint puzzle_progress_game_check check (game in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku'));
 
 -- Row-level security with no policy lets nobody in; the revoke closes the table grants that Supabase gives new
 -- tables by default (to anon and authenticated, by name, not through PUBLIC).
@@ -43,7 +49,7 @@ begin
   if me is null then
     raise exception 'not signed in' using errcode = '42501';
   end if;
-  if p_game is null or p_game not in ('hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku') then
+  if p_game is null or p_game not in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku') then
     raise exception 'unknown game' using errcode = '22023';
   end if;
   if jsonb_typeof(items) <> 'array' or jsonb_array_length(items) > 500 then

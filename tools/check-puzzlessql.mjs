@@ -39,8 +39,25 @@ await db.exec(`
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `)
 const text = fs.readFileSync(file, 'utf8')
+// first the file as it was before Nurikabe was added (a project that has run it already), with something saved in it; then the file as it is now
+const earlier = text.replaceAll("'nurikabe', ", '')
+if (earlier === text) throw new Error('the earlier file cannot be made: Nurikabe is not named as expected')
+await db.exec(earlier)
+const kept = (await db.query("insert into auth.users (email) values ('kept@x.test') returning id")).rows[0].id
+await db.query("insert into public.puzzle_progress (user_id, game, puzzle, best_time) values ($1, 'hashi', 'h5-01', 42)", [kept])
+let refusedBefore = false
+try {
+  await db.query("insert into public.puzzle_progress (user_id, game, puzzle) values ($1, 'nurikabe', 'n5-01')", [kept])
+} catch {
+  refusedBefore = true
+}
 await db.exec(text)
 await db.exec(text) // pasted twice
+ok(refusedBefore, 'the earlier table refused Nurikabe')
+ok((await db.query('select best_time from public.puzzle_progress where user_id = $1', [kept])).rows[0]?.best_time === 42, 'running the new file keeps what was saved')
+await db.query("insert into public.puzzle_progress (user_id, game, puzzle) values ($1, 'nurikabe', 'n5-01')", [kept])
+ok(true, 'and the table now takes Nurikabe')
+await db.query('delete from auth.users where id = $1', [kept])
 
 const uid = {}
 for (const name of ['ana', 'budi', 'cici']) uid[name] = (await db.query('insert into auth.users (email) values ($1) returning id', [`${name}@x.test`])).rows[0].id
@@ -93,7 +110,7 @@ ok(same(asObject(await sync('budi', 'hashi', [])), {}), 'another account sees no
 await sync('budi', 'hashi', [{ puzzle: 'h5-01', time: 999 }])
 ok(asObject(await sync('ana', 'hashi', []))['h5-01'] === 120 && asObject(await sync('budi', 'hashi', []))['h5-01'] === 999, 'each account has its own time')
 ok(same(asObject(await sync('ana', 'sudoku', [])), {}), 'another game of the same account is apart')
-for (const game of ['tic-tac-logic', 'sudoku', 'sum-sudoku']) ok(asObject(await sync('ana', game, [{ puzzle: 'a-01', time: 10 }]))['a-01'] === 10, `${game} can be saved`)
+for (const game of ['nurikabe', 'tic-tac-logic', 'sudoku', 'sum-sudoku']) ok(asObject(await sync('ana', game, [{ puzzle: 'a-01', time: 10 }]))['a-01'] === 10, `${game} can be saved`)
 
 // --------------------------------------------------------------- what is left out and what is refused
 const before = await count()
@@ -117,7 +134,7 @@ const timed = asObject(await sync('cici', 'sudoku', times.map((time, i) => ({ pu
 ok(Object.keys(timed).length === times.length && Object.values(timed).every((v) => v === null), `what is not a time counts as no time (${JSON.stringify(timed)})`)
 const edge = asObject(await sync('cici', 'sudoku', [{ puzzle: 'e-1', time: 1 }, { puzzle: 'e-2', time: 864000 }, { puzzle: 'e-3' }, { puzzle: 'x'.repeat(40), time: 3 }]))
 ok(edge['e-1'] === 1 && edge['e-2'] === 864000 && edge['e-3'] === null && edge['x'.repeat(40)] === 3, 'the first and the last time that fit, a puzzle without a time, an id of 40 characters')
-for (const game of ['nurikabe', 'Hashi', '', null, "hashi' or 1=1 --"]) ok(await fails(() => sync('ana', game, []), /unknown game/), `the game ${game} is refused`)
+for (const game of ['number-maze', 'Hashi', '', null, "hashi' or 1=1 --"]) ok(await fails(() => sync('ana', game, []), /unknown game/), `the game ${game} is refused`)
 for (const items of [{ puzzle: 'h5-01' }, 'x', 5, true]) ok(await fails(() => sync('ana', 'hashi', items), /at most 500/), `a list that is no list is refused (${JSON.stringify(items)})`)
 const many = (n, p = 'm') => Array.from({ length: n }, (_, i) => ({ puzzle: `${p}-${String(i).padStart(4, '0')}`, time: 100 + i }))
 ok(await fails(() => sync('budi', 'sum-sudoku', many(501)), /at most 500/), '501 puzzles at once are refused')

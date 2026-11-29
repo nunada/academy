@@ -1321,7 +1321,7 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
       '**Nurikabe adalah teka-teki logika di atas kotak: setiap angka adalah pulau dengan sebanyak itu petak, dan kamu mewarnai semua petak lain sebagai laut sehingga laut menjadi satu bagian yang tersambung dan tidak punya blok 2×2.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
     ),
     published: '2026-11-20',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     sections: [
       {
         id: 'how-to-play',
@@ -1333,14 +1333,18 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
 4. Keep going until every rule below is kept. The game notices by itself and shows **Solved!**
 5. **Undo** (Z) takes back a move, **Restart** (R) clears the grid, **Check** tells you which rule is broken (if any), and **Hint** (H) points at a cell: first a mark that is not right, otherwise a cell that the rules decide.
 
-A ring around cells means they break a rule: a 2×2 block of sea, an island with too many cells, or two numbers in one island. The cells you have not marked count as land when the game decides whether you are done, so dots are only there to help you think.`,
+A ring around cells means they break a rule: a 2×2 block of sea, an island with too many cells, or two numbers in one island. The cells you have not marked count as land when the game decides whether you are done, so dots are only there to help you think.
+
+**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak berisi angka; yang lain kosong.
 2. **Tekan petak kosong** untuk mewarnainya sebagai **laut**. Tekan lagi untuk memberi **titik** (titik berarti "petak ini daratan"), dan sekali lagi untuk menghapusnya. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
 3. Dengan keyboard, berpindah dengan **tombol panah** (atau W A S D) dan tekan **Spasi** atau **Enter** untuk mengubah petak. **B** mewarnai, **.** memberi titik, **C** menghapus.
 4. Teruskan sampai semua aturan di bawah terpenuhi. Game menyadarinya sendiri dan menampilkan **Selesai!**
 5. **Undo** (Z) menarik satu langkah, **Ulang** (R) mengosongkan kotak, **Periksa** memberi tahu aturan mana yang dilanggar (kalau ada), dan **Petunjuk** (H) menunjuk sebuah petak: pertama tanda yang belum benar, kalau tidak ada maka petak yang ditentukan oleh aturan.
 
-Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: blok laut 2×2, pulau dengan terlalu banyak petak, atau dua angka dalam satu pulau. Petak yang belum kamu tandai dianggap daratan saat game memutuskan kamu sudah selesai, jadi titik hanya membantumu berpikir.`,
+Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: blok laut 2×2, pulau dengan terlalu banyak petak, atau dua angka dalam satu pulau. Petak yang belum kamu tandai dianggap daratan saat game memutuskan kamu sudah selesai, jadi titik hanya membantumu berpikir.
+
+**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1406,7 +1410,7 @@ Kerjakan angka terbesar paling akhir, dan cari tempat di mana dua aturan bersama
 
 The three rectangles stand upright on a narrow screen such as a phone held upright (5 columns and 7 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (7 columns and 5 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your marks.
 
-Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
+Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
           `| Ukuran | Teka-teki | Rasanya |
 |---|---|---|
 | 5×5 Mungil | 8 | belajar aturannya; beberapa petak menentukan sisanya |
@@ -1420,7 +1424,7 @@ Inside each size the puzzles climb: the first needs only the simplest rules, the
 
 Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (5 kolom dan 7 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (7 kolom dan 5 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu.
 
-Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
+Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
         ),
       },
     ],
@@ -1463,8 +1467,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes, in this browser: which puzzles you have solved. Nothing is sent to an account.',
-          'Ya, di browser ini: teka-teki mana yang sudah selesai. Tidak ada yang dikirim ke sebuah akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
         ),
       },
     ],

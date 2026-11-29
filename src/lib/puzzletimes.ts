@@ -1,10 +1,10 @@
-/** Which puzzles are solved and how fast, for Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku, as pure functions (no screen, no storage in them).
+/** Which puzzles are solved and how fast, for Nurikabe, Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku, as pure functions (no screen, no storage in them).
  *
  *  A time is counted in tenths of a second. A puzzle that is solved has a record: its fastest time, or null where it was solved without a time that counts (a hint was used,
  *  or it was solved before times were kept). Putting two records of the same puzzle together keeps the faster time, so records from this browser and from an account can be
  *  joined in any order and as often as wanted. */
 
-export const PUZZLE_GAMES = ['hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku'] as const
+export const PUZZLE_GAMES = ['nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku'] as const
 export type PuzzleGame = (typeof PUZZLE_GAMES)[number]
 export const isPuzzleGame = (x: unknown): x is PuzzleGame => typeof x === 'string' && (PUZZLE_GAMES as readonly string[]).includes(x)
 
