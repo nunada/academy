@@ -344,7 +344,7 @@ bisa dipompa orang yang mau, jadi angka ini hanya penanda, bukan bukti. Pemeriks
 `npm run check:grants` ikut menguji bahwa kedua fungsi terbuka untuk anon.
 
 **Waktu dan rekor teka-teki.** Nurikabe, Hashi, Tic-Tac-Logic, Sudoku, dan Sum Sudoku menghitung
-waktu tiap pengerjaan (mulai pada langkah pertama, bisa dijeda dengan papan tertutup,
+waktu tiap pengerjaan (papan tertutup sampai tombol Mulai ditekan, bisa dijeda dengan papan tertutup,
 berhenti saat halaman tidak terlihat) dan menyimpan waktu tercepat
 per teka-teki; penyelesaian yang memakai Petunjuk dihitung selesai tanpa rekor waktu.
 Browser selalu menyimpan lebih dulu. Kalau pemain masuk, isinya dikirim ke akun (waktu

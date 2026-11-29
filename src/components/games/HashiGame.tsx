@@ -59,7 +59,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const analysis = analyze(puzzle, bridges.current)
   const won = analysis.solved
   const clock = usePlayClock(won)
-  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
@@ -107,7 +107,6 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       say(t('A bridge cannot cross another bridge.', 'Jembatan tidak boleh bersilang dengan jembatan lain.'))
       return
     }
-    clock.start()
     history.current.push(bridges.current.slice())
     bridges.current = bridges.current.map((v, i) => (i === e ? nextCount(v) : v))
     settle()
@@ -222,7 +221,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       togglePause()
       return
     }
-    if (clock.paused) return
+    if (clock.covered) return
     const dir = DIRS[e.key]
     if (dir) {
       e.preventDefault()
@@ -304,7 +303,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Join the islands with bridges so that every island has as many bridges as its number, bridges do not cross, and all the islands are one network.', 'Sambungkan pulau dengan jembatan sehingga tiap pulau punya jembatan sebanyak angkanya, jembatan tidak bersilang, dan semua pulau menjadi satu jaringan.')}
       </p>
 
-      <PauseArea paused={clock.paused} onResume={togglePause}>
+      <PauseArea clock={clock} onToggle={togglePause}>
         <div className="hsboardbox">
           <svg
             className="hsboard"

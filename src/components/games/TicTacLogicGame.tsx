@@ -59,7 +59,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
   const clock = usePlayClock(won)
-  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
@@ -118,7 +118,6 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   })
 
   const edit = (changes: [number, Mark][]) => {
-    clock.start()
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -234,7 +233,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       togglePause()
       return
     }
-    if (clock.paused) return
+    if (clock.covered) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -346,7 +345,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Fill every cell with X or O: no three of a kind in a row, as many X as O in every row and column, and no two rows or two columns the same.', 'Isi setiap petak dengan X atau O: tidak ada tiga yang sama berurutan, X dan O sama banyak di setiap baris dan kolom, dan tidak ada dua baris atau dua kolom yang sama.')}
       </p>
 
-      <PauseArea paused={clock.paused} onResume={togglePause}>
+      <PauseArea clock={clock} onToggle={togglePause}>
         <div className="ttboardbox" ref={boxRef}>
           <div
             className="ttboard"

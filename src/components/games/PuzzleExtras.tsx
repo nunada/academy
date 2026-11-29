@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../../app/store'
 import { useI18n } from '../../i18n'
@@ -31,7 +31,7 @@ export const resultOf = (ms: number, hinted: boolean, before: number | null): Re
   return { shown, counted: hinted ? null : shown, before }
 }
 
-/** the clock beside the name of the puzzle, its button (start, pause, resume) and the fastest time so far */
+/** the clock beside the name of the puzzle, the button that pauses it and the fastest time so far (Start and Resume are on the covered board) */
 export function Clock({ clock, best, onToggle }: { clock: PlayClock; best: number | null; onToggle: () => void }) {
   const { t, lang } = useT()
   const [, setTick] = useState(0)
@@ -46,9 +46,9 @@ export function Clock({ clock, best, onToggle }: { clock: PlayClock; best: numbe
       <span className="pill pzclock" role="timer" aria-label={t('Time', 'Waktu')}>
         ⏱ {formatClock(now)}
       </span>
-      {clock.state !== 'done' && (
+      {clock.state === 'running' && (
         <button type="button" className="btn soft sm pzbtn" onClick={onToggle}>
-          {clock.state === 'running' ? `⏸ ${t('Pause', 'Jeda')}` : clock.state === 'paused' ? `▶ ${t('Resume', 'Lanjut')}` : `▶ ${t('Start', 'Mulai')}`} <span className="small muted">P</span>
+          ⏸ {t('Pause', 'Jeda')} <span className="small muted">P</span>
         </button>
       )}
       {best !== null && (
@@ -60,28 +60,37 @@ export function Clock({ clock, best, onToggle }: { clock: PlayClock; best: numbe
   )
 }
 
-/** the board and its buttons: while the clock is held they are covered, so that nobody thinks about the puzzle with the time stopped */
-export function PauseArea({ paused, onResume, children }: { paused: boolean; onResume: () => void; children: ReactNode }) {
-  const { t } = useT()
+/** the board and its buttons: until Start is pressed, and while the clock is held, they are covered, so that nobody thinks about the puzzle without the time running */
+export function PauseArea({ clock, onToggle, children }: { clock: PlayClock; onToggle: () => void; children: ReactNode }) {
   return (
-    <div className={`pzarea${paused ? ' paused' : ''}`}>
+    <div className={`pzarea${clock.covered ? ' covered' : ''}`}>
       <div className="pzcontent">{children}</div>
-      {paused && (
-        <div
-          className="pzcover"
-          onKeyDown={(e) => {
-            if (e.key === 'p' || e.key === 'P') {
-              e.preventDefault()
-              onResume()
-            }
-          }}
-        >
-          <p>⏸ {t('Paused. The clock has stopped.', 'Dijeda. Jam berhenti.')}</p>
-          <button type="button" className="btn" onClick={onResume} autoFocus>
-            ▶ {t('Resume', 'Lanjut')}
-          </button>
-        </div>
-      )}
+      {clock.covered && <Cover paused={clock.state === 'paused'} onToggle={onToggle} />}
+    </div>
+  )
+}
+
+function Cover({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+  const { t } = useT()
+  const button = useRef<HTMLButtonElement>(null)
+  // Enter or Space starts (or resumes) at once; the page is not scrolled for it
+  useEffect(() => {
+    button.current?.focus({ preventScroll: true })
+  }, [paused])
+  return (
+    <div
+      className="pzcover"
+      onKeyDown={(e) => {
+        if (e.key === 'p' || e.key === 'P') {
+          e.preventDefault()
+          onToggle()
+        }
+      }}
+    >
+      <p>{paused ? `⏸ ${t('Paused. The clock has stopped.', 'Dijeda. Jam berhenti.')}` : t('Ready? The board opens and the clock starts when you press Start.', 'Siap? Papan terbuka dan jam mulai berjalan saat kamu menekan Mulai.')}</p>
+      <button type="button" className="btn" ref={button} onClick={onToggle}>
+        ▶ {paused ? t('Resume', 'Lanjut') : t('Start', 'Mulai')}
+      </button>
     </div>
   )
 }

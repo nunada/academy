@@ -87,7 +87,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
   const clock = usePlayClock(won)
-  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
@@ -155,7 +155,6 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     if (won || given[i] !== 0) return
     if (noteMode && d !== 0) {
       if (marks.current[i] !== 0) return
-      clock.start()
       remember()
       notes.current = notes.current.map((m, j) => (j === i ? m ^ (1 << (d - 1)) : m))
       after()
@@ -163,7 +162,6 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     }
     if (d === 0 && marks.current[i] === 0 && notes.current[i] === 0) return
     if (d !== 0 && marks.current[i] === d) d = 0
-    clock.start()
     remember()
     if (d === 0 && marks.current[i] === 0) notes.current = notes.current.map((m, j) => (j === i ? 0 : m))
     else {
@@ -212,7 +210,6 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   }
   const doFill = () => {
     if (won) return
-    clock.start()
     remember()
     const c = candidatesOf(puzzle, marks.current)
     notes.current = c.map((m, i) => (marks.current[i] === 0 ? m : 0))
@@ -264,7 +261,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
       togglePause()
       return
     }
-    if (clock.paused) return
+    if (clock.covered) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -359,7 +356,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
           : t(`Fill every cell with a digit from 1 to ${n}: no digit twice in a row, a column or a ${bc}×${br} box.`, `Isi setiap petak dengan angka 1 sampai ${n}: tidak ada angka kembar dalam satu baris, kolom, atau kotak ${bc}×${br}.`)}
       </p>
 
-      <PauseArea paused={clock.paused} onResume={togglePause}>
+      <PauseArea clock={clock} onToggle={togglePause}>
         <div className="sdboardbox" ref={boxRef}>
           <div
             className={`sdboard${noteMode ? ' notemode' : ''}`}

@@ -60,7 +60,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
   const clock = usePlayClock(won)
-  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
@@ -117,7 +117,6 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   })
 
   const edit = (changes: [number, Mark][]) => {
-    clock.start()
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -229,7 +228,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       togglePause()
       return
     }
-    if (clock.paused) return
+    if (clock.covered) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -313,7 +312,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Shade the sea so that every island has one number and that many cells, the sea is one piece, and no 2×2 block is all sea.', 'Warnai laut sehingga tiap pulau punya satu angka dan sebanyak itu petaknya, laut satu bagian, dan tidak ada blok 2×2 yang semuanya laut.')}
       </p>
 
-      <PauseArea paused={clock.paused} onResume={togglePause}>
+      <PauseArea clock={clock} onToggle={togglePause}>
         <div className="nkboardbox" ref={boxRef}>
           <div
             className="nkboard"
