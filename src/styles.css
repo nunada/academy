@@ -2295,7 +2295,7 @@ main:focus, .page:focus { outline: none; }
 .ttlmark { font-size: 0.85rem; color: var(--brand); font-weight: 800; min-height: 1.2em; }
 .ttgoal { margin: 6px 0 8px; }
 .ttboardbox { display: flex; justify-content: center; }
-.ttboard { display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); gap: var(--gap); padding: 8px; border-radius: var(--radius); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ttboard { display: grid; grid-template-columns: var(--side, 20px) repeat(var(--cols), var(--cell)); grid-template-rows: var(--head, 34px); grid-auto-rows: var(--cell); gap: var(--gap); padding: var(--edge, 8px); border-radius: var(--radius); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; }
 .ttboard:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .ttc { position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--text) 6%, var(--surface)); color: var(--text); font-weight: 800; font-size: calc(var(--cell) * 0.5); line-height: 1; cursor: pointer; }
 .ttc.x { color: var(--rh-blue); }
@@ -2305,6 +2305,13 @@ main:focus, .page:focus { outline: none; }
 .ttc.cur { outline: 3px solid var(--brand); outline-offset: 1px; z-index: 1; }
 .ttc.flash { animation: dmpulse 1s ease-in-out infinite; box-shadow: inset 0 0 0 4px var(--brand); }
 .ttc.won { cursor: default; }
+.ttcount { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(9px, calc(var(--cell) * 0.32), 15px); font-weight: 800; line-height: 1.05; cursor: default; }
+.ttcount.ttcol, .ttcount.ttkey { justify-content: flex-end; }
+.ttcount i { min-width: 1.3em; border-radius: 4px; font-style: normal; text-align: center; }
+.ttcount .ttx { color: var(--rh-blue); }
+.ttcount .tto { color: var(--rh-gold); }
+.ttcount .ttfull { background: color-mix(in srgb, currentColor 24%, transparent); }
+.ttcount .ttover { color: var(--bad); box-shadow: inset 0 0 0 1.5px var(--bad); }
 .ttnote { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; opacity: 0; }
 .ttnote.on { opacity: 1; color: var(--bad); }
 .ttnote.on.info { color: var(--brand); }

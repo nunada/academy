@@ -496,6 +496,67 @@ lap('reading')
 }
 
 lap('rectangles')
+/* ------------------------------------------------------------------------------------------- the board fits the page */
+{
+  let tightOnes = 0
+  let smallest = Infinity
+  // 292 pixels: the box of the board on a phone 320 pixels wide
+  for (let width = 292; width <= 1100; width++) {
+    for (const height of [480, 640, 740, 900]) {
+      for (const t of TIERS) {
+        const v = N.gridView(t.w, t.h, width >= 613)
+        const f = N.fitBoard(width, height, v.cols, v.rows)
+        // the column of counts, the cells, a space before each cell, and the space around
+        const wideness = f.side + v.cols * f.cell + v.cols * f.gap + 2 * f.edge
+        if (!(wideness <= width)) ok(false, `${t.id} in ${width}x${height}: the board is ${wideness} wide`)
+        const usual = Math.max(v.cols, v.rows) > 8 ? 3 : 4
+        const room = Math.floor((width - 16 - 20 - usual * v.cols) / v.cols)
+        const tight = f.edge === 4
+        if (tight) tightOnes++
+        smallest = Math.min(smallest, f.cell)
+        // the spaces shrink only where cells of 26 do not fit with the usual ones; a cell is at most 60, and under 26 only for want of width
+        if (!(tight === room < 26 && f.gap === (tight ? 2 : usual) && f.edge === (tight ? 4 : 8) && f.side === (tight ? 12 : 20) && f.head === (tight ? 24 : 34) && f.cell <= 60 && (f.cell >= 26 || (v.cols + 1) * 28 > width - 20))) ok(false, `${t.id} in ${width}x${height}: cell ${f.cell}, space ${f.gap}, edge ${f.edge}`)
+        checks++
+      }
+    }
+  }
+  const phones = [292, 332, 347].map((width) => N.fitBoard(width, 812, 12, 12).cell)
+  ok(phones.join() === '20,24,25', `twelve columns on phones 320, 360 and 375 pixels wide: cells of ${phones}`)
+  ok(N.fitBoard(900, 768, 12, 12).cell === 31 && N.fitBoard(900, 768, 4, 4).cell === 60, 'on a wide screen the height of the window decides, and a cell is at most 60')
+  ok(tightOnes > 0 && smallest === 20, `the spaces shrink on small phones only (${tightOnes}), and no cell is under 20 (${smallest})`)
+  const screen = read('src/components/games/TicTacLogicGame.tsx')
+  ok(/fitBoard\(width, window\.innerHeight, cols, rows\)/.test(screen) && /'--edge'/.test(screen) && /\.ttboard \{[^}]*padding: var\(--edge, 8px\)/.test(read('src/styles.css')), 'the screen sizes the board with it')
+}
+lap('fit')
+/* ------------------------------------------------------------------------------------------- the counts beside the board */
+{
+  let lines = 0
+  for (const tier of TIERS) {
+    for (const lv of tier.levels) {
+      const p = N.parsePuzzle(lv.id, lv.rows, lv.sol)
+      for (let b = 0; b < 6; b++) {
+        const marks = b === 0 ? p.given.slice() : b === 1 ? p.solution.slice() : p.given.map((g) => (g !== 0 ? g : rint(3)))
+        const rows = rowsOf(marks, p.w, p.h)
+        N.lines(p).forEach((line, k) => {
+          const here = k < p.h ? rows[k] : colsOf(rows)[k - p.h]
+          const n = N.tally(marks, line)
+          lines++
+          if (!(n.x === here.filter((v) => v === 1).length && n.o === here.filter((v) => v === 2).length)) ok(false, `${lv.id}: line ${k} counts X ${n.x}, O ${n.o}`)
+          if (b === 1 && !(n.x === line.length / 2 && n.o === line.length / 2)) ok(false, `${lv.id}: a solved line ${k} is not half and half`)
+          checks++
+        })
+      }
+    }
+  }
+  ok(lines > 5000, `${lines} lines counted`)
+  const screen = read('src/components/games/TicTacLogicGame.tsx')
+  ok(!/className=\{?["`][^"`]*(?<![\w-])(row|col|given)(?![\w-])/.test(screen), 'no class name that the whole site uses for something else')
+  ok(/countBox\(downLine\(c\), 'ttcol'/.test(screen) && /countBox\(acrossLine\(r\), 'ttrow'/.test(screen) && /k > half \? ' ttover' : k === half \? ' ttfull'/.test(screen), 'every column and row has its counts, marked when full and when too many')
+  ok(/\.ttcount \.ttover \{[^}]*--bad/.test(read('src/styles.css')), 'too many is marked as a mistake')
+  const game = N.GAMES.find((g) => g.id === 'tic-tac-logic')
+  ok(/Above each column and left of each row/.test(game.sections[0].text.en) && /Di atas setiap kolom dan di kiri setiap baris/.test(game.sections[0].text.id), 'the page tells what the numbers are')
+}
+lap('counts')
 /* ------------------------------------------------------------------------------------------- texts and wiring */
 {
   const game = N.GAMES.find((g) => g.id === 'tic-tac-logic')
@@ -537,7 +598,7 @@ lap('rectangles')
   ok(!/#[0-9a-fA-F]{3,8}\b/.test(tt), 'the styles use only the color tokens of the site, no color of their own')
   ok(/\.ttc\.bad \{[^}]*--bad/.test(tt) && !/--fig-b|\bred\b/.test(tt.replace(/Red is only[^.]*\./, '').replace(/never for a symbol[^.]*\./, '')), 'red is used only for the cells that break a rule')
   ok(/\.ttc\.x \{[^}]*--rh-blue/.test(tt) && /\.ttc\.o \{[^}]*--rh-gold/.test(tt), 'X is blue and O is gold (and they are letters too, so color is not the only sign)')
-  ok(/touch-action: none/.test(tt) && /grid-template-columns: repeat\(var\(--cols\), var\(--cell\)\)/.test(tt), 'the board is a grid of square cells that does not scroll the page when dragged')
+  ok(/touch-action: none/.test(tt) && /grid-template-columns: var\(--side, 20px\) repeat\(var\(--cols\), var\(--cell\)\)/.test(tt), 'the board is a grid of square cells that does not scroll the page when dragged')
 }
 
 console.log(`tic-tac-logic check: ${checks} checks, ${bad} failure(s)`)

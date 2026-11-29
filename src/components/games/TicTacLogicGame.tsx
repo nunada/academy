@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
-import { gridView, tierName } from '../../lib/gridview'
+import { fitBoard, gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type TtLevel, type TtTier } from '../../content/tictaclogic'
-import { BLANK, O, X, analyze, deduce, nextMark, parseProgress, parsePuzzle, startMarks, type ConflictKind, type Mark, type Progress } from '../../lib/tictaclogic'
+import { BLANK, O, X, analyze, deduce, nextMark, parseProgress, parsePuzzle, startMarks, tally, type ConflictKind, type Mark, type Progress } from '../../lib/tictaclogic'
 
 /* ------------------------------------------------------------------------------------------------ progress */
 
@@ -51,12 +51,16 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   const [cur, setCur] = useState(0)
   const [flash, setFlash] = useState<number | null>(null)
   const [note, setNote] = useState<{ n: number; text: string; info: boolean } | null>(null)
+  // the sizes of the cells and of the spaces, fitted to the page (see fitBoard)
   const [cell, setCell] = useState(48)
+  const [gap, setGap] = useState(3)
+  const [edge, setEdge] = useState(8)
+  const [side, setSide] = useState(20)
+  const [head, setHead] = useState(34)
   const wide = useWideScreen()
   // what is drawn: the puzzle as it is stored, or on its side. The marks, the hints and the rules stay in the puzzle's own cells
   const view = useMemo(() => gridView(w, h, wide), [w, h, wide])
   const { cols, rows } = view
-  const gap = Math.max(cols, rows) > 8 ? 3 : 4
   const wrapRef = useRef<HTMLDivElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
@@ -90,9 +94,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     const fit = () => {
       const width = el.getBoundingClientRect().width
       if (width === 0) return
-      const byW = (width - 16 - gap * (cols - 1)) / cols
-      const byH = (Math.max(320, window.innerHeight - 300) - 16 - gap * (rows - 1)) / rows
-      setCell(Math.max(26, Math.min(60, Math.floor(Math.min(byW, byH)))))
+      const f = fitBoard(width, window.innerHeight, cols, rows)
+      setCell(f.cell)
+      setGap(f.gap)
+      setEdge(f.edge)
+      setSide(f.side)
+      setHead(f.head)
     }
     fit()
     const ro = new ResizeObserver(fit)
@@ -102,7 +109,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
       ro.disconnect()
       window.removeEventListener('resize', fit)
     }
-  }, [cols, rows, gap])
+  }, [cols, rows])
   useEffect(() => {
     wrapRef.current?.focus({ preventScroll: true })
   }, [data.id])
@@ -253,8 +260,39 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   for (const c of analysis.conflicts) for (const i of c.cells) bad.add(i)
 
   const markName = (i: number): string => (given[i] !== BLANK ? t(`given ${SYMBOL(given[i])}`, `diberikan ${SYMBOL(given[i])}`) : marks.current[i] === BLANK ? t('empty', 'kosong') : SYMBOL(marks.current[i]))
-  const announcement = `${t('Row', 'Baris')} ${Math.floor(view.screenOf(cur) / cols) + 1}, ${t('column', 'kolom')} ${(view.screenOf(cur) % cols) + 1}: ${markName(cur)}.`
-  const style = { '--cols': cols, '--cell': `${cell}px`, '--gap': `${gap}px` } as CSSProperties
+  // the rows and the columns as they are drawn, and what stands in each now
+  const acrossLine = (r: number): number[] => Array.from({ length: cols }, (_, c) => view.cellAt(r * cols + c))
+  const downLine = (c: number): number[] => Array.from({ length: rows }, (_, r) => view.cellAt(r * cols + c))
+  const curRow = Math.floor(view.screenOf(cur) / cols)
+  const curCol = view.screenOf(cur) % cols
+  const spoken = (cells: number[]): string => {
+    const n = tally(marks.current, cells)
+    return `X ${n.x}, O ${n.o}`
+  }
+  const announcement = `${t('Row', 'Baris')} ${curRow + 1}, ${t('column', 'kolom')} ${curCol + 1}: ${markName(cur)}. ${t('In the row', 'Di baris ini')}: ${spoken(acrossLine(curRow))}. ${t('In the column', 'Di kolom ini')}: ${spoken(downLine(curCol))}.`
+  /** the counts of a line: X above O, marked when it is half of the line (no more of it fits) and when it is more than half (a mistake) */
+  // (the class names start with tt: `row` is a class of the whole site, and would lay the two numbers side by side)
+  const countBox = (cells: number[], where: 'ttcol' | 'ttrow', key: string) => {
+    const n = tally(marks.current, cells)
+    const half = cells.length / 2
+    const state = (k: number): string => (k > half ? ' ttover' : k === half ? ' ttfull' : '')
+    return (
+      <div key={key} className={`ttcount ${where}`} aria-hidden="true">
+        <i className={`ttx${state(n.x)}`}>{n.x}</i>
+        <i className={`tto${state(n.o)}`}>{n.o}</i>
+      </div>
+    )
+  }
+  const cellBox = (i: number) => {
+    const m = marks.current[i]
+    const cls = ['ttc', given[i] !== BLANK ? 'ttgiven' : '', m === X ? 'x' : m === O ? 'o' : '', bad.has(i) ? 'bad' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
+    return (
+      <div key={i} data-i={i} className={cls} aria-hidden="true">
+        {SYMBOL(m)}
+      </div>
+    )
+  }
+  const style = { '--cols': cols, '--cell': `${cell}px`, '--gap': `${gap}px`, '--edge': `${edge}px`, '--side': `${side}px`, '--head': `${head}px` } as CSSProperties
   const empty = marks.current.filter((m) => m === BLANK).length
 
   return (
@@ -313,16 +351,18 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           onPointerUp={up}
           onPointerCancel={up}
         >
-          {Array.from({ length: cols * rows }, (_, s) => {
-            const i = view.cellAt(s)
-            const m = marks.current[i]
-            const cls = ['ttc', given[i] !== BLANK ? 'ttgiven' : '', m === X ? 'x' : m === O ? 'o' : '', bad.has(i) ? 'bad' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
-            return (
-              <div key={i} data-i={i} className={cls} aria-hidden="true">
-                {SYMBOL(m)}
-              </div>
-            )
-          })}
+          {/* the corner says which number is which */}
+          <div className="ttcount ttkey" aria-hidden="true">
+            <i className="ttx">X</i>
+            <i className="tto">O</i>
+          </div>
+          {Array.from({ length: cols }, (_, c) => countBox(downLine(c), 'ttcol', `c${c}`))}
+          {Array.from({ length: rows }, (_, r) => (
+            <Fragment key={r}>
+              {countBox(acrossLine(r), 'ttrow', `r${r}`)}
+              {acrossLine(r).map(cellBox)}
+            </Fragment>
+          ))}
         </div>
       </div>
       <p className="sr-only" role="status" aria-live="polite">
@@ -349,7 +389,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
           </button>
         </div>
       </div>
-      <p className="small muted tthelp">{t('Press a cell to put an X, press again for an O, again to clear it. You can drag across cells. The cells in a lighter box are given and cannot be changed.', 'Tekan sebuah petak untuk menaruh X, tekan lagi untuk O, lagi untuk menghapus. Kamu bisa menggeser melintasi petak. Petak dalam kotak yang lebih terang sudah diberikan dan tidak bisa diubah.')}</p>
+      <p className="small muted tthelp">{t('Press a cell to put an X, press again for an O, again to clear it. You can drag across cells. The cells in a lighter box are given and cannot be changed. The numbers above the columns and left of the rows count the X (upper) and the O (lower) that are there now.', 'Tekan sebuah petak untuk menaruh X, tekan lagi untuk O, lagi untuk menghapus. Kamu bisa menggeser melintasi petak. Petak dalam kotak yang lebih terang sudah diberikan dan tidak bisa diubah. Angka di atas kolom dan di kiri baris menghitung X (atas) dan O (bawah) yang sudah ada.')}</p>
     </div>
   )
 }

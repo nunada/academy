@@ -1669,7 +1669,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       '**Tic-Tac-Logic adalah teka-teki logika di atas kotak: beberapa X dan O sudah diberikan, dan kamu mengisi setiap petak lain dengan X atau O sehingga tidak ada tiga yang sama berdampingan, setiap baris dan kolom punya X dan O sama banyak, dan tidak ada dua baris atau dua kolom yang sama.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     sections: [
       {
         id: 'how-to-play',
@@ -1681,14 +1681,18 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
 4. Keep going until every cell is filled and every rule below is kept. The game notices by itself and shows **Solved!**
 5. **Undo** (Z) takes back a move, **Restart** (R) clears your marks, **Check** tells you which rule is broken (if any), and **Hint** (H) points at a cell: first a mark that is not right, otherwise a cell that the rules decide.
 
-A ring around cells means they break a rule: three of a kind in a row, more than half of a row or column with one symbol, or two rows (or columns) that are the same.`,
+A ring around cells means they break a rule: three of a kind in a row, more than half of a row or column with one symbol, or two rows (or columns) that are the same.
+
+Above each column and left of each row stand two numbers: how many **X** (the upper one) and how many **O** (the lower one) are there now. A number gets a colored background when it reaches half of the line, so no more of that symbol fits, and a ring when it is more than half.`,
           `1. Pilih sebuah teka-teki. Beberapa petak sudah berisi X atau O, dalam kotak yang lebih terang; petak itu tidak bisa diubah.
 2. **Tekan petak kosong** untuk menaruh **X**. Tekan lagi untuk **O**, dan sekali lagi untuk menghapusnya. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
 3. Dengan keyboard, berpindah dengan **tombol panah** dan tekan **Spasi** atau **Enter** untuk mengubah petak. **X** dan **O** menaruh simbol itu, **C** menghapus.
 4. Teruskan sampai setiap petak terisi dan semua aturan di bawah terpenuhi. Game menyadarinya sendiri dan menampilkan **Selesai!**
 5. **Undo** (Z) menarik satu langkah, **Ulang** (R) menghapus tandamu, **Periksa** memberi tahu aturan mana yang dilanggar (kalau ada), dan **Petunjuk** (H) menunjuk sebuah petak: pertama tanda yang belum benar, kalau tidak ada maka petak yang ditentukan oleh aturan.
 
-Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: tiga yang sama berurutan, satu simbol lebih dari separuh baris atau kolom, atau dua baris (atau kolom) yang sama.`,
+Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: tiga yang sama berurutan, satu simbol lebih dari separuh baris atau kolom, atau dua baris (atau kolom) yang sama.
+
+Di atas setiap kolom dan di kiri setiap baris ada dua angka: berapa **X** (angka atas) dan berapa **O** (angka bawah) yang sekarang ada di sana. Sebuah angka diberi latar berwarna bila sudah mencapai separuh baris atau kolom, artinya simbol itu tidak boleh ditambah lagi, dan diberi lingkaran bila lebih dari separuh.`,
         ),
       },
       {

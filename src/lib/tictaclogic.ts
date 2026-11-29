@@ -61,6 +61,17 @@ export function lines(p: { w: number; h: number }): number[][] {
   return out
 }
 
+/** how many X and how many O stand on these cells now */
+export function tally(marks: readonly Mark[], cells: readonly number[]): { x: number; o: number } {
+  let x = 0
+  let o = 0
+  for (const c of cells) {
+    if (marks[c] === X) x++
+    else if (marks[c] === O) o++
+  }
+  return { x, o }
+}
+
 /* ---------------------------------------------------------------------------------------------------- the rules, on what is marked */
 
 export type ConflictKind =

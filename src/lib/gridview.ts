@@ -39,6 +39,33 @@ export function gridView(w: number, h: number, wide: boolean): GridView {
   return { cols, rows, turned, toScreen, cellAt, screenOf }
 }
 
+export interface BoardFit {
+  /** the side of a cell, the space between cells and the space around them, in pixels */
+  cell: number
+  gap: number
+  edge: number
+  /** the width of the counts left of the rows, and the height of the counts above the columns */
+  side: number
+  head: number
+}
+
+/** The sizes of a Tic-Tac-Logic board (the cells, and the counts of X and O above the columns and left of the rows) in a box `width` pixels wide, in a window `height`
+ *  pixels tall. A cell is 26 to 60 pixels. Where cells of 26 do not fit side by side (ten or twelve on a small phone) the spaces and the counts shrink first, and then the
+ *  cells as far as the width asks: the board is never wider than its box. A short window does not make cells smaller than 26: the page scrolls instead. */
+export function fitBoard(width: number, height: number, cols: number, rows: number): BoardFit {
+  const usual = Math.max(cols, rows) > 8 ? 3 : 4
+  // beside the cells there is the column of counts, so there are as many spaces across as cells
+  const across = (gap: number, edge: number, side: number): number => Math.floor((width - 2 * edge - side - gap * cols) / cols)
+  const tight = across(usual, 8, 20) < 26
+  const gap = tight ? 2 : usual
+  const edge = tight ? 4 : 8
+  const side = tight ? 12 : 20
+  const head = tight ? 24 : 34
+  const byW = across(gap, edge, side)
+  const byH = Math.floor((Math.max(320, height - 300) - 2 * edge - head - gap * rows) / rows)
+  return { cell: Math.max(Math.min(26, byW), Math.min(60, byW, byH)), gap, edge, side, head }
+}
+
 /** The name of a size as it is shown: a square has its dimensions in its name already; a rectangle gets them here, in the order it is drawn (columns × rows). */
 export function tierName(t: { w: number; h: number; name: Loc }, wide: boolean): Loc {
   if (t.w === t.h) return t.name
