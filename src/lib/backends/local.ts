@@ -16,6 +16,7 @@ import type {
   MedalCounts,
   Profile,
   ProgressItem,
+  PuzzleRank,
   Approval,
   FeedbackRow,
   Role,
@@ -29,7 +30,7 @@ import type {
 import { isStaff } from '../roles'
 import { AuthError } from '../db'
 import { isViewKey, type ViewKind } from '../views'
-import { PUZZLE_ID, cleanRecords, isPuzzleGame, merge, type PuzzleGame, type Records } from '../puzzletimes'
+import { PUZZLE_ID, cleanRecords, isPuzzleGame, isTime, merge, type PuzzleGame, type Records } from '../puzzletimes'
 import type { Lang } from '../../content/types'
 import { MAX_HEARTS, loseHeart, resolveHearts } from '../hearts'
 import { isThisWeek, weekStart } from '../week'
@@ -768,6 +769,35 @@ export function createLocalBackend(): Backend {
 
     async pageViews(kind: ViewKind) {
       return { ...(loadViews()[kind] ?? {}) }
+    },
+
+    // The same board as the database function (of two equal times the name decides here: this copy keeps no moment of saving).
+    async puzzleLeaderboard(game: PuzzleGame, puzzles: string[], top: number) {
+      try {
+        if (!isPuzzleGame(game) || puzzles.length > 100) return null
+        const db = load()
+        const me = db.accounts.find((a) => a.id === localStorage.getItem(SESSION_KEY))
+        if (!me) return null
+        const first = Math.min(Math.max(Math.floor(top) || 3, 1), 50)
+        const out: PuzzleRank[] = []
+        for (const puzzle of [...new Set(puzzles)].sort()) {
+          const timeOf = (a: Account): number | null => {
+            const t = a.puzzles?.[game]?.[puzzle]
+            return isTime(t) ? t : null
+          }
+          const line = (a: Account, place: number | null): PuzzleRank => ({ puzzle, place, user_id: a.id, username: a.profile.username, display_name: a.profile.display_name, time: timeOf(a) as number })
+          const ranked = db.accounts
+            .filter((a) => a.profile.role === 'learner' && timeOf(a) !== null)
+            .sort((a, b) => (timeOf(a) as number) - (timeOf(b) as number) || a.profile.username.toLowerCase().localeCompare(b.profile.username.toLowerCase()))
+          ranked.forEach((a, i) => {
+            if (i < first || a.id === me.id) out.push(line(a, i + 1))
+          })
+          if (me.profile.role !== 'learner' && timeOf(me) !== null) out.push(line(me, null))
+        }
+        return out
+      } catch {
+        return null
+      }
     },
 
     // The same answers as the database function: only for the account that is signed in, the faster time of each puzzle kept, everything the account has returned.

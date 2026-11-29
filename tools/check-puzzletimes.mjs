@@ -173,6 +173,43 @@ broken = true
 ok((await b.syncPuzzles(ana.id, 'hashi', { 'h5-09': 5 })) === null, 'a storage that cannot be written gives null, not an error')
 broken = false
 
+// ------------------------------------------------------------------------------------------------ the board of fastest times, local
+{
+  store.clear()
+  const L = M.createLocalBackend()
+  const ids = {}
+  const make = async (name) => {
+    await new Promise((r) => setTimeout(r, 4))
+    ids[name] = (await L.signUp({ email: `${name}@x.test`, password: 'rahasia9', username: name, displayName: name.toUpperCase(), lang: 'id' })).user.id
+  }
+  const give = async (name, puzzle, time) => {
+    await L.signOut()
+    await L.signIn({ email: `${name}@x.test`, password: 'rahasia9' })
+    await L.syncPuzzles(ids[name], 'hashi', { [puzzle]: time })
+  }
+  // the first account of a browser is its admin
+  for (const name of ['kepala', 'ana', 'budi', 'cici', 'eka']) await make(name)
+  await give('kepala', 'h5-01', 1)
+  await give('ana', 'h5-01', 300)
+  await give('budi', 'h5-01', 100)
+  await give('cici', 'h5-01', 200)
+  await give('eka', 'h5-01', 400)
+  await give('ana', 'h5-02', null)
+  const brief = (rows) => rows.map((r) => `${r.puzzle} ${r.place ?? '-'} ${r.username} ${r.time}`).join('; ')
+  const as = async (name, puzzles, top) => {
+    await L.signOut()
+    await L.signIn({ email: `${name}@x.test`, password: 'rahasia9' })
+    return L.puzzleLeaderboard('hashi', puzzles, top)
+  }
+  ok(brief(await as('budi', ['h5-01'], 3)) === 'h5-01 1 budi 100; h5-01 2 cici 200; h5-01 3 ana 300', `learners only, the faster first: ${brief(await as('budi', ['h5-01'], 3))}`)
+  ok(brief(await as('eka', ['h5-01', 'h5-02'], 1)) === 'h5-01 1 budi 100; h5-01 4 eka 400', 'the own line with its place; a solve without a time is on no board')
+  ok(brief(await as('kepala', ['h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 - kepala 1', 'an admin sees their own time with no place')
+  ok((await as('budi', ['h5-01'], 0)).length === 3 && (await as('budi', ['h5-01'], 99)).length === 4, 'how many are listed')
+  ok((await L.puzzleLeaderboard('number-maze', ['h5-01'], 3)) === null && (await L.puzzleLeaderboard('hashi', Array(101).fill('a'), 3)) === null, 'an unknown game or too long a list gives nothing')
+  await L.signOut()
+  ok((await L.puzzleLeaderboard('hashi', ['h5-01'], 3)) === null, 'no board for a visitor')
+}
+
 // ------------------------------------------------------------------------------------------------ the games and the pages
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n')
 for (const [file, use] of [
@@ -201,6 +238,14 @@ ok(/const running = begun && !held && !solved/.test(clockSource) && /const \[beg
 ok(/covered: !solved && \(!begun \|\| held\),/.test(clockSource) && /reset: \(\) => \{\n      watch\.reset\(\)\n      setBegun\(false\)\n      setHeld\(false\)/.test(clockSource), 'the board is covered before the start and while held, and a new attempt is covered again')
 ok(/\{clock\.covered && <Cover paused=\{clock\.state === 'paused'\} onToggle=\{onToggle\} \/>\}/.test(extras) && /\{clock\.state === 'running' && \(/.test(extras), 'the cover has the button to start or go on, the bar the button to pause')
 ok(/\.pzarea\.covered > \.pzcontent \{ visibility: hidden; \}/.test(read('src/styles.css')) && /button\.current\?\.focus\(\{ preventScroll: true \}\)/.test(extras), 'a covered board cannot be seen or pressed, and the button of the cover has the focus')
+const board = read('src/components/PuzzleTimes.tsx')
+for (const [file, game] of [['NurikabeGame', 'nurikabe'], ['HashiGame', 'hashi'], ['TicTacLogicGame', 'tic-tac-logic'], ['SudokuGame', 'sudoku'], ['SudokuGame', 'sum-sudoku']]) {
+  const key = board.match(new RegExp(`(?:'${game}'|\\b${game}): \\{ name: '[^']+', key: '([^']+)'`))?.[1]
+  ok(key && read(`src/components/games/${file}.tsx`).includes(`'${key}'`), `the board keeps ${game} under the key its game uses (${key})`)
+}
+ok(/<Times key=\{game\} game=\{game\} size=\{size\} \/>/.test(board) && /usePuzzleProgress\(game, book\.key, book\.ids\)/.test(board) && /puzzleLeaderboard\(game, size\.puzzles, TOP\)/.test(board), 'one part per game, which first sends what the browser has and then asks for the times')
+const page = read('src/pages/Leaderboard.tsx')
+ok(/lazy\(\(\) => import\('\.\.\/components\/PuzzleTimes'\)\)/.test(page) && /setKind\('puzzles'\)/.test(page) && /if \(kind === 'puzzles'\) return/.test(page), 'the leaderboard has the tab of puzzle times')
 const app = read('src/App.tsx')
 ok(/safeNext\(params\.get\('next'\)\) \?\? '\/learn'/.test(app) && /path="\/auth" element=\{<AuthGate \/>\}/.test(app), 'after signing in the visitor goes back')
 const auth = read('src/pages/Auth.tsx')
@@ -209,7 +254,7 @@ const css = read('src/styles.css')
 const at = css.indexOf('/* ---- Puzzle clock.')
 const end = css.indexOf('/* ---- ', at + 10)
 const pz = css.slice(at, end < 0 ? undefined : end)
-ok(at > 0 && ['.pzgroup', '.pzclock', '.pzbest', '.pzarea', '.pzcover', '.pzresult', '.pztime', '.pznew', '.pzlogin', '.pzsaved', '.pzlevel'].every((c) => pz.includes(c)) && !/#[0-9a-fA-F]{3,8}\b/.test(pz) && !/--bad|\bred\b/.test(pz), 'the styles, in the colors of the site, none of them the color of a mistake')
+ok(at > 0 && ['.pzranks', '.pzrank', '.pzgroup', '.pzclock', '.pzbest', '.pzarea', '.pzcover', '.pzresult', '.pztime', '.pznew', '.pzlogin', '.pzsaved', '.pzlevel'].every((c) => pz.includes(c)) && !/#[0-9a-fA-F]{3,8}\b/.test(pz) && !/--bad|\bred\b/.test(pz), 'the styles, in the colors of the site, none of them the color of a mistake')
 for (const id of M.PUZZLE_GAMES) {
   const g = M.GAMES.find((x) => x.id === id)
   const how = g.sections.find((s) => s.id === 'how-to-play').text
@@ -219,6 +264,7 @@ for (const id of M.PUZZLE_GAMES) {
   ok(/covered until you press \*\*Start\*\*/.test(how.en) && /\*\*Pause\*\*/.test(how.en) && /tertutup sampai kamu menekan \*\*Mulai\*\*/.test(how.id) && /\*\*Jeda\*\*/.test(how.id) && !/first move|langkah pertama/.test(how.en + how.id), `${id}: when the board opens, when the clock starts and how to pause it`)
   ok(/your fastest time for it is kept/.test(sizes.en) && /waktu tercepatmu dicatat/.test(sizes.id) && !/nothing counts your time/.test(sizes.en), `${id}: and no longer says time is not counted`)
   ok(saves && /your account/.test(saves.a.en) && /akunmu/.test(saves.a.id) && !/Nothing is sent/.test(saves.a.en) && !/Tidak ada yang dikirim/.test(saves.a.id), `${id}: and says where progress is kept`)
+  ok(/leaderboard/.test(saves.a.en) && /papan peringkat/.test(saves.a.id), `${id}: and that the times of students are on the leaderboard`)
 }
 ok(/"check:puzzletimes": "node tools\/check-puzzletimes\.mjs"/.test(read('package.json')) && /"check:puzzlessql": "node tools\/check-puzzlessql\.mjs"/.test(read('package.json')) && /npm run check:puzzletimes/.test(read('.github/workflows/deploy.yml')) && /npm run check:puzzlessql/.test(read('.github/workflows/deploy.yml')), 'both checks are in package.json and in the deploy workflow')
 

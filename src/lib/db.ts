@@ -198,6 +198,17 @@ export interface CourseProgressRow {
   last_touched: string
 }
 
+/** one line of the board of fastest times: who, on which puzzle, in which place (null: an account that is on no board, shown to itself only) */
+export interface PuzzleRank {
+  puzzle: string
+  place: number | null
+  user_id: string
+  username: string
+  display_name: string
+  /** tenths of a second */
+  time: number
+}
+
 export interface Backend {
   readonly mode: 'supabase' | 'local'
 
@@ -298,6 +309,9 @@ export interface Backend {
   /** The signed-in account's solved puzzles of one game: takes what the browser has, keeps the faster time of each puzzle, and answers with all the account has. Returns null
    *  when the account cannot be reached (not signed in as `userId`, no network, or a database without supabase/puzzles.sql): the browser then keeps its own. Never throws. */
   syncPuzzles(userId: string, game: PuzzleGame, records: Records): Promise<Records | null>
+  /** The fastest times of some puzzles of a game: the first `top` learners of each, and the signed-in account's own line. Returns null when there is no board to show (not
+   *  signed in, no network, or a database without the newest supabase/puzzles.sql). Never throws. */
+  puzzleLeaderboard(game: PuzzleGame, puzzles: string[], top: number): Promise<PuzzleRank[] | null>
 }
 
 export class AuthError extends Error {

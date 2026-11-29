@@ -87,6 +87,7 @@ const TERBUKA_OPSIONAL = {
 /** Closed to anon, and optional: saved puzzle progress (supabase/puzzles.sql). A project that has not run it answers 404, which only means progress stays in the browser. */
 const TERTUTUP_OPSIONAL = {
   sync_puzzles: { p_game: 'hashi', p_items: [] },
+  puzzle_leaderboard: { p_game: 'hashi', p_puzzles: ['h5-01'], p_limit: 1 },
 }
 
 async function panggil(rpc, args) {
@@ -155,7 +156,7 @@ for (const [rpc, args] of Object.entries(TERTUTUP_OPSIONAL)) {
     masalah.push(`${rpc} is callable without a login`)
     console.log(`  ${rpc}: OPEN TO ANON (${r.status})`)
   } else if (r.status === 404) {
-    console.log(`  ${rpc}: not installed — puzzle progress stays in the browser until supabase/puzzles.sql is run`)
+    console.log(`  ${rpc}: not installed — run the newest supabase/puzzles.sql (until then progress stays in the browser, or there is no board of times)`)
   } else {
     console.log(`  ${rpc}: refused (${r.status}) — ${r.pesan}`)
   }

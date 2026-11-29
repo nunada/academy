@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../app/store'
 import { useI18n } from '../i18n'
@@ -7,6 +7,9 @@ import type { LeaderRow, LeaderboardKind, LeaderboardTrack } from '../lib/db'
 import { msUntilWeekEnd } from '../lib/week'
 
 const MEDALS = ['🥇', '🥈', '🥉']
+
+// the puzzles of five games come with it: only a visitor of that tab needs them
+const PuzzleTimes = lazy(() => import('../components/PuzzleTimes'))
 
 function countdown(ms: number, lang: 'en' | 'id'): string {
   const days = Math.floor(ms / 86400000)
@@ -17,15 +20,16 @@ function countdown(ms: number, lang: 'en' | 'id'): string {
 export default function Leaderboard() {
   const { user } = useStore()
   const { t, lang } = useI18n()
-  const [kind, setKind] = useState<LeaderboardKind>('weekly')
+  const [kind, setKind] = useState<LeaderboardKind | 'puzzles'>('weekly')
   const [track, setTrack] = useState<LeaderboardTrack>('all')
   const [rows, setRows] = useState<LeaderRow[] | null>(null)
 
   // The trophy board has no track, so asking for one would fetch the same
   // rows under a filter the UI is not showing.
-  const shownTrack: LeaderboardTrack = kind === 'trophies' ? 'all' : track
+  const shownTrack: LeaderboardTrack = kind === 'trophies' || kind === 'puzzles' ? 'all' : track
 
   useEffect(() => {
+    if (kind === 'puzzles') return // the puzzle times load themselves
     let alive = true
     setRows(null)
     getBackend()
@@ -46,7 +50,7 @@ export default function Leaderboard() {
       {/* `.tabs` is inline-flex, so the two rows would otherwise run together
           into one strip of six buttons — which reads as one choice, not two. */}
       <div>
-        <div className="tabs">
+        <div className="tabs lbkinds">
           <button className={kind === 'weekly' ? 'on' : ''} onClick={() => setKind('weekly')}>
             {t('lbWeekly')}
           </button>
@@ -56,12 +60,15 @@ export default function Leaderboard() {
           <button className={kind === 'trophies' ? 'on' : ''} onClick={() => setKind('trophies')}>
             {t('lbTrophies')}
           </button>
+          <button className={kind === 'puzzles' ? 'on' : ''} onClick={() => setKind('puzzles')}>
+            {t('lbPuzzles')}
+          </button>
         </div>
       </div>
 
       {/* Trophies are not earned in a course — "100 XP in total" belongs to no
           track — so the filter appears only where it means something. */}
-      {kind !== 'trophies' && (
+      {kind !== 'trophies' && kind !== 'puzzles' && (
         <div>
           <div className="tabs">
             <button className={track === 'all' ? 'on' : ''} onClick={() => setTrack('all')}>
@@ -85,11 +92,15 @@ export default function Leaderboard() {
         </p>
       )}
       {kind === 'trophies' && <p className="small muted">{t('lbTrophyNote')}</p>}
-      {kind !== 'trophies' && track !== 'all' && (
+      {kind !== 'trophies' && kind !== 'puzzles' && track !== 'all' && (
         <p className="small muted">{t('lbTrackNote')}</p>
       )}
 
-      {rows === null ? (
+      {kind === 'puzzles' ? (
+        <Suspense fallback={<p className="muted">{t('loading')}</p>}>
+          <PuzzleTimes />
+        </Suspense>
+      ) : rows === null ? (
         <p className="muted">{t('loading')}</p>
       ) : rows.length === 0 ? (
         <div className="card center muted">{t('empty')}</div>

@@ -402,6 +402,23 @@ export function createSupabaseBackend(): Backend {
       }
     },
 
+    async puzzleLeaderboard(game: PuzzleGame, puzzles: string[], top: number) {
+      try {
+        const { data, error } = await sb.rpc('puzzle_leaderboard', { p_game: game, p_puzzles: puzzles, p_limit: top })
+        if (error || !Array.isArray(data)) return null
+        return (data as { puzzle: string; place: number | string | null; user_id: string; username: string; display_name: string; best_time: number | string }[]).map((r) => ({
+          puzzle: r.puzzle,
+          place: r.place === null ? null : Number(r.place),
+          user_id: r.user_id,
+          username: r.username,
+          display_name: r.display_name,
+          time: Number(r.best_time),
+        }))
+      } catch {
+        return null
+      }
+    },
+
     // A database that has not had supabase/puzzles.sql run yet answers 404: null, and the browser keeps its own progress.
     async syncPuzzles(userId: string, game: PuzzleGame, records: Records) {
       try {

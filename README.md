@@ -354,7 +354,9 @@ dihubungi, tidak ada yang dipindahkan. Pemain yang belum masuk ditawari masuk at
 saat menang, lalu kembali ke game yang sama. Disimpan di tabel `puzzle_progress` (RLS
 menutupnya; akses hanya lewat fungsi `sync_puzzles` untuk akun yang masuk, miliknya
 sendiri, paling banyak 500 teka-teki per game). Waktunya dikirim oleh browser pemain, jadi
-bukan bukti dan tidak dipakai untuk papan peringkat. Pemeriksa: `npm run check:puzzlessql`
+bukan bukti. Tab "Waktu teka-teki" di Papan Peringkat menampilkan tiga siswa tercepat
+tiap teka-teki dan baris milik sendiri (fungsi `puzzle_leaderboard`, hanya untuk yang
+sudah masuk; guru dan admin tidak diperingkat). Pemeriksa: `npm run check:puzzlessql`
 (Postgres PGlite) dan `npm run check:puzzletimes`.
 
 **Empat kueri di SQL Editor**, untuk yang tidak muat di halaman:

@@ -5,7 +5,10 @@
  *   - a signed-in account saves what its browser has and gets back everything it has, the faster time of each puzzle kept, whatever the order;
  *   - accounts and games are kept apart, and an account's rows go when the account is deleted;
  *   - what is not a puzzle or not a time is left out; an unknown game, a list that is not a list or is too long is refused; one account holds at most 500 puzzles of a game;
- *   - a visitor (anon) cannot call the function, and no client role can touch the table.
+ *   - a visitor (anon) cannot call the function, and no client role can touch the table;
+ *   - the board of fastest times lists learners only, the faster first, as many as asked, with the caller's own line; a teacher or an admin sees their own time with no place.
+ *
+ *  It runs on top of the real schema.sql, public-profile.sql and roles.sql, as on the live project.
  *
  *  Run: npm run check:puzzlessql   Exit 1 on any failure. PUZZLES_SQL=<file> runs another copy of puzzles.sql (the mutation tests do). */
 
@@ -13,10 +16,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { PGlite } from '@electric-sql/pglite'
+import { citext } from '@electric-sql/pglite/contrib/citext'
 
 const ROOT = process.cwd()
 const file = process.env.PUZZLES_SQL ?? path.join(ROOT, 'supabase', 'puzzles.sql')
-const db = new PGlite()
+const db = new PGlite({ extensions: { citext } })
 
 let bad = 0
 let checks = 0
@@ -31,19 +35,22 @@ const ok = (cond, msg) => {
 await db.exec(`
   create role anon nologin; create role authenticated nologin; create role service_role nologin;
   create schema auth;
-  create table auth.users (id uuid primary key default gen_random_uuid(), email text);
+  create table auth.users (id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb not null default '{}');
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema public, auth to anon, authenticated, service_role;
   alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 `)
+for (const f of ['schema.sql', 'public-profile.sql', 'roles.sql']) await db.exec(fs.readFileSync(path.join(ROOT, 'supabase', f), 'utf8'))
+/** a new account, as signing up makes one: the profile comes from the trigger of schema.sql */
+const signup = async (name) => (await db.query('insert into auth.users (email, raw_user_meta_data) values ($1, $2::jsonb) returning id', [`${name}@x.test`, JSON.stringify({ username: name, display_name: name.toUpperCase() })])).rows[0].id
 const text = fs.readFileSync(file, 'utf8')
 // first the file as it was before Nurikabe was added (a project that has run it already), with something saved in it; then the file as it is now
 const earlier = text.replaceAll("'nurikabe', ", '')
 if (earlier === text) throw new Error('the earlier file cannot be made: Nurikabe is not named as expected')
 await db.exec(earlier)
-const kept = (await db.query("insert into auth.users (email) values ('kept@x.test') returning id")).rows[0].id
+const kept = await signup('kept')
 await db.query("insert into public.puzzle_progress (user_id, game, puzzle, best_time) values ($1, 'hashi', 'h5-01', 42)", [kept])
 let refusedBefore = false
 try {
@@ -60,7 +67,7 @@ ok(true, 'and the table now takes Nurikabe')
 await db.query('delete from auth.users where id = $1', [kept])
 
 const uid = {}
-for (const name of ['ana', 'budi', 'cici']) uid[name] = (await db.query('insert into auth.users (email) values ($1) returning id', [`${name}@x.test`])).rows[0].id
+for (const name of ['ana', 'budi', 'cici']) uid[name] = await signup(name)
 
 const as = async (role, who, fn) => {
   await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub', '${who ? uid[who] : ''}', false);`)
@@ -164,6 +171,46 @@ ok((await db.query("select relrowsecurity as r from pg_class where relname = 'pu
 await db.exec('grant all on public.puzzle_progress to authenticated, anon')
 ok((await as('authenticated', 'ana', () => db.query('select * from public.puzzle_progress'))).rows.length === 0, 'even under a blanket grant, row-level security shows no row')
 await db.exec('revoke all on public.puzzle_progress from authenticated, anon')
+
+// --------------------------------------------------------------- the board of fastest times
+await db.exec('delete from public.puzzle_progress')
+for (const name of ['dewi', 'eka', 'fajar', 'guru', 'kepala', 'Hana']) uid[name] = await signup(name)
+await db.query("update public.profiles set role = 'teacher' where id = $1", [uid.guru])
+await db.query("update public.profiles set role = 'admin' where id = $1", [uid.kepala])
+const give = async (who, puzzle, time, game = 'hashi') => sync(who, game, [{ puzzle, time }])
+await give('ana', 'h5-01', 300)
+await give('budi', 'h5-01', 100)
+await give('cici', 'h5-01', 200)
+await give('dewi', 'h5-01', 200) // the same as cici, saved later
+await give('eka', 'h5-01', 400)
+await give('fajar', 'h5-01', null)
+await give('guru', 'h5-01', 1)
+await give('kepala', 'h5-01', 2)
+await give('Hana', 'h5-02', 50)
+await give('ana', 'h5-02', 60)
+await give('ana', 'h5-01', 90, 'sudoku')
+const board = async (who, puzzles, top, game = 'hashi') =>
+  (await as('authenticated', who, () => (top === undefined ? db.query('select * from public.puzzle_leaderboard($1, $2)', [game, puzzles]) : db.query('select * from public.puzzle_leaderboard($1, $2, $3)', [game, puzzles, top])))).rows
+const brief = (rows) => rows.map((r) => `${r.puzzle} ${r.place ?? '-'} ${r.username} ${r.best_time}`).join('; ')
+ok(brief(await board('budi', ['h5-01'])) === 'h5-01 1 budi 100; h5-01 2 cici 200; h5-01 3 dewi 200', `three learners, the faster first, of equal times the one saved first, no teacher or admin: ${brief(await board('budi', ['h5-01']))}`)
+ok(brief(await board('eka', ['h5-01'])) === 'h5-01 1 budi 100; h5-01 2 cici 200; h5-01 3 dewi 200; h5-01 5 eka 400', `the caller's own line with its place: ${brief(await board('eka', ['h5-01']))}`)
+ok(brief(await board('fajar', ['h5-01'])) === brief(await board('budi', ['h5-01'])), 'a puzzle solved without a time is on no board')
+ok(brief(await board('guru', ['h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 - guru 1', `a teacher sees their own time with no place: ${brief(await board('guru', ['h5-01'], 1))}`)
+ok(brief(await board('kepala', ['h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 - kepala 2', 'and so does an admin')
+ok(brief(await board('ana', ['h5-02', 'h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 4 ana 300; h5-02 1 Hana 50; h5-02 2 ana 60', `several puzzles, in order: ${brief(await board('ana', ['h5-02', 'h5-01'], 1))}`)
+ok((await board('budi', ['h5-01'], 50)).length === 5 && (await board('budi', ['h5-01'], 0)).length === 1 && (await board('budi', ['h5-01'], -3)).length === 1 && (await board('budi', ['h5-01'], 1000)).length === 5 && (await board('eka', ['h5-01'], null)).length === 4, 'how many are listed stays between 1 and 50, three when not said')
+ok(brief(await board('ana', ['h5-01'], 5, 'sudoku')) === 'h5-01 1 ana 90', 'games are apart')
+ok((await board('budi', [])).length === 0 && (await board('budi', ['zz-01'])).length === 0, 'nothing to list')
+ok((await board('budi', ['h5-01'], 1))[0].display_name === 'BUDI' && (await board('budi', ['h5-01'], 1))[0].user_id === uid.budi, 'with the name and the account')
+await give('eka', 'h5-01', 10)
+ok(brief(await board('budi', ['h5-01'], 1)) === 'h5-01 1 eka 10; h5-01 2 budi 100', 'a faster time moves up')
+for (const game of ['number-maze', null]) ok(await fails(() => board('budi', ['h5-01'], 3, game), /unknown game/), `the board of the game ${game} is refused`)
+ok(await fails(() => board('budi', null, 3), /at most 100/) && (await fails(() => board('budi', Array.from({ length: 101 }, (_, i) => 'p' + i), 3), /at most 100/)), 'no list, or too long a list, is refused')
+ok((await board('budi', Array.from({ length: 100 }, (_, i) => 'p' + i), 3)).length === 0, '100 puzzles are taken')
+ok(await fails(() => as('anon', null, () => db.query("select * from public.puzzle_leaderboard('hashi', array['h5-01'])")), /permission denied/), 'a visitor cannot read the board')
+ok(await fails(() => as('authenticated', null, () => db.query("select * from public.puzzle_leaderboard('hashi', array['h5-01'])")), /not signed in/), 'a call with no account is refused')
+const may = async (role) => (await db.query("select has_function_privilege($1, 'public.puzzle_leaderboard(text, text[], integer)', 'execute') as p", [role])).rows[0].p
+ok((await may('anon')) === false && (await may('authenticated')) === true, 'execute on the board: authenticated yes, anon no')
 
 // --------------------------------------------------------------- a deleted account
 await db.query('delete from auth.users where id = $1', [uid.ana])

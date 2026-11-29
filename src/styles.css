@@ -2382,6 +2382,11 @@ main:focus, .page:focus { outline: none; }
 .pzarea.covered > .pzcontent { visibility: hidden; }
 .pzcover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 56px 16px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface-2); text-align: center; }
 .pzcover p { margin: 0; font-weight: 700; }
+/* four boards in one row on a phone */
+@media (max-width: 480px) { .lbkinds button { padding-inline: 9px; font-size: 0.82rem; } }
+.pzranks { display: grid; gap: 14px; }
+.pzrank h2 { margin: 0 0 8px; font-size: 1rem; }
+.pzrank .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pzresult { margin: 0 0 12px; }
 .pztime { margin: 0 0 8px; }
 .pztime b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }

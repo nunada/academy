@@ -118,7 +118,7 @@ export function Solved({ result, save }: { result: Result | null; save: SaveStat
       )}
       {ready && !user ? (
         <div className="pzlogin">
-          <p>{t('Sign in to keep your progress and fastest times in your account, not only in this browser.', 'Masuk untuk menyimpan progres dan waktu tercepatmu di akun, tidak hanya di browser ini.')}</p>
+          <p>{t('Sign in to keep your progress and fastest times in your account, not only in this browser, and to join the leaderboard.', 'Masuk untuk menyimpan progres dan waktu tercepatmu di akun, tidak hanya di browser ini, dan ikut papan peringkat.')}</p>
           <div className="chips">
             <Link className="btn sm" to={authPath(pathname)}>
               {t('Sign in', 'Masuk')}

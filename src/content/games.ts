@@ -1467,8 +1467,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
-          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times of student accounts also appear, with the name, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat akun siswa juga tampil, beserta namanya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
         ),
       },
     ],
@@ -1645,8 +1645,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
-          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times of student accounts also appear, with the name, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat akun siswa juga tampil, beserta namanya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
         ),
       },
     ],
@@ -1823,8 +1823,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
-          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times of student accounts also appear, with the name, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat akun siswa juga tampil, beserta namanya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
         ),
       },
     ],
@@ -1985,8 +1985,8 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
-          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times of student accounts also appear, with the name, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat akun siswa juga tampil, beserta namanya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
         ),
       },
     ],
@@ -2149,8 +2149,8 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
-          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times of student accounts also appear, with the name, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat akun siswa juga tampil, beserta namanya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
         ),
       },
     ],
