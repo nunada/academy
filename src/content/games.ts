@@ -1495,7 +1495,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       '**Hashi adalah teka-teki logika di atas peta pulau: setiap angka menyatakan berapa jembatan yang berujung di pulau itu, dan kamu membangun jembatan sepanjang baris dan kolom, paling banyak dua di antara sepasang pulau dan tidak pernah bersilang, sampai semua pulau menjadi satu jaringan yang tersambung.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan penalaran, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan atau keyboard.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     sections: [
       {
         id: 'how-to-play',
@@ -1507,14 +1507,18 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
 4. Keep going until every rule below is kept. The game notices by itself and shows **Solved!**
 5. **Undo** (Z) takes back a move, **Restart** (R) removes all the bridges, **Check** tells you which rule is broken (if any), and **Hint** (H) points at a place for a bridge: first a bridge that is not right, otherwise a bridge that the rules decide.
 
-An island is drawn filled when it has all its bridges. A ring around an island means a rule is broken: it has too many bridges, or it belongs to a group that is complete but cut off from the others.`,
+An island is drawn filled when it has all its bridges. A ring around an island means a rule is broken: it has too many bridges, or it belongs to a group that is complete but cut off from the others.
+
+**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Lingkaran adalah pulau, dan angka di dalamnya adalah berapa jembatan yang harus berujung di sana.
 2. **Tekan ruang di antara dua pulau** yang saling melihat sepanjang baris atau kolom: sekali membangun **jembatan tunggal**, dua kali **jembatan ganda**, tiga kali menghapusnya. Kamu juga bisa menekan sebuah pulau lalu pulau yang lain.
 3. Dengan keyboard, **tombol panah** berpindah ke pulau berikutnya, **Spasi** memilih sebuah pulau (Spasi kedua di pulau lain yang sebaris membangun jembatannya), dan **Shift dengan panah** membangun jembatan dari pulau tempatmu berada ke arah itu.
 4. Teruskan sampai semua aturan di bawah terpenuhi. Game menyadarinya sendiri dan menampilkan **Selesai!**
 5. **Undo** (Z) menarik satu langkah, **Ulang** (R) menghapus semua jembatan, **Periksa** memberi tahu aturan mana yang dilanggar (kalau ada), dan **Petunjuk** (H) menunjuk tempat sebuah jembatan: pertama jembatan yang belum benar, kalau tidak ada maka jembatan yang ditentukan oleh aturan.
 
-Pulau digambar terisi bila sudah punya semua jembatannya. Lingkaran merah di sekeliling pulau berarti aturan dilanggar: jembatannya kebanyakan, atau ia termasuk kelompok yang sudah lengkap tetapi terpisah dari yang lain.`,
+Pulau digambar terisi bila sudah punya semua jembatannya. Lingkaran merah di sekeliling pulau berarti aturan dilanggar: jembatannya kebanyakan, atau ia termasuk kelompok yang sudah lengkap tetapi terpisah dari yang lain.
+
+**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1580,7 +1584,7 @@ Kerjakan dari sudut dan tepi dulu, dan bila buntu, cari pulau yang angkanya hany
 
 The three rectangles stand upright on a narrow screen such as a phone held upright (7 columns and 10 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (10 columns and 7 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your bridges.
 
-Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
+Inside each size the puzzles climb: the first needs only the simplest rules, the last needs several rules working together. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
           `| Ukuran | Teka-teki | Rasanya |
 |---|---|---|
 | 5×5 Mungil | 8 | belajar aturan di peta kecil |
@@ -1594,7 +1598,7 @@ Inside each size the puzzles climb: the first needs only the simplest rules, the
 
 Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (7 kolom dan 10 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (10 kolom dan 7 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus jembatanmu.
 
-Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
+Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan paling sederhana, yang terakhir butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
         ),
       },
     ],
@@ -1637,8 +1641,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes, in this browser: which puzzles you have solved. Nothing is sent to an account.',
-          'Ya, di browser ini: teka-teki mana yang sudah selesai. Tidak ada yang dikirim ke sebuah akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
         ),
       },
     ],
@@ -1683,7 +1687,9 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
 
 A ring around cells means they break a rule: three of a kind in a row, more than half of a row or column with one symbol, or two rows (or columns) that are the same.
 
-Above each column and left of each row stand two numbers: how many **X** (the upper one) and how many **O** (the lower one) are there now. A number gets a colored background when it reaches half of the line, so no more of that symbol fits, and a ring when it is more than half.`,
+Above each column and left of each row stand two numbers: how many **X** (the upper one) and how many **O** (the lower one) are there now. A number gets a colored background when it reaches half of the line, so no more of that symbol fits, and a ring when it is more than half.
+
+**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak sudah berisi X atau O, dalam kotak yang lebih terang; petak itu tidak bisa diubah.
 2. **Tekan petak kosong** untuk menaruh **X**. Tekan lagi untuk **O**, dan sekali lagi untuk menghapusnya. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
 3. Dengan keyboard, berpindah dengan **tombol panah** dan tekan **Spasi** atau **Enter** untuk mengubah petak. **X** dan **O** menaruh simbol itu, **C** menghapus.
@@ -1692,7 +1698,9 @@ Above each column and left of each row stand two numbers: how many **X** (the up
 
 Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: tiga yang sama berurutan, satu simbol lebih dari separuh baris atau kolom, atau dua baris (atau kolom) yang sama.
 
-Di atas setiap kolom dan di kiri setiap baris ada dua angka: berapa **X** (angka atas) dan berapa **O** (angka bawah) yang sekarang ada di sana. Sebuah angka diberi latar berwarna bila sudah mencapai separuh baris atau kolom, artinya simbol itu tidak boleh ditambah lagi, dan diberi lingkaran bila lebih dari separuh.`,
+Di atas setiap kolom dan di kiri setiap baris ada dua angka: berapa **X** (angka atas) dan berapa **O** (angka bawah) yang sekarang ada di sana. Sebuah angka diberi latar berwarna bila sudah mencapai separuh baris atau kolom, artinya simbol itu tidak boleh ditambah lagi, dan diberi lingkaran bila lebih dari separuh.
+
+**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1754,7 +1762,7 @@ Bila buntu, tekan **Petunjuk**: ia tidak pernah mengisi petak untukmu, hanya men
 
 The three rectangles stand upright on a narrow screen such as a phone held upright (6 columns and 8 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (8 columns and 6 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your marks. In a rectangle every row and every column still holds half X and half O, so a row and a column need different counts.
 
-Inside each size the puzzles climb: the first has many given cells and needs only the simplest rules, the last has few and needs several rules working together. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
+Inside each size the puzzles climb: the first has many given cells and needs only the simplest rules, the last has few and needs several rules working together. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
           `| Ukuran | Teka-teki | Rasanya |
 |---|---|---|
 | 4×4 Mungil | 8 | belajar tiga aturan di kotak kecil |
@@ -1768,7 +1776,7 @@ Inside each size the puzzles climb: the first has many given cells and needs onl
 
 Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (6 kolom dan 8 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (8 kolom dan 6 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu. Di persegi panjang setiap baris dan kolom tetap berisi separuh X dan separuh O, jadi jumlah untuk baris dan untuk kolom berbeda.
 
-Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang diberikan dan hanya butuh aturan paling sederhana, yang terakhir punya sedikit dan butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
+Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang diberikan dan hanya butuh aturan paling sederhana, yang terakhir punya sedikit dan butuh beberapa aturan bekerja bersama. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
         ),
       },
     ],
@@ -1811,8 +1819,8 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes, in this browser: which puzzles you have solved. Nothing is sent to an account.',
-          'Ya, di browser ini: teka-teki mana yang sudah selesai. Tidak ada yang dikirim ke sebuah akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
         ),
       },
     ],
@@ -1843,7 +1851,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
       '**Sudoku adalah teka-teki angka di atas kotak: kamu mengisi setiap petak dengan satu angka sehingga tidak ada angka yang muncul dua kali dalam satu baris, satu kolom, atau satu kotak kecil.** Beberapa angka sudah diberikan, dan setiap teka-teki di sini punya tepat satu jawaban yang bisa dicapai dengan penalaran, tanpa menebak buta. Ada 40 teka-teki dalam lima ukuran, dari 4×4 yang kecil sampai 9×9 yang klasik, dan kamu bermain dengan ketukan, keyboard, catatan, pemeriksaan, dan petunjuk.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-11-30',
     sections: [
       {
         id: 'how-to-play',
@@ -1855,14 +1863,18 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
 4. With the keyboard, move with the **arrow keys**, type a digit to place it, **Delete** clears, **N** switches notes, **Z** undoes, **R** restarts, **C** checks and **H** gives a hint.
 5. Keep going until every cell is filled and every rule below is kept. The game notices by itself and shows **Solved!**
 
-A red ring and a red digit mean that digit is twice in a row, a column or a box. **Check** tells you which of those it is, and **Hint** points at a cell: first a digit of yours that is not right, then a cell that the rules decide.`,
+A red ring and a red digit mean that digit is twice in a row, a column or a box. **Check** tells you which of those it is, and **Hint** points at a cell: first a digit of yours that is not right, then a cell that the rules decide.
+
+**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak sudah berisi angka, dalam petak yang diarsir; petak itu tidak bisa diubah.
 2. **Ketuk sebuah petak** untuk memilihnya, lalu ketuk sebuah **angka** di bawah kotak (atau tekan angkanya di keyboard) untuk menaruhnya. Ketuk angka yang sama sekali lagi untuk mencabutnya.
 3. Nyalakan **Catatan** untuk menulis angka kecil di sebuah petak, sebagai calon yang mungkin masih masuk ke situ. **Isi catatan** menuliskan semua calon untukmu; angka yang kamu taruh dicabut dari catatan petak-petak yang melihatnya.
 4. Dengan keyboard, berpindah dengan **tombol panah**, ketik angka untuk menaruhnya, **Delete** menghapus, **N** mengganti catatan, **Z** membatalkan, **R** mengulang, **C** memeriksa, dan **H** memberi petunjuk.
 5. Teruskan sampai setiap petak terisi dan semua aturan di bawah terpenuhi. Game menyadarinya sendiri dan menampilkan **Selesai!**
 
-Lingkaran merah dan angka merah berarti angka itu muncul dua kali dalam satu baris, kolom, atau kotak kecil. **Periksa** memberi tahu yang mana, dan **Petunjuk** menunjuk sebuah petak: pertama angka milikmu yang belum benar, lalu petak yang ditentukan oleh aturan.`,
+Lingkaran merah dan angka merah berarti angka itu muncul dua kali dalam satu baris, kolom, atau kotak kecil. **Periksa** memberi tahu yang mana, dan **Petunjuk** menunjuk sebuah petak: pertama angka milikmu yang belum benar, lalu petak yang ditentukan oleh aturan.
+
+**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1917,7 +1929,7 @@ Bila buntu, tekan **Petunjuk**: ia tidak pernah mengisi petak untukmu, hanya men
 | 9×9 Medium | 8 | fewer digits given, still no trying needed |
 | 9×9 Hard | 8 | singles are not enough: try a digit and follow it |
 
-Inside each size the puzzles climb, the first being the easiest. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
+Inside each size the puzzles climb, the first being the easiest. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
           `| Ukuran | Teka-teki | Rasanya |
 |---|---|---|
 | 4×4 Mungil | 8 | angka 1 sampai 4, kotak kecil 2×2: pelajari aturannya |
@@ -1926,7 +1938,7 @@ Inside each size the puzzles climb, the first being the easiest. All sizes are o
 | 9×9 Sedang | 8 | angka diberikan lebih sedikit, tetap tanpa mencoba-coba |
 | 9×9 Sulit | 8 | satu-satunya tempat tidak cukup: coba satu angka dan ikuti akibatnya |
 
-Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
+Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
         ),
       },
     ],
@@ -1969,8 +1981,8 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes, in this browser: which puzzles you have solved. Nothing is sent to an account.',
-          'Ya, di browser ini: teka-teki mana yang sudah selesai. Tidak ada yang dikirim ke sebuah akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
         ),
       },
     ],
@@ -2001,7 +2013,7 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       '**Sum Sudoku adalah Sudoku di mana kotak dibagi menjadi kandang, masing-masing menunjukkan sebuah angka: angka-angka dalam satu kandang semuanya berbeda dan berjumlah angka itu.** Aturan yang biasa tetap berlaku, jadi tidak ada angka yang muncul dua kali dalam satu baris, kolom, atau kotak kecil. Sering kali hanya sedikit angka yang diberikan, atau tidak sama sekali, dan jumlah-jumlah itulah yang bekerja. Ada 40 teka-teki dalam lima ukuran, masing-masing dengan tepat satu jawaban yang bisa dicapai dengan penalaran.',
     ),
     published: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-11-30',
     sections: [
       {
         id: 'how-to-play',
@@ -2013,14 +2025,18 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
 4. With the keyboard, move with the **arrow keys**, type a digit to place it, **Delete** clears, **N** switches notes, **Z** undoes, **R** restarts, **C** checks and **H** gives a hint.
 5. Keep going until every cell is filled and every rule below is kept. The game notices by itself and shows **Solved!**
 
-A red ring and a red digit mean a digit twice in a row, a column, a box or a cage. A cage whose number turns red can no longer add up to its sum. **Check** says which rule is broken, and **Hint** points at a cell.`,
+A red ring and a red digit mean a digit twice in a row, a column, a box or a cage. A cage whose number turns red can no longer add up to its sum. **Check** says which rule is broken, and **Hint** points at a cell.
+
+**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Kotak dibagi menjadi **kandang**, digambar dengan garis putus-putus di dalam petak-petaknya; angka kecil di pojok sebuah kandang adalah **jumlahnya**. Kandang satu petak adalah angka yang diberikan.
 2. **Ketuk sebuah petak** untuk memilihnya, lalu ketuk sebuah **angka** di bawah kotak (atau tekan angkanya di keyboard) untuk menaruhnya. Ketuk angka yang sama sekali lagi untuk mencabutnya.
 3. Nyalakan **Catatan** untuk menulis angka kecil di sebuah petak, sebagai calon yang mungkin masih masuk ke situ. **Isi catatan** menuliskan calon yang tersisa dari baris, kolom, dan kotak kecil; jumlah kandang untuk kamu pakai sendiri.
 4. Dengan keyboard, berpindah dengan **tombol panah**, ketik angka untuk menaruhnya, **Delete** menghapus, **N** mengganti catatan, **Z** membatalkan, **R** mengulang, **C** memeriksa, dan **H** memberi petunjuk.
 5. Teruskan sampai setiap petak terisi dan semua aturan di bawah terpenuhi. Game menyadarinya sendiri dan menampilkan **Selesai!**
 
-Lingkaran merah dan angka merah berarti angka kembar dalam satu baris, kolom, kotak kecil, atau kandang. Kandang yang angkanya menjadi merah tidak mungkin lagi berjumlah sesuai angkanya. **Periksa** memberi tahu aturan mana yang dilanggar, dan **Petunjuk** menunjuk sebuah petak.`,
+Lingkaran merah dan angka merah berarti angka kembar dalam satu baris, kolom, kotak kecil, atau kandang. Kandang yang angkanya menjadi merah tidak mungkin lagi berjumlah sesuai angkanya. **Periksa** memberi tahu aturan mana yang dilanggar, dan **Petunjuk** menunjuk sebuah petak.
+
+**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -2077,7 +2093,7 @@ Bila buntu, tekan **Petunjuk**: ia tidak pernah mengisi petak untukmu, hanya men
 | 9×9 Medium | 8 | bigger cages and fewer one-cell cages |
 | 9×9 Hard | 8 | few cages: try a digit and follow what it forces |
 
-Inside each size the puzzles climb, the first being the easiest. All sizes are open from the start, and a puzzle is solved or not: nothing counts your time, your moves or your mistakes.`,
+Inside each size the puzzles climb, the first being the easiest. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
           `| Ukuran | Teka-teki | Rasanya |
 |---|---|---|
 | 4×4 Mungil | 8 | berkenalan dengan kandang di kotak kecil |
@@ -2086,7 +2102,7 @@ Inside each size the puzzles climb, the first being the easiest. All sizes are o
 | 9×9 Sedang | 8 | kandang lebih besar dan lebih sedikit kandang satu petak |
 | 9×9 Sulit | 8 | sedikit kandang: coba satu angka dan ikuti akibatnya |
 
-Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua ukuran terbuka sejak awal, dan sebuah teka-teki selesai atau belum: tidak ada yang menghitung waktu, langkah, atau kesalahanmu.`,
+Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
         ),
       },
     ],
@@ -2129,8 +2145,8 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       {
         q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
         a: L(
-          'Yes, in this browser: which puzzles you have solved. Nothing is sent to an account.',
-          'Ya, di browser ini: teka-teki mana yang sudah selesai. Tidak ada yang dikirim ke sebuah akun.',
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun.',
         ),
       },
     ],

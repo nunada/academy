@@ -7,6 +7,7 @@
 
 import type { Lang } from '../content/types'
 import type { ViewKind } from './views'
+import type { PuzzleGame, Records } from './puzzletimes'
 
 export interface AuthUser {
   id: string
@@ -293,6 +294,10 @@ export interface Backend {
   pageView(kind: ViewKind, slug: string, count: boolean): Promise<number | null>
   /** The totals of every counted page of one kind, by address, for the cards on a list. Empty when there is nothing to show. */
   pageViews(kind: ViewKind): Promise<Record<string, number>>
+
+  /** The signed-in account's solved puzzles of one game: takes what the browser has, keeps the faster time of each puzzle, and answers with all the account has. Returns null
+   *  when the account cannot be reached (not signed in as `userId`, no network, or a database without supabase/puzzles.sql): the browser then keeps its own. Never throws. */
+  syncPuzzles(userId: string, game: PuzzleGame, records: Records): Promise<Records | null>
 }
 
 export class AuthError extends Error {

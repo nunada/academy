@@ -84,6 +84,11 @@ const TERBUKA_OPSIONAL = {
   page_views: { p_kind: 'article' },
 }
 
+/** Closed to anon, and optional: saved puzzle progress (supabase/puzzles.sql). A project that has not run it answers 404, which only means progress stays in the browser. */
+const TERTUTUP_OPSIONAL = {
+  sync_puzzles: { p_game: 'hashi', p_items: [] },
+}
+
 async function panggil(rpc, args) {
   const res = await fetch(`${URL_}/rest/v1/rpc/${rpc}`, {
     method: 'POST',
@@ -141,6 +146,18 @@ for (const [rpc, args] of Object.entries(TERBUKA_OPSIONAL)) {
   } else {
     masalah.push(`${rpc} is refused to anon — the view counter cannot work`)
     console.log(`  ${rpc}: REFUSED (${r.status}) — ${r.pesan}`)
+  }
+}
+
+for (const [rpc, args] of Object.entries(TERTUTUP_OPSIONAL)) {
+  const r = await panggil(rpc, args)
+  if (r.ok) {
+    masalah.push(`${rpc} is callable without a login`)
+    console.log(`  ${rpc}: OPEN TO ANON (${r.status})`)
+  } else if (r.status === 404) {
+    console.log(`  ${rpc}: not installed — puzzle progress stays in the browser until supabase/puzzles.sql is run`)
+  } else {
+    console.log(`  ${rpc}: refused (${r.status}) — ${r.pesan}`)
   }
 }
 

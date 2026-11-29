@@ -1,0 +1,141 @@
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useStore } from '../../app/store'
+import { useI18n } from '../../i18n'
+import { authPath } from '../../lib/nextpath'
+import { formatClock, formatTime, isNewBest, toTenths, type Records } from '../../lib/puzzletimes'
+import type { SaveState } from '../../lib/usePuzzleProgress'
+import type { Stopwatch } from '../../lib/useStopwatch'
+
+/** What Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku share around their boards: the clock, the time of a solve, the offer to sign in, where progress is kept, and the marks
+ *  on the buttons of the puzzles. */
+
+type T = (en: string, id: string) => string
+const useT = (): { t: T; lang: string } => {
+  const { lang } = useI18n()
+  return { t: (en, id) => (lang === 'id' ? id : en), lang }
+}
+
+/** the time of the solve that was just made */
+export interface Result {
+  /** what the clock showed, in tenths of a second */
+  shown: number
+  /** the time that counts, or null (a hint was used) */
+  counted: number | null
+  /** the fastest time before this solve */
+  before: number | null
+}
+
+export const resultOf = (ms: number, hinted: boolean, before: number | null): Result => {
+  const shown = toTenths(ms)
+  return { shown, counted: hinted ? null : shown, before }
+}
+
+/** the clock beside the name of the puzzle, with the fastest time so far */
+export function Clock({ watch, running, best }: { watch: Stopwatch; running: boolean; best: number | null }) {
+  const { t, lang } = useT()
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    if (!running) return
+    const id = window.setInterval(() => setTick((v) => v + 1), 250)
+    return () => window.clearInterval(id)
+  }, [running])
+  const now = Math.floor(watch.elapsed() / 100)
+  return (
+    <>
+      <span className="pill pzclock" role="timer" aria-label={t('Time', 'Waktu')}>
+        ⏱ {formatClock(now)}
+      </span>
+      {best !== null && (
+        <span className="small muted pzbest">
+          {t('Fastest', 'Tercepat')} {formatTime(best, lang)}
+        </span>
+      )}
+    </>
+  )
+}
+
+/** in the panel of a solved puzzle: the time, whether it is the fastest, where it is kept, and for a visitor the offer to sign in */
+export function Solved({ result, save }: { result: Result | null; save: SaveState }) {
+  const { t, lang } = useT()
+  const { user, ready } = useStore()
+  const { pathname } = useLocation()
+  return (
+    <div className="pzresult">
+      {result && (
+        <p className="pztime">
+          ⏱ <b>{formatTime(result.shown, lang)}</b>{' '}
+          {result.counted === null ? (
+            <span>{t('You used a hint, so this time is not kept as a record.', 'Kamu memakai petunjuk, jadi waktu ini tidak dicatat sebagai rekor.')}</span>
+          ) : isNewBest(result.counted, result.before) ? (
+            <span className="pznew">{result.before === null ? t('Your first record!', 'Rekor pertamamu!') : t(`New record! Before: ${formatTime(result.before, lang)}`, `Rekor baru! Sebelumnya ${formatTime(result.before, lang)}`)}</span>
+          ) : (
+            <span>
+              {t('Fastest', 'Tercepat')}: {formatTime(result.before ?? result.shown, lang)}
+            </span>
+          )}
+        </p>
+      )}
+      {ready && !user ? (
+        <div className="pzlogin">
+          <p>{t('Sign in to keep your progress and fastest times in your account, not only in this browser.', 'Masuk untuk menyimpan progres dan waktu tercepatmu di akun, tidak hanya di browser ini.')}</p>
+          <div className="chips">
+            <Link className="btn sm" to={authPath(pathname)}>
+              {t('Sign in', 'Masuk')}
+            </Link>
+            <Link className="btn ghost sm" to={authPath(pathname, 'signup')}>
+              {t('Create an account', 'Daftar')}
+            </Link>
+          </div>
+        </div>
+      ) : user ? (
+        <p className="small pzsaved">{saveText(save, t)}</p>
+      ) : null}
+    </div>
+  )
+}
+
+const saveText = (save: SaveState, t: T): string =>
+  save === 'saved'
+    ? t('Your progress and fastest times are saved in your account.', 'Progres dan waktu tercepatmu tersimpan di akunmu.')
+    : save === 'unsaved'
+      ? t('Your account could not be reached: this is kept in this browser and sent later.', 'Akunmu belum bisa dihubungi: ini disimpan di browser ini dulu dan dikirim nanti.')
+      : t('Saving to your account…', 'Menyimpan ke akunmu…')
+
+/** under the list of puzzles: where progress is kept */
+export function SaveNote({ save }: { save: SaveState }) {
+  const { t } = useT()
+  const { user } = useStore()
+  const { pathname } = useLocation()
+  return (
+    <p className="small muted">
+      {user ? (
+        saveText(save, t)
+      ) : (
+        <>
+          {t('Your progress and fastest times are kept in this browser.', 'Progres dan waktu tercepatmu disimpan di browser ini.')}{' '}
+          <Link to={authPath(pathname)}>{t('Sign in to keep them in your account.', 'Masuk untuk menyimpannya di akun.')}</Link>
+        </>
+      )}
+    </p>
+  )
+}
+
+/** on the button of a puzzle: a check when it is solved, and its fastest time */
+export function LevelTime({ records, id }: { records: Records; id: string }) {
+  const time = records[id]
+  return (
+    <span className="pzlevel" aria-hidden="true">
+      {id in records ? '✓' : ' '}
+      {typeof time === 'number' ? ` ${formatClock(time)}` : ''}
+    </span>
+  )
+}
+
+/** what a screen reader hears on the button of a puzzle, after its number */
+export const levelSpoken = (records: Records, id: string, lang: string): string => {
+  if (!(id in records)) return ''
+  const time = records[id]
+  const solved = lang === 'id' ? ', selesai' : ', solved'
+  return typeof time === 'number' ? `${solved}, ${lang === 'id' ? 'tercepat' : 'fastest'} ${formatTime(time, lang)}` : solved
+}

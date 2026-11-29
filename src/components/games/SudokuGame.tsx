@@ -3,7 +3,10 @@ import { useI18n } from '../../i18n'
 import * as plain from '../../content/sudoku'
 import * as sums from '../../content/sumsudoku'
 import type { SdLevel, SdTier } from '../../content/sudoku'
-import { analyze, candidatesOf, deduce, digitOfKey, parseProgress, parsePuzzle, startMarks, unitsOf, type ConflictKind, type Digit, type Progress, type Puzzle, type Why } from '../../lib/sudoku'
+import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
+import { useStopwatch } from '../../lib/useStopwatch'
+import { analyze, candidatesOf, deduce, digitOfKey, parsePuzzle, startMarks, unitsOf, type ConflictKind, type Digit, type Puzzle, type Why } from '../../lib/sudoku'
 
 /** One component for both games: Sudoku (digits given) and Sum Sudoku (cages with sums). */
 type Kind = 'sudoku' | 'sum'
@@ -13,21 +16,8 @@ const NAME: Record<Kind, string> = { sudoku: 'Sudoku', sum: 'Sum Sudoku' }
 
 /* ------------------------------------------------------------------------------------------------ progress */
 
-const progressKey = (kind: Kind): string => (kind === 'sum' ? 'nunada.sumsudoku.v1' : 'nunada.sudoku.v1')
-const readProgress = (kind: Kind): Progress => {
-  try {
-    return parseProgress(JSON.parse(localStorage.getItem(progressKey(kind)) ?? 'null'), BOOK[kind].PUZZLE_IDS)
-  } catch {
-    return {}
-  }
-}
-const writeProgress = (kind: Kind, p: Progress) => {
-  try {
-    localStorage.setItem(progressKey(kind), JSON.stringify(Object.keys(p)))
-  } catch {
-    /* a private window: the game works the same without saved progress */
-  }
-}
+/** where each of the two games keeps its solved puzzles, and its name for the account */
+const STORE = { sudoku: { game: 'sudoku', key: 'nunada.sudoku.v1' }, sum: { game: 'sum-sudoku', key: 'nunada.sumsudoku.v1' } } as const
 
 type T = (en: string, id: string) => string
 
@@ -58,7 +48,7 @@ interface Snap {
 
 /* ------------------------------------------------------------------------------------------------ one puzzle */
 
-function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: { kind: Kind; data: SdLevel; tier: SdTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: () => void }) {
+function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, best, save }: { kind: Kind; data: SdLevel; tier: SdTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: (time: number | null) => void; best: number | null; save: SaveState }) {
   const { lang, tc } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const puzzle: Puzzle = useMemo(() => parsePuzzle(data.id, { rows: data.rows, sol: data.sol, cages: data.cages }), [data])
@@ -90,9 +80,13 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
   const resultRef = useRef<HTMLDivElement>(null)
   const said = useRef(0)
   const reported = useRef(false)
+  // the time: counted while the puzzle is not solved; a solve with a hint is a solve, but its time is not a record
+  const hinted = useRef(false)
+  const [result, setResult] = useState<Result | null>(null)
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
+  const watch = useStopwatch(!won)
 
   const say = (text: string, info = false) => {
     said.current += 1
@@ -136,7 +130,9 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      onSolved()
+      const r = resultOf(watch.elapsed(), hinted.current, best)
+      setResult(r)
+      onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
@@ -194,7 +190,13 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
     after()
   }
   const doReset = () => {
-    if (marks.current.some((m, i) => m !== given[i]) || notes.current.some((m) => m !== 0)) remember()
+    if (won) {
+      // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
+      history.current = []
+      watch.reset()
+      hinted.current = false
+      setResult(null)
+    } else if (marks.current.some((m, i) => m !== given[i]) || notes.current.some((m) => m !== 0)) remember()
     marks.current = startMarks(puzzle)
     notes.current = new Array(n * n).fill(0)
     reported.current = false
@@ -220,6 +222,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
   }
   const doHint = () => {
     if (won) return
+    hinted.current = true
     const m = marks.current
     // a digit that is not right
     for (let i = 0; i < m.length; i++)
@@ -308,6 +311,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
         <span className="pill brand">
           {tc(tier.name)} · {index + 1}
         </span>
+        <Clock watch={watch} running={!won} best={best} />
       </div>
 
       {won && (
@@ -318,6 +322,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved }: {
             ))}
           </span>
           <h3>🎉 {t('Solved!', 'Selesai!')}</h3>
+          <Solved result={result} save={save} />
           <div className="chips">
             {hasNext ? (
               <button type="button" className="btn" onClick={onNext}>
@@ -457,7 +462,7 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
   const { tc, lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const book = BOOK[kind]
-  const [progress, setProgress] = useState<Progress>(() => readProgress(kind))
+  const { records, record, save } = usePuzzleProgress(STORE[kind].game, STORE[kind].key, book.PUZZLE_IDS)
   const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
   const topRef = useRef<HTMLElement>(null)
 
@@ -465,7 +470,7 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
     if (stage.k === 'play') topRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [stage])
 
-  const solvedCount = book.PUZZLE_IDS.filter((id) => progress[id]).length
+  const solvedCount = book.PUZZLE_IDS.filter((id) => id in records).length
 
   if (stage.k === 'play') {
     const tier = book.TIER_LIST[stage.tier]
@@ -482,13 +487,9 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
           hasNext={hasNext}
           onExit={() => setStage({ k: 'menu' })}
           onNext={() => setStage({ k: 'play', tier: stage.tier, index: stage.index + 1 })}
-          onSolved={() =>
-            setProgress((p) => {
-              const next: Progress = { ...p, [data.id]: true }
-              writeProgress(kind, next)
-              return next
-            })
-          }
+          onSolved={(time) => record(data.id, time)}
+          best={records[data.id] ?? null}
+          save={save}
         />
       </section>
     )
@@ -500,7 +501,7 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
         {t(`${book.TIER_LIST.length} sizes, ${book.ALL_PUZZLES.length} puzzles.`, `${book.TIER_LIST.length} ukuran, ${book.ALL_PUZZLES.length} teka-teki.`)} {solvedCount > 0 ? t(`${solvedCount} solved.`, `${solvedCount} selesai.`) : ''}
       </p>
       {book.TIER_LIST.map((tier, ti) => {
-        const done = tier.levels.filter((l) => progress[l.id]).length
+        const done = tier.levels.filter((l) => l.id in records).length
         return (
           <div key={tier.id} className="sdtier">
             <h2 className="dmh">
@@ -509,13 +510,11 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
             <p className="small muted">{tc(tier.subtitle)}</p>
             <div className="sdlevels" role="group" aria-label={tc(tier.name)}>
               {tier.levels.map((l, li) => {
-                const p = progress[l.id] === true
+                const p = l.id in records
                 return (
-                  <button key={l.id} type="button" className={`sdlevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${p ? t(', solved', ', selesai') : ''}`}>
+                  <button key={l.id} type="button" className={`sdlevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${levelSpoken(records, l.id, lang)}`}>
                     <b>{li + 1}</b>
-                    <span className="sdlmark" aria-hidden="true">
-                      {p ? '✓' : ' '}
-                    </span>
+                    <LevelTime records={records} id={l.id} />
                   </button>
                 )
               })}
@@ -523,7 +522,7 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
           </div>
         )
       })}
-      <p className="small muted">{t('Your progress is kept in this browser.', 'Progresmu disimpan di browser ini.')}</p>
+      <SaveNote save={save} />
     </section>
   )
 }

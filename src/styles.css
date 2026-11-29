@@ -2372,3 +2372,17 @@ main:focus, .page:focus { outline: none; }
 .sdcontrols .btn.on { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
 .sdhelp { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .sdc.flash { animation: none; } }
+
+/* ---- Puzzle clock. Shared by Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku: the clock beside the puzzle's name, the time of a solve, the offer to sign in, and the time on a
+   puzzle's button. ---- */
+.pzclock { font-variant-numeric: tabular-nums; }
+.pzbest { align-self: center; }
+.pzresult { margin: 0 0 12px; }
+.pztime { margin: 0 0 8px; }
+.pztime b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.pznew { color: var(--brand); font-weight: 800; }
+.pzlogin { padding: 10px 12px; border: 2px solid var(--brand); border-radius: var(--radius-sm); background: var(--surface); }
+.pzlogin p { margin: 0 0 8px; }
+.pzlogin .chips { margin: 0; justify-content: center; }
+.pzsaved { margin: 0; }
+.pzlevel { min-height: 1.2em; font-size: 0.74rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }

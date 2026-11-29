@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
+import { safeNext } from './lib/nextpath'
 import { Suspense, lazy, type ReactNode } from 'react'
 import Layout from './components/Layout'
 import { useStore } from './app/store'
@@ -40,6 +41,13 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
+/** The sign-in page. Somebody who is signed in (or has just signed in there) goes on to where they came from, when the address asks for it, else to the courses. */
+function AuthGate() {
+  const { ready, user } = useStore()
+  const [params] = useSearchParams()
+  return ready && user ? <Navigate to={safeNext(params.get('next')) ?? '/learn'} replace /> : <Auth />
+}
+
 /** Same shape as RequireAuth, one condition further on.
  *
  *  This decides what to render, not what may be read: the roster comes from
@@ -56,13 +64,11 @@ function RequireTeacher({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { user, ready } = useStore()
-
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Landing />} />
-        <Route path="/auth" element={ready && user ? <Navigate to="/learn" replace /> : <Auth />} />
+        <Route path="/auth" element={<AuthGate />} />
         {/* No auth guard and no redirect-if-signed-in. A recovery link signs
             you in on arrival, so both would bounce the visitor away from the
             page the link was for. */}

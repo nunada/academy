@@ -86,6 +86,8 @@
     "check:sudoku": "node tools/check-sudoku.mjs",
     "check:sumsudoku": "node tools/check-sumsudoku.mjs",
     "check:views": "node tools/check-views.mjs",
+    "check:puzzletimes": "node tools/check-puzzletimes.mjs",
+    "check:puzzlessql": "node tools/check-puzzlessql.mjs",
     "check:viewssql": "node tools/check-viewssql.mjs",
     "check:indexnow": "node tools/check-indexnow.mjs",
     "indexnow": "node tools/indexnow.mjs"

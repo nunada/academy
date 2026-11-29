@@ -68,7 +68,9 @@ papan peringkat tidak kosong. Berguna untuk mencoba, **bukan** untuk dipakai sun
    baru mendaftar: tanpa itu pendaftaran "guru" diam-diam menjadi siswa.
    Terakhir [`supabase/views.sql`](supabase/views.sql): jumlah tayang tiap artikel
    dan game (lihat "Jumlah tayang" di bawah). Tanpa file ini halaman tetap jalan,
-   hanya tidak menampilkan angka.
+   hanya tidak menampilkan angka. Juga [`supabase/puzzles.sql`](supabase/puzzles.sql):
+   progres dan waktu tercepat teka-teki ikut tersimpan di akun (lihat "Waktu dan
+   rekor teka-teki" di bawah). Tanpa file ini semuanya tetap tersimpan di browser.
 3. Di **Authentication → Providers**, pastikan Email aktif. Untuk pengembangan,
    matikan *Confirm email* agar bisa langsung masuk setelah mendaftar.
 4. Salin `.env.example` menjadi `.env.live` (bukan `.env`), lalu isi dari
@@ -340,6 +342,19 @@ bisa dipompa orang yang mau, jadi angka ini hanya penanda, bukan bukti. Pemeriks
 `npm run check:viewssql` (Postgres PGlite, 69 pemeriksaan) dan `npm run check:views`
 (helper, backend lokal, alamat setiap halaman, pemasangan; 131 pemeriksaan).
 `npm run check:grants` ikut menguji bahwa kedua fungsi terbuka untuk anon.
+
+**Waktu dan rekor teka-teki.** Hashi, Tic-Tac-Logic, Sudoku, dan Sum Sudoku menghitung
+waktu tiap pengerjaan (berhenti saat halaman tidak terlihat) dan menyimpan waktu tercepat
+per teka-teki; penyelesaian yang memakai Petunjuk dihitung selesai tanpa rekor waktu.
+Browser selalu menyimpan lebih dulu. Kalau pemain masuk, isinya dikirim ke akun (waktu
+yang lebih cepat yang dipakai) dan yang sudah diterima akun dipindahkan dari daftar tamu,
+supaya orang berikutnya di browser yang sama tidak mewarisinya; kalau akun tidak bisa
+dihubungi, tidak ada yang dipindahkan. Pemain yang belum masuk ditawari masuk atau daftar
+saat menang, lalu kembali ke game yang sama. Disimpan di tabel `puzzle_progress` (RLS
+menutupnya; akses hanya lewat fungsi `sync_puzzles` untuk akun yang masuk, miliknya
+sendiri, paling banyak 500 teka-teki per game). Waktunya dikirim oleh browser pemain, jadi
+bukan bukti dan tidak dipakai untuk papan peringkat. Pemeriksa: `npm run check:puzzlessql`
+(Postgres PGlite) dan `npm run check:puzzletimes`.
 
 **Empat kueri di SQL Editor**, untuk yang tidak muat di halaman:
 [`supabase/reports.sql`](supabase/reports.sql) — satu baris per pembelajar,
@@ -1206,6 +1221,7 @@ src/
 supabase/schema.sql skema, RPC, dan RLS
 supabase/reports.sql  capaian tiap pembelajar, untuk SQL Editor
 supabase/views.sql    jumlah tayang artikel dan game (tabel page_views, dua RPC terbuka)
+supabase/puzzles.sql  progres dan waktu tercepat teka-teki milik akun (satu RPC, akun yang masuk)
 tools/check-curriculum.mjs  menghitung kurikulum sungguhan lalu mencocokkannya
 tools/audit-course.mjs      memeriksa kursus persiapan TKA (petunjuk, gambar, pilihan)
 tools/check-blocks.mjs      menjalankan solusi tiap level robot di kursus Code Blocks

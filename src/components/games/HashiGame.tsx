@@ -3,25 +3,10 @@ import { useI18n } from '../../i18n'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type HsLevel, type HsTier } from '../../content/hashi'
-import { analyze, canBuild, deduce, degrees, emptyBridges, nextCount, parseProgress, parsePuzzle, type ConflictKind, type Progress } from '../../lib/hashi'
-
-/* ------------------------------------------------------------------------------------------------ progress */
-
-const PROGRESS_KEY = 'nunada.hashi.v1'
-const readProgress = (): Progress => {
-  try {
-    return parseProgress(JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? 'null'), PUZZLE_IDS)
-  } catch {
-    return {}
-  }
-}
-const writeProgress = (p: Progress) => {
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(Object.keys(p)))
-  } catch {
-    /* a private window: the game works the same without saved progress */
-  }
-}
+import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
+import { useStopwatch } from '../../lib/useStopwatch'
+import { analyze, canBuild, deduce, degrees, emptyBridges, nextCount, parsePuzzle, type ConflictKind } from '../../lib/hashi'
 
 type T = (en: string, id: string) => string
 
@@ -44,7 +29,7 @@ const R = 15
 
 /* ------------------------------------------------------------------------------------------------ one puzzle */
 
-function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data: HsLevel; tier: HsTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: () => void }) {
+function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, save }: { data: HsLevel; tier: HsTier; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: (time: number | null) => void; best: number | null; save: SaveState }) {
   const { lang, tc } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const puzzle = useMemo(() => parsePuzzle(data.id, data.rows, data.links), [data])
@@ -67,9 +52,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   const resultRef = useRef<HTMLDivElement>(null)
   const said = useRef(0)
   const reported = useRef(false)
+  // the time: counted while the puzzle is not solved; a solve with a hint is a solve, but its time is not a record
+  const hinted = useRef(false)
+  const [result, setResult] = useState<Result | null>(null)
 
   const analysis = analyze(puzzle, bridges.current)
   const won = analysis.solved
+  const watch = useStopwatch(!won)
   const deg = degrees(puzzle, bridges.current)
 
   const say = (text: string, info = false) => {
@@ -93,7 +82,9 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      onSolved()
+      const r = resultOf(watch.elapsed(), hinted.current, best)
+      setResult(r)
+      onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
@@ -154,7 +145,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
     settle()
   }
   const doReset = () => {
-    if (bridges.current.some((v) => v > 0)) history.current.push(bridges.current.slice())
+    if (won) {
+      // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
+      history.current = []
+      watch.reset()
+      hinted.current = false
+      setResult(null)
+    } else if (bridges.current.some((v) => v > 0)) history.current.push(bridges.current.slice())
     bridges.current = emptyBridges(puzzle)
     reported.current = false
     setPicked(null)
@@ -179,6 +176,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
   }
   const doHint = () => {
     if (won) return
+    hinted.current = true
     const b = bridges.current
     // a bridge that is not right: more bridges than the answer has there
     for (let e = 0; e < b.length; e++)
@@ -262,6 +260,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
         <span className="pill brand">
           {tc(tierName(tier, wide))} · {index + 1}
         </span>
+        <Clock watch={watch} running={!won} best={best} />
       </div>
 
       {won && (
@@ -272,6 +271,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
             ))}
           </span>
           <h3>🎉 {t('Solved!', 'Selesai!')}</h3>
+          <Solved result={result} save={save} />
           <div className="chips">
             {hasNext ? (
               <button type="button" className="btn" onClick={onNext}>
@@ -389,7 +389,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved }: { data:
 export default function HashiGame() {
   const { tc, lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
-  const [progress, setProgress] = useState<Progress>(readProgress)
+  const { records, record, save } = usePuzzleProgress('hashi', 'nunada.hashi.v1', PUZZLE_IDS)
   const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
   const topRef = useRef<HTMLElement>(null)
   const wide = useWideScreen()
@@ -398,7 +398,7 @@ export default function HashiGame() {
     if (stage.k === 'play') topRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [stage])
 
-  const solvedCount = PUZZLE_IDS.filter((id) => progress[id]).length
+  const solvedCount = PUZZLE_IDS.filter((id) => id in records).length
 
   if (stage.k === 'play') {
     const tier = TIER_LIST[stage.tier]
@@ -414,13 +414,9 @@ export default function HashiGame() {
           hasNext={hasNext}
           onExit={() => setStage({ k: 'menu' })}
           onNext={() => setStage({ k: 'play', tier: stage.tier, index: stage.index + 1 })}
-          onSolved={() =>
-            setProgress((p) => {
-              const next: Progress = { ...p, [data.id]: true }
-              writeProgress(next)
-              return next
-            })
-          }
+          onSolved={(time) => record(data.id, time)}
+          best={records[data.id] ?? null}
+          save={save}
         />
       </section>
     )
@@ -432,7 +428,7 @@ export default function HashiGame() {
         {t(`${TIER_LIST.length} sizes, ${ALL_PUZZLES.length} puzzles.`, `${TIER_LIST.length} ukuran, ${ALL_PUZZLES.length} teka-teki.`)} {solvedCount > 0 ? t(`${solvedCount} solved.`, `${solvedCount} selesai.`) : ''}
       </p>
       {TIER_LIST.map((tier, ti) => {
-        const done = tier.levels.filter((l) => progress[l.id]).length
+        const done = tier.levels.filter((l) => l.id in records).length
         return (
           <div key={tier.id} className="hstier">
             <h2 className="dmh">
@@ -441,13 +437,11 @@ export default function HashiGame() {
             <p className="small muted">{tc(tier.subtitle)}</p>
             <div className="hslevels" role="group" aria-label={tc(tierName(tier, wide))}>
               {tier.levels.map((l, li) => {
-                const p = progress[l.id] === true
+                const p = l.id in records
                 return (
-                  <button key={l.id} type="button" className={`hslevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${p ? t(', solved', ', selesai') : ''}`}>
+                  <button key={l.id} type="button" className={`hslevel${p ? ' done' : ''}`} onClick={() => setStage({ k: 'play', tier: ti, index: li })} aria-label={`${li + 1}${levelSpoken(records, l.id, lang)}`}>
                     <b>{li + 1}</b>
-                    <span className="hslmark" aria-hidden="true">
-                      {p ? '✓' : ' '}
-                    </span>
+                    <LevelTime records={records} id={l.id} />
                   </button>
                 )
               })}
@@ -455,7 +449,7 @@ export default function HashiGame() {
           </div>
         )
       })}
-      <p className="small muted">{t('Your progress is kept in this browser.', 'Progresmu disimpan di browser ini.')}</p>
+      <SaveNote save={save} />
     </section>
   )
 }

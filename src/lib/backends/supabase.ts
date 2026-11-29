@@ -24,6 +24,7 @@ import type {
 } from '../db'
 import { AuthError } from '../db'
 import { isViewKey, type ViewKind } from '../views'
+import type { PuzzleGame, Records } from '../puzzletimes'
 import { coursesIn } from '../../content/catalog'
 import { MAX_HEARTS } from '../hearts'
 
@@ -398,6 +399,23 @@ export function createSupabaseBackend(): Backend {
         return out
       } catch {
         return {}
+      }
+    },
+
+    // A database that has not had supabase/puzzles.sql run yet answers 404: null, and the browser keeps its own progress.
+    async syncPuzzles(userId: string, game: PuzzleGame, records: Records) {
+      try {
+        // the database writes to whoever is signed in, so make sure that is still the account these records are meant for
+        const { data: session } = await sb.auth.getSession()
+        if (session.session?.user.id !== userId) return null
+        const items = Object.entries(records).map(([puzzle, time]) => ({ puzzle, time }))
+        const { data, error } = await sb.rpc('sync_puzzles', { p_game: game, p_items: items })
+        if (error || !Array.isArray(data)) return null
+        const out: Records = {}
+        for (const r of data as { puzzle: string; best_time: number | string | null }[]) out[r.puzzle] = r.best_time === null ? null : Number(r.best_time)
+        return out
+      } catch {
+        return null
       }
     },
   }

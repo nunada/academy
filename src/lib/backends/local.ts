@@ -29,6 +29,7 @@ import type {
 import { isStaff } from '../roles'
 import { AuthError } from '../db'
 import { isViewKey, type ViewKind } from '../views'
+import { PUZZLE_ID, cleanRecords, isPuzzleGame, merge, type PuzzleGame, type Records } from '../puzzletimes'
 import type { Lang } from '../../content/types'
 import { MAX_HEARTS, loseHeart, resolveHearts } from '../hearts'
 import { isThisWeek, weekStart } from '../week'
@@ -59,6 +60,8 @@ interface Account {
   trophies: TrophyRow[]
   certificates: CertificateRow[]
   feedback: { rating: number; comment?: string; created_at: string }[]
+  /** solved puzzles and fastest times, by game (an account made before times were kept has none) */
+  puzzles?: Record<string, Records>
   hearts: { hearts: number; updated_at: string }
   /** Rivals on the leaderboard are seeded with plain totals instead of events,
    *  split by track so the filtered boards are not a list of one. */
@@ -765,6 +768,23 @@ export function createLocalBackend(): Backend {
 
     async pageViews(kind: ViewKind) {
       return { ...(loadViews()[kind] ?? {}) }
+    },
+
+    // The same answers as the database function: only for the account that is signed in, the faster time of each puzzle kept, everything the account has returned.
+    async syncPuzzles(userId: string, game: PuzzleGame, records: Records) {
+      try {
+        if (!isPuzzleGame(game) || localStorage.getItem(SESSION_KEY) !== userId) return null
+        const db = load()
+        const me = db.accounts.find((a) => a.id === userId)
+        if (!me) return null
+        const given = cleanRecords(records, Object.keys(records).filter((id) => PUZZLE_ID.test(id)))
+        const all = merge(me.puzzles?.[game] ?? {}, given)
+        me.puzzles = { ...me.puzzles, [game]: all }
+        save(db)
+        return { ...all }
+      } catch {
+        return null
+      }
     },
   }
 }

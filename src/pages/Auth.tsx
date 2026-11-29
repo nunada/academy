@@ -4,6 +4,7 @@ import { useStore } from '../app/store'
 import { useI18n } from '../i18n'
 import { getBackend } from '../lib/backends'
 import { AuthError, authErrors } from '../lib/db'
+import { safeNext } from '../lib/nextpath'
 
 export default function Auth() {
   const [params, setParams] = useSearchParams()
@@ -48,13 +49,18 @@ export default function Auth() {
     }
   }
 
+  /** the address of another form of this page, which keeps where to go back to afterwards */
+  const goTo = (other?: 'signup' | 'reset') => {
+    const next = safeNext(params.get('next'))
+    setParams({ ...(other ? { mode: other } : {}), ...(next ? { next } : {}) })
+  }
   const swap = () => {
     setAwaitingConfirm(false)
-    setParams(mode === 'signup' ? {} : { mode: 'signup' })
+    goTo(mode === 'signup' ? undefined : 'signup')
   }
   const backToSignIn = () => {
     setAwaitingConfirm(false)
-    setParams({})
+    goTo()
   }
 
   const judul = awaitingConfirm
@@ -191,7 +197,7 @@ export default function Auth() {
 
             {mode === 'signin' && (
               <p className="small center" style={{ marginTop: 12, marginBottom: 0 }}>
-                <button className="btn ghost sm" type="button" onClick={() => setParams({ mode: 'reset' })}>
+                <button className="btn ghost sm" type="button" onClick={() => goTo('reset')}>
                   {t('forgotPassword')}
                 </button>
               </p>
