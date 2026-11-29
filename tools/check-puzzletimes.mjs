@@ -183,16 +183,26 @@ for (const [file, use] of [
 ]) {
   const ui = read(`src/components/games/${file}.tsx`)
   ok(use.test(ui), `${file} keeps its progress through usePuzzleProgress`)
-  ok(/useStopwatch\(!won\)/.test(ui) && /<Clock watch=\{watch\} running=\{!won\} best=\{best\} \/>/.test(ui), `${file}: the clock counts while the puzzle is not solved`)
-  ok(/resultOf\(watch\.elapsed\(\), hinted\.current, best\)/.test(ui) && /onSolved\(r\.counted\)/.test(ui) && /onSolved=\{\(time\) => record\(data\.id, time\)\}/.test(ui), `${file}: a solve is recorded with its time`)
+  ok(/const clock = usePlayClock\(won\)/.test(ui) && /<Clock clock=\{clock\} best=\{best\} onToggle=\{togglePause\} \/>/.test(ui), `${file}: a clock with its button`)
+  ok(!/clock\.start\(\)[^\n]*\n[^\n]*useEffect|useEffect\([^\n]*\n[^\n]*clock\.(start|toggle)/.test(ui), `${file}: opening a puzzle does not start the clock`)
+  const starts = (ui.match(/clock\.start\(\)/g) ?? []).length
+  ok(starts === (file === 'SudokuGame' ? 3 : 1), `${file}: the clock starts with a move (${starts} places)`)
+  const move = file === 'HashiGame' ? /clock\.start\(\)\n    history\.current\.push\(bridges/ : file === 'SudokuGame' ? /const doFill = \(\) => \{\n    if \(won\) return\n    clock\.start\(\)/ : /const edit = \(changes: \[number, Mark\]\[\]\) => \{\n    clock\.start\(\)/
+  ok(move.test(ui), `${file}: in the function that changes the board`)
+  ok(/<PauseArea paused=\{clock\.paused\} onResume=\{togglePause\}>\n        <div className="(nk|hs|tt|sd)boardbox"/.test(ui) && /\n      <\/PauseArea>\n    <\/div>\n  \)\n\}/.test(ui), `${file}: while paused the board and its buttons are covered`)
+  ok(/\(e\.key === 'p' \|\| e\.key === 'P'\) && !won\) \{\n      e\.preventDefault\(\)\n      togglePause\(\)\n      return\n    \}\n    if \(clock\.paused\) return/.test(ui), `${file}: P pauses, and no other key acts on a covered board`)
+  ok(/resultOf\(clock\.watch\.elapsed\(\), hinted\.current, best\)/.test(ui) && /onSolved\(r\.counted\)/.test(ui) && /onSolved=\{\(time\) => record\(data\.id, time\)\}/.test(ui), `${file}: a solve is recorded with its time`)
   ok(/const doHint = \(\) => \{\n    if \(won\) return\n    hinted\.current = true\n/.test(ui), `${file}: a hint takes the time out of the records`)
-  ok(/const doReset = \(\) => \{\n    if \(won\) \{[^}]*history\.current = \[\]\n      watch\.reset\(\)\n      hinted\.current = false\n      setResult\(null\)\n    \} else /.test(ui), `${file}: only a new attempt after a solve sets the clock back, and it cannot be undone into the solved board`)
-  ok((ui.match(/watch\.reset\(\)/g) ?? []).length === 1 && (ui.match(/hinted\.current = false/g) ?? []).length === 1, `${file}: nothing else sets the clock or the hint back`)
+  ok(/const doReset = \(\) => \{\n    if \(won\) \{[^}]*history\.current = \[\]\n      clock\.reset\(\)\n      hinted\.current = false\n      setResult\(null\)\n    \} else /.test(ui), `${file}: only a new attempt after a solve sets the clock back, and it cannot be undone into the solved board`)
+  ok((ui.match(/clock\.reset\(\)/g) ?? []).length === 1 && (ui.match(/hinted\.current = false/g) ?? []).length === 1, `${file}: nothing else sets the clock or the hint back`)
   ok(/<Solved result=\{result\} save=\{save\} \/>/.test(ui) && /<SaveNote save=\{save\} \/>/.test(ui) && /<LevelTime records=\{records\} id=\{l\.id\} \/>/.test(ui) && /levelSpoken\(records, l\.id, lang\)/.test(ui), `${file}: the panel of a solve, the note and the times on the buttons`)
   ok(!/localStorage/.test(ui), `${file}: no storage of its own`)
 }
 const extras = read('src/components/games/PuzzleExtras.tsx')
 ok(/ready && !user \?/.test(extras) && /authPath\(pathname\)/.test(extras) && /authPath\(pathname, 'signup'\)/.test(extras), 'a visitor who solves a puzzle is offered to sign in or sign up, and comes back')
+const clockSource = read('src/lib/useStopwatch.ts')
+ok(/const running = begun && !held && !solved/.test(clockSource) && /const \[begun, setBegun\] = useState\(false\)/.test(clockSource), 'a clock has not begun until a move or the button, and counts only when begun, not held and not solved')
+ok(/\.pzarea\.paused > \.pzcontent \{ visibility: hidden; \}/.test(read('src/styles.css')) && /autoFocus/.test(extras), 'a covered board cannot be seen or pressed, and the button to go on has the focus')
 const app = read('src/App.tsx')
 ok(/safeNext\(params\.get\('next'\)\) \?\? '\/learn'/.test(app) && /path="\/auth" element=\{<AuthGate \/>\}/.test(app), 'after signing in the visitor goes back')
 const auth = read('src/pages/Auth.tsx')
@@ -201,13 +211,14 @@ const css = read('src/styles.css')
 const at = css.indexOf('/* ---- Puzzle clock.')
 const end = css.indexOf('/* ---- ', at + 10)
 const pz = css.slice(at, end < 0 ? undefined : end)
-ok(at > 0 && ['.pzclock', '.pzbest', '.pzresult', '.pztime', '.pznew', '.pzlogin', '.pzsaved', '.pzlevel'].every((c) => pz.includes(c)) && !/#[0-9a-fA-F]{3,8}\b/.test(pz) && !/--bad|\bred\b/.test(pz), 'the styles, in the colors of the site, none of them the color of a mistake')
+ok(at > 0 && ['.pzgroup', '.pzclock', '.pzbest', '.pzarea', '.pzcover', '.pzresult', '.pztime', '.pznew', '.pzlogin', '.pzsaved', '.pzlevel'].every((c) => pz.includes(c)) && !/#[0-9a-fA-F]{3,8}\b/.test(pz) && !/--bad|\bred\b/.test(pz), 'the styles, in the colors of the site, none of them the color of a mistake')
 for (const id of M.PUZZLE_GAMES) {
   const g = M.GAMES.find((x) => x.id === id)
   const how = g.sections.find((s) => s.id === 'how-to-play').text
   const sizes = g.sections.find((s) => s.id === 'sizes').text
   const saves = g.faq.find((f) => f.q.en === 'Does it save my progress?')
   ok(/\*\*Time and records\.\*\*/.test(how.en) && /\*\*Waktu dan rekor\.\*\*/.test(how.id), `${id}: the page tells about the clock`)
+  ok(/starts with your first move/.test(how.en) && /\*\*Pause\*\*/.test(how.en) && /langkah pertamamu/.test(how.id) && /\*\*Jeda\*\*/.test(how.id), `${id}: when it starts and how to pause it`)
   ok(/your fastest time for it is kept/.test(sizes.en) && /waktu tercepatmu dicatat/.test(sizes.id) && !/nothing counts your time/.test(sizes.en), `${id}: and no longer says time is not counted`)
   ok(saves && /your account/.test(saves.a.en) && /akunmu/.test(saves.a.id) && !/Nothing is sent/.test(saves.a.en) && !/Tidak ada yang dikirim/.test(saves.a.id), `${id}: and says where progress is kept`)
 }

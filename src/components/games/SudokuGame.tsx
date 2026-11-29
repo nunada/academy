@@ -3,9 +3,9 @@ import { useI18n } from '../../i18n'
 import * as plain from '../../content/sudoku'
 import * as sums from '../../content/sumsudoku'
 import type { SdLevel, SdTier } from '../../content/sudoku'
-import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
-import { useStopwatch } from '../../lib/useStopwatch'
+import { usePlayClock } from '../../lib/useStopwatch'
 import { analyze, candidatesOf, deduce, digitOfKey, parsePuzzle, startMarks, unitsOf, type ConflictKind, type Digit, type Puzzle, type Why } from '../../lib/sudoku'
 
 /** One component for both games: Sudoku (digits given) and Sum Sudoku (cages with sums). */
@@ -86,7 +86,12 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
-  const watch = useStopwatch(!won)
+  const clock = usePlayClock(won)
+  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  const togglePause = () => {
+    clock.toggle()
+    window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
+  }
 
   const say = (text: string, info = false) => {
     said.current += 1
@@ -130,7 +135,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      const r = resultOf(watch.elapsed(), hinted.current, best)
+      const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
       onSolved(r.counted)
     }
@@ -150,6 +155,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     if (won || given[i] !== 0) return
     if (noteMode && d !== 0) {
       if (marks.current[i] !== 0) return
+      clock.start()
       remember()
       notes.current = notes.current.map((m, j) => (j === i ? m ^ (1 << (d - 1)) : m))
       after()
@@ -157,6 +163,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     }
     if (d === 0 && marks.current[i] === 0 && notes.current[i] === 0) return
     if (d !== 0 && marks.current[i] === d) d = 0
+    clock.start()
     remember()
     if (d === 0 && marks.current[i] === 0) notes.current = notes.current.map((m, j) => (j === i ? 0 : m))
     else {
@@ -193,7 +200,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     if (won) {
       // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
       history.current = []
-      watch.reset()
+      clock.reset()
       hinted.current = false
       setResult(null)
     } else if (marks.current.some((m, i) => m !== given[i]) || notes.current.some((m) => m !== 0)) remember()
@@ -205,6 +212,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   }
   const doFill = () => {
     if (won) return
+    clock.start()
     remember()
     const c = candidatesOf(puzzle, marks.current)
     notes.current = c.map((m, i) => (marks.current[i] === 0 ? m : 0))
@@ -251,6 +259,12 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
+    if ((e.key === 'p' || e.key === 'P') && !won) {
+      e.preventDefault()
+      togglePause()
+      return
+    }
+    if (clock.paused) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -311,7 +325,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
         <span className="pill brand">
           {tc(tier.name)} · {index + 1}
         </span>
-        <Clock watch={watch} running={!won} best={best} />
+        <Clock clock={clock} best={best} onToggle={togglePause} />
       </div>
 
       {won && (
@@ -345,113 +359,115 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
           : t(`Fill every cell with a digit from 1 to ${n}: no digit twice in a row, a column or a ${bc}×${br} box.`, `Isi setiap petak dengan angka 1 sampai ${n}: tidak ada angka kembar dalam satu baris, kolom, atau kotak ${bc}×${br}.`)}
       </p>
 
-      <div className="sdboardbox" ref={boxRef}>
-        <div
-          className={`sdboard${noteMode ? ' notemode' : ''}`}
-          ref={wrapRef}
-          tabIndex={0}
-          role="application"
-          aria-label={t(
-            `The puzzle, ${n} by ${n}. Arrow keys move, a digit key puts that digit, Delete clears, N switches notes on or off, C checks, H gives a hint, Z undoes.`,
-            `Teka-teki, ${n} kali ${n}. Tombol panah berpindah, tombol angka menaruh angka itu, Delete menghapus, N menyalakan atau mematikan catatan, C memeriksa, H memberi petunjuk, Z membatalkan.`,
-          )}
-          style={style}
-          onKeyDown={onKey}
-          onPointerDown={down}
-        >
-          {Array.from({ length: n * n }, (_, i) => {
-            const r = Math.floor(i / n)
-            const c = i % n
-            const m = marks.current[i]
-            const k = cageOf[i]
-            // a cage of one cell is a digit that is given: it is shown as a digit, not as a cage
-            const cage = k >= 0 && puzzle.cages && puzzle.cages[k].cells.length > 1 ? puzzle.cages[k] : null
-            const seesCur = i !== cur && peers[cur].has(i)
-            const cls = [
-              'sdc',
-              (c + 1) % bc === 0 && c < n - 1 ? 'bright' : '',
-              (r + 1) % br === 0 && r < n - 1 ? 'bbot' : '',
-              given[i] !== 0 ? 'sdgiven' : '',
-              bad.has(i) ? 'bad' : '',
-              i === cur ? 'cur' : seesCur ? 'peer' : '',
-              here !== 0 && m === here && i !== cur ? 'same' : '',
-              flash === i ? 'flash' : '',
-              won ? 'won' : '',
-            ]
-              .filter(Boolean)
-              .join(' ')
-            const same = (j: number) => cage !== null && cageOf[j] === k
-            const sides = cage
-              ? ['t', 'r', 'b', 'l']
-                  .filter((s) => (s === 't' ? r === 0 || !same(i - n) : s === 'b' ? r === n - 1 || !same(i + n) : s === 'l' ? c === 0 || !same(i - 1) : c === n - 1 || !same(i + 1)))
-                  .join(' ')
-              : ''
-            return (
-              <div key={i} data-i={i} className={cls} aria-hidden="true">
-                {cage ? <i className={`sdcg ${sides}`} /> : null}
-                {cage && cage.cells[0] === i ? <b className={`sdsum${badCage.has(k) ? ' bad' : ''}`}>{cage.sum}</b> : null}
-                {m !== 0 ? (
-                  <span className="sdv">{m}</span>
-                ) : notes.current[i] !== 0 ? (
-                  <span className={`sdnotes${cage ? ' low' : ''}`} style={{ gridTemplateColumns: `repeat(${noteCols}, 1fr)` }}>
-                    {Array.from({ length: n }, (_, d) => (
-                      <em key={d}>{notes.current[i] & (1 << d) ? d + 1 : ''}</em>
-                    ))}
-                  </span>
-                ) : null}
-              </div>
-            )
-          })}
+      <PauseArea paused={clock.paused} onResume={togglePause}>
+        <div className="sdboardbox" ref={boxRef}>
+          <div
+            className={`sdboard${noteMode ? ' notemode' : ''}`}
+            ref={wrapRef}
+            tabIndex={0}
+            role="application"
+            aria-label={t(
+              `The puzzle, ${n} by ${n}. Arrow keys move, a digit key puts that digit, Delete clears, N switches notes on or off, C checks, H gives a hint, Z undoes.`,
+              `Teka-teki, ${n} kali ${n}. Tombol panah berpindah, tombol angka menaruh angka itu, Delete menghapus, N menyalakan atau mematikan catatan, C memeriksa, H memberi petunjuk, Z membatalkan.`,
+            )}
+            style={style}
+            onKeyDown={onKey}
+            onPointerDown={down}
+          >
+            {Array.from({ length: n * n }, (_, i) => {
+              const r = Math.floor(i / n)
+              const c = i % n
+              const m = marks.current[i]
+              const k = cageOf[i]
+              // a cage of one cell is a digit that is given: it is shown as a digit, not as a cage
+              const cage = k >= 0 && puzzle.cages && puzzle.cages[k].cells.length > 1 ? puzzle.cages[k] : null
+              const seesCur = i !== cur && peers[cur].has(i)
+              const cls = [
+                'sdc',
+                (c + 1) % bc === 0 && c < n - 1 ? 'bright' : '',
+                (r + 1) % br === 0 && r < n - 1 ? 'bbot' : '',
+                given[i] !== 0 ? 'sdgiven' : '',
+                bad.has(i) ? 'bad' : '',
+                i === cur ? 'cur' : seesCur ? 'peer' : '',
+                here !== 0 && m === here && i !== cur ? 'same' : '',
+                flash === i ? 'flash' : '',
+                won ? 'won' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')
+              const same = (j: number) => cage !== null && cageOf[j] === k
+              const sides = cage
+                ? ['t', 'r', 'b', 'l']
+                    .filter((s) => (s === 't' ? r === 0 || !same(i - n) : s === 'b' ? r === n - 1 || !same(i + n) : s === 'l' ? c === 0 || !same(i - 1) : c === n - 1 || !same(i + 1)))
+                    .join(' ')
+                : ''
+              return (
+                <div key={i} data-i={i} className={cls} aria-hidden="true">
+                  {cage ? <i className={`sdcg ${sides}`} /> : null}
+                  {cage && cage.cells[0] === i ? <b className={`sdsum${badCage.has(k) ? ' bad' : ''}`}>{cage.sum}</b> : null}
+                  {m !== 0 ? (
+                    <span className="sdv">{m}</span>
+                  ) : notes.current[i] !== 0 ? (
+                    <span className={`sdnotes${cage ? ' low' : ''}`} style={{ gridTemplateColumns: `repeat(${noteCols}, 1fr)` }}>
+                      {Array.from({ length: n }, (_, d) => (
+                        <em key={d}>{notes.current[i] & (1 << d) ? d + 1 : ''}</em>
+                      ))}
+                    </span>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement} {note?.text ?? ''}
-      </p>
-      <p className={`sdnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
-        {note?.text ?? ' '}
-      </p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {announcement} {note?.text ?? ''}
+        </p>
+        <p className={`sdnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
+          {note?.text ?? ' '}
+        </p>
 
-      <div className="sdpad" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="group" aria-label={t('Digits', 'Angka')}>
-        {Array.from({ length: n }, (_, k) => (
-          <button key={k} type="button" className={`sdkey${counts[k + 1] >= n ? ' used' : ''}${noteMode ? ' notes' : ''}`} onClick={() => put(cur, k + 1)} disabled={won} aria-label={`${k + 1}${noteMode ? t(' as a note', ' sebagai catatan') : ''}`}>
-            {k + 1}
-          </button>
-        ))}
-      </div>
-      <div className="sdcontrols">
-        <div className="chips">
-          <button type="button" className={`btn soft sm${noteMode ? ' on' : ''}`} onClick={() => setNoteMode((v) => !v)} aria-pressed={noteMode}>
-            {t('Notes', 'Catatan')} <span className="small muted">N</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={() => put(cur, 0)} disabled={won}>
-            {t('Erase', 'Hapus')}
-          </button>
-          <button type="button" className="btn soft sm" onClick={doFill} disabled={won}>
-            {t('Fill notes', 'Isi catatan')} <span className="small muted">F</span>
-          </button>
+        <div className="sdpad" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }} role="group" aria-label={t('Digits', 'Angka')}>
+          {Array.from({ length: n }, (_, k) => (
+            <button key={k} type="button" className={`sdkey${counts[k + 1] >= n ? ' used' : ''}${noteMode ? ' notes' : ''}`} onClick={() => put(cur, k + 1)} disabled={won} aria-label={`${k + 1}${noteMode ? t(' as a note', ' sebagai catatan') : ''}`}>
+              {k + 1}
+            </button>
+          ))}
         </div>
-        <div className="chips">
-          <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
-            {t('Undo', 'Undo')} <span className="small muted">Z</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doReset}>
-            {t('Restart', 'Ulang')} <span className="small muted">R</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
-            {t('Check', 'Periksa')} <span className="small muted">C</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
-            {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
-          </button>
+        <div className="sdcontrols">
+          <div className="chips">
+            <button type="button" className={`btn soft sm${noteMode ? ' on' : ''}`} onClick={() => setNoteMode((v) => !v)} aria-pressed={noteMode}>
+              {t('Notes', 'Catatan')} <span className="small muted">N</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={() => put(cur, 0)} disabled={won}>
+              {t('Erase', 'Hapus')}
+            </button>
+            <button type="button" className="btn soft sm" onClick={doFill} disabled={won}>
+              {t('Fill notes', 'Isi catatan')} <span className="small muted">F</span>
+            </button>
+          </div>
+          <div className="chips">
+            <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
+              {t('Undo', 'Undo')} <span className="small muted">Z</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doReset}>
+              {t('Restart', 'Ulang')} <span className="small muted">R</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
+              {t('Check', 'Periksa')} <span className="small muted">C</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
+              {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p className="small muted sdhelp">
-        <span>{t(`Empty cells: ${empty}`, `Petak kosong: ${empty}`)}. </span>
-        {t(
-          'Tap a cell, then a digit. With Notes on, a digit is written small, as a candidate. The shaded cells are given and cannot be changed.',
-          'Ketuk sebuah petak, lalu sebuah angka. Saat Catatan menyala, angka ditulis kecil, sebagai calon. Petak yang diarsir sudah diberikan dan tidak bisa diubah.',
-        )}
-      </p>
+        <p className="small muted sdhelp">
+          <span>{t(`Empty cells: ${empty}`, `Petak kosong: ${empty}`)}. </span>
+          {t(
+            'Tap a cell, then a digit. With Notes on, a digit is written small, as a candidate. The shaded cells are given and cannot be changed.',
+            'Ketuk sebuah petak, lalu sebuah angka. Saat Catatan menyala, angka ditulis kecil, sebagai calon. Petak yang diarsir sudah diberikan dan tidak bisa diubah.',
+          )}
+        </p>
+      </PauseArea>
     </div>
   )
 }

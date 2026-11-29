@@ -3,9 +3,9 @@ import { useI18n } from '../../i18n'
 import { fitBoard, gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type TtLevel, type TtTier } from '../../content/tictaclogic'
-import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
-import { useStopwatch } from '../../lib/useStopwatch'
+import { usePlayClock } from '../../lib/useStopwatch'
 import { BLANK, O, X, analyze, deduce, nextMark, parsePuzzle, startMarks, tally, type ConflictKind, type Mark } from '../../lib/tictaclogic'
 
 type T = (en: string, id: string) => string
@@ -58,7 +58,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
-  const watch = useStopwatch(!won)
+  const clock = usePlayClock(won)
+  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  const togglePause = () => {
+    clock.toggle()
+    window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
+  }
 
   const say = (text: string, info = false) => {
     said.current += 1
@@ -105,7 +110,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      const r = resultOf(watch.elapsed(), hinted.current, best)
+      const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
       onSolved(r.counted)
     }
@@ -113,6 +118,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   })
 
   const edit = (changes: [number, Mark][]) => {
+    clock.start()
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -172,7 +178,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     if (won) {
       // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
       history.current = []
-      watch.reset()
+      clock.reset()
       hinted.current = false
       setResult(null)
     } else if (marks.current.some((m, i) => m !== given[i])) remember()
@@ -223,6 +229,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
+    if ((e.key === 'p' || e.key === 'P') && !won) {
+      e.preventDefault()
+      togglePause()
+      return
+    }
+    if (clock.paused) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -302,7 +314,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         <span className="pill brand">
           {tc(tierName(tier, wide))} · {index + 1}
         </span>
-        <Clock watch={watch} running={!won} best={best} />
+        <Clock clock={clock} best={best} onToggle={togglePause} />
       </div>
 
       {won && (
@@ -334,62 +346,64 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Fill every cell with X or O: no three of a kind in a row, as many X as O in every row and column, and no two rows or two columns the same.', 'Isi setiap petak dengan X atau O: tidak ada tiga yang sama berurutan, X dan O sama banyak di setiap baris dan kolom, dan tidak ada dua baris atau dua kolom yang sama.')}
       </p>
 
-      <div className="ttboardbox" ref={boxRef}>
-        <div
-          className="ttboard"
-          ref={wrapRef}
-          tabIndex={0}
-          role="application"
-          aria-label={t(
-            `The puzzle, ${cols} columns by ${rows} rows. Arrow keys move, Space or Enter changes a cell: X, O, empty. X and O put that symbol, C clears, Z undoes, H gives a hint.`,
-            `Teka-teki, ${cols} kolom kali ${rows} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: X, O, kosong. X dan O menaruh simbol itu, C menghapus, Z membatalkan, H memberi petunjuk.`,
-          )}
-          style={style}
-          onKeyDown={onKey}
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerCancel={up}
-        >
-          {/* the corner says which number is which */}
-          <div className="ttcount ttkey" aria-hidden="true">
-            <i className="ttx">X</i>
-            <i className="tto">O</i>
+      <PauseArea paused={clock.paused} onResume={togglePause}>
+        <div className="ttboardbox" ref={boxRef}>
+          <div
+            className="ttboard"
+            ref={wrapRef}
+            tabIndex={0}
+            role="application"
+            aria-label={t(
+              `The puzzle, ${cols} columns by ${rows} rows. Arrow keys move, Space or Enter changes a cell: X, O, empty. X and O put that symbol, C clears, Z undoes, H gives a hint.`,
+              `Teka-teki, ${cols} kolom kali ${rows} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: X, O, kosong. X dan O menaruh simbol itu, C menghapus, Z membatalkan, H memberi petunjuk.`,
+            )}
+            style={style}
+            onKeyDown={onKey}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+          >
+            {/* the corner says which number is which */}
+            <div className="ttcount ttkey" aria-hidden="true">
+              <i className="ttx">X</i>
+              <i className="tto">O</i>
+            </div>
+            {Array.from({ length: cols }, (_, c) => countBox(downLine(c), 'ttcol', `c${c}`))}
+            {Array.from({ length: rows }, (_, r) => (
+              <Fragment key={r}>
+                {countBox(acrossLine(r), 'ttrow', `r${r}`)}
+                {acrossLine(r).map(cellBox)}
+              </Fragment>
+            ))}
           </div>
-          {Array.from({ length: cols }, (_, c) => countBox(downLine(c), 'ttcol', `c${c}`))}
-          {Array.from({ length: rows }, (_, r) => (
-            <Fragment key={r}>
-              {countBox(acrossLine(r), 'ttrow', `r${r}`)}
-              {acrossLine(r).map(cellBox)}
-            </Fragment>
-          ))}
         </div>
-      </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement} {note?.text ?? ''}
-      </p>
-      <p className={`ttnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
-        {note?.text ?? ' '}
-      </p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {announcement} {note?.text ?? ''}
+        </p>
+        <p className={`ttnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
+          {note?.text ?? ' '}
+        </p>
 
-      <div className="ttcontrols">
-        <span className="small muted">{t(`Empty cells: ${empty}`, `Petak kosong: ${empty}`)}</span>
-        <div className="chips">
-          <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
-            {t('Undo', 'Undo')} <span className="small muted">Z</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doReset}>
-            {t('Restart', 'Ulang')} <span className="small muted">R</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
-            {t('Check', 'Periksa')}
-          </button>
-          <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
-            {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
-          </button>
+        <div className="ttcontrols">
+          <span className="small muted">{t(`Empty cells: ${empty}`, `Petak kosong: ${empty}`)}</span>
+          <div className="chips">
+            <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
+              {t('Undo', 'Undo')} <span className="small muted">Z</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doReset}>
+              {t('Restart', 'Ulang')} <span className="small muted">R</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
+              {t('Check', 'Periksa')}
+            </button>
+            <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
+              {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p className="small muted tthelp">{t('Press a cell to put an X, press again for an O, again to clear it. You can drag across cells. The cells in a lighter box are given and cannot be changed. The numbers above the columns and left of the rows count the X (upper) and the O (lower) that are there now.', 'Tekan sebuah petak untuk menaruh X, tekan lagi untuk O, lagi untuk menghapus. Kamu bisa menggeser melintasi petak. Petak dalam kotak yang lebih terang sudah diberikan dan tidak bisa diubah. Angka di atas kolom dan di kiri baris menghitung X (atas) dan O (bawah) yang sudah ada.')}</p>
+        <p className="small muted tthelp">{t('Press a cell to put an X, press again for an O, again to clear it. You can drag across cells. The cells in a lighter box are given and cannot be changed. The numbers above the columns and left of the rows count the X (upper) and the O (lower) that are there now.', 'Tekan sebuah petak untuk menaruh X, tekan lagi untuk O, lagi untuk menghapus. Kamu bisa menggeser melintasi petak. Petak dalam kotak yang lebih terang sudah diberikan dan tidak bisa diubah. Angka di atas kolom dan di kiri baris menghitung X (atas) dan O (bawah) yang sudah ada.')}</p>
+      </PauseArea>
     </div>
   )
 }

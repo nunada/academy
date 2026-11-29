@@ -3,9 +3,9 @@ import { useI18n } from '../../i18n'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type HsLevel, type HsTier } from '../../content/hashi'
-import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
-import { useStopwatch } from '../../lib/useStopwatch'
+import { usePlayClock } from '../../lib/useStopwatch'
 import { analyze, canBuild, deduce, degrees, emptyBridges, nextCount, parsePuzzle, type ConflictKind } from '../../lib/hashi'
 
 type T = (en: string, id: string) => string
@@ -58,7 +58,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
 
   const analysis = analyze(puzzle, bridges.current)
   const won = analysis.solved
-  const watch = useStopwatch(!won)
+  const clock = usePlayClock(won)
+  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  const togglePause = () => {
+    clock.toggle()
+    window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
+  }
   const deg = degrees(puzzle, bridges.current)
 
   const say = (text: string, info = false) => {
@@ -82,7 +87,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      const r = resultOf(watch.elapsed(), hinted.current, best)
+      const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
       onSolved(r.counted)
     }
@@ -102,6 +107,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       say(t('A bridge cannot cross another bridge.', 'Jembatan tidak boleh bersilang dengan jembatan lain.'))
       return
     }
+    clock.start()
     history.current.push(bridges.current.slice())
     bridges.current = bridges.current.map((v, i) => (i === e ? nextCount(v) : v))
     settle()
@@ -148,7 +154,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     if (won) {
       // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
       history.current = []
-      watch.reset()
+      clock.reset()
       hinted.current = false
       setResult(null)
     } else if (bridges.current.some((v) => v > 0)) history.current.push(bridges.current.slice())
@@ -211,6 +217,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   }
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
+    if ((e.key === 'p' || e.key === 'P') && !won) {
+      e.preventDefault()
+      togglePause()
+      return
+    }
+    if (clock.paused) return
     const dir = DIRS[e.key]
     if (dir) {
       e.preventDefault()
@@ -260,7 +272,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         <span className="pill brand">
           {tc(tierName(tier, wide))} · {index + 1}
         </span>
-        <Clock watch={watch} running={!won} best={best} />
+        <Clock clock={clock} best={best} onToggle={togglePause} />
       </div>
 
       {won && (
@@ -292,94 +304,96 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Join the islands with bridges so that every island has as many bridges as its number, bridges do not cross, and all the islands are one network.', 'Sambungkan pulau dengan jembatan sehingga tiap pulau punya jembatan sebanyak angkanya, jembatan tidak bersilang, dan semua pulau menjadi satu jaringan.')}
       </p>
 
-      <div className="hsboardbox">
-        <svg
-          className="hsboard"
-          ref={wrapRef}
-          viewBox={`0 0 ${cols * U} ${rows * U}`}
-          // a map on its side is also kept from growing taller than the window
-          style={{ maxWidth: view.turned ? `min(${cols * 56}px, max(560px, calc((100vh - 230px) * ${cols / rows})))` : `${cols * 56}px` }}
-          tabIndex={0}
-          role="application"
-          aria-label={t(
-            `The map, ${cols} columns by ${rows} rows, ${islands.length} islands. Arrow keys move to the next island, Space picks an island, and a second Space on another island in line with it builds a bridge. Shift and an arrow builds a bridge in that direction. Z undoes, H gives a hint.`,
-            `Peta, ${cols} kolom kali ${rows} baris, ${islands.length} pulau. Tombol panah berpindah ke pulau berikutnya, Spasi memilih sebuah pulau, dan Spasi kedua di pulau lain yang sebaris membangun jembatan. Shift dan panah membangun jembatan ke arah itu. Z membatalkan, H memberi petunjuk.`,
-          )}
-          onKeyDown={onKey}
-          onPointerDown={down}
-        >
-          {/* the grid, as dots */}
-          {Array.from({ length: cols * rows }, (_, i) => (
-            <circle key={i} className="hsdot" cx={cx(i % cols)} cy={cx(Math.floor(i / cols))} r={1.6} />
-          ))}
-          {/* the places where a bridge can go: wide, invisible, pressable */}
-          {edges.map((e, k) => {
-            if (e.cells.length === 0) return null
-            const a = spots[e.a]
-            const b = spots[e.b]
-            const flat = e.horizontal !== view.turned // does it lie flat on the screen
-            const blocked = bridges.current[k] === 0 && !canBuild(puzzle, bridges.current, k)
-            const x1 = cx(a.x) + (flat ? R : -13)
-            const y1 = cx(a.y) + (flat ? -13 : R)
-            const x2 = cx(b.x) + (flat ? -R : 13)
-            const y2 = cx(b.y) + (flat ? 13 : -R)
-            return <rect key={`h${k}`} data-e={k} className={`hshit${blocked ? ' blocked' : ''}${flash === k ? ' flash' : ''}`} x={x1} y={y1} width={x2 - x1} height={y2 - y1} rx={6} />
-          })}
-          {/* the bridges */}
-          {edges.map((e, k) => {
-            const n = bridges.current[k]
-            if (n === 0) return null
-            const a = spots[e.a]
-            const b = spots[e.b]
-            const flat = e.horizontal !== view.turned
-            const offs = n === 1 ? [0] : [-4, 4]
-            return offs.map((o) => (
-              <line
-                key={`b${k}${o}`}
-                className={`hsbridge${badEdges.has(k) ? ' bad' : ''}`}
-                x1={cx(a.x) + (flat ? R : o)}
-                y1={cx(a.y) + (flat ? o : R)}
-                x2={cx(b.x) - (flat ? R : -o)}
-                y2={cx(b.y) - (flat ? -o : R)}
-              />
-            ))
-          })}
-          {/* the islands */}
-          {islands.map((is, i) => (
-            <g key={`i${i}`} data-i={i} className={`hsi${deg[i] === is.n ? ' full' : ''}${badIslands.has(i) ? ' bad' : ''}${i === cur ? ' cur' : ''}${picked === i ? ' picked' : ''}`}>
-              <circle cx={cx(spots[i].x)} cy={cx(spots[i].y)} r={R} />
-              <text x={cx(spots[i].x)} y={cx(spots[i].y) + 7} textAnchor="middle">
-                {is.n}
-              </text>
-            </g>
-          ))}
-        </svg>
-      </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement} {note?.text ?? ''}
-      </p>
-      <p className={`hsnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
-        {note?.text ?? ' '}
-      </p>
-
-      <div className="hscontrols">
-        <span className="small muted">{t(`Islands complete: ${done}/${islands.length}`, `Pulau lengkap: ${done}/${islands.length}`)}</span>
-        <div className="chips">
-          <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
-            {t('Undo', 'Undo')} <span className="small muted">Z</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doReset}>
-            {t('Restart', 'Ulang')} <span className="small muted">R</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
-            {t('Check', 'Periksa')}
-          </button>
-          <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
-            {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
-          </button>
+      <PauseArea paused={clock.paused} onResume={togglePause}>
+        <div className="hsboardbox">
+          <svg
+            className="hsboard"
+            ref={wrapRef}
+            viewBox={`0 0 ${cols * U} ${rows * U}`}
+            // a map on its side is also kept from growing taller than the window
+            style={{ maxWidth: view.turned ? `min(${cols * 56}px, max(560px, calc((100vh - 230px) * ${cols / rows})))` : `${cols * 56}px` }}
+            tabIndex={0}
+            role="application"
+            aria-label={t(
+              `The map, ${cols} columns by ${rows} rows, ${islands.length} islands. Arrow keys move to the next island, Space picks an island, and a second Space on another island in line with it builds a bridge. Shift and an arrow builds a bridge in that direction. Z undoes, H gives a hint.`,
+              `Peta, ${cols} kolom kali ${rows} baris, ${islands.length} pulau. Tombol panah berpindah ke pulau berikutnya, Spasi memilih sebuah pulau, dan Spasi kedua di pulau lain yang sebaris membangun jembatan. Shift dan panah membangun jembatan ke arah itu. Z membatalkan, H memberi petunjuk.`,
+            )}
+            onKeyDown={onKey}
+            onPointerDown={down}
+          >
+            {/* the grid, as dots */}
+            {Array.from({ length: cols * rows }, (_, i) => (
+              <circle key={i} className="hsdot" cx={cx(i % cols)} cy={cx(Math.floor(i / cols))} r={1.6} />
+            ))}
+            {/* the places where a bridge can go: wide, invisible, pressable */}
+            {edges.map((e, k) => {
+              if (e.cells.length === 0) return null
+              const a = spots[e.a]
+              const b = spots[e.b]
+              const flat = e.horizontal !== view.turned // does it lie flat on the screen
+              const blocked = bridges.current[k] === 0 && !canBuild(puzzle, bridges.current, k)
+              const x1 = cx(a.x) + (flat ? R : -13)
+              const y1 = cx(a.y) + (flat ? -13 : R)
+              const x2 = cx(b.x) + (flat ? -R : 13)
+              const y2 = cx(b.y) + (flat ? 13 : -R)
+              return <rect key={`h${k}`} data-e={k} className={`hshit${blocked ? ' blocked' : ''}${flash === k ? ' flash' : ''}`} x={x1} y={y1} width={x2 - x1} height={y2 - y1} rx={6} />
+            })}
+            {/* the bridges */}
+            {edges.map((e, k) => {
+              const n = bridges.current[k]
+              if (n === 0) return null
+              const a = spots[e.a]
+              const b = spots[e.b]
+              const flat = e.horizontal !== view.turned
+              const offs = n === 1 ? [0] : [-4, 4]
+              return offs.map((o) => (
+                <line
+                  key={`b${k}${o}`}
+                  className={`hsbridge${badEdges.has(k) ? ' bad' : ''}`}
+                  x1={cx(a.x) + (flat ? R : o)}
+                  y1={cx(a.y) + (flat ? o : R)}
+                  x2={cx(b.x) - (flat ? R : -o)}
+                  y2={cx(b.y) - (flat ? -o : R)}
+                />
+              ))
+            })}
+            {/* the islands */}
+            {islands.map((is, i) => (
+              <g key={`i${i}`} data-i={i} className={`hsi${deg[i] === is.n ? ' full' : ''}${badIslands.has(i) ? ' bad' : ''}${i === cur ? ' cur' : ''}${picked === i ? ' picked' : ''}`}>
+                <circle cx={cx(spots[i].x)} cy={cx(spots[i].y)} r={R} />
+                <text x={cx(spots[i].x)} y={cx(spots[i].y) + 7} textAnchor="middle">
+                  {is.n}
+                </text>
+              </g>
+            ))}
+          </svg>
         </div>
-      </div>
-      <p className="small muted hshelp">{t('Press the space between two islands to build a bridge: once for a single bridge, twice for a double one, a third time to remove it. Or press one island and then the other.', 'Tekan ruang di antara dua pulau untuk membangun jembatan: sekali untuk jembatan tunggal, dua kali untuk jembatan ganda, tiga kali untuk menghapusnya. Atau tekan sebuah pulau lalu pulau yang lain.')}</p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {announcement} {note?.text ?? ''}
+        </p>
+        <p className={`hsnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
+          {note?.text ?? ' '}
+        </p>
+
+        <div className="hscontrols">
+          <span className="small muted">{t(`Islands complete: ${done}/${islands.length}`, `Pulau lengkap: ${done}/${islands.length}`)}</span>
+          <div className="chips">
+            <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
+              {t('Undo', 'Undo')} <span className="small muted">Z</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doReset}>
+              {t('Restart', 'Ulang')} <span className="small muted">R</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
+              {t('Check', 'Periksa')}
+            </button>
+            <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
+              {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
+            </button>
+          </div>
+        </div>
+        <p className="small muted hshelp">{t('Press the space between two islands to build a bridge: once for a single bridge, twice for a double one, a third time to remove it. Or press one island and then the other.', 'Tekan ruang di antara dua pulau untuk membangun jembatan: sekali untuk jembatan tunggal, dua kali untuk jembatan ganda, tiga kali untuk menghapusnya. Atau tekan sebuah pulau lalu pulau yang lain.')}</p>
+      </PauseArea>
     </div>
   )
 }

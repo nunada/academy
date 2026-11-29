@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../../app/store'
 import { useI18n } from '../../i18n'
 import { authPath } from '../../lib/nextpath'
 import { formatClock, formatTime, isNewBest, toTenths, type Records } from '../../lib/puzzletimes'
 import type { SaveState } from '../../lib/usePuzzleProgress'
-import type { Stopwatch } from '../../lib/useStopwatch'
+import type { PlayClock } from '../../lib/useStopwatch'
 
 /** What Nurikabe, Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku share around their boards: the clock, the time of a solve, the offer to sign in, where progress is kept, and the marks
  *  on the buttons of the puzzles. */
@@ -31,27 +31,58 @@ export const resultOf = (ms: number, hinted: boolean, before: number | null): Re
   return { shown, counted: hinted ? null : shown, before }
 }
 
-/** the clock beside the name of the puzzle, with the fastest time so far */
-export function Clock({ watch, running, best }: { watch: Stopwatch; running: boolean; best: number | null }) {
+/** the clock beside the name of the puzzle, its button (start, pause, resume) and the fastest time so far */
+export function Clock({ clock, best, onToggle }: { clock: PlayClock; best: number | null; onToggle: () => void }) {
   const { t, lang } = useT()
   const [, setTick] = useState(0)
   useEffect(() => {
-    if (!running) return
+    if (!clock.running) return
     const id = window.setInterval(() => setTick((v) => v + 1), 250)
     return () => window.clearInterval(id)
-  }, [running])
-  const now = Math.floor(watch.elapsed() / 100)
+  }, [clock.running])
+  const now = Math.floor(clock.watch.elapsed() / 100)
   return (
-    <>
+    <span className="pzgroup">
       <span className="pill pzclock" role="timer" aria-label={t('Time', 'Waktu')}>
         ⏱ {formatClock(now)}
       </span>
+      {clock.state !== 'done' && (
+        <button type="button" className="btn soft sm pzbtn" onClick={onToggle}>
+          {clock.state === 'running' ? `⏸ ${t('Pause', 'Jeda')}` : clock.state === 'paused' ? `▶ ${t('Resume', 'Lanjut')}` : `▶ ${t('Start', 'Mulai')}`} <span className="small muted">P</span>
+        </button>
+      )}
       {best !== null && (
         <span className="small muted pzbest">
           {t('Fastest', 'Tercepat')} {formatTime(best, lang)}
         </span>
       )}
-    </>
+    </span>
+  )
+}
+
+/** the board and its buttons: while the clock is held they are covered, so that nobody thinks about the puzzle with the time stopped */
+export function PauseArea({ paused, onResume, children }: { paused: boolean; onResume: () => void; children: ReactNode }) {
+  const { t } = useT()
+  return (
+    <div className={`pzarea${paused ? ' paused' : ''}`}>
+      <div className="pzcontent">{children}</div>
+      {paused && (
+        <div
+          className="pzcover"
+          onKeyDown={(e) => {
+            if (e.key === 'p' || e.key === 'P') {
+              e.preventDefault()
+              onResume()
+            }
+          }}
+        >
+          <p>⏸ {t('Paused. The clock has stopped.', 'Dijeda. Jam berhenti.')}</p>
+          <button type="button" className="btn" onClick={onResume} autoFocus>
+            ▶ {t('Resume', 'Lanjut')}
+          </button>
+        </div>
+      )}
+    </div>
   )
 }
 

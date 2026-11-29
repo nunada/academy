@@ -1335,7 +1335,7 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
 
 A ring around cells means they break a rule: a 2×2 block of sea, an island with too many cells, or two numbers in one island. The cells you have not marked count as land when the game decides whether you are done, so dots are only there to help you think.
 
-**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+**Time and records.** The clock starts with your first move, or when you press **Start**. **Pause** (P) stops it and covers the board until you press **Resume**; it also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak berisi angka; yang lain kosong.
 2. **Tekan petak kosong** untuk mewarnainya sebagai **laut**. Tekan lagi untuk memberi **titik** (titik berarti "petak ini daratan"), dan sekali lagi untuk menghapusnya. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
 3. Dengan keyboard, berpindah dengan **tombol panah** (atau W A S D) dan tekan **Spasi** atau **Enter** untuk mengubah petak. **B** mewarnai, **.** memberi titik, **C** menghapus.
@@ -1344,7 +1344,7 @@ A ring around cells means they break a rule: a 2×2 block of sea, an island with
 
 Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: blok laut 2×2, pulau dengan terlalu banyak petak, atau dua angka dalam satu pulau. Petak yang belum kamu tandai dianggap daratan saat game memutuskan kamu sudah selesai, jadi titik hanya membantumu berpikir.
 
-**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+**Waktu dan rekor.** Jam mulai berjalan pada langkah pertamamu, atau saat kamu menekan **Mulai**. **Jeda** (P) menghentikannya dan menutup papan sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1513,7 +1513,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama hanya butuh aturan pali
 
 An island is drawn filled when it has all its bridges. A ring around an island means a rule is broken: it has too many bridges, or it belongs to a group that is complete but cut off from the others.
 
-**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+**Time and records.** The clock starts with your first move, or when you press **Start**. **Pause** (P) stops it and covers the board until you press **Resume**; it also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Lingkaran adalah pulau, dan angka di dalamnya adalah berapa jembatan yang harus berujung di sana.
 2. **Tekan ruang di antara dua pulau** yang saling melihat sepanjang baris atau kolom: sekali membangun **jembatan tunggal**, dua kali **jembatan ganda**, tiga kali menghapusnya. Kamu juga bisa menekan sebuah pulau lalu pulau yang lain.
 3. Dengan keyboard, **tombol panah** berpindah ke pulau berikutnya, **Spasi** memilih sebuah pulau (Spasi kedua di pulau lain yang sebaris membangun jembatannya), dan **Shift dengan panah** membangun jembatan dari pulau tempatmu berada ke arah itu.
@@ -1522,7 +1522,7 @@ An island is drawn filled when it has all its bridges. A ring around an island m
 
 Pulau digambar terisi bila sudah punya semua jembatannya. Lingkaran merah di sekeliling pulau berarti aturan dilanggar: jembatannya kebanyakan, atau ia termasuk kelompok yang sudah lengkap tetapi terpisah dari yang lain.
 
-**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+**Waktu dan rekor.** Jam mulai berjalan pada langkah pertamamu, atau saat kamu menekan **Mulai**. **Jeda** (P) menghentikannya dan menutup papan sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1693,7 +1693,7 @@ A ring around cells means they break a rule: three of a kind in a row, more than
 
 Above each column and left of each row stand two numbers: how many **X** (the upper one) and how many **O** (the lower one) are there now. A number gets a colored background when it reaches half of the line, so no more of that symbol fits, and a ring when it is more than half.
 
-**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+**Time and records.** The clock starts with your first move, or when you press **Start**. **Pause** (P) stops it and covers the board until you press **Resume**; it also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak sudah berisi X atau O, dalam kotak yang lebih terang; petak itu tidak bisa diubah.
 2. **Tekan petak kosong** untuk menaruh **X**. Tekan lagi untuk **O**, dan sekali lagi untuk menghapusnya. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
 3. Dengan keyboard, berpindah dengan **tombol panah** dan tekan **Spasi** atau **Enter** untuk mengubah petak. **X** dan **O** menaruh simbol itu, **C** menghapus.
@@ -1704,7 +1704,7 @@ Lingkaran di sekeliling petak berarti petak-petak itu melanggar aturan: tiga yan
 
 Di atas setiap kolom dan di kiri setiap baris ada dua angka: berapa **X** (angka atas) dan berapa **O** (angka bawah) yang sekarang ada di sana. Sebuah angka diberi latar berwarna bila sudah mencapai separuh baris atau kolom, artinya simbol itu tidak boleh ditambah lagi, dan diberi lingkaran bila lebih dari separuh.
 
-**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+**Waktu dan rekor.** Jam mulai berjalan pada langkah pertamamu, atau saat kamu menekan **Mulai**. **Jeda** (P) menghentikannya dan menutup papan sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -1869,7 +1869,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya banyak petak yang
 
 A red ring and a red digit mean that digit is twice in a row, a column or a box. **Check** tells you which of those it is, and **Hint** points at a cell: first a digit of yours that is not right, then a cell that the rules decide.
 
-**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+**Time and records.** The clock starts with your first move, or when you press **Start**. **Pause** (P) stops it and covers the board until you press **Resume**; it also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Beberapa petak sudah berisi angka, dalam petak yang diarsir; petak itu tidak bisa diubah.
 2. **Ketuk sebuah petak** untuk memilihnya, lalu ketuk sebuah **angka** di bawah kotak (atau tekan angkanya di keyboard) untuk menaruhnya. Ketuk angka yang sama sekali lagi untuk mencabutnya.
 3. Nyalakan **Catatan** untuk menulis angka kecil di sebuah petak, sebagai calon yang mungkin masih masuk ke situ. **Isi catatan** menuliskan semua calon untukmu; angka yang kamu taruh dicabut dari catatan petak-petak yang melihatnya.
@@ -1878,7 +1878,7 @@ A red ring and a red digit mean that digit is twice in a row, a column or a box.
 
 Lingkaran merah dan angka merah berarti angka itu muncul dua kali dalam satu baris, kolom, atau kotak kecil. **Periksa** memberi tahu yang mana, dan **Petunjuk** menunjuk sebuah petak: pertama angka milikmu yang belum benar, lalu petak yang ditentukan oleh aturan.
 
-**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+**Waktu dan rekor.** Jam mulai berjalan pada langkah pertamamu, atau saat kamu menekan **Mulai**. **Jeda** (P) menghentikannya dan menutup papan sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {
@@ -2031,7 +2031,7 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
 
 A red ring and a red digit mean a digit twice in a row, a column, a box or a cage. A cage whose number turns red can no longer add up to its sum. **Check** says which rule is broken, and **Hint** points at a cell.
 
-**Time and records.** A clock runs while you solve, and stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+**Time and records.** The clock starts with your first move, or when you press **Start**. **Pause** (P) stops it and covers the board until you press **Resume**; it also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Kotak dibagi menjadi **kandang**, digambar dengan garis putus-putus di dalam petak-petaknya; angka kecil di pojok sebuah kandang adalah **jumlahnya**. Kandang satu petak adalah angka yang diberikan.
 2. **Ketuk sebuah petak** untuk memilihnya, lalu ketuk sebuah **angka** di bawah kotak (atau tekan angkanya di keyboard) untuk menaruhnya. Ketuk angka yang sama sekali lagi untuk mencabutnya.
 3. Nyalakan **Catatan** untuk menulis angka kecil di sebuah petak, sebagai calon yang mungkin masih masuk ke situ. **Isi catatan** menuliskan calon yang tersisa dari baris, kolom, dan kotak kecil; jumlah kandang untuk kamu pakai sendiri.
@@ -2040,7 +2040,7 @@ A red ring and a red digit mean a digit twice in a row, a column, a box or a cag
 
 Lingkaran merah dan angka merah berarti angka kembar dalam satu baris, kolom, kotak kecil, atau kandang. Kandang yang angkanya menjadi merah tidak mungkin lagi berjumlah sesuai angkanya. **Periksa** memberi tahu aturan mana yang dilanggar, dan **Petunjuk** menunjuk sebuah petak.
 
-**Waktu dan rekor.** Jam berjalan selama kamu mengerjakan, dan berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+**Waktu dan rekor.** Jam mulai berjalan pada langkah pertamamu, atau saat kamu menekan **Mulai**. **Jeda** (P) menghentikannya dan menutup papan sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),
       },
       {

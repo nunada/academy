@@ -3,9 +3,9 @@ import { useI18n } from '../../i18n'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NkLevel, type NkTier } from '../../content/nurikabe'
-import { Clock, LevelTime, SaveNote, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
-import { useStopwatch } from '../../lib/useStopwatch'
+import { usePlayClock } from '../../lib/useStopwatch'
 import { BLANK, DOT, SEA, analyze, deduce, emptyMarks, nextMark, parsePuzzle, type ConflictKind, type Mark } from '../../lib/nurikabe'
 
 type T = (en: string, id: string) => string
@@ -59,7 +59,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
-  const watch = useStopwatch(!won)
+  const clock = usePlayClock(won)
+  /** the clock's button: start, pause (the board is covered) or resume (and back to the board) */
+  const togglePause = () => {
+    clock.toggle()
+    window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
+  }
 
   const say = (text: string, info = false) => {
     said.current += 1
@@ -104,7 +109,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   useEffect(() => {
     if (won && !reported.current) {
       reported.current = true
-      const r = resultOf(watch.elapsed(), hinted.current, best)
+      const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
       onSolved(r.counted)
     }
@@ -112,6 +117,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   })
 
   const edit = (changes: [number, Mark][]) => {
+    clock.start()
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -168,7 +174,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     if (won) {
       // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
       history.current = []
-      watch.reset()
+      clock.reset()
       hinted.current = false
       setResult(null)
     } else if (marks.current.some((m) => m !== BLANK)) remember()
@@ -218,6 +224,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
+    if ((e.key === 'p' || e.key === 'P') && !won) {
+      e.preventDefault()
+      togglePause()
+      return
+    }
+    if (clock.paused) return
     const dir = MOVE_KEYS[e.key]
     if (dir) {
       e.preventDefault()
@@ -269,7 +281,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         <span className="pill brand">
           {tc(tierName(tier, wide))} · {index + 1}
         </span>
-        <Clock watch={watch} running={!won} best={best} />
+        <Clock clock={clock} best={best} onToggle={togglePause} />
       </div>
 
       {won && (
@@ -301,60 +313,62 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Shade the sea so that every island has one number and that many cells, the sea is one piece, and no 2×2 block is all sea.', 'Warnai laut sehingga tiap pulau punya satu angka dan sebanyak itu petaknya, laut satu bagian, dan tidak ada blok 2×2 yang semuanya laut.')}
       </p>
 
-      <div className="nkboardbox" ref={boxRef}>
-        <div
-          className="nkboard"
-          ref={wrapRef}
-          tabIndex={0}
-          role="application"
-          aria-label={t(
-            `The puzzle, ${cols} columns by ${rows} rows. Arrow keys move, Space or Enter changes a cell: sea, dot, empty. Z undoes, H gives a hint.`,
-            `Teka-teki, ${cols} kolom kali ${rows} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: laut, titik, kosong. Z membatalkan, H memberi petunjuk.`,
-          )}
-          style={style}
-          onKeyDown={onKey}
-          onPointerDown={down}
-          onPointerMove={move}
-          onPointerUp={up}
-          onPointerCancel={up}
-        >
-          {Array.from({ length: cols * rows }, (_, s) => {
-            const i = view.cellAt(s)
-            const m = marks.current[i]
-            const cls = ['nkc', clue[i] > 0 ? 'clue' : m === SEA ? 'sea' : m === DOT ? 'dot' : '', bad.has(i) ? 'bad' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
-            return (
-              <div key={i} data-i={i} className={cls} aria-hidden="true">
-                {clue[i] > 0 ? clue[i] : ''}
-              </div>
-            )
-          })}
+      <PauseArea paused={clock.paused} onResume={togglePause}>
+        <div className="nkboardbox" ref={boxRef}>
+          <div
+            className="nkboard"
+            ref={wrapRef}
+            tabIndex={0}
+            role="application"
+            aria-label={t(
+              `The puzzle, ${cols} columns by ${rows} rows. Arrow keys move, Space or Enter changes a cell: sea, dot, empty. Z undoes, H gives a hint.`,
+              `Teka-teki, ${cols} kolom kali ${rows} baris. Tombol panah berpindah, Spasi atau Enter mengubah petak: laut, titik, kosong. Z membatalkan, H memberi petunjuk.`,
+            )}
+            style={style}
+            onKeyDown={onKey}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+          >
+            {Array.from({ length: cols * rows }, (_, s) => {
+              const i = view.cellAt(s)
+              const m = marks.current[i]
+              const cls = ['nkc', clue[i] > 0 ? 'clue' : m === SEA ? 'sea' : m === DOT ? 'dot' : '', bad.has(i) ? 'bad' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
+              return (
+                <div key={i} data-i={i} className={cls} aria-hidden="true">
+                  {clue[i] > 0 ? clue[i] : ''}
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement} {note?.text ?? ''}
-      </p>
-      <p className={`nknote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
-        {note?.text ?? ' '}
-      </p>
+        <p className="sr-only" role="status" aria-live="polite">
+          {announcement} {note?.text ?? ''}
+        </p>
+        <p className={`nknote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
+          {note?.text ?? ' '}
+        </p>
 
-      <div className="nkcontrols">
-        <span className="small muted">{t(`Sea: ${seaCount}`, `Laut: ${seaCount}`)}</span>
-        <div className="chips">
-          <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
-            {t('Undo', 'Undo')} <span className="small muted">Z</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doReset}>
-            {t('Restart', 'Ulang')} <span className="small muted">R</span>
-          </button>
-          <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
-            {t('Check', 'Periksa')}
-          </button>
-          <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
-            {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
-          </button>
+        <div className="nkcontrols">
+          <span className="small muted">{t(`Sea: ${seaCount}`, `Laut: ${seaCount}`)}</span>
+          <div className="chips">
+            <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
+              {t('Undo', 'Undo')} <span className="small muted">Z</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doReset}>
+              {t('Restart', 'Ulang')} <span className="small muted">R</span>
+            </button>
+            <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
+              {t('Check', 'Periksa')}
+            </button>
+            <button type="button" className="btn soft sm" onClick={doHint} disabled={won}>
+              {t('Hint', 'Petunjuk')} <span className="small muted">H</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p className="small muted nkhelp">{t('Press a cell to shade it as sea, press again for a dot (this one is land), again to clear it. You can drag across cells.', 'Tekan sebuah petak untuk mewarnainya sebagai laut, tekan lagi untuk titik (ini daratan), lagi untuk menghapus. Kamu bisa menggeser melintasi petak.')}</p>
+        <p className="small muted nkhelp">{t('Press a cell to shade it as sea, press again for a dot (this one is land), again to clear it. You can drag across cells.', 'Tekan sebuah petak untuk mewarnainya sebagai laut, tekan lagi untuk titik (ini daratan), lagi untuk menghapus. Kamu bisa menggeser melintasi petak.')}</p>
+      </PauseArea>
     </div>
   )
 }

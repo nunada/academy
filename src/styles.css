@@ -2376,7 +2376,12 @@ main:focus, .page:focus { outline: none; }
 /* ---- Puzzle clock. Shared by Nurikabe, Hashi, Tic-Tac-Logic, Sudoku and Sum Sudoku: the clock beside the puzzle's name, the time of a solve, the offer to sign in, and the time on a
    puzzle's button. ---- */
 .pill.pzclock { padding: 5px 14px; border: 2px solid var(--brand); background: var(--surface); color: var(--text); font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pzbest { align-self: center; }
+.pzgroup { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pzbest { white-space: nowrap; }
+.pzarea { position: relative; }
+.pzarea.paused > .pzcontent { visibility: hidden; }
+.pzcover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 56px 16px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface-2); text-align: center; }
+.pzcover p { margin: 0; font-weight: 700; }
 .pzresult { margin: 0 0 12px; }
 .pztime { margin: 0 0 8px; }
 .pztime b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
