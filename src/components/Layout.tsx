@@ -121,8 +121,10 @@ export function TopBar({ signedIn, profile, xp, hearts, nextHeartIn, localMode, 
   const articlesPath = lang === 'id' ? '/artikel' : '/articles'
 
   return (
-    <header className="topbar">
-      <Link className="brand" to="/">
+    // `guest`: a signed-out visitor has more words in this row (the links and the log-in button), which have their own narrow-screen rules
+    <header className={signedIn ? 'topbar' : 'topbar guest'}>
+      {/* the name is given here too: on a narrow screen only the logo is drawn, and the logo is hidden from a screen reader */}
+      <Link className="brand" to="/" aria-label="Nunada Academy">
         <span className="mark">
           <Logo size={30} />
         </span>

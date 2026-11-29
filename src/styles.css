@@ -1567,18 +1567,29 @@ a.chip.static { cursor: pointer; }
   .nav a { font-size: 0.82rem; }
 }
 
+/* A signed-out visitor's header is one row at every width. On a phone held sideways or a small tablet the guide (it is in the footer) leaves it and the
+   log-in button gets its short label; narrower still, the logo alone stands for the brand. */
+@media (max-width: 759px) {
+  .topbar.guest .morebtn { display: none; }
+  .topbar.guest .loginbtn .long { display: none; }
+  .topbar.guest .loginbtn .short { display: inline; }
+}
+@media (max-width: 640px) {
+  .topbar.guest .brand { gap: 0; }
+  .topbar.guest .brand-name { display: none; }
+}
+
 /* On the narrowest phones the logo alone stands for the brand. */
 @media (max-width: 480px) {
+  .brand { gap: 0; }
   .brand-name { display: none; }
-  /* short buttons for a signed-out visitor (the menu row under the logo has the links), so the language switch stays on the first row */
-  .topbar .btn.ghost.sm, .topbar .btn.loginbtn { padding: 5px 8px; font-size: 0.78rem; }
-  .topbar { column-gap: 5px; }
-  .morebtn { display: none; } /* the guide is in the footer; Articles and Games stay on the first row */
-  .loginbtn .long { display: none; }
-  .loginbtn .short { display: inline; }
+  /* tight buttons, so that Articles, Games, log in, the theme and the language all fit the first row (Indonesian words are the longest) */
+  .topbar { column-gap: 4px; padding-inline: 8px; }
+  .topbar .btn.ghost.sm, .topbar .btn.loginbtn { padding: 5px 6px; font-size: 0.78rem; }
+  .topbar .tabs button { padding: 5px 7px; }
 }
 /* on the very narrowest phones even the first row is full: Games leaves it (it is in the footer), Articles stays */
-@media (max-width: 340px) {
+@media (max-width: 350px) {
   .topbar .gamesbtn { display: none; }
 }
 
