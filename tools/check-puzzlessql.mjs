@@ -6,7 +6,7 @@
  *   - accounts and games are kept apart, and an account's rows go when the account is deleted;
  *   - what is not a puzzle or not a time is left out; an unknown game, a list that is not a list or is too long is refused; one account holds at most 500 puzzles of a game;
  *   - a visitor (anon) cannot call the function, and no client role can touch the table;
- *   - the board of fastest times lists learners only, the faster first, as many as asked, with the caller's own line; a teacher or an admin sees their own time with no place.
+ *   - the board of fastest times ranks every account (teachers and admins too), the faster first, as many as asked, with the caller's own line, and says who has a public profile.
  *
  *  It runs on top of the real schema.sql, public-profile.sql and roles.sql, as on the live project.
  *
@@ -58,8 +58,14 @@ try {
 } catch {
   refusedBefore = true
 }
+// the board as it was first made returned one column less: the new file has to replace it
+await db.exec(`drop function public.puzzle_leaderboard(text, text[], integer);
+  create function public.puzzle_leaderboard(p_game text, p_puzzles text[], p_limit integer default 3)
+  returns table (puzzle text, place integer, user_id uuid, username text, display_name text, best_time integer)
+  language sql as 'select null::text, null::integer, null::uuid, null::text, null::text, null::integer where false';`)
 await db.exec(text)
 await db.exec(text) // pasted twice
+ok((await db.query("select pg_get_function_result('public.puzzle_leaderboard(text, text[], integer)'::regprocedure) as r")).rows[0].r.includes('has_profile boolean'), 'the earlier board is replaced by the new one')
 ok(refusedBefore, 'the earlier table refused Nurikabe')
 ok((await db.query('select best_time from public.puzzle_progress where user_id = $1', [kept])).rows[0]?.best_time === 42, 'running the new file keeps what was saved')
 await db.query("insert into public.puzzle_progress (user_id, game, puzzle) values ($1, 'nurikabe', 'n5-01')", [kept])
@@ -192,18 +198,19 @@ await give('ana', 'h5-01', 90, 'sudoku')
 const board = async (who, puzzles, top, game = 'hashi') =>
   (await as('authenticated', who, () => (top === undefined ? db.query('select * from public.puzzle_leaderboard($1, $2)', [game, puzzles]) : db.query('select * from public.puzzle_leaderboard($1, $2, $3)', [game, puzzles, top])))).rows
 const brief = (rows) => rows.map((r) => `${r.puzzle} ${r.place ?? '-'} ${r.username} ${r.best_time}`).join('; ')
-ok(brief(await board('budi', ['h5-01'])) === 'h5-01 1 budi 100; h5-01 2 cici 200; h5-01 3 dewi 200', `three learners, the faster first, of equal times the one saved first, no teacher or admin: ${brief(await board('budi', ['h5-01']))}`)
-ok(brief(await board('eka', ['h5-01'])) === 'h5-01 1 budi 100; h5-01 2 cici 200; h5-01 3 dewi 200; h5-01 5 eka 400', `the caller's own line with its place: ${brief(await board('eka', ['h5-01']))}`)
-ok(brief(await board('fajar', ['h5-01'])) === brief(await board('budi', ['h5-01'])), 'a puzzle solved without a time is on no board')
-ok(brief(await board('guru', ['h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 - guru 1', `a teacher sees their own time with no place: ${brief(await board('guru', ['h5-01'], 1))}`)
-ok(brief(await board('kepala', ['h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 - kepala 2', 'and so does an admin')
-ok(brief(await board('ana', ['h5-02', 'h5-01'], 1)) === 'h5-01 1 budi 100; h5-01 4 ana 300; h5-02 1 Hana 50; h5-02 2 ana 60', `several puzzles, in order: ${brief(await board('ana', ['h5-02', 'h5-01'], 1))}`)
-ok((await board('budi', ['h5-01'], 50)).length === 5 && (await board('budi', ['h5-01'], 0)).length === 1 && (await board('budi', ['h5-01'], -3)).length === 1 && (await board('budi', ['h5-01'], 1000)).length === 5 && (await board('eka', ['h5-01'], null)).length === 4, 'how many are listed stays between 1 and 50, three when not said')
+ok(brief(await board('budi', ['h5-01'], 5)) === 'h5-01 1 guru 1; h5-01 2 kepala 2; h5-01 3 budi 100; h5-01 4 cici 200; h5-01 5 dewi 200', `every account, teacher and admin too, the faster first, of equal times the one saved first: ${brief(await board('budi', ['h5-01'], 5))}`)
+ok(brief(await board('eka', ['h5-01'])) === 'h5-01 1 guru 1; h5-01 2 kepala 2; h5-01 3 budi 100; h5-01 7 eka 400', `three of them, and the caller's own line with its place: ${brief(await board('eka', ['h5-01']))}`)
+ok(brief(await board('fajar', ['h5-01'])) === 'h5-01 1 guru 1; h5-01 2 kepala 2; h5-01 3 budi 100', 'a puzzle solved without a time is on no board')
+ok(brief(await board('guru', ['h5-01'], 1)) === 'h5-01 1 guru 1', 'a teacher in first place is listed once')
+ok(brief(await board('kepala', ['h5-01'], 1)) === 'h5-01 1 guru 1; h5-01 2 kepala 2', 'an admin has a place like anyone')
+ok((await board('budi', ['h5-01'])).map((r) => `${r.username} ${r.has_profile}`).join() === 'guru false,kepala false,budi true', 'only a student has a public profile to open')
+ok(brief(await board('ana', ['h5-02', 'h5-01'], 1)) === 'h5-01 1 guru 1; h5-01 6 ana 300; h5-02 1 Hana 50; h5-02 2 ana 60', `several puzzles, in order: ${brief(await board('ana', ['h5-02', 'h5-01'], 1))}`)
+ok((await board('guru', ['h5-01'], 50)).length === 7 && (await board('guru', ['h5-01'], 0)).length === 1 && (await board('guru', ['h5-01'], -3)).length === 1 && (await board('guru', ['h5-01'], 1000)).length === 7 && (await board('eka', ['h5-01'], null)).length === 4, 'how many are listed stays between 1 and 50, three when not said')
 ok(brief(await board('ana', ['h5-01'], 5, 'sudoku')) === 'h5-01 1 ana 90', 'games are apart')
 ok((await board('budi', [])).length === 0 && (await board('budi', ['zz-01'])).length === 0, 'nothing to list')
-ok((await board('budi', ['h5-01'], 1))[0].display_name === 'BUDI' && (await board('budi', ['h5-01'], 1))[0].user_id === uid.budi, 'with the name and the account')
+ok((await board('budi', ['h5-01'], 1))[0].display_name === 'GURU' && (await board('budi', ['h5-01'], 1))[0].user_id === uid.guru, 'with the name and the account')
 await give('eka', 'h5-01', 10)
-ok(brief(await board('budi', ['h5-01'], 1)) === 'h5-01 1 eka 10; h5-01 2 budi 100', 'a faster time moves up')
+ok(brief(await board('budi', ['h5-01'])) === 'h5-01 1 guru 1; h5-01 2 kepala 2; h5-01 3 eka 10; h5-01 4 budi 100', 'a faster time moves up')
 for (const game of ['number-maze', null]) ok(await fails(() => board('budi', ['h5-01'], 3, game), /unknown game/), `the board of the game ${game} is refused`)
 ok(await fails(() => board('budi', null, 3), /at most 100/) && (await fails(() => board('budi', Array.from({ length: 101 }, (_, i) => 'p' + i), 3), /at most 100/)), 'no list, or too long a list, is refused')
 ok((await board('budi', Array.from({ length: 100 }, (_, i) => 'p' + i), 3)).length === 0, '100 puzzles are taken')

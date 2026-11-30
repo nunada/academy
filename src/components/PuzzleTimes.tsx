@@ -14,11 +14,10 @@ import type { PuzzleRank } from '../lib/db'
 import { gamePath } from '../lib/gameSeo'
 import { tierName } from '../lib/gridview'
 import { PUZZLE_GAMES, formatTime, type PuzzleGame } from '../lib/puzzletimes'
-import { isStaff } from '../lib/roles'
 import { usePuzzleProgress } from '../lib/usePuzzleProgress'
 import { useWideScreen } from '../lib/useWideScreen'
 
-/** The board of fastest times on the leaderboard page: pick a game and a size, and see the fastest learners of each of its puzzles, and your own place. */
+/** The board of fastest times on the leaderboard page: pick a game and a size, and see the fastest accounts of each of its puzzles, and your own place. */
 
 interface Size {
   id: string
@@ -51,7 +50,7 @@ const TOP = 3
 
 function Times({ game, size }: { game: PuzzleGame; size: Size }) {
   const { lang } = useI18n()
-  const { user, state } = useStore()
+  const { user } = useStore()
   const t = (en: string, id: string) => (lang === 'id' ? id : en)
   const book = BOOKS[game]
   // what this browser has not sent to the account yet goes first, so that the viewer's own times are on the board
@@ -74,13 +73,11 @@ function Times({ game, size }: { game: PuzzleGame; size: Size }) {
   if (rows === undefined) return <p className="muted">{t('Loading…', 'Memuat…')}</p>
   if (rows === null) return <div className="card center muted">{t('The fastest times cannot be shown right now. Try again later.', 'Waktu tercepat belum bisa ditampilkan. Coba lagi nanti.')}</div>
 
-  const staff = isStaff(state?.profile ?? null)
   const game_ = GAMES.find((g) => g.id === game)
   return (
     <div className="pzranks">
       <p className="small muted">
-        {t(`The ${TOP} fastest students on each puzzle, and your own place.`, `${TOP} siswa tercepat di tiap teka-teki, dan peringkatmu sendiri.`)}{' '}
-        {staff ? t('Teacher and admin accounts are not ranked; your own time is shown to you only.', 'Akun guru dan admin tidak masuk peringkat; waktumu sendiri hanya tampil untukmu.') : ''}{' '}
+        {t(`The ${TOP} fastest times on each puzzle, and your own place.`, `${TOP} waktu tercepat di tiap teka-teki, dan peringkatmu sendiri.`)}{' '}
         {game_ ? <Link to={gamePath(lang, game_)}>{t(`Play ${book.name}`, `Mainkan ${book.name}`)}</Link> : null}
       </p>
       {size.puzzles.map((id, i) => {
@@ -94,13 +91,12 @@ function Times({ game, size }: { game: PuzzleGame; size: Size }) {
               <div className="lb">
                 {list.map((r) => {
                   const me = r.user_id === user?.id
-                  const place = r.place
                   return (
-                    <div key={r.user_id} className={`lbrow${me ? ' me' : ''}${place !== null && place <= 3 ? ` top${place}` : ''}`}>
-                      <span className="pos">{place === null ? '–' : place <= 3 ? MEDALS[place - 1] : place}</span>
+                    <div key={r.user_id} className={`lbrow${me ? ' me' : ''}${r.place <= 3 ? ` top${r.place}` : ''}`}>
+                      <span className="pos">{r.place <= 3 ? MEDALS[r.place - 1] : r.place}</span>
                       <span className="who">
                         <b>
-                          <Link to={`/u/${r.user_id}`}>{r.display_name}</Link>
+                          {r.has_profile ? <Link to={`/u/${r.user_id}`}>{r.display_name}</Link> : r.display_name}
                           {me && (
                             <span className="pill brand" style={{ marginLeft: 8 }}>
                               {t('you', 'kamu')}

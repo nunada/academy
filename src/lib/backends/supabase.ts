@@ -406,14 +406,18 @@ export function createSupabaseBackend(): Backend {
       try {
         const { data, error } = await sb.rpc('puzzle_leaderboard', { p_game: game, p_puzzles: puzzles, p_limit: top })
         if (error || !Array.isArray(data)) return null
-        return (data as { puzzle: string; place: number | string | null; user_id: string; username: string; display_name: string; best_time: number | string }[]).map((r) => ({
-          puzzle: r.puzzle,
-          place: r.place === null ? null : Number(r.place),
-          user_id: r.user_id,
-          username: r.username,
-          display_name: r.display_name,
-          time: Number(r.best_time),
-        }))
+        // an earlier puzzles.sql also sent the line of a teacher or an admin, with no place: left out until the newest file has been run
+        return (data as { puzzle: string; place: number | string | null; user_id: string; username: string; display_name: string; best_time: number | string; has_profile?: boolean }[])
+          .filter((r) => r.place !== null)
+          .map((r) => ({
+            puzzle: r.puzzle,
+            place: Number(r.place),
+            user_id: r.user_id,
+            username: r.username,
+            display_name: r.display_name,
+            time: Number(r.best_time),
+            has_profile: r.has_profile === true,
+          }))
       } catch {
         return null
       }

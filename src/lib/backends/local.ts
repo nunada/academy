@@ -785,14 +785,13 @@ export function createLocalBackend(): Backend {
             const t = a.puzzles?.[game]?.[puzzle]
             return isTime(t) ? t : null
           }
-          const line = (a: Account, place: number | null): PuzzleRank => ({ puzzle, place, user_id: a.id, username: a.profile.username, display_name: a.profile.display_name, time: timeOf(a) as number })
+          const line = (a: Account, place: number): PuzzleRank => ({ puzzle, place, user_id: a.id, username: a.profile.username, display_name: a.profile.display_name, time: timeOf(a) as number, has_profile: a.profile.role === 'learner' })
           const ranked = db.accounts
-            .filter((a) => a.profile.role === 'learner' && timeOf(a) !== null)
+            .filter((a) => timeOf(a) !== null)
             .sort((a, b) => (timeOf(a) as number) - (timeOf(b) as number) || a.profile.username.toLowerCase().localeCompare(b.profile.username.toLowerCase()))
           ranked.forEach((a, i) => {
             if (i < first || a.id === me.id) out.push(line(a, i + 1))
           })
-          if (me.profile.role !== 'learner' && timeOf(me) !== null) out.push(line(me, null))
         }
         return out
       } catch {

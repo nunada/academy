@@ -304,7 +304,8 @@ setelah `schema.sql` dan `public-profile.sql` (aman diulang):
   halaman Admin. Guru yang disetujui hanya melihat siswa yang memilihnya; guru
   yang belum disetujui atau ditolak tidak melihat siapa pun. Guru dan admin tidak
   mengumpulkan XP (penghitung di bilah atas: 9999 untuk guru, ♾️ untuk admin),
-  tidak kehabisan heart, dan tidak muncul di papan peringkat.
+  tidak kehabisan heart, dan tidak muncul di papan XP dan trofi (di papan waktu teka-teki
+  semua akun diperingkat).
 - **Admin** (`admin`). Melihat semua kelas, menyetujui guru, memindahkan seorang
   siswa ke guru lain (menu di kolom terakhir tabel siswa; tujuannya guru yang
   sudah disetujui atau admin sendiri), dan membaca input yang dikirim semua
@@ -354,9 +355,10 @@ dihubungi, tidak ada yang dipindahkan. Pemain yang belum masuk ditawari masuk at
 saat menang, lalu kembali ke game yang sama. Disimpan di tabel `puzzle_progress` (RLS
 menutupnya; akses hanya lewat fungsi `sync_puzzles` untuk akun yang masuk, miliknya
 sendiri, paling banyak 500 teka-teki per game). Waktunya dikirim oleh browser pemain, jadi
-bukan bukti. Tab "Waktu teka-teki" di Papan Peringkat menampilkan tiga siswa tercepat
+bukan bukti. Tab "Waktu" di Papan Peringkat menampilkan tiga waktu tercepat
 tiap teka-teki dan baris milik sendiri (fungsi `puzzle_leaderboard`, hanya untuk yang
-sudah masuk; guru dan admin tidak diperingkat). Pemeriksa: `npm run check:puzzlessql`
+sudah masuk; semua akun diperingkat, termasuk guru dan admin, tetapi hanya nama siswa
+yang bisa diklik karena hanya siswa yang punya profil publik). Pemeriksa: `npm run check:puzzlessql`
 (Postgres PGlite) dan `npm run check:puzzletimes`.
 
 **Empat kueri di SQL Editor**, untuk yang tidak muat di halaman:
