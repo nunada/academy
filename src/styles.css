@@ -2022,6 +2022,7 @@ main:focus, .page:focus { outline: none; }
 .dmtile.v:disabled { cursor: default; }
 .dmtile.sel { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand); transform: translateY(-3px); }
 .dmhalf { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 76px; min-height: 56px; padding: 4px 6px; font-size: 1.1rem; }
+.dmtile.h .dmhalf { flex: 1 0 auto; }
 .dmtile.h .dmhalf + .dmhalf { border-left: 2px solid var(--border); }
 .dmtile.v .dmhalf + .dmhalf { border-top: 2px solid var(--border); }
 .dmhalf.long { font-size: 0.95rem; }
@@ -2034,7 +2035,9 @@ main:focus, .page:focus { outline: none; }
 .dmflag.left { left: 0; color: var(--fig-a); }
 .dmflag.right { right: 0; color: var(--warn); }
 .dmhandhead { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
-.dmhand { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+/* a tile is as wide as its longer calculation, and never narrower than a short one needs */
+.dmhand { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.dmhand .dmtile { flex: 0 0 auto; min-width: 100px; }
 .dmstatus { margin: 10px 0 0; font-weight: 600; min-height: 1.4em; }
 .dmstatus.mine { color: var(--brand); }
 .dmnote { min-height: 0; }
@@ -2063,9 +2066,57 @@ main:focus, .page:focus { outline: none; }
 }
 @media (max-width: 520px) {
   .dmendval { font-size: 1.25rem; }
-  .dmend { padding: 10px 4px; }
   .dmcode b { font-size: 1.8rem; }
   .dmhalf { min-width: 70px; }
+  /* The table is drawn tight, so that the ends of the chain and the whole hand are on one screen. The calculations keep their size: only the room around
+     them is smaller. */
+  /* one line: the name of the calculations gives way, and the strength of the computer is left to the menu */
+  .dmbar { gap: 4px 6px; margin-bottom: 6px; }
+  .dmbar .pill { padding: 2px 8px; font-size: 0.72rem; white-space: nowrap; }
+  .dmbar .pill.brand { display: block; flex: 1 1 0; min-width: 7em; overflow: hidden; text-overflow: ellipsis; }
+  .dmbar .dmcpu { display: none; }
+  .dmbar > .small { flex-basis: 100%; }
+  .dmbar .btn.sm { padding: 3px 10px; font-size: 0.78rem; }
+  .dmtable .dmplayers { gap: 4px; margin-bottom: 6px; }
+  .dmtable .dmplayer, .dmtable .dmpile { gap: 5px; padding: 2px 8px; font-size: 0.82rem; }
+  .dmtable .dmcount { font-size: 0.75rem; }
+  /* whose turn it is shows in the ring around the name and in the line under the board */
+  .dmtable .dmplayer .pill { display: none; }
+  .dmchainwrap { margin-bottom: 4px; }
+  .dmchain { padding: 18px 6px 4px; }
+  .dmchain .dmhalf { min-height: 40px; }
+  .dmchain .dmhalf.fr { min-height: 46px; }
+  .dmflag { top: -17px; }
+  .dmempty { padding: 6px 0; }
+  .dmends { gap: 8px; }
+  /* the label above; the calculation and, with the help on, its value side by side */
+  .dmend { flex-direction: row; flex-wrap: wrap; align-content: center; gap: 0 6px; min-height: 0; padding: 3px 4px; }
+  .dmendlabel { flex-basis: 100%; }
+  .dmendlabel { font-size: 0.7rem; }
+  .dmendans { font-size: 0.9rem; }
+  /* a pulsing frame and the line under the board say where to put the tile */
+  .dmendgo { display: none; }
+  .dmstart { padding: 10px; font-size: 0.85rem; }
+  .dmstatus { margin-top: 4px; font-size: 0.85rem; line-height: 1.35; }
+  /* the help and the button to draw share a row, above the hand */
+  .dmtable { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'players players' 'result result' 'chain chain' 'ends ends' 'status status' 'note note' 'help head' 'hand hand' 'log log'; column-gap: 8px; }
+  .dmtable > * { min-width: 0; }
+  .dmtable > .dmplayers { grid-area: players; }
+  .dmtable > .dmresult { grid-area: result; }
+  .dmtable > .dmchainwrap { grid-area: chain; }
+  .dmtable > .dmends { grid-area: ends; }
+  .dmtable > .dmstatus { grid-area: status; }
+  .dmtable > .dmnote { grid-area: note; }
+  .dmtable > .dmhelp { grid-area: help; align-self: center; margin: 0; font-size: 0.75rem; }
+  .dmtable > .dmhandhead { grid-area: head; justify-content: flex-end; margin-top: 4px; }
+  .dmtable > .dmhand { grid-area: hand; }
+  .dmtable > .dmlog { grid-area: log; }
+  .dmhandhead b { display: none; }
+  .dmhandhead .btn.sm { padding: 4px 10px; }
+  .dmhand { justify-content: center; gap: 5px; margin: 5px 0 8px; }
+  .dmhand .dmtile { min-width: 72px; min-height: 0; }
+  .dmhand .dmhalf { min-width: 0; min-height: 32px; padding: 1px 3px; }
+  .dmhand .dmhalf.fr { min-height: 42px; }
 }
 
 /* ---- The Houses (Multiplication House, Addition House). The two players are blue and yellow, never red: red in the games means a mistake. Each also has a shape

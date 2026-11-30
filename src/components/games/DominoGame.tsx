@@ -503,7 +503,7 @@ function Solo({ cfg, onExit }: { cfg: Settings; onExit: () => void }) {
       <div className="dmbar">
         <span className="pill brand">{lang === 'id' ? modeInfo(cfg.mode).name.id : modeInfo(cfg.mode).name.en}</span>
         <span className="pill">{t('Level', 'Tingkat')} {cfg.level}</span>
-        <span className="pill">{t('Computer', 'Komputer')}: {STRENGTH_NAME[cfg.strength][lang === 'id' ? 1 : 0]}</span>
+        <span className="pill dmcpu">{t('Computer', 'Komputer')}: {STRENGTH_NAME[cfg.strength][lang === 'id' ? 1 : 0]}</span>
         <button type="button" className="btn ghost sm" onClick={onExit}>
           {t('Menu', 'Menu')}
         </button>
