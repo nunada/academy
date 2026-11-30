@@ -30,6 +30,7 @@ import {
 } from '../../lib/domino'
 import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type NetEvent, type Session, type Snapshot } from '../../lib/dominonet'
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/dominorealtime'
+import { showBelowHeader } from '../../lib/intoview'
 import InviteCard from './InviteCard'
 
 /* ------------------------------------------------------------------------------------------------ settings */
@@ -186,6 +187,7 @@ function Table({ snap, hand, me, waiting, refusal, thinking, onAct: send, after 
   // a refusal ("one of your tiles still fits") is a passing remark: it goes after a few seconds, or as soon as the player does something else
   const [hideN, setHideN] = useState(0)
   const resultRef = useRef<HTMLDivElement>(null)
+  const tableRef = useRef<HTMLDivElement>(null)
   const onAct = (a: Action) => {
     if (refusal) setHideN(refusal.n)
     send(a)
@@ -218,6 +220,11 @@ function Table({ snap, hand, me, waiting, refusal, thinking, onAct: send, after 
     if (sel !== null && refusal) setHideN(refusal.n)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sel])
+
+  // a game that begins (the first one, one that the host starts, another after a result) is what the window shows
+  useEffect(() => {
+    if (!over) showBelowHeader(tableRef.current?.closest('.dmgame'))
+  }, [over])
 
   // the result is next to the board: bring it into view when the game ends
   useEffect(() => {
@@ -296,7 +303,7 @@ function Table({ snap, hand, me, waiting, refusal, thinking, onAct: send, after 
       : t('The game is over.', 'Permainan selesai.')
 
   return (
-    <div className="dmtable">
+    <div className="dmtable" ref={tableRef}>
       <ul className="dmplayers" aria-label={t('Players', 'Pemain')}>
         {snap.players.map((p) => (
           <li key={p.id} className={`dmplayer${p.id === snap.turn ? ' turn' : ''}${p.gone ? ' gone' : ''}${p.away ? ' away' : ''}${p.id === me ? ' me' : ''}`} aria-current={p.id === snap.turn ? 'true' : undefined}>
@@ -737,6 +744,11 @@ export default function DominoGame() {
   const online = onlineAvailable()
   // a link with a room code in it (an invitation) opens a screen with nothing but the room, a name and one button; the rest of the menu is a small link away
   const [invited, setInvited] = useState(() => online && parseRoomCode(code) !== null)
+
+  // entering a game or a room from the menu (whose buttons are far down on a phone) shows that, not what was below the menu
+  useEffect(() => {
+    if (stage.k !== 'menu') showBelowHeader(document.querySelector('.dmgame'))
+  }, [stage.k])
 
   const update = (patch: Partial<Settings>) =>
     setCfg((c) => {
