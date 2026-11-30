@@ -13,12 +13,10 @@ rasa matematika (**Dasar**, **Media Pembelajaran**, **Numerik**) dan jalur karie
 **Python Developer**, **Front-End**, **Back-End**, serta **Full-Stack Developer**.
 
 Kursus matematika — dikerjakan di kertas, dijawab di kotak, bukan diketik sebagai
-program. **Fungsi dan Grafik** (5 modul, 29 pelajaran, 10 kumpulan soal): domain dan
-range, komposisi dan transformasi, trigonometri, eksponen, invers, dan logaritma —
-bab pembuka kalkulus. **Vektor di Bidang dan di Ruang** (5 modul, 22 pelajaran, 10
-kumpulan soal): dari notasi dan komponen sampai perkalian titik, perkalian silang,
-serta garis dan bidang di ruang. Keduanya berdiri sendiri; mesinnya dijelaskan di
-[Kursus matematika](#kursus-matematika).
+program. Empat belas kursus dari **Dasar-Dasar Aljabar**, **Logika Matematika**,
+**Fungsi dan Grafik**, serta **Vektor**, lalu jalur kalkulus dari **Limit** sampai
+**Barisan dan Deret** dan **Persamaan Parametrik dan Koordinat Kutub**. Daftarnya,
+dan mesin di baliknya, ada di [Kursus matematika](#kursus-matematika).
 
 **Persiapan TKA.** Empat kursus matematika mengikuti kerangka asesmen resmi (Perkaban
 45/2025): **TKA Matematika SD** (59 pelajaran), **SMP** (41), **SMA** (47), dan
@@ -29,9 +27,15 @@ semua yang benar, dan tabel Benar/Salah. Lihat [Kursus TKA](#kursus-tka).
 menyusun blok dan seorang robot menjalankannya di peta. 4 modul, 16 pelajaran, 8
 proyek. Lihat [Kursus Code Blocks](#kursus-code-blocks).
 
-**Artikel.** 39 penjelasan yang berdiri sendiri, terbuka tanpa akun, dengan
+**Artikel.** 51 penjelasan yang berdiri sendiri, terbuka tanpa akun, dengan
 widget interaktif, dua bahasa, dan HTML statis untuk mesin pencari. Lihat
 [Artikel](#artikel).
+
+**Permainan.** 13 game matematika, logika, dan coding, terbuka tanpa akun, beberapa
+di antaranya bisa dimainkan online bersama teman. Lihat [Permainan](#permainan).
+
+Selain itu ada [Playground](#playground), halaman **Panduan** (`/help`), halaman
+**Tentang** (`/about`, `/tentang`), dan papan peringkat.
 
 Katalog dan halaman depan memisahkan keduanya: matematika satu baris, pemrograman
 satu baris lagi. `CourseInfo.track` yang menentukannya, dan itu pertanyaan yang
@@ -45,7 +49,13 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:5180.
+Buka http://localhost:5180. Node 22 dipakai di CI.
+
+`npm run build` memeriksa tipe, membangun aplikasi, lalu menulis HTML statis halaman
+publik. Pemeriksa isi dan hitungan dijalankan satu per satu dengan
+`npm run check:<nama>` (daftarnya di `package.json`, urutannya di
+[`deploy.yml`](.github/workflows/deploy.yml)). Sebagian membandingkan hasil dengan
+Python: `python -m pip install sympy numpy scipy mpmath`.
 
 Tanpa kredensial Supabase, aplikasi otomatis berjalan dalam **mode lokal**: akun dan
 progres disimpan di `localStorage` browser, lengkap dengan beberapa akun contoh agar
@@ -63,14 +73,17 @@ papan peringkat tidak kosong. Berguna untuk mencoba, **bukan** untuk dipakai sun
    diisikan sendiri oleh file itu dari tabel `progress`.
    Lalu jalankan [`supabase/public-profile.sql`](supabase/public-profile.sql) dan
    [`supabase/roles.sql`](supabase/roles.sql) dengan cara yang sama (peran siswa,
-   guru, admin, dan kelas; lihat "Melihat capaian pembelajar" di bawah). Untuk
+   guru, admin, dan kelas; lihat [Melihat capaian pembelajar](#melihat-capaian-pembelajar)). Untuk
    proyek yang sudah berjalan, `roles.sql` **harus** dijalankan sebelum akun guru
    baru mendaftar: tanpa itu pendaftaran "guru" diam-diam menjadi siswa.
    Terakhir [`supabase/views.sql`](supabase/views.sql): jumlah tayang tiap artikel
-   dan game (lihat "Jumlah tayang" di bawah). Tanpa file ini halaman tetap jalan,
-   hanya tidak menampilkan angka. Juga [`supabase/puzzles.sql`](supabase/puzzles.sql):
-   progres dan waktu tercepat teka-teki ikut tersimpan di akun (lihat "Waktu dan
-   rekor teka-teki" di bawah). Tanpa file ini semuanya tetap tersimpan di browser.
+   dan game (lihat [Jumlah tayang](#jumlah-tayang)). Tanpa file ini halaman tetap
+   jalan, hanya tidak menampilkan angka. Juga
+   [`supabase/puzzles.sql`](supabase/puzzles.sql): progres, waktu tercepat, dan papan
+   waktu teka-teki (lihat [Waktu, rekor, dan papan waktu](#waktu-rekor-dan-papan-waktu)).
+   Tanpa file ini progres tetap tersimpan di browser dan tab Waktu di Papan Peringkat
+   tidak bisa menampilkan apa pun. Kalau salah satu file SQL itu berubah di
+   repositori, jalankan lagi di SQL Editor: semuanya aman diulang.
 3. Di **Authentication → Providers**, pastikan Email aktif. Untuk pengembangan,
    matikan *Confirm email* agar bisa langsung masuk setelah mendaftar.
 4. Salin `.env.example` menjadi `.env.live` (bukan `.env`), lalu isi dari
@@ -97,8 +110,9 @@ Kunci `anon` memang untuk dipakai di sisi klien; yang menjaga data adalah RLS di
 Yang **tidak** dijaga RLS adalah fungsi RPC: Supabase memberikan EXECUTE kepada `anon`
 secara bawaan, jadi `schema.sql` mencabutnya lalu memberikannya kepada `authenticated` —
 kecuali `username_available`, yang harus bisa dipanggil sebelum akunnya ada.
-`npm run check:grants` memeriksa keduanya terhadap proyek sungguhan: papan peringkat dan
-fungsi heart harus **ditolak** tanpa login, dan pemeriksa nama harus **diterima**. Uji
+`npm run check:grants` memeriksa keduanya terhadap proyek sungguhan: papan peringkat,
+fungsi heart, fungsi guru, dan fungsi teka-teki harus **ditolak** tanpa login,
+sedangkan pemeriksa nama dan penghitung tayang harus **diterima**. Uji
 dua arah itu disengaja — pemeriksa yang hanya menunggu "ditolak" akan lulus dengan riang
 pada proyek yang semua fungsinya sudah terhapus. Ia hanya membaca; tak ada yang ditulis
 dan tak ada akun yang dibuat.
@@ -108,12 +122,17 @@ menjalankan ulang adalah saat sebuah pencabutan hak paling mungkin lenyap diam-d
 
 ## Menerbitkan ke GitHub Pages
 
-Alur kerjanya sudah ada di
+Alur kerjanya ada di
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): tiap dorongan ke
-`main` atau `master` membangun aplikasinya dan menerbitkannya. Yang tersisa hanya
-empat langkah, dan semuanya sekali saja.
+`main` atau `master` menjalankan para pemeriksa, membangun aplikasinya, memeriksa
+HTML hasil build (`check:seo`), menerbitkannya, lalu memberi tahu mesin pencari
+lewat IndexNow (lihat [Artikel](#artikel)). Satu pemeriksa gagal berarti tidak ada
+yang terbit. Dorongan baru membatalkan proses yang masih berjalan, jadi status
+`cancelled` pada yang lama itu wajar. Repositori situs ini
+[`nunada/academy`](https://github.com/nunada/academy); untuk salinanmu sendiri
+tinggal empat langkah, semuanya sekali saja.
 
-1. **Buat repositori dan dorong.** Belum ada remote di sini.
+1. **Buat repositori dan dorong.**
 
    ```bash
    git remote add origin https://github.com/<kamu>/<repo>.git && git push -u origin master
@@ -193,10 +212,11 @@ build subjalur dengan perilaku yang sama — `404.html` pada status 404, bukan
 penulisan ulang — dan URL pelajaran yang diketik langsung tetap memuat langkah
 yang benar, dengan kedelapan potongan kursusnya, tanpa satu pun aset gagal.
 
-Satu akibat yang perlu diketahui: halaman-halaman itu dijawab dengan status HTTP
-404. Browser mengabaikannya, perayap tidak. Untuk aplikasi yang harus dimasuki
-dulu itu tidak masalah; kalau suatu saat kamu ingin halaman depannya terindeks,
-di situlah GitHub Pages berhenti cocok.
+Satu akibat yang perlu diketahui: halaman yang dilayani lewat `404.html` dijawab
+dengan status HTTP 404. Browser mengabaikannya, perayap tidak. Karena itu halaman
+publik — artikel, game, kedua daftarnya, dan halaman Tentang — ditulis sebagai file
+HTML nyata saat build (lihat [Artikel](#artikel)) dan dijawab 200. Yang masih lewat
+`404.html` terutama halaman yang memang harus dimasuki dulu.
 
 **Membangun subjalur secara lokal.** Di Git Bash pada Windows, MSYS mengubah
 `VITE_BASE=/repo/` menjadi jalur Windows. Awali dengan `MSYS_NO_PATHCONV=1`:
@@ -207,16 +227,16 @@ MSYS_NO_PATHCONV=1 VITE_BASE=/nunada-academy/ npm run build
 
 ### Sebelum orang lain mendaftar
 
-- Jalankan `npm run check:grants` — papan peringkat dan ketiga fungsi guru harus
-  tertutup bagi `anon`, pemeriksa nama harus terbuka.
+- Jalankan `npm run check:grants` — semua fungsi yang perlu login harus tertutup
+  bagi `anon`, pemeriksa nama dan penghitung tayang harus terbuka.
 - Periksa **Authentication → Providers → Email** di Supabase: kalau konfirmasi
   surel menyala, pastikan langkah 4 sudah dilakukan dan cobalah satu pendaftaran
   sungguhan sampai selesai.
-- Angkat dirimu sendiri jadi guru (lihat di bawah) lalu buka **Kelas** sekali,
-  supaya kamu tahu halamannya memuat sebelum ada yang perlu kamu lihat di sana.
-- Domain khusus: **Settings → Pages → Custom domain**. Setelah dipasang, situsnya
-  pindah ke akar domain — hapus `VITE_BASE` dari alur kerjanya (atau ganti jadi
-  `/`), lalu perbarui Site URL di Supabase.
+- Angkat dirimu sendiri jadi admin (lihat di bawah) lalu buka halaman **Admin**
+  sekali, supaya kamu tahu halamannya memuat sebelum ada yang perlu kamu lihat di
+  sana.
+- Domain sendiri cukup lewat `public/CNAME` (lihat **Domain sendiri** di atas),
+  lalu perbarui Site URL di Supabase.
 
 ### Surel pendaftaran: dua per jam, sampai kamu menggantinya
 
@@ -328,39 +348,6 @@ sebuah kelas. Aturannya diuji pada Postgres sungguhan oleh `npm run check:roless
 
 Di mode lokal, akun pertama di browser adalah admin.
 
-**Jumlah tayang.** Tiap halaman artikel dan game menampilkan "👁 1.234 dilihat" (di
-daftar artikel dan daftar game juga, pada kartunya). Satu kunjungan dihitung satu kali
-per sesi browser per halaman, sehingga memuat ulang atau bolak-balik tidak menambah;
-pengunjung yang mengaku robot (`navigator.webdriver`, "bot", "crawler", "headless")
-hanya dibaca, tidak dihitung. Angkanya milik halaman, bukan bahasanya: artikel
-Indonesia dan Inggris berbagi satu hitungan (kuncinya id artikel atau game).
-Tidak ada cookie dan tidak ada data pengunjung yang dikirim, hanya jenis halaman dan id-nya.
-Disimpan di tabel `page_views` (RLS menutupnya untuk semua peran; akses hanya lewat dua
-fungsi SECURITY DEFINER `page_view` dan `page_views`, terbuka untuk anon karena yang
-dihitung justru pengunjung tanpa akun). Batasnya: jenis harus `article` atau `game`,
-alamat berupa slug biasa, dan paling banyak 1000 halaman; penghitung yang terbuka tetap
-bisa dipompa orang yang mau, jadi angka ini hanya penanda, bukan bukti. Pemeriksa:
-`npm run check:viewssql` (Postgres PGlite, 69 pemeriksaan) dan `npm run check:views`
-(helper, backend lokal, alamat setiap halaman, pemasangan; 131 pemeriksaan).
-`npm run check:grants` ikut menguji bahwa kedua fungsi terbuka untuk anon.
-
-**Waktu dan rekor teka-teki.** Nurikabe, Hashi, Tic-Tac-Logic, Sudoku, dan Sum Sudoku menghitung
-waktu tiap pengerjaan (papan tertutup sampai tombol Mulai ditekan, bisa dijeda dengan papan tertutup,
-berhenti saat halaman tidak terlihat) dan menyimpan waktu tercepat
-per teka-teki; penyelesaian yang memakai Petunjuk dihitung selesai tanpa rekor waktu.
-Browser selalu menyimpan lebih dulu. Kalau pemain masuk, isinya dikirim ke akun (waktu
-yang lebih cepat yang dipakai) dan yang sudah diterima akun dipindahkan dari daftar tamu,
-supaya orang berikutnya di browser yang sama tidak mewarisinya; kalau akun tidak bisa
-dihubungi, tidak ada yang dipindahkan. Pemain yang belum masuk ditawari masuk atau daftar
-saat menang, lalu kembali ke game yang sama. Disimpan di tabel `puzzle_progress` (RLS
-menutupnya; akses hanya lewat fungsi `sync_puzzles` untuk akun yang masuk, miliknya
-sendiri, paling banyak 500 teka-teki per game). Waktunya dikirim oleh browser pemain, jadi
-bukan bukti. Tab "Waktu" di Papan Peringkat menampilkan tiga waktu tercepat
-tiap teka-teki dan baris milik sendiri (fungsi `puzzle_leaderboard`, hanya untuk yang
-sudah masuk; semua akun diperingkat, termasuk guru dan admin, tetapi hanya nama siswa
-yang bisa diklik karena hanya siswa yang punya profil publik). Pemeriksa: `npm run check:puzzlessql`
-(Postgres PGlite) dan `npm run check:puzzletimes`.
-
 **Empat kueri di SQL Editor**, untuk yang tidak muat di halaman:
 [`supabase/reports.sql`](supabase/reports.sql) — satu baris per pembelajar,
 sejauh mana tiap orang di tiap kursus, siapa yang seminggu tak menyentuh apa
@@ -396,6 +383,9 @@ perilaku versi lama, sehingga pemanggilan tanpa argumen itu tetap sah.
 `progress` dengan mencocokkan `source` terhadap `kind || ':' || item_id` — nilai
 yang memang ditulis `complete_item`, jadi hasilnya tepat dan bukan tebakan.
 
+Tab keempat, **Waktu**, bukan soal XP: ia menampilkan waktu tercepat lima game
+teka-teki, dan semua akun diperingkat di sana (lihat
+[Waktu, rekor, dan papan waktu](#waktu-rekor-dan-papan-waktu)).
 
 ## Identitas visual
 
@@ -411,9 +401,13 @@ karena tanda merek yang berganti rona bukan lagi tanda yang sama.
 Tiga penyimpangan yang disengaja dari palet add-in, semuanya dicatat di
 [`src/styles.css`](src/styles.css):
 
-1. **Tema gelap otomatis.** Add-in hanya gelap bila diminta karena diproyeksikan ke
-   kelas; Academy dibaca sendirian, jadi ia mengikuti tema sistem. Warnanya yang
-   disamakan, bukan perilakunya.
+1. **Tema mengikuti sistem.** Add-in hanya gelap bila diminta karena diproyeksikan ke
+   kelas; Academy dibaca sendirian, jadi bawaannya mengikuti tema sistem. Tombol di
+   bilah atas memilih terang, gelap, atau ikut sistem
+   ([`src/lib/theme.ts`](src/lib/theme.ts)); pilihannya diterapkan sebagai
+   `data-theme` pada `<html>` sebelum gambar pertama. Karena itu setiap aturan CSS
+   gelap harus ditulis dua kali: di dalam `prefers-color-scheme` dan di bawah
+   `:root[data-theme="dark"]`.
 2. **Tombol utama memakai hijau hutan.** Add-in sudah begitu (`--accent-strong`);
    dicatat di sini karena hijau daun tampak menggoda dan hanya mencapai 2,5:1.
 3. **`--muted`, `--good`, dan `--bad` digelapkan sedikit** dari `#6d8175`, `#4f8b56`,
@@ -448,6 +442,13 @@ cache browser. Tidak ada kode yang dikirim ke server mana pun.
 Tiap pemeriksaan berjalan di *namespace* baru, sehingga latihan tidak saling bocor.
 Saat memeriksa jawaban, `input()` dibayangi agar prompt tidak ikut tercetak ke output
 yang dibandingkan; saat menekan **Run**, prompt tetap tampil seperti terminal sungguhan.
+
+Agar `input()` benar-benar menunggu ketikan saat **Run**, Python dijalankan di Web
+Worker ([`src/lib/pythonWorker.ts`](src/lib/pythonWorker.ts)). Itu butuh halaman yang
+*cross-origin isolated*: server dev mengirim header-nya, sedangkan di GitHub Pages
+`public/coi-serviceworker.js` yang menambahkannya (halaman dimuat ulang sekali).
+Di browser yang tidak bisa, Run memakai mesin biasa; pemeriksaan jawaban selalu
+memakai mesin biasa.
 
 Yang **tidak** ikut baru tiap kali adalah filesystem-nya: satu instance Pyodide melayani
 seluruh sesi. Karena itu tes punya kolom `setup` — Python yang jalan sebelum kode peserta,
@@ -805,6 +806,25 @@ menggulirkan halaman alih-alih menggerakkan pemain.
 
 ## Kursus matematika
 
+| Kursus (folder di `src/content/`) | Modul | Pelajaran | Kumpulan soal | Prasyarat |
+| --- | --- | --- | --- | --- |
+| Dasar-Dasar Aljabar (`fundamentals`) | 6 | 29 | 12 | — |
+| Logika Matematika (`logika`) | 6 | 24 | 10 | — |
+| Fungsi dan Grafik (`fungsi`) | 5 | 32 | 11 | Aljabar |
+| Vektor di Bidang dan di Ruang (`vektor`) | 5 | 22 | 10 | — |
+| Limit dan Kekontinuan (`limit`) | 6 | 24 | 12 | Fungsi |
+| Turunan (`turunan`) | 5 | 22 | 11 | Limit |
+| Aplikasi Turunan (`aplikasi-turunan`) | 2 | 8 | 4 | Turunan |
+| Aplikasi Turunan dalam Teknik Sipil (`turunan-teknik-sipil`) | 2 | 8 | 4 | Aplikasi Turunan |
+| Integral (`integral`) | 2 | 8 | 4 | Aplikasi Turunan |
+| Teknik Pengintegralan (`teknik-integrasi`) | 3 | 12 | 6 | Integral |
+| Aplikasi Integral Tentu (`aplikasi-integral`) | 3 | 12 | 6 | Teknik Pengintegralan |
+| Integral dan Fungsi Transenden (`integral-transenden`) | 2 | 8 | 4 | Teknik Pengintegralan |
+| Barisan dan Deret Tak Hingga (`barisan-deret`) | 5 | 20 | 10 | Aplikasi Integral, Fungsi Transenden |
+| Persamaan Parametrik dan Koordinat Kutub (`parametrik-polar`) | 3 | 12 | 6 | Aplikasi Integral |
+
+Empat kursus persiapan TKA memakai mesin yang sama; lihat [Kursus TKA](#kursus-tka).
+
 Kursus vektor tidak menjalankan apa pun. Tak ada Pyodide, tak ada iframe, tak ada
 kompiler — pembelajarnya mengerjakan soal di kertas lalu mengetik hasilnya. Itu
 membuat tiga hal harus dibangun sendiri.
@@ -897,6 +917,13 @@ jadi keduanya diperiksa.
 npm run check:math
 ```
 
+**Benda tiga dimensi.** Balok yang melentur, saluran berisi air, jalan yang menanjak:
+[`src/lib/scene3d.ts`](src/lib/scene3d.ts) menuliskan sebuah adegan sebagai data
+(ukurannya boleh ekspresi dalam penggeser) dan menurunkannya menjadi segitiga,
+sedangkan [`Scene3DView`](src/components/Scene3DView.tsx) menggambarnya dengan
+Three.js. Dipakai kursus Teknik Sipil. `npm run check:scene3d` mengukur volume
+tiap benda yang dibangun, dan `npm run check:sipil` menghitung ulang angka
+kursusnya.
 
 ## Kursus TKA
 
@@ -1006,6 +1033,99 @@ levelnya, dan bahwa setiap peta punya robot dan, bila diminta, garis finis. Ia j
 memeriksa langkah di sekitar level: jawaban dalam jangkauan, satu jawaban per `___`,
 ada petunjuk, dan tak ada kata Indonesia di teks `en`.
 
+## Permainan
+
+Daftarnya di `/games` (Inggris) dan `/permainan` (Indonesia), satu alamat per bahasa
+untuk tiap game, terbuka tanpa akun.
+
+| Game | Alamat (`/permainan/…`) | Isinya |
+| --- | --- | --- |
+| Pasangkan Bilangan Real | `pasangkan-bilangan-real` | pasangkan kartu yang bernilai sama; 3 tingkat, kartu terbuka atau memori |
+| Ikan Bilangan | `ikan-bilangan` | makan ikan yang bilangannya lebih kecil; 4 tingkat, termasuk sangat mudah |
+| Labirin Kode | `labirin-kode` | susun blok agar robot keluar; 20 level, memakai mesin Code Blocks |
+| Garis Bilangan | `garis-bilangan` | letakkan bilangan pada garis; 5 tingkat |
+| Domino Matematika | `domino-matematika` | 11 jenis hitungan; lawan komputer atau 2–8 pemain online |
+| Rumah Perkalian | `rumah-perkalian` | empat sejajar dengan hasil kali; komputer (6 level), satu layar, atau online |
+| Rumah Penjumlahan | `rumah-penjumlahan` | sama, dengan hasil jumlah |
+| Labirin Angka | `labirin-angka` | bawa sebuah bilangan melewati operator dan gerbang; 100 level dalam 7 bab |
+| Nurikabe | `nurikabe` | teka-teki pulau dan laut; 64 teka-teki |
+| Hashi | `hashi` | jembatan antarpulau; 64 teka-teki |
+| Tic-Tac-Logic | `tic-tac-logic` | X dan O; 64 teka-teki, dengan hitungan X/O tiap baris dan kolom |
+| Sudoku | `sudoku` | 4×4, 6×6, dan 9×9 (mudah, sedang, sulit); 40 teka-teki |
+| Sum Sudoku | `sum-sudoku` | Sudoku dengan kandang berjumlah; 40 teka-teki |
+
+Nurikabe, Hashi, dan Tic-Tac-Logic punya lima ukuran persegi dan tiga ukuran persegi
+panjang. Yang persegi panjang tampil tegak di HP dan melebar di layar lebar
+([`src/lib/gridview.ts`](src/lib/gridview.ts)); hanya gambar dan tombol panahnya yang
+berputar, jadi memutar layar tidak mengubah progres.
+
+**Susunan satu game.** Aturannya di modul murni `src/lib/<game>.ts` (acak berbenih,
+tanpa React), tampilannya di `src/components/games/`, teks halaman dan FAQ-nya di
+[`src/content/games.ts`](src/content/games.ts) (sumber yang sama untuk HTML statis),
+sampulnya di `src/content/gamecovers.ts`, dan pemeriksanya di
+`tools/check-<game>.mjs`. Pemeriksa tidak memakai kode yang diujinya: ia punya aturan
+atau pemecah sendiri, dan untuk teka-teki membuktikan bahwa jawabannya tepat satu.
+
+**Menambah game.** Entri di `GAMES`, satu cabang di
+[`GamePage.tsx`](src/pages/GamePage.tsx), sampul, mesin, tampilan, pemeriksa, lalu
+skrip `check:<game>` di `package.json` dan `deploy.yml`. HTML statis, peta situs,
+gambar bagikan, dan `check:seo` sudah mengulang seluruh `GAMES`. Dua jebakan:
+awali nama kelas CSS dengan singkatan game-nya (kelas global seperti `.row`,
+`.given`, dan `.over` sudah ada), dan jalankan juga pemeriksa game lain, karena
+beberapa di antaranya membaca `styles.css`. Merah hanya untuk kesalahan.
+
+**Teka-teki yang dibangkitkan.** File `src/content/*-levels.ts` ditulis oleh
+`tools/*-generate.mjs` lalu `tools/*-build.mjs` (Labirin Angka:
+`maze-generator.mjs` dan `maze-build-levels.mjs`); jangan disunting tangan. Hasil
+pembangkit disimpan di `tmp/`, yang tidak ikut git. Membangun ulang tanpa file itu
+bisa mengganti teka-teki lama, sementara progres pemain dicatat per id.
+
+**Main bersama.** Domino dan kedua Rumah memakai Supabase Realtime Broadcast
+([`src/lib/dominorealtime.ts`](src/lib/dominorealtime.ts)): tidak ada tabel, SQL, atau
+akun, dan browser pembuat ruangan menjadi wasit. Ruangan dikenali dari kode empat
+karakter, jadi permainan ini untuk bermain dengan teman, bukan untuk berhadiah.
+Tanpa kunci Supabase (mode lokal) pilihan online tidak tersedia.
+
+### Waktu, rekor, dan papan waktu
+
+Nurikabe, Hashi, Tic-Tac-Logic, Sudoku, dan Sum Sudoku menghitung waktu tiap
+pengerjaan: papan tertutup sampai tombol **Mulai** ditekan, bisa dijeda (papan
+tertutup lagi), dan jam berhenti saat halaman tidak terlihat. Yang disimpan waktu
+tercepat per teka-teki; penyelesaian yang memakai Petunjuk dihitung selesai tanpa
+rekor waktu.
+
+Browser selalu menyimpan lebih dulu. Kalau pemain masuk, isinya dikirim ke akun
+(waktu yang lebih cepat yang dipakai) dan yang sudah diterima akun dipindahkan dari
+daftar tamu, supaya orang berikutnya di browser yang sama tidak mewarisinya; kalau
+akun tidak bisa dihubungi, tidak ada yang dipindahkan. Pemain yang belum masuk
+ditawari masuk atau daftar saat menang, lalu kembali ke game yang sama. Disimpan di
+tabel `puzzle_progress` (RLS menutupnya; akses hanya lewat fungsi
+`sync_puzzles` untuk akun yang masuk, miliknya sendiri, paling banyak 500 teka-teki
+per game).
+
+Tab **Waktu** di Papan Peringkat menampilkan tiga waktu tercepat tiap teka-teki dan
+baris milik sendiri (fungsi `puzzle_leaderboard`, hanya untuk yang sudah masuk).
+Semua akun diperingkat, termasuk guru dan admin, tetapi hanya nama siswa yang bisa
+diklik karena hanya siswa yang punya profil publik. Waktunya dikirim oleh browser
+pemain, jadi bukan bukti. Pemeriksa: `npm run check:puzzlessql` (Postgres PGlite) dan
+`npm run check:puzzletimes`. Game lain menyimpan progresnya di browser saja.
+
+### Jumlah tayang
+
+Tiap halaman artikel dan game menampilkan "👁 1.234 dilihat" (di daftar artikel dan
+daftar game juga, pada kartunya). Satu kunjungan dihitung satu kali per sesi browser
+per halaman, sehingga memuat ulang atau bolak-balik tidak menambah; pengunjung yang
+mengaku robot (`navigator.webdriver`, "bot", "crawler", "headless") hanya dibaca,
+tidak dihitung. Angkanya milik halaman, bukan bahasanya: halaman Indonesia dan
+Inggris berbagi satu hitungan (kuncinya id artikel atau game). Tidak ada cookie dan
+tidak ada data pengunjung yang dikirim, hanya jenis halaman dan id-nya. Disimpan di
+tabel `page_views` (RLS menutupnya untuk semua peran; akses hanya lewat dua fungsi
+SECURITY DEFINER `page_view` dan `page_views`, terbuka untuk anon karena yang
+dihitung justru pengunjung tanpa akun). Batasnya: jenis harus `article` atau
+`game`, alamat berupa slug biasa, dan paling banyak 1000 halaman; penghitung yang
+terbuka tetap bisa dipompa orang yang mau, jadi angka ini hanya penanda, bukan bukti.
+Pemeriksa: `npm run check:viewssql` dan `npm run check:views`.
+
 ## Artikel
 
 Halaman penjelasan yang berdiri sendiri, terbuka tanpa akun dan tanpa urutan —
@@ -1015,12 +1135,12 @@ kebalikan dari kursus. Daftarnya di `/articles` (Inggris) dan `/artikel`
 itu dua halaman. Alamat menentukan bahasa saat orang datang, dan tombol EN/ID di
 halaman artikel memindahkan ke alamat saudaranya.
 
-Saat ini ada **39 artikel** di dua jalur (`track`): 34 matematika (bilangan,
-aljabar, barisan dan deret, geometri, sudut, kalkulus dari garis singgung sampai
-metode Newton dan optimasi, Fibonacci, LaTeX) dan 5 pemrograman (bilangan biner,
-bilangan floating point, notasi Big-O, pencarian biner dan pengurutan, Menara
-Hanoi). Daftarnya bisa disaring per jalur dan tag, dan dicari (lihat *Pencarian*
-di bawah).
+Saat ini ada **51 artikel** di dua jalur (`track`): 46 matematika (bilangan,
+aljabar dan sistem persamaan linear, barisan dan deret, geometri bidang dan ruang,
+sudut, trigonometri, kalkulus dari garis singgung sampai metode Newton dan
+optimasi, Fibonacci, LaTeX) dan 5 pemrograman (bilangan biner, bilangan floating
+point, notasi Big-O, pencarian biner dan pengurutan, Menara Hanoi). Daftarnya bisa
+disaring per jalur dan tag, dan dicari (lihat *Pencarian* di bawah).
 
 **File.** Semuanya di `src/content/articles/`:
 
@@ -1046,7 +1166,7 @@ yang sama dengan pelajaran: paragraf, daftar, tabel, `$rumus$`), `callout`,
 **Aktivitas interaktif** ada dua macam. `activity` memakai ulang langkah
 pelajaran (`quiz`, `multi`, `judge`, `fill`, `order`, `math`) tanpa heart dan
 tanpa XP: salah tidak merugikan, dan yang selesai bisa diulang. `widget` adalah
-komponen khusus; kini ada lebih dari 160, dikelompokkan per artikel
+komponen khusus; kini ada lebih dari 200, dikelompokkan per artikel
 (`components/article/RationalWidgets.tsx`, `SortingWidgets.tsx`,
 `HanoiWidgets.tsx`, dan seterusnya) dengan alat bersama di `widgetKit.tsx` dan
 daftar pemetanya di `Widgets.tsx`. Contohnya: diagram himpunan bilangan, pecahan
@@ -1075,6 +1195,14 @@ masuk ke markup FAQPage), dan deskripsi 100–165 karakter (hasil pencarian
 memotong lebih panjang dari itu). `npm run check:articles` memeriksa semua itu,
 juga bahwa setiap rumus bisa digambar, setiap item latihan punya jawaban benar,
 dan kedua bahasa tidak menyimpang strukturnya.
+
+**Aturan antarartikel** (dijaga `check:articles`). Tiap artikel punya link di dalam
+teks bagiannya ke artikel lain, bukan hanya di daftar terkait, dan link-nya sama di
+kedua bahasa. Satu topik hanya punya satu artikel induk: pertanyaan FAQ, judul
+bagian, HowTo, entitas `about`, kata kunci, dan judul yang bertabrakan ditolak. Pada
+tabel salah/benar, sel yang salah diawali ❌. Dua aturan lain tidak diperiksa
+otomatis: teks Inggris memakai ejaan Amerika, dan teks Indonesia tetap memakai
+istilah teknis Inggris yang lazim (mouse, file, link, browser, input).
 
 **SEO dan GEO.** Aplikasi ini satu halaman: HTML-nya kosong sampai JavaScript
 jalan, padahal kebanyakan perayap AI tidak menjalankannya. Maka
@@ -1105,6 +1233,11 @@ Dua hal yang perlu diketahui. Alamat situs diambil dari `SITE_URL` bila ada
 akar sebuah host: di situs proyek GitHub Pages (`user.github.io/repo/`) file
 itu tidak dibaca perayap, jadi kirim `sitemap.xml` sendiri lewat Google Search
 Console dan Bing Webmaster Tools.
+
+**IndexNow.** Setelah deploy, `tools/indexnow.mjs` memberi tahu Bing, Yandex, dan
+mesin lain yang ikut protokol itu halaman mana yang berubah (Google tidak ikut;
+untuknya ada peta situs dan Search Console). File kuncinya ada di `public/`, memang
+bersifat publik. Pemeriksa: `npm run check:indexnow`.
 
 **Pencarian.** `lib/articleSearch.ts`, dibuat untuk ratusan artikel: indeksnya
 dibangun sekali, kueri hanya melewati token yang sudah disiapkan. Yang dicari
@@ -1149,10 +1282,11 @@ contoh C++ di dalam artikel.
 
 ## Playground
 
-Ruang bebas yang memakai ulang ketujuh runtime-nya tanpa membangun apa pun yang
-baru: Python (Pyodide), situs statis, JavaScript, dan React (bingkai tersandbox
-dalam tiga bentuknya), SQL (sql.js), TypeScript (kompilernya), dan Game (loop
-bingkainya). Halamannya sekadar switch atas mode; isinya ada di
+Ruang bebas dengan sepuluh mode. Delapan memakai ulang runtime kursus: Python
+(Pyodide), situs statis, JavaScript, dan React (bingkai tersandbox dalam tiga
+bentuknya), SQL (sql.js), TypeScript (kompilernya), C++ (JSCPP), dan Game (loop
+bingkainya). Dua lagi untuk matematika: **Grafik** dan **Benda 3D**. Halamannya
+sekadar switch atas mode; daftarnya ada di
 [`src/content/playground.ts`](src/content/playground.ts) sebagai data, seperti
 kurikulumnya.
 
@@ -1179,70 +1313,70 @@ dengan tujuan yang berbeda.
 
 ```
 src/
-  content/          kurikulum — data murni, dwibahasa
+  content/          kurikulum dan isi halaman — data murni, dwibahasa
     types.ts        model CourseInfo / Course → Module → Submodule → Lesson → Step
     catalog.ts      metadata kursus & jalur karier, dan pemuat malas kurikulumnya
     trophies.ts     trofi statis
-    articles/       39 artikel: <id>.meta.ts + <id>.ts, tags, widgets, covers, index
-    python/         kursus Python: m1-basics … m9-private-apis
-    html/           kursus HTML: m1-document … m4-semantics
-    css/            kursus CSS: m1-rules … m4-states
-    javascript/     kursus JavaScript: m1-values … m4-robust
-    react/          kursus React: m1-components … m4-app
-    sql/            kursus SQL: m1-select … m4-writing
-    typescript/     kursus TypeScript: m1-annotations … m4-holding
-    gamedev/        kursus Game Development: m1-loop … m4-whole
+    python/ python-math/ python-media/ python-numpy/   kursus Python
+    html/ css/ javascript/ react/ sql/ typescript/ cpp/ gamedev/
     code-blocks/    kursus Code Blocks: m1-urutan … m4-variabel-blok, dan b.ts
-    tka-*-matematika/  kursus persiapan TKA (SD, SMP, SMA) dan tka-sma-matematika-lanjut
+    fundamentals/ logika/ fungsi/ vektor/              matematika
+    limit/ turunan/ aplikasi-turunan/ turunan-teknik-sipil/
+    integral/ teknik-integrasi/ aplikasi-integral/ integral-transenden/
+    barisan-deret/ parametrik-polar/                   jalur kalkulus
+    tka-*-matematika/  persiapan TKA (SD, SMP, SMA) dan tka-sma-matematika-lanjut
+    articles/       51 artikel: <id>.meta.ts + <id>.ts, tags, widgets, covers, index
+    games.ts        teks dan FAQ tiap game; gamecovers.ts sampulnya
+    <game>.ts, <game>-levels.ts   daftar level dan teka-teki yang dibangkitkan
+    about.ts, org.ts  halaman Tentang dan identitas situs
     playground.ts   mode dan templat Playground
   lib/
     db.ts           kontrak yang harus dipenuhi setiap backend
     backends/       supabase.ts (asli) + local.ts (localStorage) + pemilihnya
-    python.ts       pemuat Pyodide, runner, dan pemeriksa tes
+    python.ts       pemuat Pyodide, runner, dan pemeriksa tes (pythonWorker.ts: input())
     web.ts          runner iframe tersandbox untuk HTML, CSS, JavaScript, React
     reactRuntime.ts React/ReactDOM sebagai teks + transpilasi JSX lewat sucrase
     sql.ts          SQLite lewat sql.js — database baru untuk tiap pemeriksaan
-    ts.ts           kompiler TypeScript sungguhan, dimuat malas, untuk diagnostik
-    tsLib.ts        rantai lib.es*.d.ts sebagai teks (dibangkitkan)
+    ts.ts, tsLib.ts kompiler TypeScript sungguhan dan rantai lib.es*.d.ts-nya
+    cpp.ts          C++ lewat JSCPP
     game.ts         sesi game Python: namespace bertahan + jembatan JSON per bingkai
     blocks.ts       bahasa blok, interpreter robot, dan pemeriksa level
-    pythonModules.ts modul Python yang ditanam ke filesystem Pyodide (API tiruan)
-    hearts.ts       ekonomi heart
-    progress.ts     turunan: apa yang terbuka, tuntas, dan diperoleh
-    week.ts         batas minggu (Senin UTC), disamakan dengan Postgres
+    tex.ts, answer.ts, expr.ts, figure.ts, scene3d.ts   mesin kursus matematika
+    texspeech.ts    rumus sebagai kata-kata untuk pembaca layar
+    articleSeo.ts, gameSeo.ts, aboutSeo.ts, useSeo.ts   judul dan data terstruktur
+    puzzletimes.ts, usePuzzleProgress.ts, useStopwatch.ts   waktu dan rekor teka-teki
+    hearts.ts, progress.ts, week.ts, roles.ts, views.ts, theme.ts
+    <topik>.ts      hitungan di balik widget artikel dan mesin game
   app/store.tsx     satu sumber kebenaran untuk sesi + progres
   app/curriculum.ts hook useCourse / useAllCourses di atas pemuat malasnya
   components/       Layout, StepView (pemutar langkah), results.tsx, ui.tsx,
-                    ResultTable.tsx (kisi hasil SQL),
-                    CompileReport.tsx (keberatan kompiler TypeScript),
-                    GamePreview.tsx (kanvas dan loop bingkainya),
-                    BlocksBoard.tsx (penyunting blok dan peta robot),
-                    article/ (blok artikel dan widget interaktifnya)
-  pages/            Landing, Auth, Dashboard, Catalog, CourseMap, Lesson,
-                    Project, Playground, Leaderboard, Profile, Certificate,
-                    Teacher (halaman Kelas, hanya untuk akun guru),
-                    ResetPassword (tempat link lupa-sandi mendarat)
-.github/workflows/deploy.yml  build dan terbitkan ke GitHub Pages
-supabase/schema.sql skema, RPC, dan RLS
-supabase/reports.sql  capaian tiap pembelajar, untuk SQL Editor
-supabase/views.sql    jumlah tayang artikel dan game (tabel page_views, dua RPC terbuka)
-supabase/puzzles.sql  progres dan waktu tercepat teka-teki milik akun (satu RPC, akun yang masuk)
-tools/check-curriculum.mjs  menghitung kurikulum sungguhan lalu mencocokkannya
-tools/audit-course.mjs      memeriksa kursus persiapan TKA (petunjuk, gambar, pilihan)
-tools/check-blocks.mjs      menjalankan solusi tiap level robot di kursus Code Blocks
-tools/check-articles.mjs    memeriksa semua artikel (SEO, rumus, latihan, paritas EN/ID)
-tools/check-<topik>.mjs     menguji hitungan di balik widget satu artikel (npm run check:<topik>)
-tools/check-texspeech.mjs   menguji pengucapan rumus untuk pembaca layar
-tools/prerender-articles.mjs HTML statis, peta situs, llms.txt, dan gambar bagikan saat build
+                    papan hasil tiap runtime, article/ (blok dan widget artikel),
+                    games/ (tampilan game), PuzzleTimes.tsx (papan waktu)
+  pages/            Landing, Auth, ResetPassword, Dashboard, Catalog, CourseMap,
+                    LessonPage, ProjectPage, Playground, Leaderboard, Profile,
+                    PublicProfile, Certificate, Teacher (Kelas dan Admin),
+                    Articles, ArticlePage, Games, GamePage, Help, About
+public/             CNAME, favicon, coi-serviceworker.js, file kunci IndexNow
+.github/workflows/deploy.yml  periksa, bangun, dan terbitkan ke GitHub Pages
+supabase/schema.sql         skema, RPC, dan RLS
+supabase/public-profile.sql profil publik dan medali
+supabase/roles.sql          peran siswa, guru, admin, dan kelas
+supabase/views.sql          jumlah tayang artikel dan game
+supabase/puzzles.sql        progres, waktu tercepat, dan papan waktu teka-teki
+supabase/reports.sql        capaian tiap pembelajar, untuk SQL Editor
+tools/check-*.mjs           pemeriksa kurikulum, artikel, game, SQL, SEO, dan hak RPC
+tools/*-generate.mjs, *-build.mjs   pembangkit teka-teki
+tools/prerender-articles.mjs HTML statis, peta situs, llms.txt, dan gambar bagikan
 tools/og-image.mjs          kartu 1200×630 untuk og:image, dirasterisasi dengan resvg
-tools/check-rpc-grants.mjs  siapa boleh memanggil RPC apa, diuji ke proyek langsung
+tools/indexnow.mjs          memberi tahu mesin pencari halaman yang berubah
 ```
 
 ## Memuat kurikulum saat dibutuhkan
 
-Kedelapan kurikulum bersama-sama berukuran 1,00 MB terminifikasi — 282 KB lewat
-kabel, dan sebagian besar dari apa yang dulu dikirim aplikasi ini sebelum apa pun
-muncul. Sekarang tiap kursus punya potongannya sendiri.
+Saat diukur, ketika kursusnya baru delapan, seluruh kurikulum berukuran 1,00 MB
+terminifikasi — 282 KB lewat kabel, dan sebagian besar dari apa yang dulu dikirim
+aplikasi ini sebelum apa pun muncul. Sekarang kursusnya 31, dan tiap kursus punya
+potongannya sendiri. Angka di bawah dari pengukuran waktu itu.
 
 | | sebelum | sesudah |
 | --- | --- | --- |
@@ -1346,6 +1480,12 @@ Menambah atau membuang sebuah pelajaran mengubah hitungan kursusnya, jadi
 perbarui `lessons` / `projects` di [`src/content/catalog.ts`](src/content/catalog.ts)
 dan jalankan `npm run check:curriculum` — ia akan menyebutkan angka yang benar
 kalau kamu keliru.
+
+**Aturan tulisan.** Dalam prosa pelajaran hanya `**tebal**`, `` `kode` ``, rumus, dan
+link yang digambar; `*kata*` akan tampil dengan bintangnya. Jawaban yang salah
+menampilkan `hint`, bukan `explain` yang membocorkan jawaban. Soal cerita berbahasa
+Indonesia memakai Rupiah, teks Inggris memakai ejaan Amerika, dan teks Indonesia
+tetap memakai istilah teknis Inggris yang lazim.
 
 ### Memastikan materi baru tidak rusak
 
@@ -1576,14 +1716,12 @@ memulai permainan dengan itu berarti memulainya enam puluh kali sedetik.
 
 ## Peta jalan
 
-Katalognya sudah penuh: ketujuh kursusnya ditulis dan keempat jalur kariernya
-terbuka. Tak ada lagi yang bertanda "Segera hadir".
+Seluruh 31 kursus di katalog terbuka, begitu juga keempat jalur kariernya. Di jalur
+kalkulus, bab multivariabel (fungsi bernilai vektor, turunan parsial, integral
+lipat, dan kalkulus vektor) belum ditulis.
 
 Kursus yang direncanakan tetapi belum dibangun ditulis sebagai objek `Course`
 biasa di [`src/content/catalog.ts`](src/content/catalog.ts) dengan
 `available: false` dan `modules: []` — itulah yang membuatnya tampak di katalog
 tanpa bisa didaftari, dan halaman depan menurunkan kalimat "segera hadir"-nya
 dari daftar itu.
-
-Playground pun sudah lengkap: ketujuh runtime-nya aktif, termasuk situs statis,
-JavaScript, React, dan React dengan router.
