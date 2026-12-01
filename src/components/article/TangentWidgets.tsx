@@ -20,9 +20,8 @@ import {
   type Rat,
 } from '../../lib/tangent'
 import { AlgebraError } from '../../lib/algebra'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

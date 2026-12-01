@@ -5,8 +5,7 @@ import { listTex, seqTex, twoTermsTex } from '../../lib/exprtex'
 import { parseInteger } from '../../lib/integers'
 import { ratAdd, ratMul, ratSub } from '../../lib/rationals'
 import { analyse, fromTwoTerms, geometricRatio, linearForm, nthTerm, partialSum, rat, sumFirstLast, terms, type Rat } from '../../lib/sequences'
-import { Tex } from '../ui'
-import { Frame, L } from './widgetKit'
+import { Frame, L, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

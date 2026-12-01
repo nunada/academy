@@ -1189,7 +1189,11 @@ diterjemahkan. Artikel tanpa sampul mendapat gambar `generic`.
 
 **Menulis.** Prosa ditulis di antara backtick dengan TeX apa adanya (`\frac`
 tidak perlu digandakan) lewat tag `T`; tanda kode di dalamnya adalah `´`, bukan
-backtick. Bahasa Indonesia memakai koma desimal. Artikel yang baik punya jawaban
+backtick. Bahasa Indonesia memakai koma desimal, ditulis `{,}` di dalam rumus
+(`$0{,}5$`): koma polos di dalam rumus adalah pemisah daftar (`$-1,0,1$`,
+`$(5,2)$`). Widget artikel boleh menulis angkanya dengan koma polos karena memakai
+`Tex` dari `widgetKit.tsx`, yang membungkus komanya lebih dulu
+([`src/lib/numbercomma.ts`](src/lib/numbercomma.ts)). Artikel yang baik punya jawaban
 singkat 25–90 kata, tiap jawaban FAQ satu paragraf polos 15–90 kata (ia juga
 masuk ke markup FAQPage), dan deskripsi 100–165 karakter (hasil pencarian
 memotong lebih panjang dari itu). `npm run check:articles` memeriksa semua itu,

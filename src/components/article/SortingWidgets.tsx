@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { STABLE, SORT_ALGOS, binarySearch, bisectRoot, isqrtSteps, makeInput, sortTrace, type Pattern, type SearchMode, type SortAlgo } from '../../lib/sorting'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** Up to fifteen decimals, without trailing zeros: bisection brackets differ in the late digits. */
 const long = (x: number, sep: string): string => x.toFixed(15).replace(/0+$/, '').replace(/\.$/, '').replace('.', sep)

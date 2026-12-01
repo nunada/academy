@@ -5,8 +5,7 @@ import { parseRational } from '../../lib/realnum'
 import { ratDiv } from '../../lib/rationals'
 import { squareFreeParts } from '../../lib/irrational'
 import { anglesDeg, area, classify, distSq, pt, rat, shoelaceTerms, type Pt, type Rat, type Report, type Shape } from '../../lib/quadrilateral'
-import { Tex } from '../ui'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

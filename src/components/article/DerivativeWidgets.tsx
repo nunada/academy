@@ -20,9 +20,8 @@ import {
   type RationalFn,
 } from '../../lib/derivative'
 import { polyTex } from '../../lib/tangent'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { num, rt, show, small } from './TangentWidgets'
 
 /* ------------------------------------------------------------------ the drawing */

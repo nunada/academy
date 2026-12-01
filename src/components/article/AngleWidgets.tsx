@@ -39,8 +39,7 @@ import {
   type Unit,
   type Vec,
 } from '../../lib/angles'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** A number with up to `digits` significant digits and no trailing zeros, with the reader's decimal mark. */
 function num(x: number, sep: string, digits = 8): string {

@@ -285,7 +285,7 @@ export const module1: Module = {
               ],
               explain: {
                 en: '$F(x) = -1/x + C$. $F(1) = -1 + C = 0$ gives $C = 1$, so $F(x) = -1/x + 1$. $F(2) = -1/2 + 1 = 0.5$.',
-                id: '$F(x) = -1/x + C$. $F(1) = -1 + C = 0$ memberi $C = 1$, sehingga $F(x) = -1/x + 1$. $F(2) = -1/2 + 1 = 0,5$.',
+                id: '$F(x) = -1/x + C$. $F(1) = -1 + C = 0$ memberi $C = 1$, sehingga $F(x) = -1/x + 1$. $F(2) = -1/2 + 1 = 0{,}5$.',
               },
             },
           ],

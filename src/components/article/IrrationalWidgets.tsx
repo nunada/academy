@@ -20,8 +20,7 @@ import {
   type Constant,
   type Surd,
 } from '../../lib/irrational'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

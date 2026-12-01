@@ -48,6 +48,7 @@ fs.writeFileSync(
   entry,
   [
     `export { tex } from '${q('src/lib/tex.ts')}'`,
+    `export { braceNumberCommas } from '${q('src/lib/numbercomma.ts')}'`,
     `export { evalAnswer, isRight, isSameFormula } from '${q('src/lib/answer.ts')}'`,
     ...MATH_COURSES.map((c) => `export { modules as ${toIdent(c)} } from '${q(`src/content/${c}/index.ts`)}'`),
   ].join('\n'),
@@ -199,6 +200,7 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
   const tight = (m) => `<mo lspace="0em" rspace="0em">${m}</mo>`
   const comma = '<mo>,</mo>'
   const minus = '<mo>−</mo>'
+  const minusSign = tight('−')
   const body = (src) => tex(src).replace(/^<math[^>]*>|<\/math>$/g, '').replace(/^<mrow>(.*)<\/mrow>$/, '$1')
   const n = (x) => `<mn>${x}</mn>`
   const open = '<mo form="prefix" stretchy="false">(</mo>'
@@ -206,12 +208,17 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
   const bar = (x) => `<mover accent="true">${n(x)}<mo stretchy="true">‾</mo></mover>`
   for (const [src, want] of [
     ['0{,}45', n('0,45')],
-    ['0,45', n('0,45')],
+    ['0,45', n('0') + comma + n('45')],
     ['1{,}000{,}000', n('1,000,000')],
     ['21.921{,}50', n('21.921,50')],
     ['1{,}234.5', n('1,234.5')],
     ['(2{,}5,3)', open + n('2,5') + comma + n('3') + close],
     ['(2{,}5, 3{,}5)', open + n('2,5') + comma + n('3,5') + close],
+    // a plain comma separates the items of a list, written with a space after it or not
+    ['0,1,2', n('0') + comma + n('1') + comma + n('2')],
+    ['-1,0', minusSign + n('1') + comma + n('0')],
+    ['(5,2)', open + n('5') + comma + n('2') + close],
+    ['1.5,2.5', n('1.5') + comma + n('2.5')],
     ['1.2.3', n('1.2') + '<mo>.</mo>' + n('3')],
     ['3.', n('3') + '<mo>.</mo>'],
     ['2{,}5^2', `<msup>${n('2,5')}${n('2')}</msup>`],
@@ -238,6 +245,28 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
     if (body(src).includes('>-<')) fail(`tex(${JSON.stringify(src)}) drew a hyphen for a minus: ${body(src)}`)
   }
   if (!tex('\\text{x-y}').includes('x-y')) fail('a hyphen inside \\text stays a hyphen')
+}
+
+// The widgets of the articles format numbers the reader's way: their commas are braced before the formula is drawn, lists and words are left alone.
+{
+  for (const [lang, src, want] of [
+    ['id', 'x=0,25', 'x=0{,}25'],
+    ['id', '-1,5\\cdot(2,75)', '-1{,}5\\cdot(2{,}75)'],
+    ['id', '(0,5,\\ 1,25)', '(0{,}5,\\ 1{,}25)'],
+    ['id', '1.234,5', '1.234{,}5'],
+    ['id', '0,\\overline{3}', '0,\\overline{3}'],
+    ['id', '2{,}5,3', '2{,}5,3'],
+    ['id', '1,2,3', '1,2,3'],
+    ['id', '(1,\\ 2)', '(1,\\ 2)'],
+    ['id', '\\text{kira-kira 1,5}+1,5', '\\text{kira-kira 1,5}+1{,}5'],
+    ['en', '1,000,000+12,500', '1{,}000{,}000+12{,}500'],
+    ['en', '(5,2)', '(5,2)'],
+    ['en', '1,2,3', '1,2,3'],
+    ['en', '0.25', '0.25'],
+  ]) {
+    const got = mathMod.braceNumberCommas(src, lang)
+    if (got !== want) fail(`braceNumberCommas(${JSON.stringify(src)}, ${lang}) = ${JSON.stringify(got)}, want ${JSON.stringify(want)}`)
+  }
 }
 
 // An un-braced macro argument is exactly one token, per TeX itself —
@@ -271,17 +300,36 @@ const CURRICULA = Object.fromEntries(MATH_COURSES.map((c) => [c, mathMod[toIdent
 let formulas = 0
 let figures = 0
 
-/** Render one piece of LaTeX and complain if a command survived unrendered. */
+/** Render one piece of LaTeX and complain if a command survived unrendered. A field written per language is `{ en, id }`: both are drawn. */
 function sweep(src, where) {
+  if (typeof src !== 'string') {
+    for (const f of bareDecimals(`$${src.en}$`, `$${src.id}$`)) fail(`${where}: write the decimal comma as {,} in "${f}"`)
+    sweep(src.en, where)
+    sweep(src.id, where)
+    return
+  }
   formulas++
   const out = tex(src)
   const stuck = /<mtext>(\\[A-Za-z]+)<\/mtext>/.exec(out)
   if (stuck) fail(`${where}: tex does not know ${stuck[1]}\n    in: ${src}`)
 }
 
+/** Indonesian formulas that write a decimal with a plain comma, which separates a list: the English side writes the same number with a point, and has no such
+ *  list itself. The comma of a number is braced, `0{,}5`. */
+function bareDecimals(en, id) {
+  const maths = (s) => [...s.matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g)].map((m) => m[1] ?? m[2])
+  const english = maths(en).join(' ; ')
+  return maths(id).filter((f) =>
+    [...f.matchAll(/(?<![\d.,]|\{,\})(\d+),(\d+)(?![\d,])/g)].some(([run, a, b]) => !english.includes(run) && new RegExp(String.raw`(?<![\d.])${a}\.${b}(?!\d)`).test(english)),
+  )
+}
+
 /** Both halves of a Loc, scanned for the maths embedded in the prose. */
 function sweepProse(loc, where) {
   if (!loc) return
+  if (typeof loc.en === 'string' && typeof loc.id === 'string') {
+    for (const f of bareDecimals(loc.en, loc.id)) fail(`${where}: write the decimal comma as {,} in "${f}"`)
+  }
   for (const text of [loc.en, loc.id]) {
     if (typeof text !== 'string') continue
     for (const m of text.matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g)) {

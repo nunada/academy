@@ -15,8 +15,7 @@ import {
   parseInteger,
   type RuleKind,
 } from '../../lib/integers'
-import { Tex } from '../ui'
-import { Frame, L, groupNumber } from './widgetKit'
+import { Frame, L, groupNumber, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

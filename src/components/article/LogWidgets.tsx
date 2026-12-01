@@ -1,8 +1,7 @@
 import { useId, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { INVERSES, eLimit, expSlopeAtZero, inverse, lnLimit } from '../../lib/inverse'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */

@@ -23,8 +23,7 @@ import {
   type Fmt,
   type Precision,
 } from '../../lib/floatbits'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
 import { numOf } from './ExtremeWidgets'
 

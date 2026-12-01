@@ -21,8 +21,7 @@ import {
   type BitOp,
 } from '../../lib/binary'
 import { exprTex } from '../../lib/exprtex'
-import { Tex } from '../ui'
-import { Frame, L, groupNumber, useSep } from './widgetKit'
+import { Frame, L, groupNumber, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

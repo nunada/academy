@@ -3,8 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { exactTex, exactValue, cosDeg, sinDeg, toRad } from '../../lib/trigbasic'
 import { CATALOG, EXACT_ANGLES, FALSE_CLAIMS, PROOFS, compareSources, evalNode, exprValue, harmonic, parseExpr, rotation, solveHarmonic, waveSum, type ParseError, type Reason } from '../../lib/trigident'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {

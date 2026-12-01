@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { RR_PRESETS, fmtRate, quantities, solveRates, type RRError, type RRInput } from '../../lib/relatedrates'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
 

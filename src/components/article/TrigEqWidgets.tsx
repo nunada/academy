@@ -4,8 +4,7 @@ import type { Loc } from '../../content/types'
 import { cosDeg, sinDeg, tanDeg, toDeg, type BasicFn } from '../../lib/trigbasic'
 import { evalNode, parseExpr } from '../../lib/trigident'
 import { EQUATIONS, NUMERIC_EQUATIONS, PERIOD, bisect, newton, solveMulti, solveQuadratic, type Why } from '../../lib/trigeq'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {

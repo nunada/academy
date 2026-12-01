@@ -2,9 +2,8 @@ import { useId, useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { evalFloat, neg, simp, size, toTex, type Node } from '../../lib/chain'
 import { contour, curveFn, implicitDerivative, parseEquation, secondDerivative, solveY, ParseError } from '../../lib/implicitdiff'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */

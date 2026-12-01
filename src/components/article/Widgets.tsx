@@ -13,9 +13,8 @@ import {
   sqrt2Digits,
   type Rat,
 } from '../../lib/realnum'
-import { Tex } from '../ui'
 import { exprTex, numberTex } from '../../lib/exprtex'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { ChineseConvert, ChineseGrouping, ChineseRead, ChineseRods } from './ChineseWidgets'
 import { GeometricDetector, GeometricExplorer, GeometricSum, GeometricTwoTerms } from './GeometricWidgets'
 import { QuadArea, QuadClassifier, QuadProperties } from './QuadrilateralWidgets'

@@ -5,9 +5,8 @@ import { parseInteger } from '../../lib/integers'
 import { ratMul, ratSub } from '../../lib/rationals'
 import { analyse as arithmeticAnalyse } from '../../lib/sequences'
 import { analyse, firstTerm, infiniteSum, partialSum, partialSums, ratioFromTwoTerms, ratPow, rat, terms, type Rat } from '../../lib/geometric'
-import { Tex } from '../ui'
 import { listTex, seqTex, twoTermsTex } from '../../lib/exprtex'
-import { Frame, L } from './widgetKit'
+import { Frame, L, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

@@ -18,9 +18,8 @@ import {
   type FactorPattern,
   type PolyKind,
 } from '../../lib/algebra'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L } from './widgetKit'
+import { Frame, L, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

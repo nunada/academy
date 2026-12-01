@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { INVTRIGS, bestDistance, maxViewAngle, refTriangle, viewAngle, viewAngleSlope } from '../../lib/invtrig'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
 

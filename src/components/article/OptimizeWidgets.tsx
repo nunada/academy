@@ -19,8 +19,7 @@ import {
 } from '../../lib/optimize'
 import { PROBLEMS } from '../../lib/optproblems'
 import { evalFloat } from '../../lib/chain'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
 

@@ -33,8 +33,7 @@ import {
   type Move,
   type PositionRow,
 } from '../../lib/rubik'
-import { Tex } from '../ui'
-import { Frame, L } from './widgetKit'
+import { Frame, L, Tex } from './widgetKit'
 
 /** The colors of the six faces. A real cube looks the same in the light and the dark theme, so these are not theme tokens. */
 const COLOR: Record<string, string> = { U: '#f4f4ee', R: '#d4412b', F: '#2f9e55', D: '#f2c230', L: '#ef8a2c', B: '#2c6fc4' }

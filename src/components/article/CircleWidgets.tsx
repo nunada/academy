@@ -5,8 +5,7 @@ import { gcd, parseRational } from '../../lib/realnum'
 import { ratAdd, ratMul } from '../../lib/rationals'
 import { sqrtParts } from '../../lib/triangle'
 import { circle, inscribedAngles, lineMeets, polygonBounds, power, position, rat, relation, sectorOf, tangentsFrom, type Circle, type LineMeet, type Pt, type Rat, type Relation } from '../../lib/circle'
-import { Tex } from '../ui'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

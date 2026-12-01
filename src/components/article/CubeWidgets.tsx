@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { cellsFromRows, crossSection, cubeNets, flatten, foldNet, measures, polygonKind, scaleFactors, type Cell, type P3, type PolygonKind } from '../../lib/cube'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {

@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { angleNaive, angleStable, correction, kindOfAngle, sideRange, thirdSide, trip, type AngleKind } from '../../lib/cosinelaw'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { arc, frame } from './SineLawWidgets'
 
 /** A number with `digits` decimals and the reader's decimal mark. */

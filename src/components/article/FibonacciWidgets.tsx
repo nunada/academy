@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { binetDouble, correctDecimals, fib, fibDoubling, fibMod, gcdIdentity, identityRows, loopAdds, memoCalls, naiveCalls, pisano, ratioDigits, representations, residues, zeckendorf } from '../../lib/fibonacci'
-import { Tex } from '../ui'
-import { Frame, L, groupNumber, useSep } from './widgetKit'
+import { Frame, L, groupNumber, useSep, Tex } from './widgetKit'
 
 /** A BigInt written in full when it is short and as m × 10^e when it is long. */
 function bigText(v: bigint, lang: 'en' | 'id', sep: string): string {

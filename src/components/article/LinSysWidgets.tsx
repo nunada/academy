@@ -28,8 +28,7 @@ import {
   type Unknown,
 } from '../../lib/linsys'
 import { ratDiv, ratMul, ratSub, roundedDecimal } from '../../lib/rationals'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 import { frame } from './SineLawWidgets'
 
 const ERRORS: Record<ParseError, Loc> = {

@@ -17,9 +17,8 @@ import {
   type Frac,
   type Rat,
 } from '../../lib/rationals'
-import { Tex } from '../ui'
 import { exprTex } from '../../lib/exprtex'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

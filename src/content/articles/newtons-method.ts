@@ -36,7 +36,7 @@ export const body: ArticleBody = {
     ),
     L(
       T`The method is local: it can cycle ($x^3-2x+2$ from $0$), run off ($\sqrt[3]{x}$ gives $x_{n+1}=-2x_n$), stop at a horizontal tangent, or reach a root you did not want ($\sin x$ from $1.7$ reaches $3\pi$).`,
-      T`Metode ini bersifat lokal: ia dapat berputar ($x^3-2x+2$ dari $0$), menjauh ($\sqrt[3]{x}$ memberi $x_{n+1}=-2x_n$), berhenti di garis singgung mendatar, atau mencapai akar yang tidak kamu inginkan ($\sin x$ dari $1,7$ mencapai $3\pi$).`,
+      T`Metode ini bersifat lokal: ia dapat berputar ($x^3-2x+2$ dari $0$), menjauh ($\sqrt[3]{x}$ memberi $x_{n+1}=-2x_n$), berhenti di garis singgung mendatar, atau mencapai akar yang tidak kamu inginkan ($\sin x$ dari $1{,}7$ mencapai $3\pi$).`,
     ),
     L(
       T`Applied to $x^n-a=0$ it needs no derivative, $x_{new}=\frac{(n-1)x+a/x^{n-1}}{n}$, the Babylonian rule for square roots; applied to $\frac1x-a=0$ it gives $x(2-ax)$, a way to divide without dividing.`,

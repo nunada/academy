@@ -391,9 +391,9 @@ const tight = (mark: string): string => `<mo lspace="0em" rspace="0em">${mark}</
 const isDigit = (t: string | undefined): boolean => t !== undefined && /^[0-9]$/.test(t)
 const bracedComma = (p: P, i: number): boolean => p.toks[i] === '{' && p.toks[i + 1] === ',' && p.toks[i + 2] === '}'
 
-/** The characters of the number that starts here. A braced comma `{,}` is always part of it (`0{,}45`, `1{,}000`, `0{,}\overline{3}`). A bare point or comma
- *  is, once, when a digit follows (`12.5`); a bare comma after a braced one separates the items of a list (`(2{,}5,3)`). A point just before the bar of a
- *  repeating decimal (`0.\overline{3}`) belongs to the number too. */
+/** The characters of the number that starts here. A braced comma `{,}` is always part of it (`0{,}45`, `1{,}000`, `0{,}\overline{3}`), and so is a point,
+ *  once, when a digit follows (`12.5`) or just before the bar of a repeating decimal (`0.\overline{3}`). A plain comma never is: it separates the items
+ *  of a list (`-1,0,1`, `(5,2)`), also where no space is written after it. */
 function readNumber(p: P): string {
   let num = ''
   const digits = () => {
@@ -409,7 +409,7 @@ function readNumber(p: P): string {
       num += ','
       braced = true
       digits()
-    } else if (!bare && (mark === '.' || (mark === ',' && !braced)) && isDigit(p.toks[p.i + 1])) {
+    } else if (!bare && mark === '.' && isDigit(p.toks[p.i + 1])) {
       num += p.toks[p.i++]
       bare = true
       digits()

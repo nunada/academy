@@ -4,8 +4,7 @@ import type { Loc } from '../../content/types'
 import { gcd, parseRational } from '../../lib/realnum'
 import { ratMul } from '../../lib/rationals'
 import { children, euclid, hypotenuse, isPrimitive, oddFirst, otherLeg, parent, triplesUpTo, triplesWithLeg, type Missing, type Rat, type Triple } from '../../lib/pythagoras'
-import { Tex } from '../ui'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

@@ -26,8 +26,7 @@ import {
   type Pt,
   type Step,
 } from '../../lib/construct'
-import { Tex } from '../ui'
-import { Frame, L, useSep } from './widgetKit'
+import { Frame, L, useSep, Tex } from './widgetKit'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 const fmt = (x: number, sep: string, digits = 4): string => x.toFixed(digits).replace('.', sep)

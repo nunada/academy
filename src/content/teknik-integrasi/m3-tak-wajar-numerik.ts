@@ -137,7 +137,7 @@ export const module3: Module = {
               ],
               explain: {
                 en: '$\\lim_{t\\to\\infty}\\left(-\\tfrac{1}{2t^2}+\\tfrac12\\right) = 0+\\tfrac12 = 0.5$.',
-                id: '$\\lim_{t\\to\\infty}\\left(-\\tfrac{1}{2t^2}+\\tfrac12\\right) = 0+\\tfrac12 = 0,5$.',
+                id: '$\\lim_{t\\to\\infty}\\left(-\\tfrac{1}{2t^2}+\\tfrac12\\right) = 0+\\tfrac12 = 0{,}5$.',
               },
             },
           ],
@@ -267,7 +267,7 @@ export const module3: Module = {
               ],
               explain: {
                 en: '$\\lim_{t\\to 0^+}\\left[\\tfrac32(1) - \\tfrac32 t^{2/3}\\right] = \\tfrac32 - 0 = 1.5$.',
-                id: '$\\lim_{t\\to 0^+}\\left[\\tfrac32(1) - \\tfrac32 t^{2/3}\\right] = \\tfrac32 - 0 = 1,5$.',
+                id: '$\\lim_{t\\to 0^+}\\left[\\tfrac32(1) - \\tfrac32 t^{2/3}\\right] = \\tfrac32 - 0 = 1{,}5$.',
               },
             },
           ],
@@ -434,7 +434,7 @@ export const module3: Module = {
               ],
               explain: {
                 en: '$T_4 = 0.5[0 + 2(1) + 2(1.4142) + 2(1.7321) + 2] = 0.5(10.2926) \\approx 5.146$.',
-                id: '$T_4 = 0,5[0 + 2(1) + 2(1,4142) + 2(1,7321) + 2] = 0,5(10,2926) \\approx 5,146$.',
+                id: '$T_4 = 0{,}5[0 + 2(1) + 2(1{,}4142) + 2(1{,}7321) + 2] = 0{,}5(10{,}2926) \\approx 5{,}146$.',
               },
             },
           ],
@@ -556,7 +556,7 @@ export const module3: Module = {
               ],
               explain: {
                 en: '$S_4 = \\tfrac13(15.757) \\approx 5.25$ — closer than the trapezoidal estimate to the true value of about $5.33$.',
-                id: '$S_4 = \\tfrac13(15,757) \\approx 5,25$ — lebih dekat dari taksiran trapesium terhadap nilai sebenarnya sekitar $5,33$.',
+                id: '$S_4 = \\tfrac13(15{,}757) \\approx 5{,}25$ — lebih dekat dari taksiran trapesium terhadap nilai sebenarnya sekitar $5{,}33$.',
               },
             },
           ],

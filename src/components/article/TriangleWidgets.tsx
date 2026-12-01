@@ -4,8 +4,7 @@ import type { Loc } from '../../content/types'
 import { parseRational } from '../../lib/realnum'
 import { ratMul } from '../../lib/rationals'
 import { fromPoints, fromSides, isTriangle, rat, solveAAS, solveASA, solveSAS, solveSSA, solveSSS, sqrtParts, type ByAngles, type BySides, type Pt, type Rat, type Solved } from '../../lib/triangle'
-import { Tex } from '../ui'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

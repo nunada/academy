@@ -242,7 +242,7 @@ export const module1: Module = {
               ],
               explain: {
                 en: 'The integral becomes $\\int_0^1 u\\,du = \\left[\\tfrac{u^2}{2}\\right]_0^1 = 0.5$.',
-                id: 'Integralnya menjadi $\\int_0^1 u\\,du = \\left[\\tfrac{u^2}{2}\\right]_0^1 = 0,5$.',
+                id: 'Integralnya menjadi $\\int_0^1 u\\,du = \\left[\\tfrac{u^2}{2}\\right]_0^1 = 0{,}5$.',
               },
             },
           ],
@@ -488,7 +488,7 @@ export const module1: Module = {
               ],
               explain: {
                 en: '$F(1) - F(0) = (e - 2e + 2e) - (0 - 0 + 2) = e - 2 \\approx 0.72$.',
-                id: '$F(1) - F(0) = (e - 2e + 2e) - (0 - 0 + 2) = e - 2 \\approx 0,72$.',
+                id: '$F(1) - F(0) = (e - 2e + 2e) - (0 - 0 + 2) = e - 2 \\approx 0{,}72$.',
               },
             },
           ],

@@ -81,6 +81,16 @@ function shape(text) {
   })
 }
 
+/** Indonesian formulas that write a decimal with a plain comma, which separates a list: the English side writes the same number with a point, and has no such
+ *  list itself. The comma of a number is braced, `0{,}5`. */
+function bareDecimals(en, id) {
+  const maths = (s) => [...s.matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g)].map((m) => m[1] ?? m[2])
+  const english = maths(en).join(' ; ')
+  return maths(id).filter((f) =>
+    [...f.matchAll(/(?<![\d.,]|\{,\})(\d+),(\d+)(?![\d,])/g)].some(([run, a, b]) => !english.includes(run) && new RegExp(String.raw`(?<![\d.])${a}\.${b}(?!\d)`).test(english)),
+  )
+}
+
 /** Formulas in a string that the renderer cannot draw. */
 function badTex(text) {
   const found = []
@@ -259,6 +269,7 @@ for (const m of L.ARTICLES) {
       for (const f of badTex(loc[lang])) flag(where, `the formula renderer cannot draw "${f}" (${lang})`)
       if (/(?<!\\)\$[^$]*$/.test(loc[lang].replace(/\$\$[^$]*\$\$|\$[^$]*\$/g, ''))) flag(where, `unbalanced $ in ${lang} text`)
     }
+    for (const f of bareDecimals(loc.en, loc.id)) flag(where, `write the decimal comma as {,} in "${f}" (id)`)
     // Indonesian writes decimals with a comma; a point in prose (not inside a
     // formula or code) is the English habit slipping through.
     // Dotted thousands (10.000, 1.205) are how Indonesian writes big numbers, not decimals.

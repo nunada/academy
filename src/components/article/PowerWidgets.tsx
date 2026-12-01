@@ -10,8 +10,7 @@ import {
   simplifyRoot,
   toScientific,
 } from '../../lib/powers'
-import { Tex } from '../ui'
-import { Frame, L, dec, useSep } from './widgetKit'
+import { Frame, L, dec, useSep, Tex } from './widgetKit'
 
 /* ------------------------------------------------------------------ helpers */
 

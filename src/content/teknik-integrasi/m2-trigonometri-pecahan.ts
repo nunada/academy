@@ -278,7 +278,7 @@ export const module2: Module = {
               ],
               explain: {
                 en: '$x = 3\\sin(\\theta)$ gives $9\\int_0^{\\pi/2}\\cos^2(\\theta)\\,d\\theta = 9(\\pi/4) = 9\\pi/4 \\approx 7.07$, matching $\\frac{1}{4}\\pi(3^2) = 9\\pi/4$.',
-                id: '$x = 3\\sin(\\theta)$ memberi $9\\int_0^{\\pi/2}\\cos^2(\\theta)\\,d\\theta = 9(\\pi/4) = 9\\pi/4 \\approx 7,07$, cocok dengan $\\frac{1}{4}\\pi(3^2) = 9\\pi/4$.',
+                id: '$x = 3\\sin(\\theta)$ memberi $9\\int_0^{\\pi/2}\\cos^2(\\theta)\\,d\\theta = 9(\\pi/4) = 9\\pi/4 \\approx 7{,}07$, cocok dengan $\\frac{1}{4}\\pi(3^2) = 9\\pi/4$.',
               },
             },
           ],
@@ -504,7 +504,7 @@ export const module2: Module = {
               ],
               explain: {
                 en: '$F(5) = \\ln 2 - \\ln 6 \\approx -1.10$. $F(4) = \\ln 1 - \\ln 5 \\approx -1.61$. $F(5) - F(4) \\approx 0.51$.',
-                id: '$F(5) = \\ln 2 - \\ln 6 \\approx -1,10$. $F(4) = \\ln 1 - \\ln 5 \\approx -1,61$. $F(5) - F(4) \\approx 0,51$.',
+                id: '$F(5) = \\ln 2 - \\ln 6 \\approx -1{,}10$. $F(4) = \\ln 1 - \\ln 5 \\approx -1{,}61$. $F(5) - F(4) \\approx 0{,}51$.',
               },
             },
           ],
