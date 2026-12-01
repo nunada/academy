@@ -83,8 +83,8 @@ const FAQ: { q: Loc; a: Loc }[] = [
   {
     q: L('How does the leaderboard work?', 'Bagaimana cara kerja papan peringkat?'),
     a: L(
-      'There are four boards. Weekly counts the XP you earned since Monday 00:00 UTC (07:00 WIB) and starts over every week. All-time counts all your XP. Trophies ranks by number of trophies. The XP boards can be narrowed to the Mathematics or Code track. Times shows the three fastest times on each puzzle of the puzzle games, and your own place; every account is ranked there, teachers and admins too.',
-      'Ada empat papan. Mingguan menghitung XP yang kamu peroleh sejak Senin 00.00 UTC (07.00 WIB) dan mulai dari nol tiap minggu. Sepanjang masa menghitung seluruh XP-mu. Trofi mengurutkan berdasarkan jumlah trofi. Papan XP bisa dipersempit ke jalur Matematika atau Kode. Waktu menampilkan tiga waktu tercepat di tiap teka-teki game puzzle, dan peringkatmu sendiri; semua akun diperingkat di sana, termasuk guru dan admin.',
+      'There are four boards. Weekly counts the XP you earned since Monday 00:00 UTC (07:00 WIB) and starts over every week. All-time counts all your XP. Trophies ranks by number of trophies. The XP boards can be narrowed to the Mathematics or Code track. Games shows the three fastest times on each puzzle of the puzzle games, and your own place; every account is ranked there, teachers and admins too.',
+      'Ada empat papan. Mingguan menghitung XP yang kamu peroleh sejak Senin 00.00 UTC (07.00 WIB) dan mulai dari nol tiap minggu. Sepanjang masa menghitung seluruh XP-mu. Trofi mengurutkan berdasarkan jumlah trofi. Papan XP bisa dipersempit ke jalur Matematika atau Kode. Permainan menampilkan tiga waktu tercepat di tiap teka-teki game puzzle, dan peringkatmu sendiri; semua akun diperingkat di sana, termasuk guru dan admin.',
     ),
   },
   {
@@ -160,8 +160,8 @@ const FAQ: { q: Loc; a: Loc }[] = [
   {
     q: L('What is the "Class" tab?', 'Apa itu tab "Kelas"?'),
     a: L(
-      'It is only for teacher accounts: a roster of learners and how far each has got in each course. Teacher accounts can preview any lesson, do not earn XP, and do not appear on the XP and trophy boards (their puzzle times are ranked on the Times board). A teacher account is assigned by the site owner, not chosen at sign-up.',
-      'Tab ini hanya untuk akun guru: daftar pembelajar dan sejauh mana masing-masing di setiap kursus. Akun guru dapat melihat pratinjau pelajaran apa pun, tidak mendapat XP, dan tidak tampil di papan XP dan trofi (waktu teka-tekinya tetap diperingkat di papan Waktu). Akun guru ditetapkan oleh pemilik situs, bukan dipilih saat mendaftar.',
+      'It is only for teacher accounts: a roster of learners and how far each has got in each course. Teacher accounts can preview any lesson, do not earn XP, and do not appear on the XP and trophy boards (their puzzle times are ranked on the Games board). A teacher account is assigned by the site owner, not chosen at sign-up.',
+      'Tab ini hanya untuk akun guru: daftar pembelajar dan sejauh mana masing-masing di setiap kursus. Akun guru dapat melihat pratinjau pelajaran apa pun, tidak mendapat XP, dan tidak tampil di papan XP dan trofi (waktu teka-tekinya tetap diperingkat di papan Permainan). Akun guru ditetapkan oleh pemilik situs, bukan dipilih saat mendaftar.',
     ),
   },
   {

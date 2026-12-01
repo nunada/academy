@@ -208,7 +208,7 @@ export const ui = {
   lbWeekly: { en: 'Weekly XP', id: 'XP Mingguan' },
   lbAllTime: { en: 'All-time XP', id: 'XP Sepanjang Masa' },
   lbTrophies: { en: 'Trophies', id: 'Trofi' },
-  lbPuzzles: { en: 'Times', id: 'Waktu' },
+  lbPuzzles: { en: 'Games', id: 'Permainan' },
   lbTrackAll: { en: 'Everything', id: 'Semua' },
   lbTrackNote: {
     en: 'Only XP earned in this half of the catalog counts here.',

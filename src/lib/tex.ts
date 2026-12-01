@@ -122,11 +122,31 @@ const isName = (t: string | undefined): boolean => t !== undefined && t.startsWi
 const isSpace = (t: string | undefined): boolean => t !== undefined && t.startsWith('\\') && SPACING.has(t.slice(1))
 const isOpen = (t: string | undefined): boolean => t === '(' || t === '[' || t === '\\left' || t === '\\bigl' || t === '\\Bigl'
 
+const SIGNS = new Set(['-', '+', '\\pm', '\\mp'])
+const BARS = new Set(['|', '\\|', '\\vert', '\\Vert', '\\lvert', '\\lVert'])
+/** After one of these a term starts, so a `+` or `−` there is the sign of a number (`x = −3`, `(−1, −2)`), not an operation between two terms. */
+const BEFORE_TERM = new Set([
+  ...SIGNS, '=', '<', '>', '(', '[', ',', ';', ':', '*', '/', '\\{',
+  ...['cdot', 'times', 'div', 'ast', 'neq', 'ne', 'leq', 'le', 'geq', 'ge', 'approx', 'equiv', 'cong', 'sim', 'propto', 'll', 'gg', 'to', 'rightarrow', 'longrightarrow', 'Rightarrow', 'leftrightarrow', 'Leftrightarrow', 'iff', 'mapsto', 'in', 'mid', 'langle', 'lfloor', 'lceil'].map((n) => '\\' + n),
+])
+
+/** One atom of a run that is read from left to right: a list, or a cell of a matrix. `run.wantsTerm` says whether a term is still to come. */
+function parseInRun(p: P, run: { wantsTerm: boolean }): string {
+  const t = p.toks[p.i]
+  const sign = run.wantsTerm && SIGNS.has(t)
+  // a space the author wrote changes nothing about what follows; an opening bar leaves a term to come, a closing one does not
+  if (!isSpace(t) && !(BARS.has(t) && run.wantsTerm)) run.wantsTerm = BEFORE_TERM.has(t)
+  const atom = parseScripted(p)
+  // a sign sits against its number
+  return sign ? atom.replace('<mo>', '<mo lspace="0em" rspace="0em">') : atom
+}
+
 /** Everything up to — but not consuming — a token the caller stops at. */
 function parseList(p: P, stop: (t: string) => boolean): string {
   const parts: string[] = []
   let afterName = false
   let lastWasSpace = false
+  const run = { wantsTerm: true }
   for (;;) {
     skipSpace(p)
     const t = peek(p)
@@ -135,7 +155,7 @@ function parseList(p: P, stop: (t: string) => boolean): string {
     afterName = false
     const name = isName(t)
     if (name && parts.length > 0 && !lastWasSpace) parts.push(THIN)
-    const atom = parseScripted(p)
+    const atom = parseInRun(p, run)
     if (atom) {
       parts.push(atom)
       lastWasSpace = isSpace(t)
@@ -215,6 +235,7 @@ const accent = (inner: string, mark: string): string =>
 
 function parseMatrix(p: P, env: string): string {
   const rows: string[][] = [['']]
+  let run = { wantsTerm: true }
   for (;;) {
     skipSpace(p)
     const t = peek(p)
@@ -227,15 +248,17 @@ function parseMatrix(p: P, env: string): string {
     if (t === '&') {
       p.i++
       rows[rows.length - 1].push('')
+      // `x &= -3`: what ends the cell before still says whether a sign comes next
       continue
     }
     if (t === '\\\\') {
       p.i++
       rows.push([''])
+      run = { wantsTerm: true }
       continue
     }
     const last = rows[rows.length - 1]
-    last[last.length - 1] += parseScripted(p)
+    last[last.length - 1] += parseInRun(p, run)
   }
 
   const body = rows
@@ -446,6 +469,8 @@ function parseAtom(p: P, single = false): string {
   p.i++
   if (/[A-Za-z]/.test(t)) return `<mi>${t}</mi>`
   if (t === "'") return '<mo>′</mo>'
+  // the keyboard's hyphen is short; in a formula it is the minus sign
+  if (t === '-') return '<mo>−</mo>'
   if (t === '(' || t === '[') return `<mo form="prefix" stretchy="false">${esc(t)}</mo>`
   if (t === ')' || t === ']') return `<mo form="postfix" stretchy="false">${esc(t)}</mo>`
   return `<mo>${esc(t)}</mo>`

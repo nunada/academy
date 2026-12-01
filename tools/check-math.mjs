@@ -198,6 +198,7 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
 {
   const tight = (m) => `<mo lspace="0em" rspace="0em">${m}</mo>`
   const comma = '<mo>,</mo>'
+  const minus = '<mo>−</mo>'
   const body = (src) => tex(src).replace(/^<math[^>]*>|<\/math>$/g, '').replace(/^<mrow>(.*)<\/mrow>$/, '$1')
   const n = (x) => `<mn>${x}</mn>`
   const open = '<mo form="prefix" stretchy="false">(</mo>'
@@ -218,10 +219,25 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
     ['0{,}\\overline{3}', n('0,') + bar('3')],
     ['0{,}1\\overline{6}', n('0,1') + bar('6')],
     ['x{,}y', '<mi>x</mi>' + tight(',') + '<mi>y</mi>'],
-    ['145\\%-0{,}55', n('145') + tight('%') + '<mo>-</mo>' + n('0,55')],
+    ['145\\%-0{,}55', n('145') + tight('%') + minus + n('0,55')],
     ['\\{1\\}', '<mo>{</mo>' + n('1') + '<mo>}</mo>'],
   ])
     if (body(src) !== want) fail(`tex(${JSON.stringify(src)}) = ${body(src)}, want ${want}`)
+}
+
+// The keyboard's hyphen is drawn as the minus sign. A sign (at the start of a term) sits against its number; between two terms it is an operation, with its space.
+{
+  const body = (src) => tex(src).replace(/<\/?(math|mrow)[^>]*>/g, '')
+  const signs = (src) => (body(src).match(/<mo lspace="0em" rspace="0em">[−+±∓]<\/mo>/g) ?? []).length
+  for (const [src, want] of [
+    ['-3', 1], ['x=-3', 1], ['(-3)+(-5)', 2], ['4 \\times -2', 1], ['(-1, -2)', 2], ['\\{-2,-1\\}', 2], ['|-4| - 1', 1], ['a = \\pm 3', 1], ['5 + (+3)', 1],
+    ['x \\le -2', 1], ['x = \\quad -2', 1], ['2^{-3}', 1], ['\\frac{-1}{2}', 1], ['\\left(-2\\right)', 1], ['\\begin{aligned} x &= -3 \\end{aligned}', 1], ['a - -b', 1],
+    ['5-3', 0], ['a + b - c', 0], ['x^2 - 4x', 0], ['(a+b) - c', 0], ['|x| - 1', 0], ['\\sqrt{2} - 1', 0], ['\\frac{1}{2} + 1', 0], ['n! - 1', 0], ['50\\% - 1', 0], ['\\begin{pmatrix} 1 & 2 - 1 \\end{pmatrix}', 0],
+  ]) {
+    if (signs(src) !== want) fail(`tex(${JSON.stringify(src)}) has ${signs(src)} signs against their number, want ${want}: ${body(src)}`)
+    if (body(src).includes('>-<')) fail(`tex(${JSON.stringify(src)}) drew a hyphen for a minus: ${body(src)}`)
+  }
+  if (!tex('\\text{x-y}').includes('x-y')) fail('a hyphen inside \\text stays a hyphen')
 }
 
 // An un-braced macro argument is exactly one token, per TeX itself —

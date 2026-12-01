@@ -81,7 +81,7 @@ papan peringkat tidak kosong. Berguna untuk mencoba, **bukan** untuk dipakai sun
    jalan, hanya tidak menampilkan angka. Juga
    [`supabase/puzzles.sql`](supabase/puzzles.sql): progres, waktu tercepat, dan papan
    waktu teka-teki (lihat [Waktu, rekor, dan papan waktu](#waktu-rekor-dan-papan-waktu)).
-   Tanpa file ini progres tetap tersimpan di browser dan tab Waktu di Papan Peringkat
+   Tanpa file ini progres tetap tersimpan di browser dan tab Permainan di Papan Peringkat
    tidak bisa menampilkan apa pun. Kalau salah satu file SQL itu berubah di
    repositori, jalankan lagi di SQL Editor: semuanya aman diulang.
 3. Di **Authentication → Providers**, pastikan Email aktif. Untuk pengembangan,
@@ -383,7 +383,7 @@ perilaku versi lama, sehingga pemanggilan tanpa argumen itu tetap sah.
 `progress` dengan mencocokkan `source` terhadap `kind || ':' || item_id` — nilai
 yang memang ditulis `complete_item`, jadi hasilnya tepat dan bukan tebakan.
 
-Tab keempat, **Waktu**, bukan soal XP: ia menampilkan waktu tercepat lima game
+Tab keempat, **Permainan**, bukan soal XP: ia menampilkan waktu tercepat lima game
 teka-teki, dan semua akun diperingkat di sana (lihat
 [Waktu, rekor, dan papan waktu](#waktu-rekor-dan-papan-waktu)).
 
@@ -1103,7 +1103,7 @@ tabel `puzzle_progress` (RLS menutupnya; akses hanya lewat fungsi
 `sync_puzzles` untuk akun yang masuk, miliknya sendiri, paling banyak 500 teka-teki
 per game).
 
-Tab **Waktu** di Papan Peringkat menampilkan tiga waktu tercepat tiap teka-teki dan
+Tab **Permainan** di Papan Peringkat menampilkan tiga waktu tercepat tiap teka-teki dan
 baris milik sendiri (fungsi `puzzle_leaderboard`, hanya untuk yang sudah masuk).
 Semua akun diperingkat, termasuk guru dan admin, tetapi hanya nama siswa yang bisa
 diklik karena hanya siswa yang punya profil publik. Waktunya dikirim oleh browser
