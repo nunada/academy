@@ -327,34 +327,36 @@ export function SineScale() {
           <p>
             <Tex src={`s=${show(A, sep)}\\cos(2\\pi\\cdot ${show(b, sep)}\\,t)`.replace(/−/g, '-')} />
           </p>
-          <table className="small" style={{ borderCollapse: 'collapse' }}>
-            <thead>
-              <tr>
-                <th style={{ textAlign: 'left', paddingRight: '1em' }} />
-                <th style={{ paddingRight: '1em' }}>b = {show(b, sep)}</th>
-                <th style={{ paddingRight: '1em' }}>b = {show(2 * b, sep)}</th>
-                <th>{tc(L('ratio', 'perbandingan'))}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(
-                [
-                  [tc(L('greatest velocity', 'kecepatan terbesar')), one.v, two.v],
-                  [tc(L('greatest acceleration', 'percepatan terbesar')), one.a, two.a],
-                  [tc(L('greatest jerk', 'sentakan terbesar')), one.j, two.j],
-                ] as [string, number, number][]
-              ).map(([name, p, q]) => (
-                <tr key={name}>
-                  <td style={{ paddingRight: '1em' }}>{name}</td>
-                  <td style={{ paddingRight: '1em' }}>{show(p, sep)}</td>
-                  <td style={{ paddingRight: '1em' }}>{show(q, sep)}</td>
-                  <td>
-                    <b>×{show(q / p, sep)}</b>
-                  </td>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="small" style={{ borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ textAlign: 'left', paddingRight: '1em' }} />
+                  <th style={{ paddingRight: '1em' }}>b = {show(b, sep)}</th>
+                  <th style={{ paddingRight: '1em' }}>b = {show(2 * b, sep)}</th>
+                  <th>{tc(L('ratio', 'perbandingan'))}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(
+                  [
+                    [tc(L('greatest velocity', 'kecepatan terbesar')), one.v, two.v],
+                    [tc(L('greatest acceleration', 'percepatan terbesar')), one.a, two.a],
+                    [tc(L('greatest jerk', 'sentakan terbesar')), one.j, two.j],
+                  ] as [string, number, number][]
+                ).map(([name, p, q]) => (
+                  <tr key={name}>
+                    <td style={{ paddingRight: '1em' }}>{name}</td>
+                    <td style={{ paddingRight: '1em' }}>{show(p, sep)}</td>
+                    <td style={{ paddingRight: '1em' }}>{show(q, sep)}</td>
+                    <td>
+                      <b>×{show(q / p, sep)}</b>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="small">{tc(L('Each derivative brings down one factor 2πb, so doubling the frequency doubles the velocity, quadruples the acceleration and multiplies the jerk by 8.', 'Setiap turunan memunculkan satu faktor 2πb, sehingga menggandakan frekuensi menggandakan kecepatan, melipatempatkan percepatan, dan mengalikan sentakan dengan 8.'))}</p>
         </div>
       </Frame>

@@ -1325,6 +1325,17 @@ a.chip.static { cursor: pointer; }
 .wgt .muted.small, .wgt p.small { margin: 6px 0; }
 .wgtout { margin-top: 10px; min-height: 2.2em; }
 .wgtout p { margin: 6px 0; }
+/* A formula does not break over lines, so on a narrow screen a long one has to scroll inside its widget. The
+   paragraph or list around it is what scrolls: the formula itself is laid out as before (same size and baseline),
+   its words still wrap, and formulas in the running text of the article are not touched. */
+.wgt :is(p, ul, ol, .judgetext, .banner > span, .choice > span):has(.tex) { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+.wgt :is(.verdict, .chip):has(.tex) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 340px) { .wgt .chip:has(.tex) { font-size: 0.8rem; } }
+/* a grid or flex item is by default as wide as its longest formula or its input, which would push the widget open */
+.wgt .judge, .wgt .judgerow > *, .wgt .banner > span, .wgt .choice > span { min-width: 0; }
+.wgt .judge { grid-template-columns: minmax(0, 1fr); }
+.wgt .inrow > .lbl { max-width: 100%; }
+.wgt .lbl input { min-width: 0; }
 .mono { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .over { text-decoration: overline; text-decoration-thickness: 2px; }
 .bignum { font-size: 2.4rem; font-weight: 700; text-align: center; margin: 8px 0 12px; font-family: var(--font-display); }

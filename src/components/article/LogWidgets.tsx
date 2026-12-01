@@ -159,46 +159,48 @@ export function LogLimits() {
           <Tex src="a=e" />
         </button>
       </div>
-      <table className="small" style={{ borderCollapse: 'collapse' }}>
-        <thead>
-          <tr>
-            <th style={{ textAlign: 'left', paddingRight: '1em' }}>h</th>
-            <th style={{ paddingRight: '1em' }}>
-              <Tex src="(1+h)^{1/h}" />
-            </th>
-            <th style={{ paddingRight: '1em' }}>
-              <Tex src="\frac{\ln(1+h)}{h}" />
-            </th>
-            <th>
-              <Tex src="\frac{a^h-1}{h}" />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {hs.map((h) => (
-            <tr key={h}>
-              <td style={{ paddingRight: '1em' }}>{hLabel(h)}</td>
-              <td style={{ paddingRight: '1em' }}>{show(eLimit(h), sep)}</td>
-              <td style={{ paddingRight: '1em' }}>{show(lnLimit(h), sep)}</td>
-              <td>{show(expSlopeAtZero(a, h), sep)}</td>
+      <div style={{ overflowX: 'auto' }}>
+        <table className="small" style={{ borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              <th style={{ textAlign: 'left', paddingRight: '1em' }}>h</th>
+              <th style={{ paddingRight: '1em' }}>
+                <Tex src="(1+h)^{1/h}" />
+              </th>
+              <th style={{ paddingRight: '1em' }}>
+                <Tex src="\frac{\ln(1+h)}{h}" />
+              </th>
+              <th>
+                <Tex src="\frac{a^h-1}{h}" />
+              </th>
             </tr>
-          ))}
-          <tr>
-            <td style={{ paddingRight: '1em' }}>
-              <b>{tc(L('limit', 'limit'))}</b>
-            </td>
-            <td style={{ paddingRight: '1em' }}>
-              <b>e = {show(Math.E, sep)}</b>
-            </td>
-            <td style={{ paddingRight: '1em' }}>
-              <b>1</b>
-            </td>
-            <td>
-              <b>ln a = {show(Math.log(a), sep)}</b>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {hs.map((h) => (
+              <tr key={h}>
+                <td style={{ paddingRight: '1em' }}>{hLabel(h)}</td>
+                <td style={{ paddingRight: '1em' }}>{show(eLimit(h), sep)}</td>
+                <td style={{ paddingRight: '1em' }}>{show(lnLimit(h), sep)}</td>
+                <td>{show(expSlopeAtZero(a, h), sep)}</td>
+              </tr>
+            ))}
+            <tr>
+              <td style={{ paddingRight: '1em' }}>
+                <b>{tc(L('limit', 'limit'))}</b>
+              </td>
+              <td style={{ paddingRight: '1em' }}>
+                <b>e = {show(Math.E, sep)}</b>
+              </td>
+              <td style={{ paddingRight: '1em' }}>
+                <b>1</b>
+              </td>
+              <td>
+                <b>ln a = {show(Math.log(a), sep)}</b>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div className="wgtout" aria-live="polite">
         <p className="small">{tc(L('The last column is the slope of a^x where its graph crosses the y-axis, and it tends to ln a. For a = e it is 1, which is why e^x is its own derivative. The middle column is the difference quotient of ln at 1, and the first column is e raised to that quotient.', 'Kolom terakhir adalah gradien a^x di tempat grafiknya memotong sumbu-y, dan ia menuju ln a. Untuk a = e nilainya 1, itulah sebabnya e^x turunannya sendiri. Kolom tengah adalah hasil bagi selisih ln di 1, dan kolom pertama adalah e dipangkatkan hasil bagi itu.'))}</p>
       </div>
