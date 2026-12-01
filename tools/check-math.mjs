@@ -193,6 +193,37 @@ renders('y = a^x \\text{ dan } \\ln x', '<msup>', '<mi>ln</mi>')
 // A number keeps its digits together, or MathML spaces it like a product.
 if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number up')
 
+// A decimal comma is written `{,}` in the Indonesian text. As an operator of its own it was drawn with a space after it ("0, 45"), so it is part of the
+// number; a comma that separates the items of a list stays one. The percent sign and the point of a repeating decimal get no space either.
+{
+  const tight = (m) => `<mo lspace="0em" rspace="0em">${m}</mo>`
+  const comma = '<mo>,</mo>'
+  const body = (src) => tex(src).replace(/^<math[^>]*>|<\/math>$/g, '').replace(/^<mrow>(.*)<\/mrow>$/, '$1')
+  const n = (x) => `<mn>${x}</mn>`
+  const open = '<mo form="prefix" stretchy="false">(</mo>'
+  const close = '<mo form="postfix" stretchy="false">)</mo>'
+  const bar = (x) => `<mover accent="true">${n(x)}<mo stretchy="true">‾</mo></mover>`
+  for (const [src, want] of [
+    ['0{,}45', n('0,45')],
+    ['0,45', n('0,45')],
+    ['1{,}000{,}000', n('1,000,000')],
+    ['21.921{,}50', n('21.921,50')],
+    ['1{,}234.5', n('1,234.5')],
+    ['(2{,}5,3)', open + n('2,5') + comma + n('3') + close],
+    ['(2{,}5, 3{,}5)', open + n('2,5') + comma + n('3,5') + close],
+    ['1.2.3', n('1.2') + '<mo>.</mo>' + n('3')],
+    ['3.', n('3') + '<mo>.</mo>'],
+    ['2{,}5^2', `<msup>${n('2,5')}${n('2')}</msup>`],
+    ['0.\\overline{3}', n('0.') + bar('3')],
+    ['0{,}\\overline{3}', n('0,') + bar('3')],
+    ['0{,}1\\overline{6}', n('0,1') + bar('6')],
+    ['x{,}y', '<mi>x</mi>' + tight(',') + '<mi>y</mi>'],
+    ['145\\%-0{,}55', n('145') + tight('%') + '<mo>-</mo>' + n('0,55')],
+    ['\\{1\\}', '<mo>{</mo>' + n('1') + '<mo>}</mo>'],
+  ])
+    if (body(src) !== want) fail(`tex(${JSON.stringify(src)}) = ${body(src)}, want ${want}`)
+}
+
 // An un-braced macro argument is exactly one token, per TeX itself —
 // `\tfrac12` is `\tfrac{1}{2}`, not `\tfrac{12}{}` with the digits merged
 // and the denominator lost. Widely used as shorthand across the curriculum.

@@ -350,13 +350,53 @@ function parseCommand(p: P, cmd: string): string {
 
   if (name in OPERATOR) return `<mo>${esc(OPERATOR[name])}</mo>`
 
-  // `\%`, `\{`, `\}`, `\|`, `\_` and friends: the character itself.
+  // A percent sign sits against its number (145%), also in the middle of a sum, where a browser would space it like any operator.
+  if (name === '%') return tight('%')
+
+  // `\{`, `\}`, `\|`, `\_` and friends: the character itself.
   if (name.length === 1) {
     if (name === '|') return '<mo stretchy="true">‖</mo>'
     return /[0-9A-Za-z]/.test(name) ? `<mi>${esc(name)}</mi>` : `<mo>${esc(name)}</mo>`
   }
 
   return `<mtext>${esc(cmd)}</mtext>`
+}
+
+/** An operator with no space on either side. */
+const tight = (mark: string): string => `<mo lspace="0em" rspace="0em">${mark}</mo>`
+
+const isDigit = (t: string | undefined): boolean => t !== undefined && /^[0-9]$/.test(t)
+const bracedComma = (p: P, i: number): boolean => p.toks[i] === '{' && p.toks[i + 1] === ',' && p.toks[i + 2] === '}'
+
+/** The characters of the number that starts here. A braced comma `{,}` is always part of it (`0{,}45`, `1{,}000`, `0{,}\overline{3}`). A bare point or comma
+ *  is, once, when a digit follows (`12.5`); a bare comma after a braced one separates the items of a list (`(2{,}5,3)`). A point just before the bar of a
+ *  repeating decimal (`0.\overline{3}`) belongs to the number too. */
+function readNumber(p: P): string {
+  let num = ''
+  const digits = () => {
+    while (isDigit(p.toks[p.i])) num += p.toks[p.i++]
+  }
+  digits()
+  let bare = false
+  let braced = false
+  for (;;) {
+    const mark = p.toks[p.i]
+    if (bracedComma(p, p.i)) {
+      p.i += 3
+      num += ','
+      braced = true
+      digits()
+    } else if (!bare && (mark === '.' || (mark === ',' && !braced)) && isDigit(p.toks[p.i + 1])) {
+      num += p.toks[p.i++]
+      bare = true
+      digits()
+    } else if (!bare && !braced && mark === '.' && p.toks[p.i + 1] === '\\overline') {
+      num += p.toks[p.i++]
+      return num
+    } else {
+      return num
+    }
+  }
 }
 
 /** `single` is set for an un-braced macro argument (a `\frac`, `\sqrt`,
@@ -369,6 +409,11 @@ function parseAtom(p: P, single = false): string {
   if (t === undefined) return ''
 
   if (t === '{') {
+    // `{,}` is TeX's way of writing a comma that gets no space: a decimal comma, or the one between groups of thousands
+    if (bracedComma(p, p.i)) {
+      p.i += 3
+      return tight(',')
+    }
     p.i++
     const inner = parseList(p, (x) => x === '}')
     if (peek(p) === '}') p.i++
@@ -387,7 +432,7 @@ function parseAtom(p: P, single = false): string {
     return parseCommand(p, t)
   }
 
-  // A number runs as far as its digits and one decimal mark go, so MathML
+  // A number runs as far as its digits and its decimal mark go, so MathML
   // sees `12.5` as one <mn> rather than three atoms — except as a single
   // un-braced macro argument, which stops after this one digit.
   if (/[0-9]/.test(t)) {
@@ -395,13 +440,7 @@ function parseAtom(p: P, single = false): string {
       p.i++
       return `<mn>${t}</mn>`
     }
-    let num = ''
-    while (p.i < p.toks.length && /^[0-9]$/.test(p.toks[p.i])) num += p.toks[p.i++]
-    if ((p.toks[p.i] === '.' || p.toks[p.i] === ',') && /^[0-9]$/.test(p.toks[p.i + 1] ?? '')) {
-      num += p.toks[p.i++]
-      while (p.i < p.toks.length && /^[0-9]$/.test(p.toks[p.i])) num += p.toks[p.i++]
-    }
-    return `<mn>${num}</mn>`
+    return `<mn>${readNumber(p)}</mn>`
   }
 
   p.i++
