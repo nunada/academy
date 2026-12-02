@@ -222,7 +222,7 @@ const PLAYER_SPEED = 190
 /** the speed a fish swims at, in pond units a second, from the slowest to the fastest, at the first tier of a level */
 export const SPEEDS: Record<Level, [number, number]> = { 0: [34, 60], 1: [55, 95], 2: [70, 118], 3: [85, 140] }
 /** every tier the player grows, the other fish swim this much faster (a share of their first-tier speed) */
-export const PACE_PER_TIER = 0.06
+export const PACE_PER_TIER = 0.04
 export const MAX_FISH: Record<Level, number> = { 0: 8, 1: 9, 2: 10, 3: 12 }
 const SPAWN_EVERY = 0.7
 /** Of the fish that swim in, this share has a LARGER number than the player's (and the rest are smaller, but for the few that are equal): it is more
