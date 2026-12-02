@@ -1053,6 +1053,7 @@ untuk tiap game, terbuka tanpa akun.
 | Tic-Tac-Logic | `tic-tac-logic` | X dan O; 64 teka-teki, dengan hitungan X/O tiap baris dan kolom |
 | Sudoku | `sudoku` | 4×4, 6×6, dan 9×9 (mudah, sedang, sulit); 40 teka-teki |
 | Sum Sudoku | `sum-sudoku` | Sudoku dengan kandang berjumlah; 40 teka-teki |
+| Triangles | `segitiga-garis` | tarik garis antartitik dan tutup segitiga; komputer (3 level), satu layar 2–4 pemain, atau online 2–4 pemain |
 
 Nurikabe, Hashi, dan Tic-Tac-Logic punya lima ukuran persegi dan tiga ukuran persegi
 panjang. Yang persegi panjang tampil tegak di HP dan melebar di layar lebar
@@ -1080,11 +1081,25 @@ beberapa di antaranya membaca `styles.css`. Merah hanya untuk kesalahan.
 pembangkit disimpan di `tmp/`, yang tidak ikut git. Membangun ulang tanpa file itu
 bisa mengganti teka-teki lama, sementara progres pemain dicatat per id.
 
-**Main bersama.** Domino dan kedua Rumah memakai Supabase Realtime Broadcast
+**Main bersama.** Domino, kedua Rumah, dan Triangles memakai Supabase Realtime Broadcast
 ([`src/lib/dominorealtime.ts`](src/lib/dominorealtime.ts)): tidak ada tabel, SQL, atau
 akun, dan browser pembuat ruangan menjadi wasit. Ruangan dikenali dari kode empat
 karakter, jadi permainan ini untuk bermain dengan teman, bukan untuk berhadiah.
-Tanpa kunci Supabase (mode lokal) pilihan online tidak tersedia.
+Tanpa kunci Supabase (mode lokal) pilihan online tidak tersedia. Saat menguji di
+dev server, jangan buka halaman game biasa: React StrictMode memasang lalu melepas
+komponen dua kali, dan itu menutup ruangannya; pakai halaman uji yang hanya
+memasang game (`tmp/triangles.html` dan sejenisnya) atau hasil build.
+
+**Triangles** ([`src/lib/trianglegame.ts`](src/lib/trianglegame.ts), ruangannya di
+`trianglegamenet.ts`) memakai koordinat bulat dan uji geometri yang tepat. Papan
+dibuat supaya tidak ada garis yang melewati titik lain, dan karena itu setiap
+permainan yang selesai punya tepat 3n − 3 − h garis dan 2n − 2 − h segitiga (n titik,
+h di sisi luar): `check:trianglegame` membuktikannya pada ribuan permainan acak
+terhadap pembanding sendiri yang tidak memakai kode mesin (BigInt, bukan tanda hasil
+kali silang). Papan berdiri tegak di layar sempit dengan menukar sumbu x dan y hanya
+saat menggambar. Komputer "Sulit" memainkan sekitar 16 garis terakhir sampai habis
+(minimax dengan memo); ia tidak mengalahkan "Sedang" secara rata-rata, tetapi dari
+posisi yang sama pada kedua kursi ia tidak pernah lebih buruk, dan itulah yang diuji.
 
 ### Waktu, rekor, dan papan waktu
 

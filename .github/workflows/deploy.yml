@@ -260,6 +260,7 @@ jobs:
       - run: npm run check:tictaclogic
       - run: npm run check:sudoku
       - run: npm run check:sumsudoku
+      - run: npm run check:trianglegame
       # Solved puzzles and fastest times: the records, the local backend, the way back after signing in; and supabase/puzzles.sql on a real Postgres.
       - run: npm run check:puzzletimes
       - run: npm run check:puzzlessql

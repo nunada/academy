@@ -249,6 +249,20 @@ function sumSudoku(): string {
   return s + sudokuGrid(x0, y0, c)
 }
 
+/** Triangles: a few dots joined by lines, three of the triangles filled in the colors of two players (blue and gold). */
+function triangles(): string {
+  const A: [number, number] = [70, 140]
+  const B: [number, number] = [135, 52]
+  const C: [number, number] = [205, 122]
+  const D: [number, number] = [285, 46]
+  const E: [number, number] = [346, 134]
+  const F: [number, number] = [214, 176]
+  let s = poly([A, B, C], 'pd') + poly([B, C, D], 'pc') + poly([C, D, E], 'pd') + poly([C, E, F], 'pc')
+  for (const [p, q] of [[A, B], [B, C], [A, C], [B, D], [C, D], [D, E], [C, E], [C, F], [E, F]] as [number, number][][]) s += line(p[0], p[1], q[0], q[1], 'st', 2.4)
+  for (const [x, y] of [A, B, C, D, E, F]) s += dot(x, y, 'fa', 6.5)
+  return s
+}
+
 const generic = (): string => rect(120, 50, 160, 100, 'pa', 14) + text(200, 118, '?', 52)
 
 const COVERS: Record<string, () => string> = {
@@ -265,6 +279,7 @@ const COVERS: Record<string, () => string> = {
   'tic-tac-logic': ticTacLogic,
   sudoku,
   'sum-sudoku': sumSudoku,
+  triangles,
 }
 
 /** The whole `<svg>` of a game's cover, as markup. Decorative: the card already carries the title. */

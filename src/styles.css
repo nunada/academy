@@ -2461,3 +2461,40 @@ main:focus, .page:focus { outline: none; }
 .pzlogin .chips { margin: 0; justify-content: center; }
 .pzsaved { margin: 0; }
 .pzlevel { min-height: 1.2em; font-size: 0.74rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---- Triangles. The players are told apart by color AND shape AND number (blue ●1, gold ■2, green ▲3, purple ◆4; the number is also written in the triangles a player closed),
+   never by red: red in the games is a mistake (a line that crosses another blinks red, and so does the band to a dot that cannot be reached). ---- */
+:root { --tg-green: #2f8f5b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --tg-green: #7fd1a3; }
+}
+:root[data-theme="dark"] { --tg-green: #7fd1a3; }
+.tggame { max-width: 760px; scroll-margin-top: 64px; }
+.tgtable { display: grid; gap: 8px; }
+.tgtable > * { margin: 0; }
+.tgpip { display: inline-flex; align-items: center; gap: 2px; font-weight: 800; }
+.tgpip b { font-size: 0.8rem; color: var(--text); }
+.tgscore { font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.tgfield { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); }
+.tgfield.live { border-color: var(--brand); }
+.tgline { stroke: var(--text); stroke-width: 4; stroke-linecap: round; opacity: 0.75; }
+.tgline.last { stroke-width: 7; opacity: 1; }
+.tgline.flash { stroke: var(--bad); stroke-width: 8; opacity: 1; }
+.tgband { stroke: var(--brand); stroke-width: 5; stroke-dasharray: 2 10; stroke-linecap: round; pointer-events: none; }
+.tgband.no { stroke: var(--bad); }
+.tgtri polygon { fill: currentColor; fill-opacity: 0.42; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; animation: tgpop 0.5s ease-out; }
+.tgtri text { fill: var(--text); font-weight: 800; font-size: 34px; opacity: 0.8; pointer-events: none; }
+.tgdot { cursor: pointer; outline: none; }
+.tgdothit { fill: transparent; }
+.tgdotc { fill: var(--surface); stroke: var(--text); stroke-width: 3.5; }
+.tgdot.spent .tgdotc { fill: var(--surface-2); stroke: var(--muted); opacity: 0.55; }
+.tgdot.can .tgdotc { fill: var(--brand-soft); stroke: var(--brand); }
+.tgdot.cannot { opacity: 0.4; }
+.tgdot.sel .tgdotc { fill: var(--brand); stroke: var(--brand); }
+.tghalo { fill: none; stroke: var(--brand); stroke-width: 3; }
+.tgdot:focus-visible .tgdotc { stroke: var(--brand); stroke-width: 7; }
+.tgleft { text-align: center; }
+@keyframes tgpop { from { fill-opacity: 0; stroke-opacity: 0; } to { fill-opacity: 0.42; stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .tgtri polygon { animation: none; }
+}

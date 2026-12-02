@@ -5,7 +5,7 @@ import type { Loc } from './types'
 
 const L = (en: string, id: string): Loc => ({ en, id })
 
-export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku'
+export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku' | 'triangles'
 
 export interface GameMeta {
   id: GameId
@@ -2159,6 +2159,199 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       L('Splitting a number into different parts (which digits make 10?)', 'Memecah bilangan menjadi bagian-bagian berbeda (angka apa yang berjumlah 10?)'),
       L('Combining several constraints at once', 'Menggabungkan beberapa syarat sekaligus'),
       L('Logical deduction without blind guessing', 'Deduksi logis tanpa menebak buta'),
+    ],
+  },
+  {
+    id: 'triangles',
+    slug: { en: 'triangles', id: 'segitiga-garis' },
+    icon: '🔺',
+    title: L('Triangles: Draw Lines and Close Triangles', 'Triangles: Tarik Garis dan Tutup Segitiga'),
+    seoTitle: L('Triangles: a Free Dots and Lines Game, Online', 'Triangles: Game Titik dan Garis Gratis, Online'),
+    description: L(
+      'A free game of dots and lines for 2 to 4 players. Take turns to draw one straight line between two dots, and score a triangle each time your line closes one with no dot inside. Play the computer, share one screen, or play online with friends.',
+      'Game titik dan garis gratis untuk 2 sampai 4 pemain. Bergiliran menarik satu garis lurus di antara dua titik, dan dapatkan satu segitiga setiap kali garismu menutup segitiga yang tidak berisi titik. Lawan komputer, mainkan bergiliran di satu layar, atau main online dengan teman.',
+    ),
+    keywords: L(
+      'triangles game, dots and lines game, draw triangles, connect the dots game, triangle game online, pencil and paper game online, multiplayer puzzle game, two player game, free strategy game, geometry game, triangulation, game with dots',
+      'game triangles, game titik dan garis, game menarik garis, game segitiga, menghubungkan titik, game segitiga online, game kertas dan pensil online, game multiplayer, game dua pemain, game strategi gratis, game geometri, triangulasi',
+    ),
+    tagline: L('Draw lines between dots and close triangles before your friends do.', 'Tarik garis di antara titik dan tutup segitiga sebelum temanmu.'),
+    answer: L(
+      '**Triangles is a game of dots and lines for two to four players: take turns to draw one straight line between two dots, and score a point each time your line closes a triangle with no dot inside it.** Lines may not cross each other or pass through a dot. When no line can be drawn any more, the player with the most triangles wins. Play the computer, share one screen, or play online with friends.',
+      '**Triangles adalah game titik dan garis untuk dua sampai empat pemain: bergiliran menarik satu garis lurus di antara dua titik, dan dapat satu poin setiap kali garismu menutup sebuah segitiga yang tidak berisi titik di dalamnya.** Garis tidak boleh saling memotong atau melewati sebuah titik. Bila tidak ada garis lagi yang bisa ditarik, pemain dengan segitiga terbanyak menang. Lawan komputer, mainkan bergiliran di satu layar, atau main online dengan teman.',
+    ),
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    sections: [
+      {
+        id: 'how-to-play',
+        heading: L('How do you play Triangles?', 'Bagaimana cara memainkan Triangles?'),
+        text: L(
+          `1. Choose the **field** (9, 12 or 15 dots) and how to play: against the computer, on one screen with 2 to 4 players, or online.
+2. When it is your turn, **drag a line** from one dot to another with the mouse or a finger. Or **tap a dot**, then tap the dot where the line should end: the dots you can reach are ringed.
+3. With the keyboard, move between dots with **Tab**, press **Enter** on the first dot and then on the second, and **Escape** lets go of a chosen dot.
+4. If your line closes a triangle, the triangle is filled with your color and you score it. **Your turn still ends**: one line a turn, whether or not it scores.
+5. The game ends when no line can be drawn. The player with the most triangles wins.
+
+Every player has a color, a shape and a number (blue ●1, gold ■2, green ▲3, purple ◆4), and the number is written inside the triangles that player closed, so the colors are not the only thing that tells them apart. A line that would break a rule is not drawn: the game says why, and a line it crosses blinks red. Dots that no line can start from any more are dimmed.`,
+          `1. Pilih **bidang** (9, 12, atau 15 titik) dan cara bermain: melawan komputer, di satu layar dengan 2 sampai 4 pemain, atau online.
+2. Saat giliranmu, **seret garis** dari satu titik ke titik lain dengan mouse atau jari. Atau **ketuk sebuah titik**, lalu ketuk titik tempat garis berakhir: titik yang bisa dijangkau diberi lingkaran.
+3. Dengan keyboard, berpindah antartitik dengan **Tab**, tekan **Enter** pada titik pertama lalu pada titik kedua, dan **Escape** melepaskan titik yang dipilih.
+4. Bila garismu menutup sebuah segitiga, segitiga itu diisi dengan warnamu dan kamu mendapat poinnya. **Gilirannya tetap berakhir**: satu garis per giliran, mendapat poin atau tidak.
+5. Permainan berakhir bila tidak ada garis lagi yang bisa ditarik. Pemain dengan segitiga terbanyak menang.
+
+Setiap pemain punya warna, bentuk, dan nomor (biru ●1, emas ■2, hijau ▲3, ungu ◆4), dan nomornya tertulis di dalam segitiga yang ditutup pemain itu, jadi warna bukan satu-satunya pembeda. Garis yang melanggar aturan tidak digambar: game menyebutkan alasannya, dan garis yang dipotongnya berkedip merah. Titik yang tidak bisa lagi menjadi awal garis apa pun diredupkan.`,
+        ),
+      },
+      {
+        id: 'the-rules',
+        heading: L('What are the rules of Triangles?', 'Apa aturan Triangles?'),
+        text: L(
+          `| Rule | What it means |
+|---|---|
+| One line a turn | you must draw exactly one straight line between two dots |
+| No crossing | a new line may not cross a line that is already there; it may share a dot with it |
+| No touching | a line may not pass through a dot it does not end in |
+| A triangle scores | a triangle is three lines between three dots; it scores for the player whose line closes it, if **no dot is inside** |
+| Two at once | one line can close two triangles, one on each side, and then it scores both |
+| The end | the game is over when no line can be drawn; most triangles wins, and equal numbers are a tie |
+
+A triangle with a dot inside it is allowed, it just scores nothing. But the dot inside can then be joined to the corners, and the small triangles that makes do score.`,
+          `| Aturan | Artinya |
+|---|---|
+| Satu garis per giliran | kamu harus menarik tepat satu garis lurus di antara dua titik |
+| Tidak boleh memotong | garis baru tidak boleh memotong garis yang sudah ada; boleh berbagi satu titik dengannya |
+| Tidak boleh menyentuh | garis tidak boleh melewati titik yang bukan ujungnya |
+| Segitiga mendapat poin | segitiga adalah tiga garis di antara tiga titik; poinnya untuk pemain yang garisnya menutupnya, bila **tidak ada titik di dalamnya** |
+| Dua sekaligus | satu garis bisa menutup dua segitiga, satu di tiap sisi, dan kemudian mendapat kedua poinnya |
+| Akhir | permainan selesai bila tidak ada garis lagi yang bisa ditarik; segitiga terbanyak menang, dan jumlah yang sama berarti seri |
+
+Segitiga yang berisi sebuah titik diperbolehkan, hanya saja tidak memberi poin. Tetapi titik di dalamnya kemudian bisa dihubungkan ke sudut-sudutnya, dan segitiga-segitiga kecil yang terbentuk memberi poin.`,
+        ),
+      },
+      {
+        id: 'strategy',
+        heading: L('How do you win at Triangles?', 'Bagaimana cara menang di Triangles?'),
+        text: L(
+          `- **Do not draw the second side.** When two sides of an empty triangle are drawn, the third side closes it, and the next player takes the point. Before you draw, look at the triangles your line will half-finish.
+- **Take what is free.** If a triangle is missing only one side, close it, unless that line gives the next player a new triangle to take.
+- **Count the safe lines.** A safe line gives nothing away. Early on there are plenty. The player who has to draw the first line that is *not* safe usually loses points, so count who will run out first and try to leave the other player with the last safe line.
+- **Give a little to get a lot.** Sometimes it pays to hand over one triangle so that the turn comes back to you with a better choice. A line that closes two triangles at once is worth two.
+- **Use the counters.** Under the field the game shows how many **lines** and how many **triangles** are still to come. When the lines left are few, you can count who draws the last ones.
+
+The computer on **Easy** plays almost at random, on **Medium** takes triangles and tries not to give any away, and on **Hard** also plays the last 16 lines or so perfectly, by trying every possibility.`,
+          `- **Jangan tarik sisi kedua.** Bila dua sisi sebuah segitiga kosong sudah ada, sisi ketiga menutupnya, dan pemain berikutnya mengambil poinnya. Sebelum menarik garis, perhatikan segitiga yang akan kamu setengah-jadikan.
+- **Ambil yang gratis.** Bila sebuah segitiga tinggal kurang satu sisi, tutup saja, kecuali garis itu memberi pemain berikutnya segitiga baru untuk diambil.
+- **Hitung garis yang aman.** Garis aman tidak memberi apa-apa. Di awal permainan jumlahnya banyak. Pemain yang harus menarik garis pertama yang *tidak* aman biasanya kehilangan poin, jadi hitung siapa yang kehabisan lebih dulu dan usahakan meninggalkan garis aman terakhir untuk lawanmu.
+- **Beri sedikit untuk mendapat banyak.** Kadang menguntungkan menyerahkan satu segitiga supaya giliran kembali kepadamu dengan pilihan yang lebih baik. Garis yang menutup dua segitiga sekaligus bernilai dua.
+- **Pakai penghitungnya.** Di bawah bidang, game menunjukkan berapa **garis** dan berapa **segitiga** yang masih akan datang. Bila garis yang tersisa sudah sedikit, kamu bisa menghitung siapa yang menarik yang terakhir.
+
+Komputer pada **Mudah** bermain hampir acak, pada **Sedang** mengambil segitiga dan berusaha tidak memberikannya, dan pada **Sulit** juga bermain sempurna untuk sekitar 16 garis terakhir, dengan mencoba semua kemungkinan.`,
+        ),
+      },
+      {
+        id: 'the-maths',
+        heading: L('Why does every game end with the same number of triangles?', 'Mengapa setiap permainan berakhir dengan jumlah segitiga yang sama?'),
+        text: L(
+          `The fields are made so that no line comes near a dot it does not end in, and then something nice happens: however the players play, a finished game always has the same number of lines and triangles. With $n$ dots, of which $h$ lie on the outside (the corners of the smallest convex shape that holds all the dots), the finished picture has
+
+- $3n-3-h$ **lines**, and
+- $2n-2-h$ **triangles**.
+
+For example, a field of 12 dots with 6 on the outside ends with $3\\cdot12-3-6=27$ lines and $2\\cdot12-2-6=16$ triangles. Nobody can change that: a game is a way of cutting the area into triangles, and a different cut changes who scores, not how many triangles there are.
+
+The reason is Euler's formula for flat drawings, which says that the corners, the lines and the faces of a connected drawing are tied by one equation. Every inner face of a finished game is a triangle, because as long as a face has more than three sides, a line can still be drawn across it. Counting the faces, the sides and the corners then gives the two numbers above. This is also why the game can show **how many lines and triangles are left**, and why, with two players, an odd number of triangles means nobody can tie.
+
+The shape on the outside is the **convex hull** of the dots; it is what $h$ counts. You can read more about the pieces of this in the article on [triangles](article:triangles).`,
+          `Bidang dibuat sedemikian rupa sehingga tidak ada garis yang dekat dengan titik yang bukan ujungnya, dan lalu terjadi hal yang menarik: bagaimanapun para pemain bermain, permainan yang selesai selalu punya jumlah garis dan segitiga yang sama. Dengan $n$ titik, di mana $h$ di antaranya terletak di sisi luar (sudut-sudut bangun cembung terkecil yang memuat semua titik), gambar yang selesai punya
+
+- $3n-3-h$ **garis**, dan
+- $2n-2-h$ **segitiga**.
+
+Misalnya, bidang dengan 12 titik dan 6 di sisi luar berakhir dengan $3\\cdot12-3-6=27$ garis dan $2\\cdot12-2-6=16$ segitiga. Tidak ada yang bisa mengubahnya: permainan adalah cara memotong daerah menjadi segitiga, dan potongan yang berbeda mengubah siapa yang mendapat poin, bukan banyaknya segitiga.
+
+Alasannya adalah rumus Euler untuk gambar datar, yang mengatakan bahwa titik sudut, garis, dan bidang dari sebuah gambar yang terhubung terikat oleh satu persamaan. Setiap bidang dalam dari permainan yang selesai adalah segitiga, karena selama sebuah bidang punya lebih dari tiga sisi, masih bisa ditarik garis melintasinya. Menghitung bidang, sisi, dan titik sudutnya menghasilkan dua bilangan di atas. Inilah sebabnya game bisa menunjukkan **berapa garis dan segitiga yang tersisa**, dan mengapa, dengan dua pemain, jumlah segitiga yang ganjil berarti tidak ada yang bisa seri.
+
+Bangun di sisi luar adalah **selubung cembung** dari titik-titik itu; itulah yang dihitung $h$. Kamu bisa membaca lebih lanjut tentang bagian-bagiannya di artikel tentang [segitiga](article:triangles).`,
+        ),
+      },
+      {
+        id: 'ways-to-play',
+        heading: L('How can I play with other people?', 'Bagaimana cara bermain dengan orang lain?'),
+        text: L(
+          `| Way | What it is |
+|---|---|
+| Against the computer | you are blue and the computer is gold; choose Easy, Medium or Hard. Who starts changes every game |
+| One screen | 2, 3 or 4 players share one screen and pass the mouse or the phone; the game says whose turn it is |
+| Online | one player **makes a room** and shares the 4-letter code or the link; 2 to 4 players join, and the host starts the game |
+
+An online room works like the one in Math Domino. The host's browser keeps the game and is the referee, so a line that breaks a rule is refused. If you close the page by accident, join again with the same code before your turn comes: the seat is kept until it does. A player who is away when the turn reaches them is out of that game. Only the name you type is shared with the others, and nothing is saved on a server; the room is a public channel, so share the code with friends only.`,
+          `| Cara | Apa itu |
+|---|---|
+| Melawan komputer | kamu biru dan komputer emas; pilih Mudah, Sedang, atau Sulit. Siapa yang mulai berganti tiap permainan |
+| Satu layar | 2, 3, atau 4 pemain berbagi satu layar dan bergantian memegang mouse atau ponsel; game menyebutkan giliran siapa |
+| Online | satu pemain **membuat ruangan** dan membagikan kode 4 huruf atau link-nya; 2 sampai 4 pemain bergabung, dan tuan rumah memulai permainan |
+
+Ruangan online bekerja seperti di Domino Matematika. Browser tuan rumah menyimpan permainan dan menjadi wasit, jadi garis yang melanggar aturan ditolak. Bila kamu menutup halaman tanpa sengaja, bergabunglah lagi dengan kode yang sama sebelum gilirannya tiba: kursimu disimpan sampai saat itu. Pemain yang tidak ada ketika giliran sampai kepadanya keluar dari permainan itu. Hanya nama yang kamu ketik yang dibagikan ke pemain lain, dan tidak ada yang disimpan di server; ruangannya adalah kanal publik, jadi bagikan kodenya hanya ke teman.`,
+        ),
+      },
+    ],
+    faq: [
+      {
+        q: L('What is Triangles?', 'Apa itu Triangles?'),
+        a: L(
+          'Triangles is a game of dots and lines. Players take turns to draw one straight line between two dots, and a player who closes a triangle with no dot inside scores it. When no line can be drawn, the most triangles wins. It is a version of a pencil-and-paper game that many people have played on a sheet of dots.',
+          'Triangles adalah game titik dan garis. Pemain bergiliran menarik satu garis lurus di antara dua titik, dan pemain yang menutup sebuah segitiga tanpa titik di dalamnya mendapat poinnya. Bila tidak ada garis lagi yang bisa ditarik, segitiga terbanyak menang. Ini versi dari permainan kertas dan pensil yang dimainkan banyak orang di selembar kertas bertitik.',
+        ),
+      },
+      {
+        q: L('Can I play Triangles online with friends?', 'Bisakah memainkan Triangles online dengan teman?'),
+        a: L(
+          'Yes, with 2 to 4 players. One player makes a room and shares the 4-letter code or the link, the others join, and the host starts the game. You do not need an account. You can also play the computer, or take turns with friends on one screen.',
+          'Bisa, dengan 2 sampai 4 pemain. Satu pemain membuat ruangan dan membagikan kode 4 huruf atau link-nya, yang lain bergabung, dan tuan rumah memulai permainan. Kamu tidak perlu akun. Kamu juga bisa melawan komputer, atau bergiliran dengan teman di satu layar.',
+        ),
+      },
+      {
+        q: L('Does a triangle with a dot inside score?', 'Apakah segitiga yang berisi titik mendapat poin?'),
+        a: L(
+          'No. A triangle scores only if there is no dot inside it. You may still draw one; it just gives nothing. The dot inside can then be joined to the corners, and the smaller triangles that makes score as usual.',
+          'Tidak. Segitiga hanya mendapat poin bila tidak ada titik di dalamnya. Kamu tetap boleh menggambarnya; hanya saja tidak memberi apa-apa. Titik di dalamnya kemudian bisa dihubungkan ke sudut-sudutnya, dan segitiga yang lebih kecil yang terbentuk mendapat poin seperti biasa.',
+        ),
+      },
+      {
+        q: L('Do I get another turn after closing a triangle?', 'Apakah aku mendapat giliran lagi setelah menutup segitiga?'),
+        a: L(
+          'No. Every turn is exactly one line, whether it scores or not. That is why it matters not to give away the third side of a triangle: the next player takes it.',
+          'Tidak. Setiap giliran tepat satu garis, mendapat poin atau tidak. Karena itu penting untuk tidak memberikan sisi ketiga sebuah segitiga: pemain berikutnya yang mengambilnya.',
+        ),
+      },
+      {
+        q: L('Can a game end in a tie?', 'Bisakah permainan berakhir seri?'),
+        a: L(
+          'Yes, when the players close the same number of triangles. Every game on a field ends with the same total (shown as "triangles left" while you play), so with two players an odd total can never tie and an even total can.',
+          'Bisa, bila para pemain menutup segitiga dalam jumlah yang sama. Setiap permainan di sebuah bidang berakhir dengan total yang sama (ditampilkan sebagai "segitiga tersisa" saat bermain), jadi dengan dua pemain total ganjil tidak mungkin seri dan total genap mungkin.',
+        ),
+      },
+      {
+        q: L('How does the computer play?', 'Bagaimana komputer bermain?'),
+        a: L(
+          'On Easy it mostly draws at random, though it often takes a triangle that is there. On Medium it takes triangles and looks one move ahead so as not to give any away. On Hard it does that too and, for the last 16 lines or so, tries every possible game to the end and plays the best line.',
+          'Pada Mudah, komputer kebanyakan menarik garis secara acak, walau sering mengambil segitiga yang tersedia. Pada Sedang, ia mengambil segitiga dan melihat satu langkah ke depan supaya tidak memberikannya. Pada Sulit, ia juga begitu dan, untuk sekitar 16 garis terakhir, mencoba semua kemungkinan permainan sampai akhir dan memainkan garis terbaik.',
+        ),
+      },
+      {
+        q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
+        a: L(
+          'Yes. On a phone the field stands upright to use the whole screen. Drag from one dot to another, or tap the first dot and then the second. On a computer you can use the mouse, or the keyboard: Tab between the dots and Enter to choose one.',
+          'Bisa. Di ponsel bidang berdiri tegak supaya memakai seluruh layar. Seret dari satu titik ke titik lain, atau ketuk titik pertama lalu titik kedua. Di komputer kamu bisa memakai mouse, atau keyboard: Tab di antara titik dan Enter untuk memilihnya.',
+        ),
+      },
+    ],
+    teaches: [
+      L('Triangles, and what makes three lines a triangle', 'Segitiga, dan apa yang membuat tiga garis menjadi segitiga'),
+      L('Spatial reasoning: which lines cross and which do not', 'Penalaran ruang: garis mana yang berpotongan dan mana yang tidak'),
+      L('Planning ahead and thinking about what an opponent can do', 'Merencanakan ke depan dan memikirkan apa yang bisa dilakukan lawan'),
+      L('Counting with a formula (Euler\'s formula for flat drawings)', 'Menghitung dengan sebuah rumus (rumus Euler untuk gambar datar)'),
     ],
   },
 ]

@@ -85,6 +85,7 @@
     "check:tictaclogic": "node tools/check-tictaclogic.mjs",
     "check:sudoku": "node tools/check-sudoku.mjs",
     "check:sumsudoku": "node tools/check-sumsudoku.mjs",
+    "check:trianglegame": "node tools/check-trianglegame.mjs",
     "check:views": "node tools/check-views.mjs",
     "check:puzzletimes": "node tools/check-puzzletimes.mjs",
     "check:puzzlessql": "node tools/check-puzzlessql.mjs",

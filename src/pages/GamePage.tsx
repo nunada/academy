@@ -19,6 +19,7 @@ import NurikabeGame from '../components/games/NurikabeGame'
 import HashiGame from '../components/games/HashiGame'
 import TicTacLogicGame from '../components/games/TicTacLogicGame'
 import SudokuGame, { SumSudokuGame } from '../components/games/SudokuGame'
+import TriangleGame from '../components/games/TriangleGame'
 
 /** The game itself, by id. A new game is one more case here, one more entry in `content/games.ts`, and one more `lib/` engine. */
 const PLAYERS: Record<GameId, () => ReactNode> = {
@@ -35,6 +36,7 @@ const PLAYERS: Record<GameId, () => ReactNode> = {
   'tic-tac-logic': () => <TicTacLogicGame />,
   sudoku: () => <SudokuGame />,
   'sum-sudoku': () => <SumSudokuGame />,
+  triangles: () => <TriangleGame />,
 }
 
 /** A game's page: the game on top, then what it is, how to play it and what it practises, in words a visitor and a search engine can both read.
