@@ -314,8 +314,11 @@ function parseCommand(p: P, cmd: string): string {
     case 'dot':
       return accent(parseGroup(p), '˙')
     case 'bar':
-    case 'overline':
       return `<mover accent="true">${parseGroup(p)}<mo stretchy="true">‾</mo></mover>`
+    // The line over a repeating block or a segment is a border (`.mbar` in styles.css), as wide as what it covers: the common
+    // math fonts have no glyph that stretches sideways, so an `<mo>` there stayed one character short.
+    case 'overline':
+      return `<mrow class="mbar">${parseGroup(p)}</mrow>`
     case 'mathbf':
     case 'boldsymbol':
       return `<mstyle mathvariant="bold">${parseGroup(p)}</mstyle>`

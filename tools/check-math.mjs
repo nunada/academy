@@ -205,7 +205,7 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
   const n = (x) => `<mn>${x}</mn>`
   const open = '<mo form="prefix" stretchy="false">(</mo>'
   const close = '<mo form="postfix" stretchy="false">)</mo>'
-  const bar = (x) => `<mover accent="true">${n(x)}<mo stretchy="true">‾</mo></mover>`
+  const bar = (x) => `<mrow class="mbar">${n(x)}</mrow>`
   for (const [src, want] of [
     ['0{,}45', n('0,45')],
     ['0,45', n('0') + comma + n('45')],
@@ -225,6 +225,10 @@ if (!tex('12.5').includes('<mn>12.5</mn>')) fail('tex("12.5") split the number u
     ['0.\\overline{3}', n('0.') + bar('3')],
     ['0{,}\\overline{3}', n('0,') + bar('3')],
     ['0{,}1\\overline{6}', n('0,1') + bar('6')],
+    // the bar covers its whole block (a border, see .mbar in styles.css); \bar stays a short accent over one letter
+    ['0{,}000\\overline{11}', n('0,000') + bar('11')],
+    ['\\overline{142857}', bar('142857')],
+    ['\\bar{x}', '<mover accent="true"><mi>x</mi><mo stretchy="true">‾</mo></mover>'],
     ['x{,}y', '<mi>x</mi>' + tight(',') + '<mi>y</mi>'],
     ['145\\%-0{,}55', n('145') + tight('%') + minus + n('0,55')],
     ['\\{1\\}', '<mo>{</mo>' + n('1') + '<mo>}</mo>'],

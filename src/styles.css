@@ -783,6 +783,9 @@ th .sortable.on::after { content: ' ↓'; }
   font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', math, serif;
 }
 
+/* `\overline`: the line is exactly as wide as what is under it, and takes the color of the formula. */
+.tex .mbar { border-top: 0.065em solid currentColor; padding-top: 0.08em; }
+
 .tex.block {
   display: block;
   margin: 4px 0;
