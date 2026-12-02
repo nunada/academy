@@ -397,7 +397,7 @@ export default function NumberFishGame() {
                   <li>{tc(L('Your fish eats a fish with a smaller number than its own.', 'Ikanmu memakan ikan yang bilangannya lebih kecil daripada miliknya.'))}</li>
                   <li>{tc(L('A fish with a larger number eats you: you lose a life.', 'Ikan yang bilangannya lebih besar memakanmu: kamu kehilangan satu nyawa.'))}</li>
                   {level !== 0 && <li className="more">{tc(L('Equal numbers, written in another way, leave each other alone.', 'Bilangan yang sama, ditulis dengan cara lain, saling membiarkan.'))}</li>}
-                  <li className="more">{tc(L(`Eat ${tiers.need} fish to grow into a larger number; the bigger your fish, the more it has to eat to grow again. Reach the largest one to win.`, `Makan ${tiers.need} ikan untuk tumbuh menjadi bilangan yang lebih besar; makin besar ikanmu, makin banyak yang harus dimakan untuk tumbuh lagi. Capai yang terbesar untuk menang.`))}</li>
+                  <li className="more">{tc(L(`Eat ${tiers.need} fish to grow into a larger number; the bigger your fish, the more it has to eat to grow again. Reach your last size to win.`, `Makan ${tiers.need} ikan untuk tumbuh menjadi bilangan yang lebih besar; makin besar ikanmu, makin banyak yang harus dimakan untuk tumbuh lagi. Capai ukuran terakhir untuk menang.`))}</li>
                 </ul>
               </div>
             )}
@@ -423,7 +423,7 @@ export default function NumberFishGame() {
                         {'★'.repeat(stars)}
                         <span className="muted">{'☆'.repeat(3 - stars)}</span>
                       </span>{' '}
-                      {tc(L('You are the biggest fish!', 'Kamu ikan terbesar!'))}
+                      {tc(L('You are fully grown!', 'Kamu sudah tumbuh penuh!'))}
                     </>
                   ) : (
                     tc(L('You were eaten.', 'Kamu dimakan.'))

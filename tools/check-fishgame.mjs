@@ -292,7 +292,9 @@ for (const level of LEVELS) {
   for (let t = 0; t < tiers.length; t++) ok(G.needAt(level, t) === G.TIERS[level].need + t && (t === 0 || G.needAt(level, t) === G.needAt(level, t - 1) + 1), `level ${level}: tier ${t} needs ${G.needAt(level, t)} fish`)
   ok(G.totalNeed(level) === tiers.reduce((s, _, t) => s + G.needAt(level, t), 0) && G.totalNeed(level) > G.TIERS[level].need * tiers.length, `level ${level}: ${G.totalNeed(level)} fish in all`)
   ok(tiers.every((t, i) => i === 0 || refCmp(level, tiers[i - 1], t) === -1), `level ${level}: the tiers do not increase`)
-  ok(tiers[tiers.length - 1].key === G.levelNums(level)[G.levelNums(level).length - 1].key, `level ${level}: the last tier is the largest number`)
+  // the full-grown fish still has larger numbers above it, so that fish it must run from still swim in (see the difficulty block below)
+  const above = G.levelNums(level).length - 1 - G.levelNums(level).findIndex((n) => n.key === tiers[tiers.length - 1].key)
+  ok(above === G.headroomOf(G.levelNums(level).length) && above === { 0: 5, 1: 3, 2: 5, 3: 8 }[level], `level ${level}: ${above} larger numbers above the last tier`)
   const nums = G.levelNums(level)
   ok(nums.findIndex((n) => n.key === tiers[0].key) >= 3, `level ${level}: the first tier has fewer than three numbers below it`)
   const w = G.createWorld(level, 5)
@@ -519,11 +521,15 @@ for (const level of LEVELS) {
       for (const who of ['nearest', 'careful']) hist[who][play(level, 9000 + level * 100 + g, who)]++
     }
     const share = (h, i) => h[i] / N
+    if (process.env.FISH_SHOW === '1') console.log(`level ${level}: stars 0..3 of ${N} games`, JSON.stringify(hist))
     ok(share(hist.nearest, 3) <= 0.05 && share(hist.nearest, 0) >= 0.9, `level ${level}: a player that does not read the numbers and swims to the nearest fish is eaten (${JSON.stringify(hist.nearest)})`)
     if (!FAST) {
       // a player that reads them, but swims only as fast as the fish does: it can win with every life, and it is not a certainty
-      const [lo, hi] = { 0: [0.6, 0.98], 1: [0.5, 0.95], 2: [0.15, 0.85], 3: [0.08, 0.7] }[level]
+      // (lowered when the full-grown fish got larger fish to run from, 2026-12-02: that last stretch used to be a walk-over)
+      const [lo, hi] = { 0: [0.5, 0.98], 1: [0.3, 0.9], 2: [0.02, 0.7], 3: [0.01, 0.5] }[level]
       ok(share(hist.careful, 3) >= lo && share(hist.careful, 3) <= hi, `level ${level}: a careful player wins with three stars ${share(hist.careful, 3).toFixed(2)} of the time, between ${lo} and ${hi} (${JSON.stringify(hist.careful)})`)
+      // and it wins, with some life or other, in at least a quarter of the games: the game is hard, not out of reach
+      ok(1 - share(hist.careful, 0) >= 0.25, `level ${level}: a careful player wins ${(1 - share(hist.careful, 0)).toFixed(2)} of the games (${JSON.stringify(hist.careful)})`)
     }
     // what swims in: more than half of the fish are larger than the player's, whatever the player does
     let kinds = { edible: 0, danger: 0, equal: 0 }
@@ -591,6 +597,55 @@ for (const level of LEVELS) {
     else if (k >= r - 1 && r > 4) far++
   }
   ok(near > far, `numbers near the player's are drawn more often than the smallest (${near} near, ${far} far)`)
+}
+
+// the game does not get easier as the fish grows (the user: "buat kesulitannya tidak menurun ketika ikan semakin besar"): at every size the numbers it eats
+// lie as near its own as at the first size, the numbers it runs from lie no further (they get nearer), and they never run out
+{
+  for (const level of LEVELS) {
+    const nums = G.levelNums(level)
+    const rankOfNum = (n) => nums.findIndex((x) => x.key === n.key)
+    const meanGap = (w, kind, samples) => {
+      const r = rankOfNum(w.player.num)
+      let sum = 0
+      let n = 0
+      for (let i = 0; i < samples; i++) {
+        const f = G.spawnFish(w, kind)
+        w.fish.length = 0
+        if (!f) continue
+        sum += Math.abs(rankOfNum(f.num) - r)
+        n++
+      }
+      return n === samples ? sum / n : NaN
+    }
+    const SAMPLES = FAST ? 1500 : 4000
+    const edible = []
+    const danger = []
+    for (let t = 0; t < G.TIERS[level].count; t++) {
+      const w = G.createWorld(level, 31 + t)
+      w.spawnIn = 1e9
+      w.player.tier = t
+      w.player.num = w.tiers[t]
+      w.player.spec = w.tiers[t].reps[0]
+      edible.push(meanGap(w, 'edible', SAMPLES))
+      danger.push(meanGap(w, 'danger', SAMPLES))
+      // and what swims in over a minute at this size, whatever the player does: the same share of larger fish at every size
+      const v = G.createWorld(level, 6000 + t)
+      v.player.tier = t
+      v.player.num = v.tiers[t]
+      v.player.spec = v.tiers[t].reps[0]
+      v.lives = 1e9
+      v.need = 1e9
+      const kinds = { edible: 0, danger: 0, equal: 0 }
+      for (let k = 0; k < 120 * 30; k++) for (const e of G.step(v, 1 / 30, { kx: 0, ky: 0 })) if (e.type === 'spawn') kinds[e.fish.kind]++
+      const total = kinds.edible + kinds.danger + kinds.equal
+      ok(kinds.danger / total >= G.DANGER_SHARE[level] - 0.1, `level ${level} size ${t + 1}: larger fish are ${(kinds.danger / total).toFixed(2)} of those that swim in (${JSON.stringify(kinds)})`)
+    }
+    ok(edible.every((g) => Number.isFinite(g)) && danger.every((g) => Number.isFinite(g)), `level ${level}: every size has smaller and larger fish to draw (${edible.map((g) => g.toFixed(2))} / ${danger.map((g) => g.toFixed(2))})`)
+    ok(edible.every((g) => Math.abs(g - edible[0]) <= 0.12 * edible[0]), `level ${level}: the numbers eaten lie as near at every size (mean gaps in numbers: ${edible.map((g) => g.toFixed(2))})`)
+    ok(danger.every((g, t) => t === 0 || g <= danger[t - 1] * 1.04), `level ${level}: the numbers that eat you never lie further away as the fish grows (${danger.map((g) => g.toFixed(2))})`)
+    ok(danger[danger.length - 1] < danger[0] * 0.5, `level ${level}: at the last size they lie nearer than at the first (${danger.map((g) => g.toFixed(2))})`)
+  }
 }
 
 // the pond takes the shape of the screen: pondFor, and a game in a pond of another size

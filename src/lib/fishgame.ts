@@ -179,16 +179,21 @@ export const totalNeed = (level: Level): number => {
   return sum
 }
 
-/** The numbers the player's fish grows through: the first has a few smaller numbers to eat, the last is the largest of the level, and the steps between
- *  are spread evenly over the sorted numbers. */
+/** How many larger numbers a level keeps above the last size of the player's fish: a tenth of its numbers, but at least three. Without them the full-grown
+ *  fish would meet no fish to run from, and the game would get easier just when it asks the most (see `spawnFish`). */
+export const headroomOf = (n: number): number => Math.max(3, Math.round(0.1 * (n - 1)))
+
+/** The numbers the player's fish grows through: the first has a few smaller numbers to eat, the last still has `headroomOf` larger numbers above it, and the
+ *  steps between are spread evenly over the sorted numbers. */
 export function tiersOf(level: Level): Num[] {
   const nums = levelNums(level)
   const n = nums.length
   const start = Math.max(3, Math.round(0.2 * (n - 1)))
+  const top = n - 1 - headroomOf(n)
   const count = TIERS[level].count
   const picked: number[] = []
   for (let k = 0; k < count; k++) {
-    const idx = Math.round(start + (k * (n - 1 - start)) / (count - 1))
+    const idx = Math.round(start + (k * (top - start)) / (count - 1))
     if (picked.length === 0 || idx > picked[picked.length - 1]) picked.push(idx)
   }
   return picked.map((i) => nums[i])
@@ -334,13 +339,15 @@ export function createWorld(level: Level, seed: number, speedFactor = 1, size: S
 const rankOf = (w: World, n: Num): number => w.nums.findIndex((x) => x.key === n.key)
 
 /** A new fish at the edge of the pond. `kind` picks a number smaller than, larger than or equal to the player's; the smaller and larger ones are
- *  drawn towards the player's own number, because telling near numbers apart is the game. */
+ *  drawn towards the player's own number, because telling near numbers apart is the game. The smaller ones are drawn from no wider a stretch than the
+ *  first size had below it: a bigger fish has more numbers beneath it, and if they were all drawn from, the numbers it eats would lie ever further from
+ *  its own, and be easier to tell apart. */
 export function spawnFish(w: World, kind: Fish['kind']): Fish | null {
   const r = rankOf(w, w.player.num)
   const n = w.nums.length
   const skew = () => w.rand() ** NEAR_POWER
   let num: Num | undefined
-  if (kind === 'edible' && r > 0) num = w.nums[r - 1 - Math.floor(skew() * r)]
+  if (kind === 'edible' && r > 0) num = w.nums[r - 1 - Math.floor(skew() * Math.min(r, rankOf(w, w.tiers[0])))]
   else if (kind === 'danger' && r < n - 1) num = w.nums[r + 1 + Math.floor(skew() * (n - 1 - r))]
   else if (kind === 'equal' && w.nums[r].reps.length >= 2) num = w.nums[r]
   if (!num) return null
