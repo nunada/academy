@@ -261,6 +261,8 @@ jobs:
       - run: npm run check:sudoku
       - run: npm run check:sumsudoku
       - run: npm run check:trianglegame
+      - run: npm run check:sumplete
+      - run: npm run check:nonogram
       # Solved puzzles and fastest times: the records, the local backend, the way back after signing in; and supabase/puzzles.sql on a real Postgres.
       - run: npm run check:puzzletimes
       - run: npm run check:puzzlessql

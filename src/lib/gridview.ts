@@ -66,6 +66,46 @@ export function fitBoard(width: number, height: number, cols: number, rows: numb
   return { cell: Math.max(Math.min(26, byW), Math.min(60, byW, byH)), gap, edge, side, head }
 }
 
+/** The same for a Sumplete board: the numbers beside the rows and above the columns are two lines each (the number, and what the digits add up to now), so the column on the left
+ *  is wider and the row on top is taller. */
+export function fitSumBoard(width: number, height: number, cols: number, rows: number): BoardFit {
+  const usual = Math.max(cols, rows) > 8 ? 3 : 4
+  const across = (gap: number, edge: number, side: number): number => Math.floor((width - 2 * edge - side - gap * cols) / cols)
+  const tight = across(usual, 8, 36) < 26
+  const gap = tight ? 2 : usual
+  const edge = tight ? 4 : 8
+  const side = tight ? 28 : 36
+  const head = tight ? 34 : 40
+  const byW = across(gap, edge, side)
+  const byH = Math.floor((Math.max(320, height - 300) - 2 * edge - head - gap * rows) / rows)
+  return { cell: Math.max(Math.min(26, byW), Math.min(60, byW, byH)), gap, edge, side, head }
+}
+
+export interface NonoFit extends BoardFit {
+  /** the size of the numbers of the lines, in pixels */
+  font: number
+}
+
+/** The sizes of a Nonogram board, whose rows and columns have numbers of their own: `rowEm` is the width, in em, of the longest list of numbers beside a row, and `colCount` how many
+ *  numbers the longest list above a column has (they are stacked). The numbers are drawn as large as 14 pixels and shrink to 10 before the cells do; a cell is 20 to 52 pixels. */
+export function fitNonoBoard(width: number, height: number, cols: number, rows: number, rowEm: number, colCount: number): NonoFit {
+  const gap = 2
+  const edge = width < 400 ? 4 : 8
+  let font = 14
+  let side = 0
+  let head = 0
+  let byW = 0
+  for (; font >= 10; font--) {
+    side = Math.ceil(rowEm * font) + 8
+    head = Math.ceil(colCount * font * 1.2) + 8
+    byW = Math.floor((width - 2 * edge - side - gap * cols) / cols)
+    if (byW >= 24) break
+  }
+  font = Math.max(10, font)
+  const byH = Math.floor((Math.max(320, height - 280) - 2 * edge - head - gap * rows) / rows)
+  return { cell: Math.max(Math.min(20, byW), Math.min(52, byW, byH)), gap, edge, side, head, font }
+}
+
 /** The name of a size as it is shown: a square has its dimensions in its name already; a rectangle gets them here, in the order it is drawn (columns × rows). */
 export function tierName(t: { w: number; h: number; name: Loc }, wide: boolean): Loc {
   if (t.w === t.h) return t.name

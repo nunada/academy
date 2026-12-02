@@ -9,6 +9,8 @@ import * as hashi from '../content/hashi'
 import * as tictaclogic from '../content/tictaclogic'
 import * as sudoku from '../content/sudoku'
 import * as sumsudoku from '../content/sumsudoku'
+import * as sumplete from '../content/sumplete'
+import * as nonogram from '../content/nonogram'
 import { getBackend } from '../lib/backends'
 import type { PuzzleRank } from '../lib/db'
 import { gamePath } from '../lib/gameSeo'
@@ -42,6 +44,8 @@ const BOOKS: Record<PuzzleGame, Book> = {
   'tic-tac-logic': { name: 'Tic-Tac-Logic', key: 'nunada.tictaclogic.v1', ids: tictaclogic.PUZZLE_IDS, sizes: grids(tictaclogic.TIER_LIST) },
   sudoku: { name: 'Sudoku', key: 'nunada.sudoku.v1', ids: sudoku.PUZZLE_IDS, sizes: plain(sudoku.TIER_LIST) },
   'sum-sudoku': { name: 'Sum Sudoku', key: 'nunada.sumsudoku.v1', ids: sumsudoku.PUZZLE_IDS, sizes: plain(sumsudoku.TIER_LIST) },
+  sumplete: { name: 'Sumplete', key: 'nunada.sumplete.v1', ids: sumplete.PUZZLE_IDS, sizes: grids(sumplete.TIER_LIST) },
+  nonogram: { name: 'Nonograms', key: 'nunada.nonogram.v1', ids: nonogram.PUZZLE_IDS, sizes: grids(nonogram.TIER_LIST) },
 }
 
 const MEDALS = ['🥇', '🥈', '🥉']

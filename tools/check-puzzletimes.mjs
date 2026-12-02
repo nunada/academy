@@ -5,7 +5,7 @@
  *   - the local backend answers like the database function: only for the account that is signed in, apart by account and game, the faster time kept, a database made before
  *     the times were kept still works, and a broken one gives null instead of an error;
  *   - the address after signing in can only be a path of this site;
- *   - the five games use all of it, and their pages say so.
+ *   - the seven games use all of it, and their pages say so.
  *
  *  Run: npm run check:puzzletimes   Exit 1 on any failure. */
 
@@ -52,6 +52,8 @@ fs.writeFileSync(
     `export { PUZZLE_IDS as TICTAC } from '${q('src/content/tictaclogic.ts')}'`,
     `export { PUZZLE_IDS as SUDOKU } from '${q('src/content/sudoku.ts')}'`,
     `export { PUZZLE_IDS as SUMS } from '${q('src/content/sumsudoku.ts')}'`,
+    `export { PUZZLE_IDS as SUMPLETE } from '${q('src/content/sumplete.ts')}'`,
+    `export { PUZZLE_IDS as NONOGRAM } from '${q('src/content/nonogram.ts')}'`,
   ].join('\n'),
 )
 const out = path.join(tmp, 'entry.mjs')
@@ -135,8 +137,8 @@ for (let k = 0; k < 500; k++) {
   const r = randomRecords()
   ok(same(M.readRecords(JSON.parse(JSON.stringify(Object.keys(r))), JSON.parse(JSON.stringify(M.timesOf(r))), ids), r), `stored and read back: ${show(r)}`)
 }
-ok(M.PUZZLE_GAMES.join() === 'nurikabe,hashi,tic-tac-logic,sudoku,sum-sudoku' && M.isPuzzleGame('hashi') && M.isPuzzleGame('nurikabe') && !M.isPuzzleGame('number-maze') && !M.isPuzzleGame(5), 'the five games')
-for (const [name, list] of [['nurikabe', M.NURIKABE], ['hashi', M.HASHI], ['tic-tac-logic', M.TICTAC], ['sudoku', M.SUDOKU], ['sum-sudoku', M.SUMS]]) {
+ok(M.PUZZLE_GAMES.join() === 'nurikabe,hashi,tic-tac-logic,sudoku,sum-sudoku,sumplete,nonogram' && M.isPuzzleGame('hashi') && M.isPuzzleGame('nurikabe') && !M.isPuzzleGame('number-maze') && !M.isPuzzleGame(5), 'the seven games')
+for (const [name, list] of [['nurikabe', M.NURIKABE], ['hashi', M.HASHI], ['tic-tac-logic', M.TICTAC], ['sudoku', M.SUDOKU], ['sum-sudoku', M.SUMS], ['sumplete', M.SUMPLETE], ['nonogram', M.NONOGRAM]]) {
   ok(list.length >= 40 && list.length <= 500 && list.every((id) => M.PUZZLE_ID.test(id)), `${name}: every puzzle id is one the database takes, and they fit its ceiling`)
   ok(M.GAMES.some((g) => g.id === name), `${name} is a game`)
 }
@@ -218,12 +220,14 @@ for (const [file, use] of [
   ['HashiGame', /usePuzzleProgress\('hashi', 'nunada\.hashi\.v1', PUZZLE_IDS\)/],
   ['TicTacLogicGame', /usePuzzleProgress\('tic-tac-logic', 'nunada\.tictaclogic\.v1', PUZZLE_IDS\)/],
   ['SudokuGame', /usePuzzleProgress\(STORE\[kind\]\.game, STORE\[kind\]\.key, book\.PUZZLE_IDS\)/],
+  ['SumpleteGame', /usePuzzleProgress\('sumplete', 'nunada\.sumplete\.v1', PUZZLE_IDS\)/],
+  ['NonogramGame', /usePuzzleProgress\('nonogram', 'nunada\.nonogram\.v1', PUZZLE_IDS\)/],
 ]) {
   const ui = read(`src/components/games/${file}.tsx`)
   ok(use.test(ui), `${file} keeps its progress through usePuzzleProgress`)
   ok(/const clock = usePlayClock\(won\)/.test(ui) && /<Clock clock=\{clock\} best=\{best\} onToggle=\{togglePause\} \/>/.test(ui), `${file}: a clock with its button`)
   ok(!/clock\.start/.test(ui), `${file}: only the button starts the clock, not opening the puzzle and not a move`)
-  ok(/<PauseArea clock=\{clock\} onToggle=\{togglePause\}>\n        <div className="(nk|hs|tt|sd)boardbox"/.test(ui) && /\n      <\/PauseArea>\n    <\/div>\n  \)\n\}/.test(ui), `${file}: the board and its buttons are inside the cover`)
+  ok(/<PauseArea clock=\{clock\} onToggle=\{togglePause\}>\n        <div className="(nk|hs|tt|sd|sp|ng)boardbox"/.test(ui) && /\n      <\/PauseArea>\n    <\/div>\n  \)\n\}/.test(ui), `${file}: the board and its buttons are inside the cover`)
   ok(/\(e\.key === 'p' \|\| e\.key === 'P'\) && !won\) \{\n      e\.preventDefault\(\)\n      togglePause\(\)\n      return\n    \}\n    if \(clock\.covered\) return/.test(ui), `${file}: P pauses, and no other key acts on a covered board`)
   ok(/resultOf\(clock\.watch\.elapsed\(\), hinted\.current, best\)/.test(ui) && /onSolved\(r\.counted\)/.test(ui) && /onSolved=\{\(time\) => record\(data\.id, time\)\}/.test(ui), `${file}: a solve is recorded with its time`)
   ok(/const doHint = \(\) => \{\n    if \(won\) return\n    hinted\.current = true\n/.test(ui), `${file}: a hint takes the time out of the records`)
@@ -240,7 +244,7 @@ ok(/covered: !solved && \(!begun \|\| held\),/.test(clockSource) && /reset: \(\)
 ok(/\{clock\.covered && <Cover paused=\{clock\.state === 'paused'\} onToggle=\{onToggle\} \/>\}/.test(extras) && /\{clock\.state === 'running' && \(/.test(extras), 'the cover has the button to start or go on, the bar the button to pause')
 ok(/\.pzarea\.covered > \.pzcontent \{ visibility: hidden; \}/.test(read('src/styles.css')) && /button\.current\?\.focus\(\{ preventScroll: true \}\)/.test(extras), 'a covered board cannot be seen or pressed, and the button of the cover has the focus')
 const board = read('src/components/PuzzleTimes.tsx')
-for (const [file, game] of [['NurikabeGame', 'nurikabe'], ['HashiGame', 'hashi'], ['TicTacLogicGame', 'tic-tac-logic'], ['SudokuGame', 'sudoku'], ['SudokuGame', 'sum-sudoku']]) {
+for (const [file, game] of [['NurikabeGame', 'nurikabe'], ['HashiGame', 'hashi'], ['TicTacLogicGame', 'tic-tac-logic'], ['SudokuGame', 'sudoku'], ['SudokuGame', 'sum-sudoku'], ['SumpleteGame', 'sumplete'], ['NonogramGame', 'nonogram']]) {
   const key = board.match(new RegExp(`(?:'${game}'|\\b${game}): \\{ name: '[^']+', key: '([^']+)'`))?.[1]
   ok(key && read(`src/components/games/${file}.tsx`).includes(`'${key}'`), `the board keeps ${game} under the key its game uses (${key})`)
 }

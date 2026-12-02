@@ -263,6 +263,60 @@ function triangles(): string {
   return s
 }
 
+/** Sumplete: a 3x3 of digits with the sums of its rows and columns on the edge. A digit that stays is circled, one that is crossed out has a line through it. */
+function sumplete(): string {
+  const c = 44
+  const gap = 5
+  const x0 = 96
+  const y0 = 12
+  const digits = ['538', '294', '761']
+  const keep = ['KDK', 'DKK', 'KDD']
+  const rowSum = [13, 13, 7]
+  const colSum = [12, 9, 12]
+  let s = ''
+  for (let r = 0; r < 3; r++) {
+    for (let k = 0; k < 3; k++) {
+      const x = x0 + k * (c + gap)
+      const y = y0 + r * (c + gap)
+      const mx = x + c / 2
+      const my = y + c / 2
+      s += rect(x, y, c, c, 'pm', 6)
+      s += text(mx, my + 9, digits[r][k], 26, keep[r][k] === 'K' ? '' : 'tm')
+      if (keep[r][k] === 'K') s += ellipse(mx, my, 17, 17, 'sd')
+      else s += line(mx - 15, my + 13, mx + 15, my - 13, 'sm', 4)
+    }
+    s += text(x0 + 3 * (c + gap) + 14, y0 + r * (c + gap) + c / 2 + 8, String(rowSum[r]), 22, '', 'start')
+  }
+  for (let k = 0; k < 3; k++) s += text(x0 + k * (c + gap) + c / 2, y0 + 3 * (c + gap) + 22, String(colSum[k]), 22)
+  return s
+}
+
+/** Nonograms: a 5x5 picture half drawn, with the numbers of its rows and columns on the edge. Filled cells are solid, a crossed cell has an x. */
+function nonogram(): string {
+  const c = 30
+  const gap = 4
+  const x0 = 128
+  const y0 = 50
+  const picture = ['.##..', '#####', '#####', '.###.', '..#..']
+  const rowClues = ['2', '5', '5', '3', '1']
+  const colClues = [['2'], ['4'], ['5'], ['4'], ['2']]
+  let s = ''
+  for (let r = 0; r < 5; r++) {
+    for (let k = 0; k < 5; k++) {
+      const x = x0 + k * (c + gap)
+      const y = y0 + r * (c + gap)
+      if (picture[r][k] === '#') s += rect(x, y, c, c, 'pa', 5)
+      else {
+        s += rect(x, y, c, c, 'pm', 5)
+        s += line(x + 9, y + 9, x + c - 9, y + c - 9, 'sm', 2.4) + line(x + 9, y + c - 9, x + c - 9, y + 9, 'sm', 2.4)
+      }
+    }
+    s += text(x0 - 12, y0 + r * (c + gap) + c / 2 + 7, rowClues[r], 20, '', 'end')
+  }
+  for (let k = 0; k < 5; k++) s += text(x0 + k * (c + gap) + c / 2, y0 - 12, colClues[k][0], 20)
+  return s
+}
+
 const generic = (): string => rect(120, 50, 160, 100, 'pa', 14) + text(200, 118, '?', 52)
 
 const COVERS: Record<string, () => string> = {
@@ -280,6 +334,8 @@ const COVERS: Record<string, () => string> = {
   sudoku,
   'sum-sudoku': sumSudoku,
   triangles,
+  sumplete,
+  nonogram,
 }
 
 /** The whole `<svg>` of a game's cover, as markup. Decorative: the card already carries the title. */

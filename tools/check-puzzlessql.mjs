@@ -123,7 +123,7 @@ ok(same(asObject(await sync('budi', 'hashi', [])), {}), 'another account sees no
 await sync('budi', 'hashi', [{ puzzle: 'h5-01', time: 999 }])
 ok(asObject(await sync('ana', 'hashi', []))['h5-01'] === 120 && asObject(await sync('budi', 'hashi', []))['h5-01'] === 999, 'each account has its own time')
 ok(same(asObject(await sync('ana', 'sudoku', [])), {}), 'another game of the same account is apart')
-for (const game of ['nurikabe', 'tic-tac-logic', 'sudoku', 'sum-sudoku']) ok(asObject(await sync('ana', game, [{ puzzle: 'a-01', time: 10 }]))['a-01'] === 10, `${game} can be saved`)
+for (const game of ['nurikabe', 'tic-tac-logic', 'sudoku', 'sum-sudoku', 'sumplete', 'nonogram']) ok(asObject(await sync('ana', game, [{ puzzle: 'a-01', time: 10 }]))['a-01'] === 10, `${game} can be saved`)
 
 // --------------------------------------------------------------- what is left out and what is refused
 const before = await count()

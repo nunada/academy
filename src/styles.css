@@ -2498,3 +2498,76 @@ main:focus, .page:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .tgtri polygon { animation: none; }
 }
+
+/* ---- Sumplete. A digit that is crossed out is gray with a line through it, a digit that is circled has a ring in the brand color (told apart by the shape, not by color); the number of a line
+   is green when its digits add up, and has a ring only when it is a mistake. Red is only for a mistake, never for a crossed-out digit, which is a normal move. ---- */
+.spgame { max-width: 640px; }
+.spgame.wide, .gamepage .article-body > .spgame.wide { max-width: 960px; }
+.sptier { margin: 14px 0 20px; }
+.sptier h2 { margin-bottom: 2px; }
+.splevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 8px; }
+.splevel { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.splevel b { font-size: 1.15rem; }
+.splevel:hover { border-color: var(--brand); }
+.splevel.done { border-color: var(--brand); background: var(--brand-soft); }
+.spgoal { margin: 6px 0 8px; }
+.spboardbox { display: flex; justify-content: center; }
+.spboard { display: grid; grid-template-columns: var(--side, 36px) repeat(var(--cols), var(--cell)); grid-template-rows: var(--head, 40px); grid-auto-rows: var(--cell); gap: var(--gap); padding: var(--edge, 8px); border-radius: var(--radius); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; }
+.spboard:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.spc { position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 6px; background: color-mix(in srgb, var(--text) 6%, var(--surface)); color: var(--text); font-weight: 800; font-size: calc(var(--cell) * 0.5); line-height: 1; cursor: pointer; }
+.spc.del { background: var(--surface-2); color: var(--muted); border-style: dashed; }
+.spc.del::after { content: ''; position: absolute; left: 14%; right: 14%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--muted); transform: rotate(-35deg); pointer-events: none; }
+.spc.keep { border-color: var(--brand); }
+.spc.keep::before { content: ''; position: absolute; inset: 9%; border: 3px solid var(--brand); border-radius: 50%; pointer-events: none; }
+.spc.cur { outline: 3px solid var(--brand); outline-offset: 1px; z-index: 1; }
+.spc.flash { animation: dmpulse 1s ease-in-out infinite; box-shadow: inset 0 0 0 4px var(--brand); }
+.spc.won { cursor: default; }
+.spcount { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px; font-size: clamp(10px, calc(var(--cell) * 0.34), 16px); line-height: 1.1; cursor: default; }
+.spcount b { font-weight: 800; }
+.spcount i { font-style: normal; font-size: 0.74em; font-weight: 600; color: var(--muted); }
+.spcount.spok { background: var(--brand-soft); box-shadow: inset 0 0 0 1.5px var(--brand); }
+.spcount.spok i { color: var(--text); }
+.spcount.spbad { color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.spcount.spbad i { color: var(--bad); }
+.spnote { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; opacity: 0; }
+.spnote.on { opacity: 1; color: var(--bad); }
+.spnote.on.info { color: var(--brand); }
+.spcontrols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.sphelp { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .spc.flash { animation: none; } }
+
+/* ---- Nonograms. A filled cell is solid in the brand color and a crossed cell has an x (told apart by the shape, not by color); the numbers of a line fade when the line shows them and
+   get a ring only when it is a mistake. A thicker line after every fifth cell helps counting. Red is only for a mistake. ---- */
+.nggame { max-width: 640px; }
+.nggame.wide, .gamepage .article-body > .nggame.wide { max-width: 960px; }
+.ngtier { margin: 14px 0 20px; }
+.ngtier h2 { margin-bottom: 2px; }
+.nglevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 8px; }
+.nglevel { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.nglevel b { font-size: 1.15rem; }
+.nglevel:hover { border-color: var(--brand); }
+.nglevel.done { border-color: var(--brand); background: var(--brand-soft); }
+.nggoal { margin: 6px 0 8px; }
+.ngboardbox { display: flex; justify-content: center; }
+.ngboard { display: grid; grid-template-columns: var(--side, 50px) repeat(var(--cols), var(--cell)); grid-template-rows: var(--head, 50px); grid-auto-rows: var(--cell); gap: var(--gap); padding: var(--edge, 8px); border-radius: var(--radius); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ngboard:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.ngc { position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 4px; background: color-mix(in srgb, var(--text) 6%, var(--surface)); color: var(--muted); font-weight: 800; font-size: calc(var(--cell) * 0.6); line-height: 1; cursor: pointer; }
+.ngc.fill { background: var(--brand); border-color: var(--brand); }
+.ngc.g5r { border-right: 4px solid var(--muted); }
+.ngc.g5b { border-bottom: 4px solid var(--muted); }
+.ngc.cur { outline: 3px solid var(--text); outline-offset: 1px; z-index: 1; }
+.ngc.flash { animation: dmpulse 1s ease-in-out infinite; box-shadow: inset 0 0 0 4px var(--brand); }
+.ngc.won { cursor: default; }
+.ngclue { display: flex; align-items: flex-end; justify-content: center; gap: 0.6em; padding: 2px; border-radius: 4px; font-size: var(--nf, 14px); line-height: 1.15; cursor: default; }
+.ngclue.ngcol { flex-direction: column; gap: 1px; }
+.ngclue.ngrow { flex-direction: row; align-items: center; justify-content: flex-end; padding-right: 4px; }
+.ngclue b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.ngclue.ngok { color: var(--muted); }
+.ngclue.ngok b { font-weight: 600; }
+.ngclue.ngbad { color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.ngnote { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; opacity: 0; }
+.ngnote.on { opacity: 1; color: var(--bad); }
+.ngnote.on.info { color: var(--brand); }
+.ngcontrols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.nghelp { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .ngc.flash { animation: none; } }

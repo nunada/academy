@@ -4,9 +4,12 @@ import { useI18n } from '../i18n'
 import { COURSES, PATHS, coursesIn } from '../content/catalog'
 import { Logo } from '../components/Logo'
 import { useStore } from '../app/store'
+import { HOME_GAMES, gameById } from '../content/games'
+import { gameCoverSvg } from '../content/gamecovers'
+import { gamePath, gamesPath } from '../lib/gameSeo'
 
 export default function Landing() {
-  const { t, tc } = useI18n()
+  const { t, tc, lang } = useI18n()
   const { user, ready } = useStore()
   const live = (track: 'code' | 'math'): CourseInfo[] => coursesIn(track).filter((c) => c.available)
   // Derived, not written out by hand: the sentence went stale every time a
@@ -109,6 +112,29 @@ export default function Landing() {
             })}
           </p>
         )}
+      </section>
+
+      <section style={{ marginTop: 42 }} aria-labelledby="home-games">
+        <h2 id="home-games">{tc({ en: 'Games to try', id: 'Game untuk dicoba' })}</h2>
+        <p className="muted" style={{ maxWidth: '62ch' }}>
+          {tc({ en: 'Short games that train one skill at a time. No account needed.', id: 'Permainan singkat yang melatih satu keterampilan sekaligus. Tidak perlu akun.' })}
+        </p>
+        <div className="grid three" style={{ marginTop: 14 }}>
+          {HOME_GAMES.map((id) => {
+            const g = gameById(id)
+            if (!g) return null
+            return (
+              <Link key={g.id} className="card artcard gamecard" to={gamePath(lang, g)}>
+                <div className="artcover" aria-hidden="true" dangerouslySetInnerHTML={{ __html: gameCoverSvg(g.id) }} />
+                <h3 style={{ fontSize: '1.05rem', margin: '6px 0' }}>{tc(g.title)}</h3>
+                <p className="small muted">{tc(g.tagline)}</p>
+              </Link>
+            )
+          })}
+        </div>
+        <p style={{ marginTop: 14 }}>
+          <Link to={gamesPath(lang)}>{tc({ en: 'See all games', id: 'Lihat semua game' })}</Link>
+        </p>
       </section>
     </main>
   )

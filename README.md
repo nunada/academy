@@ -31,7 +31,7 @@ proyek. Lihat [Kursus Code Blocks](#kursus-code-blocks).
 widget interaktif, dua bahasa, dan HTML statis untuk mesin pencari. Lihat
 [Artikel](#artikel).
 
-**Permainan.** 13 game matematika, logika, dan coding, terbuka tanpa akun, beberapa
+**Permainan.** 16 game matematika, logika, dan coding, terbuka tanpa akun, beberapa
 di antaranya bisa dimainkan online bersama teman. Lihat [Permainan](#permainan).
 
 Selain itu ada [Playground](#playground), halaman **Panduan** (`/help`), halaman
@@ -383,7 +383,7 @@ perilaku versi lama, sehingga pemanggilan tanpa argumen itu tetap sah.
 `progress` dengan mencocokkan `source` terhadap `kind || ':' || item_id` — nilai
 yang memang ditulis `complete_item`, jadi hasilnya tepat dan bukan tebakan.
 
-Tab keempat, **Permainan**, bukan soal XP: ia menampilkan waktu tercepat lima game
+Tab keempat, **Permainan**, bukan soal XP: ia menampilkan waktu tercepat tujuh game
 teka-teki, dan semua akun diperingkat di sana (lihat
 [Waktu, rekor, dan papan waktu](#waktu-rekor-dan-papan-waktu)).
 
@@ -1054,9 +1054,11 @@ untuk tiap game, terbuka tanpa akun.
 | Sudoku | `sudoku` | 4×4, 6×6, dan 9×9 (mudah, sedang, sulit); 40 teka-teki |
 | Sum Sudoku | `sum-sudoku` | Sudoku dengan kandang berjumlah; 40 teka-teki |
 | Triangles | `segitiga-garis` | tarik garis antartitik dan tutup segitiga; komputer (3 level), satu layar 2–4 pemain, atau online 2–4 pemain |
+| Sumplete | `sumplete` | coret angka sampai jumlah tiap baris dan kolom pas; 72 teka-teki, semuanya tanpa menebak |
+| Nonograms | `nonogram` | isi petak menurut angka di samping baris dan kolom; 64 teka-teki, semuanya tanpa menebak |
 
-Nurikabe, Hashi, dan Tic-Tac-Logic punya lima ukuran persegi dan tiga ukuran persegi
-panjang. Yang persegi panjang tampil tegak di HP dan melebar di layar lebar
+Nurikabe, Hashi, Tic-Tac-Logic, dan Nonograms punya lima ukuran persegi dan tiga ukuran
+persegi panjang; Sumplete enam persegi dan tiga persegi panjang. Yang persegi panjang tampil tegak di HP dan melebar di layar lebar
 ([`src/lib/gridview.ts`](src/lib/gridview.ts)); hanya gambar dan tombol panahnya yang
 berputar, jadi memutar layar tidak mengubah progres.
 
@@ -1074,6 +1076,15 @@ gambar bagikan, dan `check:seo` sudah mengulang seluruh `GAMES`. Dua jebakan:
 awali nama kelas CSS dengan singkatan game-nya (kelas global seperti `.row`,
 `.given`, dan `.over` sudah ada), dan jalankan juga pemeriksa game lain, karena
 beberapa di antaranya membaca `styles.css`. Merah hanya untuk kesalahan.
+
+**Sumplete dan Nonograms** (`src/lib/sumplete.ts`, `src/lib/nonogram.ts`) membuat teka-teki
+dari gambar atau angka acak dan hanya menyimpan yang selesai **tanpa menebak**: pemecah
+mesin bernalar satu baris atau kolom pada satu waktu (`nodes` 1), dan pemeriksanya
+(`check:sumplete`, `check:nonogram`) memecahkan ulang dengan pemecah kedua yang tidak
+berbagi gagasannya, menghitung ulang putaran penalaran, dan mencocokkan hitungan 2^n
+pada papan kecil acak. Papan angka Nonograms memakai `fitNonoBoard` (lebar angka
+dihitung dari panjang daftar angka). Dua game ini memakai id baru di `puzzles.sql`:
+jalankan ulang file itu di SQL editor agar akun bisa menyimpannya.
 
 **Teka-teki yang dibangkitkan.** File `src/content/*-levels.ts` ditulis oleh
 `tools/*-generate.mjs` lalu `tools/*-build.mjs` (Labirin Angka:

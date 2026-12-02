@@ -5,7 +5,7 @@ import type { Loc } from './types'
 
 const L = (en: string, id: string): Loc => ({ en, id })
 
-export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku' | 'triangles'
+export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku' | 'triangles' | 'sumplete' | 'nonogram'
 
 export interface GameMeta {
   id: GameId
@@ -2354,6 +2354,361 @@ Ruangan online bekerja seperti di Domino Matematika. Browser tuan rumah menyimpa
       L('Counting with a formula (Euler\'s formula for flat drawings)', 'Menghitung dengan sebuah rumus (rumus Euler untuk gambar datar)'),
     ],
   },
+  {
+    id: 'sumplete',
+    slug: { en: 'sumplete', id: 'sumplete' },
+    icon: '➕',
+    title: L('Sumplete: Cross Out Digits to Reach the Sums', 'Sumplete: Coret Angka sampai Jumlahnya Pas'),
+    seoTitle: L('Sumplete: a Free Number Sum Puzzle', 'Sumplete: Teka-teki Jumlah Angka Gratis'),
+    description: L(
+      'A free Sumplete puzzle with 72 puzzles: six square sizes, 4×4 to 9×9, and three rectangles up to 7×10. Cross out digits from the grid so that what is left in every row and every column adds up to the number beside it. Every puzzle has exactly one answer, found by adding and subtracting alone, with no guessing.',
+      'Teka-teki Sumplete gratis dengan 72 teka-teki: enam ukuran persegi, 4×4 sampai 9×9, dan tiga persegi panjang sampai 7×10. Coret angka dari kotak sehingga angka yang tersisa di setiap baris dan kolom berjumlah sama dengan angka di sampingnya. Setiap teka-teki punya tepat satu jawaban, yang ditemukan hanya dengan menambah dan mengurangi, tanpa menebak.',
+    ),
+    keywords: L(
+      'sumplete, sumplete puzzle, number sum puzzle, cross out numbers puzzle, sum puzzle game, free logic puzzle online, arithmetic puzzle, addition puzzle game, mental math puzzle, puzzle with one solution, learn addition by playing',
+      'sumplete, teka-teki sumplete, teka-teki jumlah angka, game mencoret angka, game teka-teki penjumlahan, teka-teki logika online gratis, teka-teki aritmetika, latihan penjumlahan, hitung cepat, teka-teki dengan satu jawaban, belajar penjumlahan sambil bermain',
+    ),
+    tagline: L('Cross out digits until every row and column adds up.', 'Coret angka sampai setiap baris dan kolom berjumlah pas.'),
+    answer: L(
+      '**Sumplete is a number puzzle on a grid: every cell holds a digit from 1 to 9, and every row and every column has a number beside it. You cross out digits until the digits that are left in each row and each column add up to that number.** Every puzzle here has exactly one answer, and you can always reach it with addition and subtraction alone, without guessing. There are 72 puzzles in nine sizes, six square and three rectangular, and you play with a tap, a drag or the keyboard.',
+      '**Sumplete adalah teka-teki angka di atas kotak: setiap petak berisi satu angka dari 1 sampai 9, dan setiap baris serta kolom punya angka di sampingnya. Kamu mencoret angka sampai angka yang tersisa di tiap baris dan kolom berjumlah sama dengan angka itu.** Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya hanya dengan menambah dan mengurangi, tanpa menebak. Ada 72 teka-teki dalam sembilan ukuran, enam persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
+    ),
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    sections: [
+      {
+        id: 'how-to-play',
+        heading: L('How do you play Sumplete?', 'Bagaimana cara memainkan Sumplete?'),
+        text: L(
+          `1. Pick a puzzle. Beside every row and above every column stands a big number: the sum its digits must make. Under it, a small number shows what the digits add up to **right now**, counting every digit that is not crossed out.
+2. **Press a digit** to cross it out. Press it again to **circle** it, a way to remember a digit you are sure must stay, and once more to clear the mark. You can also **drag** across digits to mark several at once.
+3. With the keyboard, move with the **arrow keys** and press **Space** or **Enter** to change the digit. **D** crosses out, **K** circles, **C** clears.
+4. Keep going until every row and every column adds up. The game notices by itself and shows **Solved!**
+5. **Undo** (Z) takes back a move, **Restart** (R) clears your marks, **Check** tells you what is wrong (if anything), and **Hint** (H) points at a digit: first a mark that is not right, otherwise a digit that one row or one column decides.
+
+A big number gets a colored background when its line adds up, and a ring when you have made a mistake: the circled digits alone are already more than the number, or so much is crossed out that what is left is less than the number.
+
+**Time and records.** The board stays covered until you press **Start**, and the clock starts then. **Pause** (P) stops the clock and covers the board again until you press **Resume**; the clock also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+          `1. Pilih sebuah teka-teki. Di samping setiap baris dan di atas setiap kolom ada angka besar: jumlah yang harus dibuat oleh angka-angkanya. Di bawahnya, angka kecil menunjukkan jumlah angka-angka itu **saat ini**, dengan semua angka yang tidak dicoret.
+2. **Tekan sebuah angka** untuk mencoretnya. Tekan lagi untuk **melingkarinya**, cara mengingat angka yang kamu yakini harus tetap, dan sekali lagi untuk menghapus tanda. Kamu juga bisa **menggeser** melintasi angka untuk menandai beberapa sekaligus.
+3. Dengan keyboard, berpindah dengan **tombol panah** dan tekan **Spasi** atau **Enter** untuk mengubah angka. **D** mencoret, **K** melingkari, **C** menghapus tanda.
+4. Teruskan sampai setiap baris dan kolom berjumlah pas. Game menyadarinya sendiri dan menampilkan **Selesai!**
+5. **Undo** (Z) menarik satu langkah, **Ulang** (R) menghapus tandamu, **Periksa** memberi tahu apa yang salah (kalau ada), dan **Petunjuk** (H) menunjuk sebuah angka: pertama tanda yang belum benar, kalau tidak ada maka angka yang ditentukan oleh satu baris atau satu kolom.
+
+Angka besar diberi latar berwarna bila garisnya sudah berjumlah pas, dan diberi lingkaran bila kamu membuat kesalahan: angka yang dilingkari saja sudah lebih besar dari angkanya, atau begitu banyak yang dicoret sehingga sisanya kurang dari angkanya.
+
+**Waktu dan rekor.** Papan tertutup sampai kamu menekan **Mulai**, dan jam berjalan sejak saat itu. **Jeda** (P) menghentikan jam dan menutup papan lagi sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+        ),
+      },
+      {
+        id: 'the-rules',
+        heading: L('What are the rules of Sumplete?', 'Apa aturan Sumplete?'),
+        text: L(
+          `| Rule | What it means |
+|---|---|
+| Cross out digits | a digit is either crossed out or it stays; nothing is written in, and no digit changes |
+| Rows add up | the digits that stay in a row add up to the number beside it |
+| Columns add up | the digits that stay in a column add up to the number above it |
+
+A good Sumplete puzzle has **exactly one answer**. In this game every puzzle was checked by two different solvers to have one answer, and more: the first solver needs no guess at all, so looking at one row or one column at a time is always enough to find the next digit.`,
+          `| Aturan | Artinya |
+|---|---|
+| Coret angka | sebuah angka dicoret atau tetap; tidak ada yang ditulis, dan tidak ada angka yang berubah |
+| Baris berjumlah pas | angka yang tetap di sebuah baris berjumlah sama dengan angka di sampingnya |
+| Kolom berjumlah pas | angka yang tetap di sebuah kolom berjumlah sama dengan angka di atasnya |
+
+Teka-teki Sumplete yang baik punya **tepat satu jawaban**. Di game ini setiap teka-teki sudah diperiksa oleh dua solver berbeda bahwa jawabannya satu, dan lebih dari itu: solver pertama sama sekali tidak perlu menebak, jadi melihat satu baris atau satu kolom pada satu waktu selalu cukup untuk menemukan angka berikutnya.`,
+        ),
+      },
+      {
+        id: 'how-to-solve',
+        heading: L('How do you solve a Sumplete puzzle?', 'Bagaimana cara menyelesaikan teka-teki Sumplete?'),
+        text: L(
+          `- **Find how much must go.** Add all the digits of a line and subtract its number. That is the total of the digits you have to cross out in that line. If it is 0, nothing is crossed out there.
+- **A digit that is too big stays out.** If the number of a line is 6, a 9 in it cannot stay.
+- **One digit has to go.** When the amount to remove equals a digit of the line, and no two or more digits can make that amount instead, that digit goes.
+- **A line that adds up on its own.** When the number of a line equals the sum of all its digits, none of them is crossed out.
+- **Use rows and columns together.** A digit you settle in a row is a clue for its column. Circle the digits you are sure of, so that you can see what is left to decide.
+- **Check the totals.** All the amounts to remove in the rows together equal all the amounts to remove in the columns together, since both count the same crossed-out digits.
+
+If you are stuck, press **Hint**: it never marks a digit for you, it only points at one.`,
+          `- **Cari berapa yang harus hilang.** Jumlahkan semua angka sebuah garis lalu kurangi dengan angkanya. Itulah jumlah angka yang harus kamu coret di garis itu. Kalau hasilnya 0, tidak ada yang dicoret di sana.
+- **Angka yang terlalu besar harus keluar.** Kalau angka sebuah garis adalah 6, angka 9 di dalamnya tidak bisa tetap.
+- **Satu angka harus pergi.** Kalau jumlah yang harus dibuang sama dengan satu angka di garis itu, dan tidak ada dua angka atau lebih yang bisa membuat jumlah itu, angka tersebut dicoret.
+- **Garis yang pas dengan sendirinya.** Kalau angka sebuah garis sama dengan jumlah semua angkanya, tidak ada yang dicoret.
+- **Pakai baris dan kolom bersama.** Angka yang kamu tentukan di sebuah baris adalah petunjuk bagi kolomnya. Lingkari angka yang kamu yakini, agar terlihat apa yang masih harus diputuskan.
+- **Periksa totalnya.** Semua jumlah yang harus dibuang di baris-baris sama dengan semua jumlah yang harus dibuang di kolom-kolom, karena keduanya menghitung angka tercoret yang sama.
+
+Bila buntu, tekan **Petunjuk**: ia tidak pernah menandai angka untukmu, hanya menunjuknya.`,
+        ),
+      },
+      {
+        id: 'sizes',
+        heading: L('How big are the puzzles?', 'Seberapa besar teka-tekinya?'),
+        text: L(
+          `| Size | Puzzles | What it is like |
+|---|---|---|
+| 4×4 Tiny | 8 | learn the idea on a small grid |
+| 5×5 Small | 8 | big digits and small numbers decide a lot |
+| 6×6 Medium | 8 | rows and columns help each other |
+| 7×7 Large | 8 | longer lines, more ways to reach a number |
+| 8×8 Big | 8 | keep track of what is still to cross out |
+| 9×9 Huge | 8 | the big ones |
+| 4×6 or 6×4, small rectangle | 8 | upright on a phone, on its side on a computer |
+| 6×9 or 9×6, medium rectangle | 8 | rows and columns of different lengths |
+| 7×10 or 10×7, large rectangle | 8 | the most cells |
+
+The three rectangles stand upright on a narrow screen such as a phone held upright (4 columns and 6 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (6 columns and 4 rows). It is the same puzzle turned over its diagonal, so turning the phone or resizing the window keeps your marks.
+
+Inside each size the puzzles climb: the first has the fewest ways to reach its numbers, the last the most. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
+          `| Ukuran | Teka-teki | Rasanya |
+|---|---|---|
+| 4×4 Mungil | 8 | pelajari idenya di kotak kecil |
+| 5×5 Kecil | 8 | angka besar dan jumlah kecil menentukan banyak hal |
+| 6×6 Sedang | 8 | baris dan kolom saling membantu |
+| 7×7 Besar | 8 | garis lebih panjang, lebih banyak cara mencapai sebuah angka |
+| 8×8 Lebar | 8 | catat apa yang masih harus dicoret |
+| 9×9 Raksasa | 8 | yang besar |
+| 4×6 atau 6×4, persegi panjang kecil | 8 | tegak di HP, melebar di komputer |
+| 6×9 atau 9×6, persegi panjang sedang | 8 | panjang baris dan kolom berbeda |
+| 7×10 atau 10×7, persegi panjang besar | 8 | petak yang paling banyak |
+
+Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (4 kolom dan 6 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (6 kolom dan 4 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu.
+
+Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya paling sedikit cara untuk mencapai angkanya, yang terakhir paling banyak. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
+        ),
+      },
+    ],
+    faq: [
+      {
+        q: L('What is Sumplete?', 'Apa itu Sumplete?'),
+        a: L(
+          'Sumplete is a number puzzle played on a grid of digits. Every row and every column has a target sum, and you cross out digits until what is left in each line adds up to its target.',
+          'Sumplete adalah teka-teki angka yang dimainkan di kotak berisi angka. Setiap baris dan kolom punya jumlah target, dan kamu mencoret angka sampai sisanya di tiap garis berjumlah sama dengan targetnya.',
+        ),
+      },
+      {
+        q: L('Do I have to guess?', 'Apakah aku harus menebak?'),
+        a: L(
+          'No. Every puzzle has exactly one answer and can be solved by adding and subtracting. A solver written for this game checked that each puzzle has one answer and needs no guess, and a second, different solver checked the answer again.',
+          'Tidak. Setiap teka-teki punya tepat satu jawaban dan bisa diselesaikan dengan menambah dan mengurangi. Sebuah solver yang ditulis untuk game ini memeriksa bahwa tiap teka-teki punya satu jawaban dan tidak perlu menebak, dan solver kedua yang berbeda memeriksa jawabannya lagi.',
+        ),
+      },
+      {
+        q: L('What does circling a digit do?', 'Apa gunanya melingkari angka?'),
+        a: L(
+          'Nothing for the answer: a digit that is not crossed out counts either way. A circle is only your own note that you are sure the digit stays, and the game warns you when the circled digits of a line already add up to more than its number.',
+          'Tidak mengubah jawaban: angka yang tidak dicoret dihitung baik dilingkari maupun tidak. Lingkaran hanya catatanmu sendiri bahwa angka itu pasti tetap, dan game memperingatkan bila angka yang dilingkari di sebuah garis sudah berjumlah lebih dari angkanya.',
+        ),
+      },
+      {
+        q: L('What do Check and Hint do?', 'Apa fungsi Periksa dan Petunjuk?'),
+        a: L(
+          'Check says what is wrong right now, without telling you where the answer is. Hint points at one digit: first a mark of yours that is not right, then a digit that one row or one column decides, so you still have to work out whether it stays or goes.',
+          'Periksa memberi tahu apa yang sedang salah, tanpa memberi tahu di mana jawabannya. Petunjuk menunjuk satu angka: pertama tanda milikmu yang belum benar, lalu angka yang ditentukan oleh satu baris atau satu kolom, sehingga kamu tetap harus mencari apakah angka itu tetap atau dicoret.',
+        ),
+      },
+      {
+        q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
+        a: L(
+          'Yes. Tap a digit to cross it out, tap again to circle it, and drag across digits to mark several. The rectangle puzzles stand upright there. On a computer you can also use the arrow keys, Space, D, K, Z to undo, R to restart and H for a hint.',
+          'Bisa. Ketuk sebuah angka untuk mencoretnya, ketuk lagi untuk melingkarinya, dan geser melintasi angka untuk menandai beberapa sekaligus. Teka-teki persegi panjang tampil tegak di sana. Di komputer kamu juga bisa memakai tombol panah, Spasi, D, K, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
+        ),
+      },
+      {
+        q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
+        a: L(
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times also appear, with the name of the account, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat juga tampil, beserta nama akunnya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
+        ),
+      },
+    ],
+    teaches: [
+      L('Mental addition and subtraction', 'Penjumlahan dan pengurangan di dalam kepala'),
+      L('Finding which numbers make a given sum', 'Mencari angka-angka yang membuat jumlah tertentu'),
+      L('Logical deduction without guessing', 'Deduksi logis tanpa menebak'),
+      L('Using rows and columns together', 'Memakai baris dan kolom bersama-sama'),
+    ],
+  },
+  {
+    id: 'nonogram',
+    slug: { en: 'nonograms', id: 'nonogram' },
+    icon: '🖼️',
+    title: L('Nonograms: Fill the Grid by the Numbers', 'Nonogram: Isi Kotak Menurut Angka'),
+    seoTitle: L('Nonograms: a Free Picross-Style Logic Puzzle', 'Nonogram: Teka-teki Logika Gambar Angka Gratis'),
+    description: L(
+      'A free Nonogram puzzle (also called Picross, Griddlers or Hanjie) with 64 puzzles: five square sizes, 5×5 to 12×12, and three rectangles up to 10×15. Fill cells so that every row and column shows its numbers. Every puzzle has exactly one answer, found by reasoning on one line at a time, with no guessing.',
+      'Teka-teki Nonogram gratis (juga dikenal sebagai Picross, Griddlers, atau Hanjie) dengan 64 teka-teki: lima ukuran persegi, 5×5 sampai 12×12, dan tiga persegi panjang sampai 10×15. Isi petak sehingga setiap baris dan kolom menunjukkan angkanya. Setiap teka-teki punya tepat satu jawaban, yang ditemukan dengan bernalar satu garis pada satu waktu, tanpa menebak.',
+    ),
+    keywords: L(
+      'nonogram, nonograms, picross, griddlers, hanjie, paint by numbers puzzle, logic puzzle game, free logic puzzle online, picture logic puzzle, deduction puzzle, puzzle with one solution, learn logic by playing',
+      'nonogram, teka-teki nonogram, picross, griddlers, hanjie, teka-teki mewarnai menurut angka, game teka-teki logika, teka-teki logika online gratis, teka-teki gambar angka, teka-teki deduksi, teka-teki dengan satu jawaban, belajar logika sambil bermain',
+    ),
+    tagline: L('Fill the cells that the numbers ask for.', 'Isi petak sesuai angka yang diminta.'),
+    answer: L(
+      '**A Nonogram is a logic puzzle on a grid: beside every row and above every column stand numbers, and each number is the length of a run of filled cells in that line, in that order, with at least one empty cell between two runs.** You fill the cells so that every line shows its numbers, and a picture appears. Every puzzle here has exactly one answer, and you can always reach it by reasoning on one row or one column at a time, without guessing. There are 64 puzzles in eight sizes, five square and three rectangular, and you play with a tap, a drag or the keyboard.',
+      '**Nonogram adalah teka-teki logika di atas kotak: di samping setiap baris dan di atas setiap kolom ada angka, dan setiap angka adalah panjang satu barisan petak terisi di garis itu, berurutan, dengan paling sedikit satu petak kosong di antara dua barisan.** Kamu mengisi petak sehingga setiap garis menunjukkan angkanya, lalu sebuah gambar muncul. Setiap teka-teki di sini punya tepat satu jawaban, dan kamu selalu bisa mencapainya dengan bernalar pada satu baris atau satu kolom pada satu waktu, tanpa menebak. Ada 64 teka-teki dalam delapan ukuran, lima persegi dan tiga persegi panjang, dan kamu bermain dengan ketukan, geseran, atau keyboard.',
+    ),
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    sections: [
+      {
+        id: 'how-to-play',
+        heading: L('How do you play Nonograms?', 'Bagaimana cara memainkan Nonogram?'),
+        text: L(
+          `1. Pick a puzzle. Beside every row and above every column stand numbers. A line with "3 1" has a run of three filled cells, then at least one empty cell, then one filled cell.
+2. **Press a cell** to fill it. Press it again to **cross** it (a cell you know is empty), and once more to clear it. You can also **drag** across cells to mark several at once.
+3. With the keyboard, move with the **arrow keys** and press **Space** or **Enter** to change the cell. **F** fills, **X** crosses, **C** clears.
+4. Keep going until every row and every column shows its numbers. The game notices by itself and shows **Solved!**
+5. **Undo** (Z) takes back a move, **Restart** (R) clears your marks, **Check** tells you whether a line can not be completed (if any), and **Hint** (H) points at a cell: first a mark that is not right, otherwise a cell that one row or one column decides.
+
+The numbers of a line fade when the line shows them, and get a ring when the marks on the line can not be completed with its numbers. A thicker line after every fifth cell helps you count.
+
+**Time and records.** The board stays covered until you press **Start**, and the clock starts then. **Pause** (P) stops the clock and covers the board again until you press **Resume**; the clock also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
+          `1. Pilih sebuah teka-teki. Di samping setiap baris dan di atas setiap kolom ada angka. Garis dengan "3 1" punya satu barisan tiga petak terisi, lalu paling sedikit satu petak kosong, lalu satu petak terisi.
+2. **Tekan sebuah petak** untuk mengisinya. Tekan lagi untuk **menyilangnya** (petak yang kamu tahu kosong), dan sekali lagi untuk menghapus tanda. Kamu juga bisa **menggeser** melintasi petak untuk menandai beberapa sekaligus.
+3. Dengan keyboard, berpindah dengan **tombol panah** dan tekan **Spasi** atau **Enter** untuk mengubah petak. **F** mengisi, **X** menyilang, **C** menghapus tanda.
+4. Teruskan sampai setiap baris dan kolom menunjukkan angkanya. Game menyadarinya sendiri dan menampilkan **Selesai!**
+5. **Undo** (Z) menarik satu langkah, **Ulang** (R) menghapus tandamu, **Periksa** memberi tahu apakah ada garis yang tidak mungkin dilengkapi, dan **Petunjuk** (H) menunjuk sebuah petak: pertama tanda yang belum benar, kalau tidak ada maka petak yang ditentukan oleh satu baris atau satu kolom.
+
+Angka sebuah garis memudar saat garis itu sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi dengan angkanya. Garis yang lebih tebal setiap lima petak membantu menghitung.
+
+**Waktu dan rekor.** Papan tertutup sampai kamu menekan **Mulai**, dan jam berjalan sejak saat itu. **Jeda** (P) menghentikan jam dan menutup papan lagi sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
+        ),
+      },
+      {
+        id: 'the-rules',
+        heading: L('What are the rules of Nonograms?', 'Apa aturan Nonogram?'),
+        text: L(
+          `| Rule | What it means |
+|---|---|
+| Numbers are runs | each number is the length of one run of filled cells in its line |
+| Same order | the runs come in the order of the numbers, from left to right in a row and from top to bottom in a column |
+| A gap between runs | two runs are never next to each other: at least one empty cell lies between them |
+| Nothing else is filled | every filled cell belongs to one of the runs |
+
+A good Nonogram has **exactly one answer**. In this game every puzzle was checked by two different solvers to have one answer, and more: the first solver needs no guess at all, so looking at one row or one column at a time is always enough to find the next cell.`,
+          `| Aturan | Artinya |
+|---|---|
+| Angka adalah barisan | setiap angka adalah panjang satu barisan petak terisi di garisnya |
+| Urutan sama | barisan muncul dalam urutan angka, dari kiri ke kanan di baris dan dari atas ke bawah di kolom |
+| Ada celah antarbarisan | dua barisan tidak pernah berdampingan: paling sedikit satu petak kosong ada di antaranya |
+| Tidak ada yang lain | setiap petak terisi termasuk salah satu barisan |
+
+Nonogram yang baik punya **tepat satu jawaban**. Di game ini setiap teka-teki sudah diperiksa oleh dua solver berbeda bahwa jawabannya satu, dan lebih dari itu: solver pertama sama sekali tidak perlu menebak, jadi melihat satu baris atau satu kolom pada satu waktu selalu cukup untuk menemukan petak berikutnya.`,
+        ),
+      },
+      {
+        id: 'how-to-solve',
+        heading: L('How do you solve a Nonogram?', 'Bagaimana cara menyelesaikan Nonogram?'),
+        text: L(
+          `- **Big numbers fix cells.** In a line of 10 with the number 7, the run can slide only 3 cells, so the middle 4 cells are filled whichever way it lies. In general a number $n$ in a line of length $L$ fixes $2n-L$ cells when that is positive.
+- **A line that is full.** When the numbers and the gaps between them add up to the length of the line, there is only one way to place them: fill the runs and cross the gaps.
+- **Empty lines and complete lines.** A line with no number has nothing filled. A line whose runs are all placed gets its other cells crossed.
+- **Start at the edge.** If the first cell of a row is filled and its first number is 3, the first three cells are filled and the fourth is crossed.
+- **Cross what can not be reached.** A cell that no run can cover, because the runs are too long or too many to leave it, is empty. Cross it.
+- **Use rows and columns together.** A cell you settle in a row is a clue for its column. Go back and forth between them.
+
+If you are stuck, press **Hint**: it never marks a cell for you, it only points at one.`,
+          `- **Angka besar menentukan petak.** Di garis sepanjang 10 dengan angka 7, barisan itu hanya bisa bergeser 3 petak, jadi 4 petak di tengah pasti terisi ke mana pun barisan itu berada. Secara umum angka $n$ di garis sepanjang $L$ menentukan $2n-L$ petak bila nilainya positif.
+- **Garis yang penuh.** Bila angka-angka dan celah di antaranya berjumlah sama dengan panjang garis, hanya ada satu cara menaruhnya: isi barisannya dan silang celahnya.
+- **Garis kosong dan garis lengkap.** Garis tanpa angka tidak punya petak terisi. Garis yang semua barisannya sudah terpasang, petak lainnya disilang.
+- **Mulai dari tepi.** Kalau petak pertama sebuah baris terisi dan angka pertamanya 3, tiga petak pertama terisi dan petak keempat disilang.
+- **Silang yang tidak terjangkau.** Petak yang tidak bisa ditutupi barisan mana pun, karena barisannya terlalu panjang atau terlalu banyak untuk menyisakannya, adalah kosong. Silang saja.
+- **Pakai baris dan kolom bersama.** Petak yang kamu tentukan di sebuah baris adalah petunjuk bagi kolomnya. Bolak-baliklah di antara keduanya.
+
+Bila buntu, tekan **Petunjuk**: ia tidak pernah menandai petak untukmu, hanya menunjuknya.`,
+        ),
+      },
+      {
+        id: 'sizes',
+        heading: L('How big are the puzzles?', 'Seberapa besar teka-tekinya?'),
+        text: L(
+          `| Size | Puzzles | What it is like |
+|---|---|---|
+| 5×5 Tiny | 8 | learn what the numbers mean |
+| 6×6 Small | 8 | long runs fix their cells at once |
+| 8×8 Medium | 8 | rows and columns start to help each other |
+| 10×10 Large | 8 | cross out what can not be filled |
+| 12×12 Huge | 8 | the big ones |
+| 5×8 or 8×5, small rectangle | 8 | upright on a phone, on its side on a computer |
+| 7×10 or 10×7, medium rectangle | 8 | rows and columns of different lengths |
+| 10×15 or 15×10, large rectangle | 8 | the most cells |
+
+The three rectangles stand upright on a narrow screen such as a phone held upright (5 columns and 8 rows for the small one), and lie on their side on a wider one such as a computer or a tablet (8 columns and 5 rows). It is the same puzzle turned over its diagonal, with the numbers of the rows and of the columns swapping places, so turning the phone or resizing the window keeps your marks.
+
+Inside each size the puzzles climb: the first needs the fewest rounds of looking at every line, the last the most. All sizes are open from the start. A puzzle is solved or not, and your fastest time for it is kept; your moves and your mistakes are not counted.`,
+          `| Ukuran | Teka-teki | Rasanya |
+|---|---|---|
+| 5×5 Mungil | 8 | pelajari arti angka-angkanya |
+| 6×6 Kecil | 8 | barisan panjang langsung menentukan petaknya |
+| 8×8 Sedang | 8 | baris dan kolom mulai saling membantu |
+| 10×10 Besar | 8 | silang petak yang tidak mungkin diisi |
+| 12×12 Raksasa | 8 | yang besar |
+| 5×8 atau 8×5, persegi panjang kecil | 8 | tegak di HP, melebar di komputer |
+| 7×10 atau 10×7, persegi panjang sedang | 8 | panjang baris dan kolom berbeda |
+| 10×15 atau 15×10, persegi panjang besar | 8 | petak yang paling banyak |
+
+Tiga persegi panjang berdiri tegak di layar sempit, misalnya HP yang dipegang tegak (5 kolom dan 8 baris untuk yang kecil), dan rebah melebar di layar yang lebih lebar, misalnya komputer atau tablet (8 kolom dan 5 baris). Teka-tekinya sama, hanya dibalik pada diagonalnya, dengan angka baris dan angka kolom bertukar tempat, jadi memutar HP atau mengubah ukuran jendela tidak menghapus tandamu.
+
+Di dalam tiap ukuran teka-tekinya menanjak: yang pertama butuh putaran paling sedikit untuk melihat setiap garis, yang terakhir paling banyak. Semua ukuran terbuka sejak awal. Sebuah teka-teki selesai atau belum, dan waktu tercepatmu dicatat; langkah dan kesalahanmu tidak dihitung.`,
+        ),
+      },
+    ],
+    faq: [
+      {
+        q: L('What is a Nonogram?', 'Apa itu Nonogram?'),
+        a: L(
+          'A Nonogram is a logic puzzle played on a grid. The numbers beside every row and above every column tell the lengths of the runs of filled cells in that line, and you fill the grid until every line matches. The same puzzle is also called Picross, Griddlers or Hanjie.',
+          'Nonogram adalah teka-teki logika yang dimainkan di kotak. Angka di samping setiap baris dan di atas setiap kolom menyebut panjang barisan petak terisi di garis itu, dan kamu mengisi kotak sampai setiap garis cocok. Teka-teki yang sama juga dikenal sebagai Picross, Griddlers, atau Hanjie.',
+        ),
+      },
+      {
+        q: L('Do I have to guess?', 'Apakah aku harus menebak?'),
+        a: L(
+          'No. Every puzzle has exactly one answer and can be solved by reasoning on one row or one column at a time. A solver written for this game checked that each puzzle has one answer and needs no guess, and a second, different solver checked the answer again.',
+          'Tidak. Setiap teka-teki punya tepat satu jawaban dan bisa diselesaikan dengan bernalar pada satu baris atau satu kolom pada satu waktu. Sebuah solver yang ditulis untuk game ini memeriksa bahwa tiap teka-teki punya satu jawaban dan tidak perlu menebak, dan solver kedua yang berbeda memeriksa jawabannya lagi.',
+        ),
+      },
+      {
+        q: L('What is the cross for?', 'Untuk apa silang?'),
+        a: L(
+          'A crossed cell is a cell you know is empty. It changes nothing in the answer, because only the filled cells count, but it helps you remember what you have worked out, and the game uses it: a line whose marks can not be completed gets a ring.',
+          'Petak yang disilang adalah petak yang kamu tahu kosong. Silang tidak mengubah jawaban, karena hanya petak terisi yang dihitung, tetapi membantumu mengingat apa yang sudah kamu simpulkan, dan game memakainya: garis yang tandanya tidak mungkin dilengkapi diberi lingkaran.',
+        ),
+      },
+      {
+        q: L('What do Check and Hint do?', 'Apa fungsi Periksa dan Petunjuk?'),
+        a: L(
+          'Check says whether a row or a column can no longer show its numbers with the marks you made, without telling you where the answer is. Hint points at one cell: first a mark of yours that is not right, then a cell that one row or one column decides, so you still have to work out whether it is filled or empty.',
+          'Periksa memberi tahu apakah ada baris atau kolom yang tidak mungkin lagi menunjukkan angkanya dengan tanda yang kamu buat, tanpa memberi tahu di mana jawabannya. Petunjuk menunjuk satu petak: pertama tanda milikmu yang belum benar, lalu petak yang ditentukan oleh satu baris atau satu kolom, sehingga kamu tetap harus mencari apakah petak itu terisi atau kosong.',
+        ),
+      },
+      {
+        q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
+        a: L(
+          'Yes. Tap a cell to fill it, tap again to cross it, and drag across cells to mark several. The rectangle puzzles stand upright there. On a computer you can also use the arrow keys, Space, F, X, Z to undo, R to restart and H for a hint.',
+          'Bisa. Ketuk sebuah petak untuk mengisinya, ketuk lagi untuk menyilangnya, dan geser melintasi petak untuk menandai beberapa sekaligus. Teka-teki persegi panjang tampil tegak di sana. Di komputer kamu juga bisa memakai tombol panah, Spasi, F, X, Z untuk Undo, R untuk Ulang, dan H untuk petunjuk.',
+        ),
+      },
+      {
+        q: L('Does it save my progress?', 'Apakah progresku disimpan?'),
+        a: L(
+          'Yes. Solved puzzles and fastest times are kept in this browser. If you sign in, they are kept in your account too, so you find them on another device; what you solved before signing in is added to the account. The fastest times also appear, with the name of the account, on the leaderboard that signed-in users see.',
+          'Ya. Teka-teki yang selesai dan waktu tercepat disimpan di browser ini. Kalau kamu masuk, semuanya juga disimpan di akunmu, jadi bisa dibuka di perangkat lain; yang kamu selesaikan sebelum masuk ikut ditambahkan ke akun. Waktu tercepat juga tampil, beserta nama akunnya, di papan peringkat yang dilihat pengguna yang sudah masuk.',
+        ),
+      },
+    ],
+    teaches: [
+      L('Logical deduction without guessing', 'Deduksi logis tanpa menebak'),
+      L('Counting and overlap: how far a run can slide', 'Menghitung dan irisan: seberapa jauh sebuah barisan bisa bergeser'),
+      L('Combining rows and columns', 'Menggabungkan baris dan kolom'),
+      L('Reading numbers as a code for a picture', 'Membaca angka sebagai kode untuk sebuah gambar'),
+    ],
+  },
 ]
+
+/** The games the home page recommends, in this order: the newest first, then a few that show what the section holds (a puzzle, a math game, a game for two or more). */
+export const HOME_GAMES: GameId[] = ['nonogram', 'sumplete', 'triangles', 'math-domino', 'number-fish', 'sudoku', 'hashi', 'nurikabe']
 
 export const gameById = (id: string): GameMeta | undefined => GAMES.find((g) => g.id === id)

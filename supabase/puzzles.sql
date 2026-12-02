@@ -30,7 +30,7 @@ create table if not exists public.puzzle_progress (
 -- version up to date.
 alter table public.puzzle_progress drop constraint if exists puzzle_progress_game_check;
 alter table public.puzzle_progress
-  add constraint puzzle_progress_game_check check (game in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku'));
+  add constraint puzzle_progress_game_check check (game in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku', 'sumplete', 'nonogram'));
 
 -- Row-level security with no policy lets nobody in; the revoke closes the table grants that Supabase gives new
 -- tables by default (to anon and authenticated, by name, not through PUBLIC).
@@ -51,7 +51,7 @@ begin
   if me is null then
     raise exception 'not signed in' using errcode = '42501';
   end if;
-  if p_game is null or p_game not in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku') then
+  if p_game is null or p_game not in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku', 'sumplete', 'nonogram') then
     raise exception 'unknown game' using errcode = '22023';
   end if;
   if jsonb_typeof(items) <> 'array' or jsonb_array_length(items) > 500 then
@@ -122,7 +122,7 @@ begin
   if me is null then
     raise exception 'not signed in' using errcode = '42501';
   end if;
-  if p_game is null or p_game not in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku') then
+  if p_game is null or p_game not in ('nurikabe', 'hashi', 'tic-tac-logic', 'sudoku', 'sum-sudoku', 'sumplete', 'nonogram') then
     raise exception 'unknown game' using errcode = '22023';
   end if;
   if p_puzzles is null or cardinality(p_puzzles) > 100 then

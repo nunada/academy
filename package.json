@@ -86,6 +86,8 @@
     "check:sudoku": "node tools/check-sudoku.mjs",
     "check:sumsudoku": "node tools/check-sumsudoku.mjs",
     "check:trianglegame": "node tools/check-trianglegame.mjs",
+    "check:sumplete": "node tools/check-sumplete.mjs",
+    "check:nonogram": "node tools/check-nonogram.mjs",
     "check:views": "node tools/check-views.mjs",
     "check:puzzletimes": "node tools/check-puzzletimes.mjs",
     "check:puzzlessql": "node tools/check-puzzlessql.mjs",

@@ -17,6 +17,8 @@ import RumahGame from '../components/games/RumahGame'
 import NumberMazeGame from '../components/games/NumberMazeGame'
 import NurikabeGame from '../components/games/NurikabeGame'
 import HashiGame from '../components/games/HashiGame'
+import SumpleteGame from '../components/games/SumpleteGame'
+import NonogramGame from '../components/games/NonogramGame'
 import TicTacLogicGame from '../components/games/TicTacLogicGame'
 import SudokuGame, { SumSudokuGame } from '../components/games/SudokuGame'
 import TriangleGame from '../components/games/TriangleGame'
@@ -37,6 +39,8 @@ const PLAYERS: Record<GameId, () => ReactNode> = {
   sudoku: () => <SudokuGame />,
   'sum-sudoku': () => <SumSudokuGame />,
   triangles: () => <TriangleGame />,
+  sumplete: () => <SumpleteGame />,
+  nonogram: () => <NonogramGame />,
 }
 
 /** A game's page: the game on top, then what it is, how to play it and what it practises, in words a visitor and a search engine can both read.
