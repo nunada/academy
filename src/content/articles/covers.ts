@@ -471,6 +471,36 @@ const extremeValues = (): string => {
   )
 }
 
+const pyramidCover = (): string => {
+  // a square pyramid from the front and above, its hidden edges dashed, the height dashed in orange, and beside it the three pyramids that fill a cube
+  const P = (x: number, y: number, z: number): [number, number] => [130 + x * 62 + y * 28, 176 - z * 62 - y * 22]
+  const corners: [number, number, number][] = [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]]
+  const apex = P(0, 0, 2.2)
+  const c = corners.map(([x, y, z]) => P(x, y, z))
+  let s = poly([c[0], c[1], apex], 'pa') + poly([c[1], c[2], apex], 'pb')
+  s += line(c[3][0], c[3][1], c[0][0], c[0][1], 'sm', 2, '5 4') + line(c[2][0], c[2][1], c[3][0], c[3][1], 'sm', 2, '5 4') + line(c[3][0], c[3][1], apex[0], apex[1], 'sm', 2, '5 4')
+  s += line(c[0][0], c[0][1], c[1][0], c[1][1], 'st', 3) + line(c[1][0], c[1][1], c[2][0], c[2][1], 'st', 3)
+  for (const k of [0, 1, 2]) s += line(c[k][0], c[k][1], apex[0], apex[1], 'st', 3)
+  const foot = P(0, 0, 0)
+  s += line(apex[0], apex[1], foot[0], foot[1], 'sr', 2.5, '6 4') + dot(apex[0], apex[1], 'fr', 5.5)
+  // the cube cut into three: its outline and the three edges from the corner that is the common apex
+  const Q = (x: number, y: number, z: number): [number, number] => [282 + x * 60 + y * 26, 168 - z * 60 - y * 20]
+  const v = (x: number, y: number, z: number) => Q(x, y, z)
+  const box = [[0, 0, 0, 1, 0, 0], [1, 0, 0, 1, 1, 0], [1, 1, 0, 0, 1, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 1, 0, 1], [1, 0, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1], [0, 1, 1, 0, 0, 1], [0, 0, 0, 0, 0, 1], [1, 0, 0, 1, 0, 1], [1, 1, 0, 1, 1, 1], [0, 1, 0, 0, 1, 1]]
+  for (const [a, b, d, e, f, g] of box) {
+    const p = v(a, b, d)
+    const q = v(e, f, g)
+    s += line(p[0], p[1], q[0], q[1], 'sm', 2)
+  }
+  const top = v(0, 0, 1)
+  for (const [a, b, d] of [[1, 1, 0], [1, 0, 0], [0, 1, 0], [1, 1, 1]]) {
+    const q = v(a, b, d)
+    s += line(top[0], top[1], q[0], q[1], 'sb', 2.5)
+  }
+  s += dot(top[0], top[1], 'fb', 5)
+  return s
+}
+
 const antiderivativesCover = (): string => {
   // the slope field of dy/dx = x^2 - 1, the family y = x^3/3 - x + C, and the one curve through a chosen point
   const X = (x: number) => 200 + x * 68
@@ -1013,6 +1043,7 @@ const COVERS: Record<string, () => string> = {
   'extreme-values-on-closed-intervals': extremeValues,
   'the-mean-value-theorem': meanValue,
   antiderivatives: antiderivativesCover,
+  pyramid: pyramidCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

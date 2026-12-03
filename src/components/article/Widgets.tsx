@@ -48,6 +48,7 @@ import { CubeMeasure, CubeNet, CubeSlice } from './CubeWidgets'
 import { BoxFit, BoxMeasure, BoxSameSurface } from './BoxWidgets'
 import { RubikCount, RubikOrder, RubikParity, RubikPlay } from './RubikWidgets'
 import { PrismBuild, PrismCylinder, PrismLight, PrismNet } from './PrismWidgets'
+import { PyramidBuild, PyramidFrustum, PyramidNetView, PyramidSlices } from './PyramidWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
 import { TrigEqNumeric, TrigEqQuad, TrigEqSolve, TrigEqSteps } from './TrigEqWidgets'
@@ -1224,6 +1225,14 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <PrismCylinder />
     case 'prlight':
       return <PrismLight />
+    case 'pybuild':
+      return <PyramidBuild />
+    case 'pyslices':
+      return <PyramidSlices />
+    case 'pyfrustum':
+      return <PyramidFrustum />
+    case 'pynet':
+      return <PyramidNetView />
   }
 }
 

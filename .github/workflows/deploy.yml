@@ -242,6 +242,7 @@ jobs:
       - run: npm run check:cube
       - run: npm run check:cuboid
       - run: npm run check:prism
+      - run: npm run check:pyramid
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

@@ -1454,6 +1454,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Jaring-jaring prisma tegak adalah satu persegi panjang panjang berisi sisi tegak dan dua alas: ubah alas dan tinggi, dan lihat luas selimut tetap keliling kali tinggi.',
     },
   },
+  pybuild: {
+    title: { en: 'Interactive: build a pyramid', id: 'Interaktif: bangun sebuah limas' },
+    description: {
+      en: 'Choose the base (a triangle to an octagon), its side and the height, and see the volume as a third of base times height, the lateral and total surface, the slant height, the edges and the angles; move the apex sideways and watch the volume stay while the faces change.',
+      id: 'Pilih alasnya (segitiga sampai segidelapan), sisinya, dan tingginya, lalu lihat volume sebagai sepertiga alas kali tinggi, luas selimut dan luas permukaan, tinggi sisi tegak, rusuk, dan sudutnya; geser puncak ke samping dan lihat volumenya tetap sementara sisi-sisinya berubah.',
+    },
+  },
+  pyslices: {
+    title: { en: 'Interactive: where the third comes from', id: 'Interaktif: dari mana sepertiga berasal' },
+    description: {
+      en: 'Fill a pyramid with k thin slabs from inside and cover it with k slabs from outside: the two volumes are exact fractions made of sums of squares, and as k grows they squeeze the pyramid’s volume to one third of base times height.',
+      id: 'Isi limas dengan k lempeng tipis dari dalam dan tutup dengan k lempeng dari luar: kedua volume adalah pecahan eksak dari jumlah kuadrat, dan saat k bertambah keduanya menjepit volume limas menjadi sepertiga alas kali tinggi.',
+    },
+  },
+  pyfrustum: {
+    title: { en: 'Interactive: the frustum, a pyramid with its top cut off', id: 'Interaktif: limas terpancung, limas yang puncaknya dipotong' },
+    description: {
+      en: 'Choose the bottom and top sides and the height of a frustum and compare the formula h/3 (A1 + √(A1A2) + A2) with the whole pyramid minus its tip; one button loads the frustum of the Moscow papyrus, whose volume is 56.',
+      id: 'Pilih sisi bawah dan atas serta tinggi limas terpancung, lalu bandingkan rumus h/3 (A1 + √(A1A2) + A2) dengan limas utuh dikurangi ujungnya; satu tombol memuat limas terpancung dari papirus Moskwa, yang volumenya 56.',
+    },
+  },
+  pynet: {
+    title: { en: 'Interactive: the net of a pyramid', id: 'Interaktif: jaring-jaring limas' },
+    description: {
+      en: 'Unfold a regular pyramid: the base with a triangle folded out over each side. The angles of the triangles at the apex add up to less than 360°, which is what lets them close into a point, and the area of the net is the surface area.',
+      id: 'Buka sebuah limas beraturan: alas dengan satu segitiga terlipat keluar di setiap sisi. Sudut-sudut segitiga di puncak berjumlah kurang dari 360°, itulah yang memungkinkan mereka menutup menjadi satu titik, dan luas jaring-jaring adalah luas permukaan.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {
