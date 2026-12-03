@@ -25,7 +25,7 @@ import {
   type SizeId,
   type Strength,
 } from '../../lib/trianglegame'
-import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type NetEvent, type Session, type Snapshot } from '../../lib/trianglegamenet'
+import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type Session, type Snapshot } from '../../lib/trianglegamenet'
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/trianglegamerealtime'
 import InviteCard from './InviteCard'
 
@@ -113,25 +113,6 @@ function refusalText(why: Refusal, t: T): string {
       return t('The game is over.', 'Permainan sudah selesai.')
     default:
       return t('That line did not work.', 'Garis itu tidak bisa.')
-  }
-}
-
-function eventText(e: NetEvent, name: (id: string) => string, me: string | null, t: T): string {
-  switch (e.k) {
-    case 'line': {
-      const who = name(e.id) + mark(name(e.id), e.id === me, t)
-      return e.closed === 0
-        ? t(`${who} drew a line.`, `${who} menarik garis.`)
-        : t(`${who} drew a line and closed ${e.closed} triangle${e.closed === 1 ? '' : 's'}.`, `${who} menarik garis dan menutup ${e.closed} segitiga.`)
-    }
-    case 'out':
-      return t(`${name(e.id)} missed a turn and is out of the game.`, `${name(e.id)} melewatkan giliran dan keluar dari permainan.`)
-    case 'away':
-      return t(`${name(e.id)} stepped away.`, `${name(e.id)} pergi sebentar.`)
-    case 'back':
-      return t(`${name(e.id)} is back.`, `${name(e.id)} kembali.`)
-    default:
-      return t('No more lines can be drawn: the game is over.', 'Tidak ada garis lagi yang bisa ditarik: permainan selesai.')
   }
 }
 
@@ -416,7 +397,6 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const wide = useWideScreen()
-  const [log, setLog] = useState<{ key: number; text: string }[]>([])
   const [said, setSaid] = useState<{ n: number; why: Refusal } | null>(null)
   const [sel, setSel] = useState<number | null>(null)
   const lastVer = useRef(-1)
@@ -432,14 +412,11 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
   const canDraw = myTurn && !waiting
   const seat = (id: string | null) => snap.players.findIndex((p) => p.id === id)
 
-  // the story of the game, the last few lines
+  // a new move clears an old refusal
   useEffect(() => {
     if (snap.ver === lastVer.current) return
     lastVer.current = snap.ver
-    const lines = snap.events.map((e) => eventText(e, nameOf, me, t))
-    if (lines.length) setLog((prev) => [...prev, ...lines.map((text, i) => ({ key: snap.ver * 10 + i, text }))].slice(-4))
     setSaid(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snap.ver])
   // a refusal from the referee (online) is said like one from the screen
   useEffect(() => {
@@ -530,15 +507,6 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
       <p className={`dmstatus${myTurn ? ' mine' : ''}`} role="status" aria-live="polite">
         {said ? <span className="dmrefusal">{refusalText(said.why, t)}</span> : status}
       </p>
-      {log.length > 0 && (
-        <div className="dmlog" aria-live="off">
-          {log.map((l, i) => (
-            <p key={l.key} className={i === log.length - 1 ? 'last' : ''}>
-              {l.text}
-            </p>
-          ))}
-        </div>
-      )}
 
       {over && snap.ranks && (
         <div className={`dmresult${mineWon ? ' win' : ''}`} ref={resultRef}>
