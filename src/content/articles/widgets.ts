@@ -1629,6 +1629,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih dua akar dan dapatkan persamaannya, jumlah, dan hasil kalinya; lalu susun persamaan yang akar-akarnya digeser, dikali, dilawankan, dibalik, atau dikuadratkan.',
     },
   },
+  qbfind: {
+    title: { en: 'Interactive: the qibla direction from any place', id: 'Interaktif: arah kiblat dari tempat mana pun' },
+    description: {
+      en: 'Pick a city, type coordinates or use your location: the azimuth of the qibla on a compass card, the distance to the Kaaba, and every step of the spherical trigonometry formula.',
+      id: 'Pilih kota, ketik koordinat, atau pakai lokasimu: azimut kiblat pada kartu kompas, jarak ke Ka’bah, dan setiap langkah rumus trigonometri bola.',
+    },
+  },
+  qbmap: {
+    title: { en: 'Interactive: the straight line on a map against the shortest way', id: 'Interaktif: garis lurus di peta melawan jalan terpendek' },
+    description: {
+      en: 'On a Mercator map, compare the great circle to Mecca, which gives the qibla, with the rhumb line that looks straight, and see how far apart their directions start.',
+      id: 'Pada peta Mercator, bandingkan lingkaran besar ke Mekah, yang memberi kiblat, dengan loksodrom yang tampak lurus, dan lihat seberapa jauh arah awal keduanya berbeda.',
+    },
+  },
+  qbsun: {
+    title: { en: 'Interactive: the qibla from the sun and a shadow', id: 'Interaktif: kiblat dari matahari dan bayangan' },
+    description: {
+      en: 'The two moments a year when the sun stands over the Kaaba, in your time zone, and the times on any day when the shadow of an upright stick lies along the qibla.',
+      id: 'Dua saat dalam setahun ketika matahari berada di atas Ka’bah, dalam zona waktumu, dan jam pada hari apa saja ketika bayangan tongkat tegak searah kiblat.',
+    },
+  },
+  qbground: {
+    title: { en: 'Interactive: marking the qibla on the ground', id: 'Interaktif: menandai kiblat di tanah' },
+    description: {
+      en: 'Lay out the qibla with a baseline and a sideways step, see how far a small angle error carries you, and correct a compass for magnetic declination.',
+      id: 'Tandai kiblat dengan garis dasar dan langkah ke samping, lihat seberapa jauh kesalahan sudut kecil membawamu, dan koreksi kompas untuk deklinasi magnetik.',
+    },
+  },
   qdthrow: {
     title: { en: 'Interactive: a ball thrown upward', id: 'Interaktif: bola yang dilempar ke atas' },
     description: {

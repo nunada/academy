@@ -550,6 +550,76 @@ const quadraticCover = (): string => {
   return s
 }
 
+const qiblaCover = (): string => {
+  // a globe seen from above the Indian Ocean with its grid, the great circle from Jakarta to the Kaaba, and beside it a compass card
+  // with the qibla arrow at 295° and the 25° turn from west
+  const D = Math.PI / 180
+  const cx = 112
+  const cy = 100
+  const R = 80
+  const lat0 = 12 * D
+  const lon0 = 75 * D
+  const proj = (lat: number, lon: number): [number, number] | null => {
+    const f = lat * D
+    const l = lon * D - lon0
+    const z = Math.sin(lat0) * Math.sin(f) + Math.cos(lat0) * Math.cos(f) * Math.cos(l)
+    if (z < 0) return null
+    return [cx + R * Math.cos(f) * Math.sin(l), cy - R * (Math.cos(lat0) * Math.sin(f) - Math.sin(lat0) * Math.cos(f) * Math.cos(l))]
+  }
+  const trace = (pts: [number, number][], cls: string, w: number, dash = ''): string => {
+    let d = ''
+    let pen = false
+    for (const [la, lo] of pts) {
+      const p = proj(la, lo)
+      if (!p) {
+        pen = false
+        continue
+      }
+      d += `${pen ? 'L' : 'M'}${n1(p[0])},${n1(p[1])}`
+      pen = true
+    }
+    return `<path d="${d}" class="${cls}" stroke-width="${w}" fill="none"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+  }
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" class="pa"/>`
+  for (let lat = -60; lat <= 60; lat += 30) s += trace(Array.from({ length: 73 }, (_, i): [number, number] => [lat, i * 5]), 'sm', lat === 0 ? 1.6 : 1)
+  for (let lon = 0; lon < 360; lon += 30) s += trace(Array.from({ length: 37 }, (_, i): [number, number] => [-90 + i * 5, lon]), 'sm', 1)
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" class="sm" stroke-width="2" fill="none"/>`
+  // the great circle from Jakarta to the Kaaba, by spherical interpolation
+  const v = (la: number, lo: number) => [Math.cos(la * D) * Math.cos(lo * D), Math.cos(la * D) * Math.sin(lo * D), Math.sin(la * D)]
+  const a = v(-6.2088, 106.8456)
+  const b = v(21.4225, 39.8262)
+  const w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2])
+  const arc: [number, number][] = []
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40
+    const s1 = Math.sin((1 - t) * w) / Math.sin(w)
+    const s2 = Math.sin(t * w) / Math.sin(w)
+    const p = [0, 1, 2].map((k) => s1 * a[k] + s2 * b[k])
+    arc.push([Math.atan2(p[2], Math.hypot(p[0], p[1])) / D, Math.atan2(p[1], p[0]) / D])
+  }
+  s += trace(arc, 'sa', 3.5)
+  const pj = proj(-6.2088, 106.8456) as [number, number]
+  const pk = proj(21.4225, 39.8262) as [number, number]
+  s += dot(pj[0], pj[1], 'fr', 5.5) + rect(pk[0] - 6, pk[1] - 6, 12, 12, 'fa', 1)
+  // the compass card
+  const kx = 300
+  const ky = 100
+  const kr = 62
+  s += `<circle cx="${kx}" cy="${ky}" r="${kr}" class="sm" stroke-width="2" fill="none"/>`
+  for (let az = 0; az < 360; az += 30) {
+    const [sx, sy] = [Math.sin(az * D), -Math.cos(az * D)]
+    s += line(kx + sx * kr, ky + sy * kr, kx + sx * (kr - (az % 90 ? 6 : 11)), ky + sy * (kr - (az % 90 ? 6 : 11)), 'sm', az % 90 ? 1.4 : 2.2)
+  }
+  s += text(kx, ky - kr - 7, 'N', 15, 'tm')
+  const q = 295.15 * D
+  s += line(kx, ky, kx - 46, ky, 'sm', 1.6, '4 3')
+  s += path(`M${n1(kx - 30)},${n1(ky)} A30,30 0 0 1 ${n1(kx + 30 * Math.sin(q))},${n1(ky - 30 * Math.cos(q))}`, 'sc', 2.4).replace('/>', ' fill="none"/>')
+  s += line(kx, ky, kx + (kr - 8) * Math.sin(q), ky - (kr - 8) * Math.cos(q), 'sa', 4)
+  s += dot(kx + (kr - 8) * Math.sin(q), ky - (kr - 8) * Math.cos(q), 'fa', 5) + dot(kx, ky, 'fr', 4)
+  s += text(kx, ky + kr + 22, '295.15°', 16, '')
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1168,6 +1238,7 @@ const COVERS: Record<string, () => string> = {
   sphere: sphereCover,
   'euler-polyhedron-formula': eulerCover,
   'quadratic-equations': quadraticCover,
+  'qibla-direction': qiblaCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

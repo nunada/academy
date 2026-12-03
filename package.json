@@ -75,6 +75,7 @@
     "check:sphere": "node tools/check-sphere.mjs",
     "check:euler": "node tools/check-euler.mjs",
     "check:quadratic": "node tools/check-quadratic.mjs",
+    "check:qibla": "node tools/check-qibla.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",

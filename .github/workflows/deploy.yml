@@ -250,6 +250,7 @@ jobs:
       - run: npm run check:sphere
       - run: npm run check:euler
       - run: npm run check:quadratic
+      - run: npm run check:qibla
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil
