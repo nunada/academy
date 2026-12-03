@@ -483,6 +483,58 @@ console.log((2 - c).toFixed(4), (2 + c).toFixed(4))
 // 5.000,0.000 2.500,2.598 -2.500,2.598 -5.000,0.000 -2.500,-2.598 2.500,-2.598
 // -0.2361 4.2361`,
         },
+        {
+          kind: 'code',
+          lang: 'cpp',
+          caption: L('C++', 'C++'),
+          code: `#include <cmath>
+#include <cstdio>
+using namespace std;
+
+const double PI = 3.14159265358979323846;
+
+// the exact perimeter by Gauss's arithmetic-geometric mean (a >= b)
+double perimeter(double a, double b) {
+  double x = a;
+  double y = b;
+  double total = (a * a - b * b) / 2;
+  double w = 0.5;
+  while (x - y > 1e-15 * a) {
+    w *= 2;
+    total += w * ((x - y) / 2) * ((x - y) / 2);
+    double m = (x + y) / 2;
+    y = sqrt(x * y);
+    x = m;
+  }
+  return 2 * PI / x * (a * a - total);
+}
+
+// Kepler's equation E - e sin E = M by Newton's method
+double kepler(double M, double e) {
+  double E = e < 0.8 ? M : PI;
+  for (int i = 0; i < 50; i++) E -= (E - e * sin(E) - M) / (1 - e * cos(E));
+  return E;
+}
+
+int main() {
+  printf("perimeter %.6f\\n", perimeter(5, 3));
+  printf("Ramanujan %.6f\\n", PI * (3 * (5 + 3) - sqrt((3 * 5 + 3) * (5 + 3 * 3.0))));
+  printf("a = 10 and b = 1: %.4f against %.4f for pi(a+b)\\n", perimeter(10, 1), PI * 11);
+  // Halley's comet a quarter of a period after perihelion
+  double E = kepler(PI / 2, 0.967);
+  printf("Halley after a quarter period: r = %.3f AU\\n", 17.8 * (1 - 0.967 * cos(E)));
+  printf("Halley's period: %.1f years\\n", pow(17.8, 1.5));
+  return 0;
+}
+
+/* output:
+perimeter 25.526999
+Ramanujan 25.526986
+a = 10 and b = 1: 40.6397 against 34.5575 for pi(a+b)
+Halley after a quarter period: r = 29.205 AU
+Halley's period: 75.1 years
+*/`,
+        },
       ],
     },
 
