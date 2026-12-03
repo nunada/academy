@@ -493,6 +493,21 @@ const cylinderCover = (): string => {
   return s
 }
 
+const sphereCover = (): string => {
+  // a ball with its equator (back half dashed) and a radius, and beside it a stack of oranges: a row of three with two in the hollows above and one on top
+  const cx = 112
+  const cy = 100
+  const R = 74
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" class="pa"/>`
+  s += `<path d="M${cx - R},${cy} A${R},${R * 0.28} 0 0 1 ${cx + R},${cy}" class="sm" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`
+  s += `<path d="M${cx - R},${cy} A${R},${R * 0.28} 0 0 0 ${cx + R},${cy}" class="st" stroke-width="3" fill="none"/>`
+  s += line(cx, cy, cx + R * 0.7, cy - R * 0.7, 'sr', 2.5)
+  const r = 24
+  const h = r * Math.sqrt(3)
+  for (const [x, y] of [[250, 166], [298, 166], [346, 166], [274, 166 - h], [322, 166 - h], [298, 166 - 2 * h]] as [number, number][]) s += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" class="pb"/>`
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1094,6 +1109,7 @@ const COVERS: Record<string, () => string> = {
   pyramid: pyramidCover,
   cylinder: cylinderCover,
   cone: coneCover,
+  sphere: sphereCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

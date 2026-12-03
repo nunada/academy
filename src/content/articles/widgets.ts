@@ -1538,6 +1538,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Miringkan bidang yang memotong kerucut ganda dan lihat potongannya berubah dari lingkaran menjadi elips, parabola, dan hiperbola, dengan eksentrisitas e = cos β / cos α.',
     },
   },
+  sbbuild: {
+    title: { en: 'Interactive: build a sphere', id: 'Interaktif: bangun sebuah bola' },
+    description: {
+      en: 'Choose the radius and the value of π (the true one, 22/7 or 3.14), and see the volume ⁴⁄₃πr³, the surface area 4πr², the great circle, the hemisphere as a solid and as a bowl, and the volume in liters.',
+      id: 'Pilih jari-jari dan nilai π (yang sebenarnya, 22/7, atau 3,14), lalu lihat volume ⁴⁄₃πr³, luas permukaan 4πr², lingkaran besar, setengah bola pejal dan mangkuk, serta volumenya dalam liter.',
+    },
+  },
+  sbslice: {
+    title: { en: 'Interactive: why a half ball is ⅔πr³', id: 'Interaktif: mengapa setengah bola ⅔πr³' },
+    description: {
+      en: 'Cut a half ball and a cylinder with a cone taken out at the same height: the disc and the ring always have the same area, so the two solids hold the same, Cavalieri’s principle.',
+      id: 'Potong setengah bola dan tabung yang dikurangi kerucut pada ketinggian yang sama: cakram dan cincinnya selalu sama luasnya, sehingga kedua bangun memuat sama banyak, prinsip Cavalieri.',
+    },
+  },
+  sbcap: {
+    title: { en: 'Interactive: how full is a spherical tank?', id: 'Interaktif: seberapa penuh tangki bola?' },
+    description: {
+      en: 'A spherical tank filled to a chosen depth: the cap of liquid, its volume in liters, and a table of the depths at which it holds 10, 25, 50, 75 and 90 percent.',
+      id: 'Tangki bola yang terisi sampai kedalaman yang dipilih: tudung cairan, volumenya dalam liter, dan tabel kedalaman saat tangki memuat 10, 25, 50, 75, dan 90 persen.',
+    },
+  },
+  sbglobe: {
+    title: { en: 'Interactive: distances between cities on the Earth', id: 'Interaktif: jarak antarkota di Bumi' },
+    description: {
+      en: 'Pick two cities and see the angle between them at the Earth’s center, the great-circle distance along the surface and the length of a straight tunnel through the Earth.',
+      id: 'Pilih dua kota dan lihat sudut di antara keduanya di titik pusat Bumi, jarak lingkaran besar sepanjang permukaan, dan panjang terowongan lurus menembus Bumi.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {

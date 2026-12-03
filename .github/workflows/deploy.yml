@@ -247,6 +247,7 @@ jobs:
       - run: npm run check:pyramid
       - run: npm run check:cylinder
       - run: npm run check:cone
+      - run: npm run check:sphere
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

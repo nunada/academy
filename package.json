@@ -72,6 +72,7 @@
     "check:pyramid": "node tools/check-pyramid.mjs",
     "check:cylinder": "node tools/check-cylinder.mjs",
     "check:cone": "node tools/check-cone.mjs",
+    "check:sphere": "node tools/check-sphere.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",
