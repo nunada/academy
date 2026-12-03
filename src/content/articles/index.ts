@@ -68,8 +68,9 @@ import { meta as sphere } from './sphere.meta'
 import { meta as eulerFormula } from './euler-polyhedron-formula.meta'
 import { meta as quadraticEquations } from './quadratic-equations.meta'
 import { meta as qiblaDirection } from './qibla-direction.meta'
+import { meta as logarithms } from './logarithms.meta'
 
-export const ARTICLES: ArticleMeta[] = [qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
+export const ARTICLES: ArticleMeta[] = [logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
 
 const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'real-numbers': () => import('./real-numbers'),
@@ -129,6 +130,7 @@ const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'euler-polyhedron-formula': () => import('./euler-polyhedron-formula'),
   'quadratic-equations': () => import('./quadratic-equations'),
   'qibla-direction': () => import('./qibla-direction'),
+  logarithms: () => import('./logarithms'),
   'monotonic-functions-and-the-first-derivative-test': () => import('./monotonic-functions-and-the-first-derivative-test'),
   'the-derivative-as-a-rate-of-change': () => import('./the-derivative-as-a-rate-of-change'),
 }

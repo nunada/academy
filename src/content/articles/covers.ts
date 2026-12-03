@@ -550,6 +550,33 @@ const quadraticCover = (): string => {
   return s
 }
 
+const logCover = (): string => {
+  // a slide rule set to 2 × 3: the C scale slid along the D scale by log 2, the cursor over 6, and under it
+  // the two lengths log 2 and log 3 that add up to log 6
+  const x0 = 34
+  const len = 332
+  const sh = len * Math.log10(2)
+  const X = (v: number, shift = 0): number => x0 + shift + len * Math.log10(v)
+  let s = text(200, 34, 'log a + log b = log ab', 18, '')
+  s += rect(x0 - 12, 58, len + 24, 42, 'pm', 4)
+  s += rect(x0 + sh - 12, 102, len - sh + 24, 42, 'pb', 4)
+  for (let k = 10; k <= 100; k += 5) {
+    const v = k / 10
+    const major = k % 10 === 0
+    s += line(X(v), 100, X(v), 100 - (major ? 14 : 8), 'sm', major ? 2 : 1.2)
+    if (major) s += text(X(v), 78, String(v), 13, '')
+    if (X(v, sh) <= x0 + len + 1) {
+      s += line(X(v, sh), 102, X(v, sh), 102 + (major ? 14 : 8), 'sb', major ? 2 : 1.2)
+      if (major) s += text(X(v, sh), 136, String(v), 13, '')
+    }
+  }
+  s += line(X(6), 50, X(6), 152, 'sa', 3.2)
+  s += line(X(1), 166, X(2), 166, 'sc', 5) + line(X(2), 166, X(6), 166, 'sb', 5)
+  s += text((X(1) + X(2)) / 2, 190, 'log 2', 14, '') + text((X(2) + X(6)) / 2, 190, 'log 3', 14, '')
+  s += dot(X(6), 166, 'fa', 5.5)
+  return s
+}
+
 const qiblaCover = (): string => {
   // a globe seen from above the Indian Ocean with its grid, the great circle from Jakarta to the Kaaba, and beside it a compass card
   // with the qibla arrow at 295° and the 25° turn from west
@@ -1239,6 +1266,7 @@ const COVERS: Record<string, () => string> = {
   'euler-polyhedron-formula': eulerCover,
   'quadratic-equations': quadraticCover,
   'qibla-direction': qiblaCover,
+  logarithms: logCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

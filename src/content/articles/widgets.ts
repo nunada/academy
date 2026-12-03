@@ -1636,6 +1636,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih kota, ketik koordinat, atau pakai lokasimu: azimut kiblat pada kartu kompas, jarak ke Ka’bah, dan setiap langkah rumus trigonometri bola.',
     },
   },
+  lgdef: {
+    title: { en: 'Interactive: the exponent that gives a number', id: 'Interaktif: pangkat yang menghasilkan suatu bilangan' },
+    description: {
+      en: 'Choose a base and a number: the logarithm exactly when it is a whole or fractional power, otherwise the two powers it lies between, the change of base, and the graph.',
+      id: 'Pilih basis dan bilangan: logaritmanya tepat bila berupa pangkat bulat atau pecahan, selain itu dua pangkat yang mengapitnya, ganti basis, dan grafiknya.',
+    },
+  },
+  lgrules: {
+    title: { en: 'Interactive: test the rules of logarithms', id: 'Interaktif: uji sifat-sifat logaritma' },
+    description: {
+      en: 'Put your own numbers into each rule of logarithms, and into three false rules that students often use, and compare the two sides.',
+      id: 'Masukkan bilanganmu sendiri ke setiap sifat logaritma, dan ke tiga aturan keliru yang sering dipakai siswa, lalu bandingkan kedua ruasnya.',
+    },
+  },
+  lgdigits: {
+    title: { en: 'Interactive: count the digits of a huge power', id: 'Interaktif: hitung digit pangkat yang sangat besar' },
+    description: {
+      en: 'The number of digits and the first digits of a power, from its common logarithm, checked against the exact number, and the first digits of a thousand powers against Benford’s law.',
+      id: 'Banyak digit dan digit awal suatu pangkat dari logaritma basis 10-nya, dicek dengan bilangan tepatnya, serta digit pertama seribu pangkat dibandingkan dengan hukum Benford.',
+    },
+  },
+  lgscale: {
+    title: { en: 'Interactive: earthquakes, sound and pH on logarithmic scales', id: 'Interaktif: gempa, suara, dan pH pada skala logaritma' },
+    description: {
+      en: 'Compare two earthquakes by shaking and energy, turn decibels into intensity, and pH into hydrogen ions, to see what one step on a logarithmic scale means.',
+      id: 'Bandingkan dua gempa menurut guncangan dan energinya, ubah desibel menjadi intensitas, dan pH menjadi ion hidrogen, untuk melihat arti satu tingkat pada skala logaritma.',
+    },
+  },
+  lgslide: {
+    title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
+    description: {
+      en: 'Slide one logarithmic scale along another: adding lengths multiplies numbers and subtracting them divides, the way engineers calculated before pocket calculators.',
+      id: 'Geser satu skala logaritma di sepanjang skala lain: menjumlahkan panjang berarti mengalikan bilangan dan mengurangkannya berarti membagi, cara insinyur berhitung sebelum ada kalkulator saku.',
+    },
+  },
   qbglobe: {
     title: { en: 'Interactive: the spherical triangle on a 3D globe', id: 'Interaktif: segitiga bola pada globe 3D' },
     description: {
