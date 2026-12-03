@@ -901,6 +901,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Metode Newton untuk xⁿ − a = 0 tidak memerlukan turunan: x ← ((n − 1)x + a/xⁿ⁻¹)/n, aturan Babilonia untuk n = 2; dan untuk 1/x − a = 0 ia memberi x(2 − a x), cara membagi tanpa membagi.',
     },
   },
+  antisteps: {
+    title: { en: 'Interactive: an antiderivative, term by term', id: 'Interaktif: antiturunan, suku demi suku' },
+    description: {
+      en: 'Type a function and see it split into terms, the formula of the table used for each (with the slope k of a linear inside), the general antiderivative with + C, and the check by differentiating it back; products and functions of functions are refused with the reason.',
+      id: 'Ketik sebuah fungsi dan lihat fungsi itu dipecah menjadi suku-suku, rumus tabel yang dipakai untuk masing-masing (dengan gradien k bagian dalam yang linear), antiturunan umum dengan + C, dan pemeriksaan dengan menurunkannya kembali; hasil kali dan fungsi dari fungsi ditolak beserta alasannya.',
+    },
+  },
+  antiguess: {
+    title: { en: 'Interactive: right or wrong? Check by differentiating', id: 'Interaktif: benar atau salah? Periksa dengan menurunkan' },
+    description: {
+      en: 'Type a function f and a guess F for its antiderivative. The widget differentiates F and says whether F′ equals f, is a constant multiple of it (divide by that number), or is off by a constant, or wrong.',
+      id: 'Ketik fungsi f dan tebakan F untuk antiturunannya. Widget menurunkan F dan menyatakan apakah F′ sama dengan f, kelipatan konstannya (bagi dengan bilangan itu), berbeda sebuah konstanta, atau salah.',
+    },
+  },
+  antifield: {
+    title: { en: 'Interactive: an initial value problem on a slope field', id: 'Interaktif: masalah nilai awal pada medan arah' },
+    description: {
+      en: 'Pick a differential equation dy/dx = f(x) and see its slope field; move the starting point (x0, y0) and see the one solution through it, y = F(x) + C, with C worked out from the initial condition.',
+      id: 'Pilih persamaan diferensial dy/dx = f(x) dan lihat medan arahnya; geser titik awal (x0, y0) dan lihat satu-satunya penyelesaian yang melaluinya, y = F(x) + C, dengan C dihitung dari syarat awal.',
+    },
+  },
+  antifall: {
+    title: { en: 'Interactive: from acceleration to height', id: 'Interaktif: dari percepatan ke ketinggian' },
+    description: {
+      en: 'An object released with speed v0 at height s0 falls with acceleration g: two antiderivatives give v(t) and s(t). Change v0, s0 and g (the book’s balloon, a dropped stone, a thrown ball, the Moon) and read the highest point and the landing time.',
+      id: 'Benda yang dilepas dengan kecepatan v0 pada ketinggian s0 jatuh dengan percepatan g: dua antiturunan memberi v(t) dan s(t). Ubah v0, s0, dan g (balon di buku, batu yang dijatuhkan, bola yang dilempar, Bulan) dan baca titik tertinggi serta waktu mendaratnya.',
+    },
+  },
   fpbits: {
     title: { en: 'Interactive: the bits of a floating-point number', id: 'Interaktif: bit sebuah bilangan floating-point' },
     description: {

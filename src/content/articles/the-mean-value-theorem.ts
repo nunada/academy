@@ -253,7 +253,7 @@ Then $f(x_2)-f(x_1)=0$ and $f(x_1)=f(x_2)$. Since $x_1$ and $x_2$ were arbitrary
 
 **The second question is how two functions with the same derivative are related.** *Corollary 2: if $f'(x)=g'(x)$ at every point of an open interval $(a,b)$, then there is a constant $C$ with $f(x)=g(x)+C$ for all $x$ in $(a,b)$.* Apply Corollary 1 to $h=f-g$, whose derivative is $h'=f'-g'=0$ on $(a,b)$, so $h=C$ there. Both corollaries remain true for infinite intervals. Geometrically, the graphs of functions with the same derivative differ only by a vertical shift, as the parabolas $y=x^2+C$ do for the derivative $2x$.
 
-This is what makes *antiderivatives* well behaved. Once one function $g$ has the derivative $f'$ you want, *every* such function is $g(x)+C$, and a single point of the graph fixes $C$.
+This is what makes [antiderivatives](article:antiderivatives) well behaved. Once one function $g$ has the derivative $f'$ you want, *every* such function is $g(x)+C$, and a single point of the graph fixes $C$.
 
 **Example 7.** Find the function $f(x)$ whose derivative is $\sin x$ and whose graph passes through $(0,2)$. The function $g(x)=-\cos x$ has $g'(x)=\sin x$, so $f(x)=-\cos x+C$. From $f(0)=-\cos0+C=2$ we get $C=3$, and $f(x)=-\cos x+3$.
 
@@ -268,7 +268,7 @@ Maka $f(x_2)-f(x_1)=0$ dan $f(x_1)=f(x_2)$. Karena $x_1$ dan $x_2$ sembarang, $f
 
 **Pertanyaan kedua adalah bagaimana dua fungsi dengan turunan yang sama berhubungan.** *Akibat 2: jika $f'(x)=g'(x)$ di setiap titik pada selang terbuka $(a,b)$, maka ada konstanta $C$ dengan $f(x)=g(x)+C$ untuk semua $x$ di $(a,b)$.* Terapkan Akibat 1 pada $h=f-g$, yang turunannya $h'=f'-g'=0$ pada $(a,b)$, sehingga $h=C$ di sana. Kedua akibat tetap benar untuk selang tak hingga. Secara geometri, grafik fungsi-fungsi dengan turunan yang sama hanya berbeda oleh pergeseran tegak, seperti parabola $y=x^2+C$ untuk turunan $2x$.
 
-Inilah yang membuat *antiturunan* teratur. Begitu satu fungsi $g$ memiliki turunan yang kamu inginkan, *setiap* fungsi seperti itu adalah $g(x)+C$, dan satu titik pada grafik menetapkan $C$.
+Inilah yang membuat [antiturunan](article:antiderivatives) teratur. Begitu satu fungsi $g$ memiliki turunan yang kamu inginkan, *setiap* fungsi seperti itu adalah $g(x)+C$, dan satu titik pada grafik menetapkan $C$.
 
 **Contoh 7.** Tentukan fungsi $f(x)$ yang turunannya $\sin x$ dan grafiknya melalui $(0,2)$. Fungsi $g(x)=-\cos x$ memiliki $g'(x)=\sin x$, sehingga $f(x)=-\cos x+C$. Dari $f(0)=-\cos0+C=2$ kita peroleh $C=3$, dan $f(x)=-\cos x+3$.
 

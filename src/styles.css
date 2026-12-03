@@ -1529,6 +1529,7 @@ a.chip.static { cursor: pointer; }
 .fpbit.e { background: color-mix(in srgb, var(--fig-b) 30%, transparent); }
 .fpbit.m { background: color-mix(in srgb, var(--fig-a) 22%, transparent); }
 .tancurve.sec { stroke: var(--fig-b); }
+.antislope { stroke: var(--fig-muted); stroke-width: 1.6; stroke-linecap: round; }
 
 /* Theme switch in the top bar: light, dark, or follow the system. */
 .themesw { margin-bottom: 0; }

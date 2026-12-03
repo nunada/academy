@@ -39,6 +39,7 @@ import { ConcavityTool, InflectionCases, SecondTestTool, SketchTool } from './Co
 import { CauchyTool, FormsTool, LhopitalFail, LhopitalTool } from './LhopitalWidgets'
 import { CanDesigner, DeliveryTool, LightPath, OptProblems, ProfitTool } from './OptimizeWidgets'
 import { NewtonBasin, NewtonFail, NewtonRoots, NewtonSpeed, NewtonTool } from './NewtonWidgets'
+import { AntiFall, AntiField, AntiGuess, AntiSteps } from './AntiWidgets'
 import { FloatBits, FloatCancel, FloatSum, FloatToy } from './FloatWidgets'
 import { AngleCircle, AngleClock, AngleConvert, AnglePolygon, AngleTransversal, AngleVectors } from './AngleWidgets'
 import { CosineLawAngles, CosineLawHinge, CosineLawTrip } from './CosineLawWidgets'
@@ -1055,6 +1056,14 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <NewtonBasin />
     case 'newtonroots':
       return <NewtonRoots />
+    case 'antisteps':
+      return <AntiSteps />
+    case 'antiguess':
+      return <AntiGuess />
+    case 'antifield':
+      return <AntiField />
+    case 'antifall':
+      return <AntiFall />
     case 'fpbits':
       return <FloatBits />
     case 'fptoy':

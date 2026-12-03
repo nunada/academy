@@ -471,6 +471,26 @@ const extremeValues = (): string => {
   )
 }
 
+const antiderivativesCover = (): string => {
+  // the slope field of dy/dx = x^2 - 1, the family y = x^3/3 - x + C, and the one curve through a chosen point
+  const X = (x: number) => 200 + x * 68
+  const Y = (y: number) => 100 - y * 30
+  let s = ''
+  for (let i = 0; i < 13; i++)
+    for (let j = 0; j < 6; j++) {
+      const x = -2.6 + i * 0.433
+      const y = -2.6 + j * 1.04
+      const m = (x * x - 1) * (30 / 68)
+      const len = 7 / Math.hypot(1, m)
+      s += line(X(x) - len, Y(y) + m * len, X(x) + len, Y(y) - m * len, 'sm', 2)
+    }
+  const F = (x: number) => (x * x * x) / 3 - x
+  for (const C of [-1.6, -0.8, 0.8, 1.6]) s += curve((x) => F(x) + C, -2.8, 2.8, X, Y, 'sb', 2.2, 90, '6 5')
+  s += curve(F, -2.8, 2.8, X, Y, 'sa', 3.8, 100)
+  s += dot(X(1), Y(F(1)), 'fr', 6.5)
+  return s
+}
+
 const meanValue = (): string => {
   // a curve, the secant through its two ends, and the tangent parallel to it where the theorem puts the point c
   const f = (x: number) => 0.55 * x + 0.9 * Math.sin(1.25 * x) + 0.8
@@ -992,6 +1012,7 @@ const COVERS: Record<string, () => string> = {
   'linearization-and-differentials': linearization,
   'extreme-values-on-closed-intervals': extremeValues,
   'the-mean-value-theorem': meanValue,
+  antiderivatives: antiderivativesCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

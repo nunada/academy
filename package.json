@@ -48,6 +48,7 @@
     "check:lhopital": "node tools/check-lhopital.mjs",
     "check:optimize": "node tools/check-optimize.mjs",
     "check:newton": "node tools/check-newton.mjs",
+    "check:antideriv": "node tools/check-antideriv.mjs",
     "check:floatbits": "node tools/check-floatbits.mjs",
     "check:bigo": "node tools/check-bigo.mjs",
     "check:sorting": "node tools/check-sorting.mjs",
