@@ -1482,6 +1482,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Buka sebuah limas beraturan: alas dengan satu segitiga terlipat keluar di setiap sisi. Sudut-sudut segitiga di puncak berjumlah kurang dari 360°, itulah yang memungkinkan mereka menutup menjadi satu titik, dan luas jaring-jaring adalah luas permukaan.',
     },
   },
+  cybuild: {
+    title: { en: 'Interactive: build a cylinder', id: 'Interaktif: bangun sebuah tabung' },
+    description: {
+      en: 'Choose the radius and the height, and the value of π (the true one, 22/7 or 3.14), and see the volume πr²h, the lateral area 2πrh, the surface area 2πr(r + h), the longest rod that fits inside and the volume in liters.',
+      id: 'Pilih jari-jari dan tinggi, serta nilai π (yang sebenarnya, 22/7, atau 3,14), lalu lihat volume πr²h, luas selimut 2πrh, luas permukaan 2πr(r + h), batang terpanjang yang muat di dalamnya, dan volumenya dalam liter.',
+    },
+  },
+  cynet: {
+    title: { en: 'Interactive: the net of a cylinder', id: 'Interaktif: jaring-jaring tabung' },
+    description: {
+      en: 'The curved side unrolls into a rectangle as long as the circumference 2πr and as wide as the height h, between two circles: change r and h and see the lateral and total areas.',
+      id: 'Selimut tabung terbuka menjadi persegi panjang sepanjang keliling 2πr dan selebar tinggi h, di antara dua lingkaran: ubah r dan h dan lihat luas selimut dan luas permukaannya.',
+    },
+  },
+  cyarch: {
+    title: { en: 'Interactive: cone, sphere and cylinder, 1 : 2 : 3', id: 'Interaktif: kerucut, bola, dan tabung, 1 : 2 : 3' },
+    description: {
+      en: 'A sphere that just fits in a cylinder, and the cone with the same base and height: their volumes are as 1 : 2 : 3, and the sphere’s surface equals the cylinder’s curved side, the discovery Archimedes was proudest of.',
+      id: 'Bola yang pas di dalam tabung, dan kerucut dengan alas dan tinggi yang sama: volumenya berbanding 1 : 2 : 3, dan luas bola sama dengan selimut tabung, temuan yang paling dibanggakan Archimedes.',
+    },
+  },
+  cytank: {
+    title: { en: 'Interactive: how full is a tank lying on its side?', id: 'Interaktif: seberapa penuh tangki yang terbaring?' },
+    description: {
+      en: 'A cylindrical tank on its side, filled to a chosen depth: the circular segment of liquid, the volume in liters, and a table of the depths at which it holds 10, 25, 50, 75 and 90 percent, which a dipstick needs.',
+      id: 'Tangki tabung yang terbaring, terisi sampai kedalaman yang dipilih: tembereng cairan, volume dalam liter, dan tabel kedalaman saat tangki memuat 10, 25, 50, 75, dan 90 persen, yang dibutuhkan tongkat ukur.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {

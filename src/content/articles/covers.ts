@@ -471,6 +471,28 @@ const extremeValues = (): string => {
   )
 }
 
+const cylinderCover = (): string => {
+  // a cylinder with its top ellipse and the back half of the bottom dashed, and beside it the sphere and the cone inside a cylinder (Archimedes)
+  const cx = 118
+  const rx = 62
+  const ry = 18
+  const yt = 42
+  const yb = 168
+  let s = `<path d="M${cx - rx},${yt} L${cx - rx},${yb} A${rx},${ry} 0 0 0 ${cx + rx},${yb} L${cx + rx},${yt} Z" class="pa"/>`
+  s += `<ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" class="pc" stroke-width="2.5"/>`
+  s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 1 ${cx + rx},${yb}" class="sm" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`
+  s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 0 ${cx + rx},${yb}" class="st" stroke-width="3" fill="none"/>`
+  s += line(cx - rx, yt, cx - rx, yb, 'st', 3) + line(cx + rx, yt, cx + rx, yb, 'st', 3) + line(cx, yt, cx + rx, yt, 'sr', 2.5)
+  // Archimedes: a square (the cylinder from the side), the circle and the triangle in it
+  const x0 = 236
+  const side = 128
+  const y0 = 36
+  s += rect(x0, y0, side, side, 'sc', 2)
+  s += `<circle cx="${x0 + side / 2}" cy="${y0 + side / 2}" r="${side / 2}" class="pb"/>`
+  s += poly([[x0, y0 + side], [x0 + side, y0 + side], [x0 + side / 2, y0]], 'pd')
+  return s
+}
+
 const pyramidCover = (): string => {
   // a square pyramid from the front and above, its hidden edges dashed, the height dashed in orange, and beside it the three pyramids that fill a cube
   const P = (x: number, y: number, z: number): [number, number] => [130 + x * 62 + y * 28, 176 - z * 62 - y * 22]
@@ -1044,6 +1066,7 @@ const COVERS: Record<string, () => string> = {
   'the-mean-value-theorem': meanValue,
   antiderivatives: antiderivativesCover,
   pyramid: pyramidCover,
+  cylinder: cylinderCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
