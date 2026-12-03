@@ -146,10 +146,13 @@ const dual = (n, x) => {
   }
 }
 
-/** False when any part of the expression is huge or undefined at x: floating point cannot judge those cases. */
+/** False when any part of the expression is huge or undefined at x, or when ln or a general power sits next to a base of 0
+ *  (ln ln x near x = e once gave (ln ln x)^(ln ln x) with a base of 2e-6, closer to 0 than the central-difference step):
+ *  floating point cannot judge those cases. */
 const tame = (n, x) => {
   const v = D.evalFloat(n, x)
   if (!Number.isFinite(v) || Math.abs(v) > 60) return false
+  if ((n.t === 'ln' || n.t === 'gpow') && Math.abs(D.evalFloat(n.a, x)) < 1e-3) return false
   switch (n.t) {
     case 'num':
     case 'pi':
