@@ -1530,6 +1530,9 @@ a.chip.static { cursor: pointer; }
 .fpbit.m { background: color-mix(in srgb, var(--fig-a) 22%, transparent); }
 .tancurve.sec { stroke: var(--fig-b); }
 .antislope { stroke: var(--fig-muted); stroke-width: 1.6; stroke-linecap: round; }
+.eupq { border-collapse: collapse; margin: 6px auto; }
+.eupq th, .eupq td { text-align: center; padding: 3px 4px; font-size: 0.9rem; }
+.eupq .chip { min-width: 2.4rem; justify-content: center; margin: 0; }
 
 /* Theme switch in the top bar: light, dark, or follow the system. */
 .themesw { margin-bottom: 0; }

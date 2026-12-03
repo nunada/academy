@@ -28,7 +28,6 @@ export const meta: ArticleMeta = {
   about: [
     { name: { en: 'Cube', id: 'Kubus' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Cube', id: 'https://en.wikipedia.org/wiki/Cube' } },
     { name: { en: 'Net (polyhedron)', id: 'Jaring-jaring (bangun ruang)' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Net_(polyhedron)', id: 'https://en.wikipedia.org/wiki/Net_(polyhedron)' } },
-    { name: { en: 'Platonic solid', id: 'Bangun ruang Platonik' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Platonic_solid', id: 'https://en.wikipedia.org/wiki/Platonic_solid' } },
     { name: { en: 'Doubling the cube', id: 'Menggandakan kubus' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Doubling_the_cube', id: 'https://en.wikipedia.org/wiki/Doubling_the_cube' } },
   ],
 }

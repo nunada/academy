@@ -232,7 +232,7 @@ Widget membangun prisma apa pun di antaranya; yang kedua membukanya menjadi jari
         {
           kind: 'text',
           text: L(
-            T`**A prism whose base has $n$ sides has $n+2$ faces, $3n$ edges and $2n$ vertices.** The faces are the two bases and $n$ lateral faces; the edges are the $n$ sides of each base, $2n$ in all, and the $n$ lateral edges; the vertices are the $n$ corners of each base. They satisfy Euler’s formula,
+            T`**A prism whose base has $n$ sides has $n+2$ faces, $3n$ edges and $2n$ vertices.** The faces are the two bases and $n$ lateral faces; the edges are the $n$ sides of each base, $2n$ in all, and the $n$ lateral edges; the vertices are the $n$ corners of each base. They satisfy [Euler’s formula](article:euler-polyhedron-formula#what-is-eulers-formula),
 $$V-E+F=2n-3n+(n+2)=2,$$
 whatever $n$ is, as for every solid without holes.
 
@@ -248,7 +248,7 @@ whatever $n$ is, as for every solid without holes.
 $$d_k=\sqrt{h^2+\left(2R\sin\frac{k\pi}{n}\right)^2},\qquad 2\le k\le\frac n2.$$
 
 *Worked example.* The hexagonal prism with $s=2$ and $h=5$ has $R=2$, base area $6\sqrt3\approx10.392$, volume $30\sqrt3\approx51.962$, lateral area $12\cdot5=60$ and surface $12\sqrt3+60\approx80.785$. It has $6\cdot3=18$ space diagonals, in two lengths: $d_2=\sqrt{25+12}=\sqrt{37}\approx6.083$ (twelve of them) and $d_3=\sqrt{25+16}=\sqrt{41}\approx6.403$ (six, through the centre).`,
-            T`**Prisma yang alasnya memiliki $n$ sisi memiliki $n+2$ sisi, $3n$ rusuk, dan $2n$ titik sudut.** Sisinya adalah alas dan tutup serta $n$ sisi tegak; rusuknya adalah $n$ sisi tiap alas, seluruhnya $2n$, dan $n$ rusuk tegak; titik sudutnya adalah $n$ sudut tiap alas. Banyaknya memenuhi rumus Euler,
+            T`**Prisma yang alasnya memiliki $n$ sisi memiliki $n+2$ sisi, $3n$ rusuk, dan $2n$ titik sudut.** Sisinya adalah alas dan tutup serta $n$ sisi tegak; rusuknya adalah $n$ sisi tiap alas, seluruhnya $2n$, dan $n$ rusuk tegak; titik sudutnya adalah $n$ sudut tiap alas. Banyaknya memenuhi [rumus Euler](article:euler-polyhedron-formula#what-is-eulers-formula),
 $$V-E+F=2n-3n+(n+2)=2,$$
 berapa pun $n$, seperti pada setiap bangun ruang tanpa lubang.
 

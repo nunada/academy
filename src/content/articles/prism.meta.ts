@@ -29,6 +29,5 @@ export const meta: ArticleMeta = {
     { name: { en: 'Prism (geometry)', id: 'Prisma (geometri)' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Prism_(geometry)', id: 'https://en.wikipedia.org/wiki/Prism_(geometry)' } },
     { name: { en: 'Cavalieri’s principle', id: 'Prinsip Cavalieri' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Cavalieri%27s_principle', id: 'https://en.wikipedia.org/wiki/Cavalieri%27s_principle' } },
     { name: { en: 'Prism (optics)', id: 'Prisma (optik)' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Prism_(optics)', id: 'https://en.wikipedia.org/wiki/Prism_(optics)' } },
-    { name: { en: 'Euler characteristic', id: 'Karakteristik Euler' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Euler_characteristic', id: 'https://en.wikipedia.org/wiki/Euler_characteristic' } },
   ],
 }

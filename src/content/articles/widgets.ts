@@ -1566,6 +1566,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih dua kota dan lihat sudut di antara keduanya di titik pusat Bumi, jarak lingkaran besar sepanjang permukaan, dan panjang terowongan lurus menembus Bumi.',
     },
   },
+  eusolid: {
+    title: { en: 'Interactive: count the vertices, edges and faces', id: 'Interaktif: hitung titik sudut, rusuk, dan sisi' },
+    description: {
+      en: 'Turn eleven solids, from the tetrahedron to the soccer ball, and see V − E + F come to 2 every time, except for a picture frame with a hole through it, where it is 0.',
+      id: 'Putar sebelas bangun ruang, dari tetrahedron sampai bola sepak, dan lihat V − E + F selalu sama dengan 2, kecuali pada bingkai foto yang berlubang tembus, yang hasilnya 0.',
+    },
+  },
+  eufind: {
+    title: { en: 'Interactive: the missing count, and whether the solid can exist', id: 'Interaktif: banyak yang hilang, dan apakah bangunnya mungkin ada' },
+    description: {
+      en: 'Type two of V, E and F to get the third from Euler’s formula, and see whether a convex solid with those counts can exist at all.',
+      id: 'Ketik dua dari V, E, dan F untuk mendapatkan yang ketiga dari rumus Euler, dan lihat apakah bangun ruang konveks dengan banyak itu memang bisa ada.',
+    },
+  },
+  euproof: {
+    title: { en: 'Interactive: the proof, one step at a time', id: 'Interaktif: buktinya, selangkah demi selangkah' },
+    description: {
+      en: 'Take one face out of a solid, stretch the rest flat, cut it into triangles and remove them from the outside one by one: V − E + F stays 1 at every step.',
+      id: 'Ambil satu sisi dari bangun ruang, regangkan sisanya menjadi datar, belah menjadi segitiga, lalu buang segitiganya dari tepi satu per satu: V − E + F tetap 1 di setiap langkah.',
+    },
+  },
+  eucut: {
+    title: { en: 'Interactive: cut off corners, make a soccer ball', id: 'Interaktif: potong titik sudut, buat bola sepak' },
+    description: {
+      en: 'Cut corners off a Platonic solid one at a time: each cut adds corners, edges and one face, and V − E + F stays 2. All twelve corners of the icosahedron give the soccer ball.',
+      id: 'Potong titik sudut bangun Platonik satu per satu: setiap potongan menambah titik sudut, rusuk, dan satu sisi, dan V − E + F tetap 2. Kedua belas titik sudut ikosahedron menghasilkan bola sepak.',
+    },
+  },
+  euplatonic: {
+    title: { en: 'Interactive: why only five regular solids', id: 'Interaktif: mengapa hanya lima bangun beraturan' },
+    description: {
+      en: 'Choose the kind of face and how many meet at a corner: the angles must add up to less than 360°, which leaves exactly five solids, and Euler’s formula gives their counts.',
+      id: 'Pilih jenis sisi dan banyaknya yang bertemu di satu titik sudut: jumlah sudutnya harus kurang dari 360°, sehingga tersisa tepat lima bangun, dan rumus Euler memberi banyak bagiannya.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {

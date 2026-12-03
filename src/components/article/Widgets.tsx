@@ -52,6 +52,7 @@ import { PyramidBuild, PyramidFrustum, PyramidNetView, PyramidSlices } from './P
 import { CylinderArchimedes, CylinderBuild, CylinderNet, CylinderTank } from './CylinderWidgets'
 import { ConeBuild, ConeCut, ConeGlass, ConeNet } from './ConeWidgets'
 import { SphereBuild, SphereCap, SphereGlobe, SphereSlice } from './SphereWidgets'
+import { EulerCut, EulerFind, EulerPlatonic, EulerProof, EulerSolid } from './EulerWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
 import { TrigEqNumeric, TrigEqQuad, TrigEqSolve, TrigEqSteps } from './TrigEqWidgets'
@@ -1260,6 +1261,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <SphereCap />
     case 'sbglobe':
       return <SphereGlobe />
+    case 'eusolid':
+      return <EulerSolid />
+    case 'eufind':
+      return <EulerFind />
+    case 'euproof':
+      return <EulerProof />
+    case 'eucut':
+      return <EulerCut />
+    case 'euplatonic':
+      return <EulerPlatonic />
   }
 }
 

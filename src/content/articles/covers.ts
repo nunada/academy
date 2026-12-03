@@ -508,6 +508,30 @@ const sphereCover = (): string => {
   return s
 }
 
+const eulerCover = (): string => {
+  // the dodecahedron flattened through one face (a Schlegel diagram): the outer pentagon is the face taken out, 20 corners and
+  // 30 edges inside it; beside it the formula with the dodecahedron's counts
+  const cx = 108
+  const cy = 102
+  const at = (r: number, deg: number): [number, number] => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)]
+  const outer = [0, 1, 2, 3, 4].map((k) => at(88, -90 + 72 * k))
+  const ring = [0, 1, 2, 3, 4].map((k) => at(54, -90 + 72 * k))
+  const mid = [0, 1, 2, 3, 4].map((k) => at(54, -54 + 72 * k))
+  const inner = [0, 1, 2, 3, 4].map((k) => at(24, -54 + 72 * k))
+  let s = poly(outer, 'pa') + poly(inner, 'pb')
+  for (let k = 0; k < 5; k++) {
+    const j = (k + 1) % 5
+    s += line(outer[k][0], outer[k][1], ring[k][0], ring[k][1], 'sa', 2.5)
+    s += line(ring[k][0], ring[k][1], mid[k][0], mid[k][1], 'sa', 2.5)
+    s += line(mid[k][0], mid[k][1], ring[j][0], ring[j][1], 'sa', 2.5)
+    s += line(mid[k][0], mid[k][1], inner[k][0], inner[k][1], 'sa', 2.5)
+  }
+  for (const [x, y] of [...outer, ...ring, ...mid, ...inner]) s += dot(x, y, 'fa', 3.6)
+  s += text(300, 92, 'V − E + F = 2', 26, '')
+  s += text(300, 130, '20 − 30 + 12', 20, 'tm')
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1110,6 +1134,7 @@ const COVERS: Record<string, () => string> = {
   cylinder: cylinderCover,
   cone: coneCover,
   sphere: sphereCover,
+  'euler-polyhedron-formula': eulerCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
