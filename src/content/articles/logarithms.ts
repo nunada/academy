@@ -288,8 +288,8 @@ Nilai eksaknya $1\,267\,650\,600\,228\,229\,401\,496\,703\,205\,376$: $31$ digit
             T`**A logarithmic scale places a quantity at the logarithm of its value, so equal steps on the scale are equal factors, not equal differences.** It is the natural choice when the values run from tiny to enormous: the loudest sound a person can bear is about a trillion times as intense as the faintest one heard.
 
 **pH.** Acidity is measured by the concentration of hydrogen ions, in moles per liter:
-$$\mathrm{pH}=-\log_{10}\left[\mathrm{H^+}\right].$$
-Pure water has $\left[\mathrm{H^+}\right]=10^{-7}$, so pH $7$. Black coffee at pH $5$ has $10^{-5}$, which is $100$ times as many hydrogen ions; lemon juice at pH $2$ has $100\,000$ times as many as water. A smaller pH means more acid.
+$$\mathrm{pH}=-\log_{10}\left[\mathrm{H}^+\right].$$
+Pure water has $\left[\mathrm{H}^+\right]=10^{-7}$, so pH $7$. Black coffee at pH $5$ has $10^{-5}$, which is $100$ times as many hydrogen ions; lemon juice at pH $2$ has $100\,000$ times as many as water. A smaller pH means more acid.
 
 **Decibels.** A sound of intensity $I$ has the level $10\log_{10}\frac{I}{I_0}$ decibels, where $I_0$ is the faintest sound heard. Every $10$ dB multiplies the intensity by $10$, so a $60$ dB conversation carries $1000$ times the intensity of a $30$ dB whisper, and $+3$ dB is almost exactly double, since $10^{0.3}\approx1.995$.
 
@@ -299,8 +299,8 @@ Switch between the three scales below and compare two values: the gap on the sca
             T`**Skala logaritma menempatkan suatu besaran pada logaritma nilainya, sehingga langkah yang sama pada skala berarti faktor pengali yang sama, bukan selisih yang sama.** Skala ini pilihan yang wajar bila nilainya membentang dari sangat kecil sampai sangat besar: bunyi paling keras yang masih tertahankan intensitasnya sekitar satu triliun kali bunyi paling lemah yang terdengar.
 
 **pH.** Keasaman diukur dengan konsentrasi ion hidrogen, dalam mol per liter:
-$$\mathrm{pH}=-\log_{10}\left[\mathrm{H^+}\right].$$
-Air murni memiliki $\left[\mathrm{H^+}\right]=10^{-7}$, jadi pH $7$. Kopi hitam dengan pH $5$ memiliki $10^{-5}$, yaitu $100$ kali lebih banyak ion hidrogen; air jeruk nipis dengan pH $2$ memiliki $100\,000$ kali lebih banyak daripada air. pH yang lebih kecil berarti lebih asam.
+$$\mathrm{pH}=-\log_{10}\left[\mathrm{H}^+\right].$$
+Air murni memiliki $\left[\mathrm{H}^+\right]=10^{-7}$, jadi pH $7$. Kopi hitam dengan pH $5$ memiliki $10^{-5}$, yaitu $100$ kali lebih banyak ion hidrogen; air jeruk nipis dengan pH $2$ memiliki $100\,000$ kali lebih banyak daripada air. pH yang lebih kecil berarti lebih asam.
 
 **Desibel.** Bunyi dengan intensitas $I$ memiliki taraf $10\log_{10}\frac{I}{I_0}$ desibel, dengan $I_0$ bunyi paling lemah yang terdengar. Setiap $10$ dB mengalikan intensitas dengan $10$, sehingga percakapan $60$ dB membawa intensitas $1000$ kali bisikan $30$ dB, dan $+3$ dB hampir tepat dua kali lipat, karena $10^{0{,}3}\approx1{,}995$.
 
