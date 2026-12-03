@@ -1636,6 +1636,13 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih kota, ketik koordinat, atau pakai lokasimu: azimut kiblat pada kartu kompas, jarak ke Ka’bah, dan setiap langkah rumus trigonometri bola.',
     },
   },
+  qbglobe: {
+    title: { en: 'Interactive: the spherical triangle on a 3D globe', id: 'Interaktif: segitiga bola pada globe 3D' },
+    description: {
+      en: 'Turn a globe and see the triangle of the North Pole, your place and the Kaaba: its two known sides, the angle at the pole, the great-circle side to the Kaaba and the qibla angle.',
+      id: 'Putar globe dan lihat segitiga Kutub Utara, tempatmu, dan Ka’bah: dua sisi yang diketahui, sudut di kutub, sisi lingkaran besar ke Ka’bah, dan sudut kiblat.',
+    },
+  },
   qbmap: {
     title: { en: 'Interactive: the straight line on a map against the shortest way', id: 'Interaktif: garis lurus di peta melawan jalan terpendek' },
     description: {

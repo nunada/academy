@@ -260,6 +260,7 @@ export type WidgetName =
   | 'qdvieta'
   | 'qdthrow'
   | 'qbfind'
+  | 'qbglobe'
   | 'qbmap'
   | 'qbsun'
   | 'qbground'

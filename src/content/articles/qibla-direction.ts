@@ -100,7 +100,24 @@ The sides of a spherical triangle are measured as angles at the Earth's center:
 - side $UK=90^\circ-\varphi_K=68.5775^\circ$;
 - the angle at $U$ is $\Delta\lambda$, the difference in longitude.
 
-Two sides and the angle between them is the case of the [law of cosines](article:law-of-cosines#sas-and-sss) in the plane. On a sphere the cosine rule becomes $\cos c=\sin\varphi\sin\varphi_K+\cos\varphi\cos\varphi_K\cos\Delta\lambda$, which gives the third side $c$, the distance; the four-part formula gives the angle at $A$ directly.
+Turn the globe below to see the triangle from any side.`,
+            T`**Hubungkan tiga titik di bola Bumi dengan busur lingkaran besar: Kutub Utara $U$, tempatmu $A$, dan Ka’bah $K$. Pada segitiga bola ini dua sisi dan sudut di antaranya diketahui, dan kiblat adalah sudut di $A$. Rumus empat bagian (four-part formula) trigonometri bola memberikannya:**
+$$\tan Q=\frac{\sin\Delta\lambda}{\cos\varphi\tan\varphi_K-\sin\varphi\cos\Delta\lambda},$$
+**dengan $\Delta\lambda=\lambda_K-\lambda$.**
+
+Sisi-sisi segitiga bola diukur sebagai sudut di pusat Bumi:
+- sisi $UA=90^\circ-\varphi$, kolintang tempatmu;
+- sisi $UK=90^\circ-\varphi_K=68{,}5775^\circ$;
+- sudut di $U$ adalah $\Delta\lambda$, selisih bujur.
+
+Putar globe di bawah ini untuk melihat segitiganya dari sisi mana pun.`,
+          ),
+        },
+        { kind: 'widget', name: 'qbglobe' },
+        {
+          kind: 'text',
+          text: L(
+            T`Two sides and the angle between them is the case of the [law of cosines](article:law-of-cosines#sas-and-sss) in the plane. On a sphere the cosine rule becomes $\cos c=\sin\varphi\sin\varphi_K+\cos\varphi\cos\varphi_K\cos\Delta\lambda$, which gives the third side $c$, the distance; the four-part formula gives the angle at $A$ directly.
 
 **The quarter of the compass.** A tangent repeats every $180^\circ$, so the fraction alone cannot tell west-northwest from east-southeast. Read the signs. The numerator $\sin\Delta\lambda$ is positive when the Kaaba is east of your meridian and negative when it is west; the denominator is positive when the direction leans north. With $q$ the acute angle whose tangent is the size of the fraction:
 
@@ -121,16 +138,7 @@ In code the function ´atan2(numerator, denominator)´ does this in one step.
 5. Negative over positive: west, leaning north. So $Q=360^\circ-64.85^\circ=295.15^\circ$.
 
 The cosine rule gives $c=71.23^\circ$, and $c$ in radians times $6371$ km is $7920$ km, the [great-circle distance](article:sphere#distances-on-earth) from Jakarta to the Kaaba.`,
-            T`**Hubungkan tiga titik di bola Bumi dengan busur lingkaran besar: Kutub Utara $U$, tempatmu $A$, dan Ka’bah $K$. Pada segitiga bola ini dua sisi dan sudut di antaranya diketahui, dan kiblat adalah sudut di $A$. Rumus empat bagian (four-part formula) trigonometri bola memberikannya:**
-$$\tan Q=\frac{\sin\Delta\lambda}{\cos\varphi\tan\varphi_K-\sin\varphi\cos\Delta\lambda},$$
-**dengan $\Delta\lambda=\lambda_K-\lambda$.**
-
-Sisi-sisi segitiga bola diukur sebagai sudut di pusat Bumi:
-- sisi $UA=90^\circ-\varphi$, kolintang tempatmu;
-- sisi $UK=90^\circ-\varphi_K=68{,}5775^\circ$;
-- sudut di $U$ adalah $\Delta\lambda$, selisih bujur.
-
-Dua sisi dan sudut apitnya adalah kasus [aturan kosinus](article:law-of-cosines#sas-and-sss) pada bidang datar. Pada bola, aturan kosinus menjadi $\cos c=\sin\varphi\sin\varphi_K+\cos\varphi\cos\varphi_K\cos\Delta\lambda$, yang memberi sisi ketiga $c$, yaitu jaraknya; rumus empat bagian langsung memberi sudut di $A$.
+            T`Dua sisi dan sudut apitnya adalah kasus [aturan kosinus](article:law-of-cosines#sas-and-sss) pada bidang datar. Pada bola, aturan kosinus menjadi $\cos c=\sin\varphi\sin\varphi_K+\cos\varphi\cos\varphi_K\cos\Delta\lambda$, yang memberi sisi ketiga $c$, yaitu jaraknya; rumus empat bagian langsung memberi sudut di $A$.
 
 **Kuadran kompas.** Tangen berulang setiap $180^\circ$, sehingga pecahannya saja tidak dapat membedakan barat-barat laut dari timur-tenggara. Bacalah tandanya. Pembilang $\sin\Delta\lambda$ positif bila Ka’bah di timur meridianmu dan negatif bila di barat; penyebutnya positif bila arahnya condong ke utara. Dengan $q$ sudut lancip yang tangennya sebesar nilai mutlak pecahan itu:
 

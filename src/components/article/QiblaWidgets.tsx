@@ -1,9 +1,10 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useI18n } from '../../i18n'
 import {
   KAABA,
   PLACES,
   compassPoint,
+  destination,
   fromCardinal,
   greatCirclePath,
   groundOffset,
@@ -17,6 +18,7 @@ import {
   sunOverKaaba,
   type Place,
 } from '../../lib/qibla'
+import { arc, clipLine, clipRing, densify, fullCircle, project, toLatLon, vec, view, type Pt, type Vec3 } from '../../lib/globe'
 import { LAND } from '../../lib/worldOutline'
 import { Frame, L, Tex, useSep } from './widgetKit'
 
@@ -250,6 +252,226 @@ export function QiblaFind() {
               )}
             </p>
           </>
+        )}
+      </div>
+    </Frame>
+  )
+}
+
+/* ------------------------------------------------------------------------ 1b. the spherical triangle on a 3D globe */
+
+const GLOBE_LAND = LAND.map((r) => densify(r, 2))
+const GRATICULE = [
+  ...Array.from({ length: 12 }, (_, k) => ({ eq: false, vs: Array.from({ length: 61 }, (_, i) => vec(-90 + 3 * i, k * 30)) })),
+  ...[-60, -30, 0, 30, 60].map((lat) => ({ eq: lat === 0, vs: Array.from({ length: 121 }, (_, i) => vec(lat, -180 + 3 * i)) })),
+]
+const POLE: Vec3 = [0, 0, 1]
+
+/** The view that shows the triangle best: the place and the Kaaba always on the near side, and the pole too when the
+ *  triangle fits in one half of the globe (a wide one, like Sydney's, does not). */
+function triangleView(p: { lat: number; lon: number }): { lat: number; lon: number } {
+  const a = vec(p.lat, p.lon)
+  const k = vec(KAABA.lat, KAABA.lon)
+  const d = (u: Vec3, v: Vec3) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2]
+  let best = { lat: 0, lon: 0 }
+  let score = -Infinity
+  for (const w of [0, 0.25, 0.5, 0.75, 1, 1.5, 2]) {
+    const m: Vec3 = [a[0] + k[0], a[1] + k[1], a[2] + k[2] + w]
+    const n = Math.hypot(...m)
+    const u: Vec3 = [m[0] / n, m[1] / n, m[2] / n]
+    const both = Math.min(d(u, a), d(u, k))
+    const s = both <= 0.05 ? -10 + both : Math.min(both, d(u, POLE))
+    if (s > score) {
+      score = s
+      best = toLatLon(u)
+    }
+  }
+  return { lat: Math.min(80, best.lat), lon: best.lon }
+}
+
+export function QiblaGlobe() {
+  const { tc, lang } = useI18n()
+  const sep = useSep()
+  const gid = `qbglobe${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const [i, setI] = useState(PLACES.findIndex((p) => p.name.en === 'Jakarta'))
+  const P = PLACES[i]
+  const name = P.name[lang === 'id' ? 'id' : 'en']
+  const [cen, setCen] = useState(() => triangleView(P))
+  const [mode, setMode] = useState<'triangle' | 'pole' | 'kaaba' | 'free'>('triangle')
+  const svgRef = useRef<SVGSVGElement>(null)
+  const drag = useRef<{ x: number; y: number; lat: number; lon: number } | null>(null)
+  const q = qibla(P.lat, P.lon)
+  const W = 320
+  const cx = 160
+  const cy = 160
+  const R = 140
+  const w = view(cen.lat, cen.lon)
+  const S = ([x, y]: Pt): Pt => [cx + R * x, cy - R * y]
+  const line = (runs: Pt[][]) => runs.map((r) => r.map((p, k) => `${k ? 'L' : 'M'}${S(p)[0].toFixed(1)},${S(p)[1].toFixed(1)}`).join('')).join('')
+  const loops = (ls: Pt[][]) => ls.map((r) => r.map((p, k) => `${k ? 'L' : 'M'}${S(p)[0].toFixed(1)},${S(p)[1].toFixed(1)}`).join('') + 'Z').join('')
+  const land = GLOBE_LAND.map((r) => loops(clipRing(r, w))).join('')
+  const A = vec(P.lat, P.lon)
+  const K = vec(KAABA.lat, KAABA.lon)
+  const ll = (pts: { lat: number; lon: number }[]) => pts.map((p) => vec(p.lat, p.lon))
+  // the angle at the place, from north round to the qibla the short way, and the angle at the pole, between the two meridians
+  const turn = q.azimuth === null ? 0 : norm180(q.azimuth)
+  const angA = Array.from({ length: 25 }, (_, k) => destination(P.lat, P.lon, (turn * k) / 24, 1000))
+  const angU = Array.from({ length: 25 }, (_, k) => vec(83, P.lon + (q.dLon * k) / 24))
+  const visible = (v: Vec3) => project(v, w).depth >= 0
+  const at = (v: Vec3): Pt => {
+    const p = project(v, w)
+    return S([p.x, p.y])
+  }
+  /** A label pushed away from the globe's center, so it sits beside its point. */
+  const label = (v: Vec3, text: string, color: string, size = 13, push = 0.09) => {
+    if (!visible(v)) return null
+    const p = project(v, w)
+    const r = Math.hypot(p.x, p.y)
+    const [ux, uy] = r < 0.05 ? [0.7, 0.7] : [p.x / r, p.y / r]
+    const [x0, y] = S([p.x + push * ux, p.y + push * uy])
+    const anchor = push === 0 || Math.abs(ux) <= 0.3 ? 'middle' : ux > 0 ? 'start' : 'end'
+    // keep the whole word inside the picture: about 0.62 of the font size per letter
+    const width = text.length * size * 0.62
+    const x = anchor === 'end' ? Math.max(x0, -10 + width) : anchor === 'start' ? Math.min(x0, W + 10 - width) : Math.max(-10 + width / 2, Math.min(x0, W + 10 - width / 2))
+    return (
+      <text x={x} y={x !== x0 ? y + 20 : y + 4} textAnchor={anchor} fontSize={size} fontWeight={700} fill={color} style={{ paintOrder: 'stroke', stroke: 'var(--surface)', strokeWidth: 3 }}>
+        {text}
+      </text>
+    )
+  }
+  const choose = (m: 'triangle' | 'pole' | 'kaaba', place = P) => {
+    setMode(m)
+    setCen(m === 'triangle' ? triangleView(place) : m === 'pole' ? { lat: 90, lon: place.lon } : { lat: KAABA.lat, lon: KAABA.lon })
+  }
+  const turnBy = (dLat: number, dLon: number) => {
+    setMode('free')
+    setCen((c) => ({ lat: Math.max(-90, Math.min(90, c.lat + dLat)), lon: norm180(c.lon + dLon) }))
+  }
+  const onDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { x: e.clientX, y: e.clientY, lat: cen.lat, lon: cen.lon }
+  }
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const d = drag.current
+    if (!d || !svgRef.current) return
+    const k = (W / svgRef.current.getBoundingClientRect().width / R) * (180 / Math.PI)
+    setMode('free')
+    setCen({ lat: Math.max(-90, Math.min(90, d.lat + (e.clientY - d.y) * k)), lon: norm180(d.lon - (e.clientX - d.x) * k) })
+  }
+  const onKey = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    const m: Record<string, [number, number]> = { ArrowLeft: [0, 10], ArrowRight: [0, -10], ArrowUp: [-10, 0], ArrowDown: [10, 0] }
+    if (!m[e.key]) return
+    e.preventDefault()
+    turnBy(...m[e.key])
+  }
+  const inner = Math.abs(turn)
+  const west = turn < 0
+  const chip = (m: 'triangle' | 'pole' | 'kaaba', en: string, id: string) => (
+    <button type="button" className={`chip${mode === m ? ' on' : ''}`} aria-pressed={mode === m} onClick={() => choose(m)}>
+      {tc(L(en, id))}
+    </button>
+  )
+  return (
+    <Frame name="qbglobe">
+      <div className="amctl">
+        <PlaceSelect
+          value={i}
+          onChange={(k) => {
+            setI(k)
+            choose(mode === 'free' ? 'triangle' : mode, PLACES[k])
+          }}
+        />
+      </div>
+      <div className="chips">
+        {chip('triangle', 'The triangle', 'Segitiganya')}
+        {chip('pole', 'From above the North Pole', 'Dari atas Kutub Utara')}
+        {chip('kaaba', 'From above the Kaaba', 'Dari atas Ka’bah')}
+      </div>
+      <svg
+        ref={svgRef}
+        viewBox={`-12 -12 ${W + 24} ${W + 24}`}
+        role="img"
+        tabIndex={0}
+        aria-label={tc(
+          L(
+            `A globe you can turn by dragging or with the arrow keys. The spherical triangle joins the North Pole U, ${name} A and the Kaaba K; the qibla is the angle at A, ${fx(inner, '.')} degrees ${west ? 'west' : 'east'} of north.`,
+            `Globe yang bisa diputar dengan diseret atau dengan tombol panah. Segitiga bola menghubungkan Kutub Utara U, ${name} A, dan Ka’bah K; kiblat adalah sudut di A, ${fx(inner, ',')} derajat dari utara ke arah ${west ? 'barat' : 'timur'}.`,
+          ),
+        )}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={() => (drag.current = null)}
+        onPointerCancel={() => (drag.current = null)}
+        onKeyDown={onKey}
+        style={{ width: '100%', maxWidth: 420, display: 'block', margin: '6px auto', touchAction: 'none', cursor: 'grab' }}
+      >
+        <defs>
+          <radialGradient id={gid} cx="40%" cy="35%" r="70%">
+            <stop offset="0%" style={{ stopColor: 'var(--surface)', stopOpacity: 0 }} />
+            <stop offset="75%" style={{ stopColor: 'var(--text)', stopOpacity: 0.06 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--text)', stopOpacity: 0.22 }} />
+          </radialGradient>
+        </defs>
+        <circle cx={cx} cy={cy} r={R} fill="var(--brand)" fillOpacity={0.1} />
+        <path d={land} fill="var(--fig-muted)" fillOpacity={0.4} stroke="var(--fig-muted)" strokeOpacity={0.7} strokeWidth={0.7} />
+        {GRATICULE.map((g, k) => (
+          <path key={k} d={line(clipLine(g.vs, w))} fill="none" stroke="var(--fig-muted)" strokeOpacity={0.55} strokeWidth={g.eq ? 1.3 : 0.6} />
+        ))}
+        <circle cx={cx} cy={cy} r={R} fill={`url(#${gid})`} stroke="var(--text)" strokeWidth={1.3} />
+        <path d={line(clipLine(fullCircle(A, K), w))} fill="none" stroke="var(--fig-a)" strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="5 4" />
+        <path d={line(clipLine(arc(POLE, A), w))} fill="none" stroke="var(--fig-c)" strokeWidth={2.6} />
+        <path d={line(clipLine(arc(POLE, K), w))} fill="none" stroke="var(--fig-result)" strokeWidth={2.6} />
+        <path d={line(clipLine(arc(A, K), w))} fill="none" stroke="var(--fig-a)" strokeWidth={3.6} strokeLinecap="round" />
+        {q.azimuth !== null && <path d={line(clipLine(ll(angA), w))} fill="none" stroke="var(--text)" strokeWidth={1.6} />}
+        <path d={line(clipLine(angU, w))} fill="none" stroke="var(--text)" strokeWidth={1.6} />
+        {visible(POLE) && <circle cx={at(POLE)[0]} cy={at(POLE)[1]} r={4} fill="var(--text)" />}
+        {visible(A) && <circle cx={at(A)[0]} cy={at(A)[1]} r={5} fill="var(--text)" />}
+        {visible(K) && <rect x={at(K)[0] - 5} y={at(K)[1] - 5} width={10} height={10} fill="var(--text)" />}
+        {label(POLE, 'U', 'var(--text)')}
+        {label(A, `A ${name}`, 'var(--text)')}
+        {label(K, tc(L('K Kaaba', 'K Ka’bah')), 'var(--text)')}
+        {q.azimuth !== null && visible(A) && (() => {
+          const m = destination(P.lat, P.lon, turn / 2, 1600)
+          return label(vec(m.lat, m.lon), 'Q', 'var(--text)', 12, 0)
+        })()}
+        {visible(POLE) && label(vec(76, P.lon + q.dLon / 2), 'Δλ', 'var(--text)', 12, 0)}
+      </svg>
+      <p className="small" style={{ textAlign: 'center' }}>
+        {tc(L('Drag the globe (or use the arrow keys) to turn it.', 'Seret globe (atau pakai tombol panah) untuk memutarnya.'))}{' '}
+        <span style={{ color: 'var(--fig-c)', fontWeight: 700 }}>UA</span> · <span style={{ color: 'var(--fig-result)', fontWeight: 700 }}>UK</span> · <span style={{ color: 'var(--fig-a)', fontWeight: 700 }}>AK</span>
+      </p>
+      <div className="wgtout" aria-live="polite">
+        <p>
+          {tc(L('side', 'sisi'))} <Tex src={`UA=90^\\circ-\\varphi=${tx(q.colatPlace, sep)}^\\circ`} />
+        </p>
+        <p>
+          {tc(L('side', 'sisi'))} <Tex src={`UK=90^\\circ-\\varphi_K=${tx(q.colatKaaba, sep)}^\\circ`} />
+        </p>
+        <p>
+          {tc(L('angle at U', 'sudut di U'))} <Tex src={`\\left|\\Delta\\lambda\\right|=${tx(Math.abs(q.dLon), sep)}^\\circ`} />
+        </p>
+        <p>
+          {tc(L('side', 'sisi'))} <Tex src={`AK=c=${tx(q.angle, sep)}^\\circ`} />, {tc(L('that is', 'yaitu'))} {whole(q.distance, sep)} km
+        </p>
+        {q.azimuth !== null && (
+          <p className="okline">
+            {tc(
+              L(
+                `The angle at A is ${fx(inner, '.')}°, measured from north toward the ${west ? 'west' : 'east'}, so the qibla is ${west ? `360° − ${fx(inner, '.')}° = ` : ''}${fx(q.azimuth, '.')}°.`,
+                `Sudut di A adalah ${fx(inner, ',')}°, diukur dari utara ke arah ${west ? 'barat' : 'timur'}, jadi kiblatnya ${west ? `360° − ${fx(inner, ',')}° = ` : ''}${fx(q.azimuth, ',')}°.`,
+              ),
+            )}
+          </p>
+        )}
+        {mode === 'kaaba' && (
+          <p className="small">
+            {tc(L('Seen from straight above the Kaaba, every great circle through the Kaaba is a straight line through the middle of the picture: the shortest way from any place runs straight to the center.', 'Dilihat tepat dari atas Ka’bah, setiap lingkaran besar yang melalui Ka’bah tampak sebagai garis lurus lewat tengah gambar: jalan terpendek dari tempat mana pun lurus menuju pusat.'))}
+          </p>
+        )}
+        {mode === 'pole' && (
+          <p className="small">
+            {tc(L('Seen from above the North Pole, the meridians UA and UK are straight lines from the center, and the angle between them is the difference in longitude.', 'Dilihat dari atas Kutub Utara, meridian UA dan UK adalah garis lurus dari pusat, dan sudut di antara keduanya adalah selisih bujur.'))}
+          </p>
         )}
       </div>
     </Frame>

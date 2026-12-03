@@ -30,8 +30,18 @@ const ROOT = process.cwd()
 const FAST = process.env.QIBLA_FAST === '1'
 const LIB = process.env.QIBLA_LIB ?? ROOT
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qibla-'))
-await build({ entryPoints: [path.join(LIB, 'src/lib/qibla.ts')], bundle: true, format: 'esm', platform: 'node', outfile: path.join(tmp, 'q.mjs'), logLevel: 'error' })
-const Q = await import(pathToFileURL(path.join(tmp, 'q.mjs')).href)
+await build({
+  entryPoints: ['qibla', 'globe', 'worldOutline'].map((f) => path.join(LIB, `src/lib/${f}.ts`)),
+  bundle: true,
+  format: 'esm',
+  platform: 'node',
+  outdir: tmp,
+  outExtension: { '.js': '.mjs' },
+  logLevel: 'error',
+})
+const Q = await import(pathToFileURL(path.join(tmp, 'qibla.mjs')).href)
+const G = await import(pathToFileURL(path.join(tmp, 'globe.mjs')).href)
+const { LAND } = await import(pathToFileURL(path.join(tmp, 'worldOutline.mjs')).href)
 
 let bad = 0
 let checks = 0
@@ -142,6 +152,58 @@ for (let i = 0; i < (FAST ? 40 : 240); i++) {
 for (const [y, m, d] of [[2027, 1, 15], [2027, 8, 15], [2027, 5, 28], [2027, 7, 16]]) {
   const p = Q.placeByName('Jakarta')
   shadows.push({ lat: p.lat, lon: p.lon, tz: p.tz, start: Date.UTC(y, m - 1, d) - p.tz * 3600000, times: Q.shadowTimes(p.lat, p.lon, y, m, d, p.tz) })
+}
+
+/* ------------------------------------------------------------------ the 3D globe: projection, cut lines, cut land */
+
+// views include the poles, the Kaaba, and centers whose far side lies inside Africa (the land must not flood the disc)
+const viewList = [[21.4225, 39.8262], [90, 106.8456], [-90, 0], [1.4225, -140.1738], [0, -160], [45, -10], [-30, 140], [60, 100]]
+while (viewList.length < Number(process.env.QIBLA_VIEWS ?? (FAST ? 12 : 40))) viewList.push([Math.asin(between(-1, 1)) / D, between(-180, 180)])
+const randomPoint = () => [Math.asin(between(-1, 1)) / D, between(-180, 180)]
+/** A star-shaped ring around a random center, corners 10° to 60° away, turning clockwise seen from outside. */
+const star = () => {
+  const [lat, lon] = randomPoint()
+  const k = 5 + Math.floor(rand() * 8)
+  return Array.from({ length: k }, (_, j) => {
+    const p = Q.destination(lat, lon, (360 * (j + between(0, 0.6))) / k, between(10, 60) * D * Q.EARTH_RADIUS)
+    return [p.lon, p.lat]
+  })
+}
+const globes = viewList.map(([lat, lon]) => {
+  const v = G.view(lat, lon)
+  const proj = Array.from({ length: 10 }, () => {
+    const [a, b] = randomPoint()
+    return { lat: a, lon: b, ...G.project(G.vec(a, b), v) }
+  })
+  const rings = [...LAND, [...LAND[3]].reverse(), ...Array.from({ length: 4 }, star)]
+  const lines = Array.from({ length: 3 }, () => {
+    const a = randomPoint()
+    const b = randomPoint()
+    return { a, b, runs: G.clipLine(G.fullCircle(G.vec(...a), G.vec(...b), 180), v) }
+  })
+  return { lat, lon, proj, lines, rings: rings.map((r) => ({ ring: r, loops: G.clipRing(G.densify(r, 2), v) })) }
+})
+
+// the land outlines are simple shapes: no two edges cross and no corner is a needle (a needle's two edges leave in nearly the
+// same direction, so near the limb they may cross after projection and the land would be cut the wrong way)
+{
+  const orient = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+  const crosses = (a, b, c, d) => orient(a, b, c) * orient(a, b, d) < 0 && orient(c, d, a) * orient(c, d, b) < 0
+  LAND.forEach((r, k) => {
+    const n = r.length
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 2; j < n; j++) {
+        if (i === 0 && j === n - 1) continue
+        ok(!crosses(r[i], r[(i + 1) % n], r[j], r[(j + 1) % n]), `land ring ${k}: edges at ${r[i]} and ${r[j]} cross`)
+      }
+      const c = Math.cos(r[i][1] * D)
+      const rel = (a) => [(a[0] - r[i][0]) * c, a[1] - r[i][1]]
+      const p = rel(r[(i + n - 1) % n])
+      const s = rel(r[(i + 1) % n])
+      const turn = Math.abs(Q.norm180((Math.atan2(p[1], p[0]) - Math.atan2(s[1], s[0])) / D))
+      ok(turn >= 12, `land ring ${k}: the corner ${r[i]} is a needle (${turn.toFixed(1)} degrees)`)
+    }
+  })
 }
 
 /* ------------------------------------------------------------------ the Python reference */
@@ -385,6 +447,63 @@ def vincenty(lat1, lon1, lat2, lon2):
         if abs(lam - prev) < 1e-14: break
     return deg(atan2(cU2*sin(lam), cU1*sU2 - sU1*cU2*cos(lam))) % 360.0
 
+# the 3D globe
+import numpy as np
+GRID = 72
+def winding_inside(Qs, V):
+    """for each sphere point q, True when the ring of corners V goes once round it: the corners' directions seen from q,
+    measured in the tangent plane at q, turn by a full circle (a great-circle edge never turns them by more than half)"""
+    ref = np.where(np.abs(Qs[:, 2:3]) < 0.9, np.array([[0.0, 0.0, 1.0]]), np.array([[1.0, 0.0, 0.0]]))
+    u1 = np.cross(Qs, ref); u1 /= np.linalg.norm(u1, axis=1, keepdims=True)
+    u2 = np.cross(Qs, u1)
+    ang = np.arctan2(V @ u2.T, V @ u1.T)
+    d = np.diff(np.vstack([ang, ang[:1]]), axis=0)
+    d = (d + np.pi) % (2 * np.pi) - np.pi
+    return np.abs(d.sum(axis=0)) > np.pi
+
+for g in jobs['globes']:
+    lat0, lon0 = g['lat'], g['lon']
+    l, f = rad(lon0), rad(lat0)
+    for p in g['proj']:
+        v = vec(p['lat'], p['lon'])
+        # turn about the axis by -lon0, then about the new y axis by lat0: the view point lands on (1, 0, 0)
+        x1, y1, z1 = cos(l)*v[0] + sin(l)*v[1], -sin(l)*v[0] + cos(l)*v[1], v[2]
+        x2, z2 = cos(f)*x1 + sin(f)*z1, -sin(f)*x1 + cos(f)*z1
+        if abs(x2 - p['depth']) > 1e-12 or abs(y1 - p['x']) > 1e-12 or abs(z2 - p['y']) > 1e-12:
+            fail('globe projection from (%r, %r) of %r: rotation gives (%r, %r, %r)' % (lat0, lon0, p, y1, z2, x2))
+    e = np.array(vec(lat0, lon0)); east, north = (np.array(a) for a in enu(lat0, lon0))
+    def on_sphere(x, y):
+        z = sqrt(max(0.0, 1 - x*x - y*y))
+        return tuple(x*east + y*north + z*e)
+    for ln in g['lines']:
+        nrm = cross(vec(*ln['a']), vec(*ln['b'])); nn = norm(nrm)
+        for run in ln['runs']:
+            for x, y in run:
+                if x*x + y*y > 1 + 1e-9 or abs(dot(on_sphere(x, y), nrm)) / nn > 1e-7:
+                    fail('globe line from (%r, %r): point (%r, %r) is off the near half of its great circle' % (lat0, lon0, x, y))
+                    break
+    xs = (np.arange(GRID) + 0.5) / GRID * 2 - 1
+    X, Y = np.meshgrid(xs, xs)
+    inside_disc = X**2 + Y**2 < 1
+    X, Y = X[inside_disc], Y[inside_disc]
+    Qs = X[:, None]*east + Y[:, None]*north + np.sqrt(1 - X**2 - Y**2)[:, None]*e
+    cell = (2.0 / GRID) ** 2
+    for r in g['rings']:
+        V = np.array([vec(lat, lon) for lon, lat in r['ring']])
+        m = V.sum(axis=0); m /= np.linalg.norm(m)
+        # every shape is smaller than a hemisphere and lies within 90 degrees of its corners' mean, so of a point and its
+        # opposite that the ring goes round, the inside one is on the mean's side
+        grid_area = (winding_inside(Qs, V) & (Qs @ m > 0)).sum() * cell
+        area, per = 0.0, 0.0
+        for loop in r['loops']:
+            for k in range(len(loop)):
+                (x0, y0), (x1, y1) = loop[k], loop[(k + 1) % len(loop)]
+                area += (x0*y1 - x1*y0) / 2
+                per += math.hypot(x1 - x0, y1 - y0)
+                if x0*x0 + y0*y0 > 1 + 1e-9: fail('globe land from (%r, %r): a corner off the disc' % (lat0, lon0))
+        if abs(area - grid_area) > 0.004 + per * (2.0 / GRID) * 0.6:
+            fail('globe land from (%r, %r), ring starting %r: drawn area %r, counted %r' % (lat0, lon0, r['ring'][0], area, grid_area))
+
 out_extra = {'ellipsoid_jakarta': vincenty(-6.2088, 106.8456, KLAT, KLON), 'sphere_jakarta': qibla_ref(-6.2088, 106.8456)[0]}
 json.dump({'fails': out, 'extra': out_extra}, open(sys.argv[2], 'w', encoding='utf-8'))
 `
@@ -392,7 +511,7 @@ json.dump({'fails': out, 'extra': out_extra}, open(sys.argv[2], 'w', encoding='u
 const jin = path.join(tmp, 'jobs.json')
 const jout = path.join(tmp, 'out.json')
 const pyf = path.join(tmp, 'ref.py')
-fs.writeFileSync(jin, JSON.stringify({ dirs, paths, dests, misses, suns, overs, shadows }))
+fs.writeFileSync(jin, JSON.stringify({ dirs, paths, dests, misses, suns, overs, shadows, globes }))
 fs.writeFileSync(pyf, py)
 const run = spawnSync('python', [pyf, jin, jout], { encoding: 'utf8', timeout: 1800000, maxBuffer: 1 << 26 })
 if (!ok(run.status === 0, `Python did not run: ${(run.stderr || '').slice(-1500)}`)) {
@@ -401,7 +520,7 @@ if (!ok(run.status === 0, `Python did not run: ${(run.stderr || '').slice(-1500)
 }
 const res = JSON.parse(fs.readFileSync(jout, 'utf8'))
 for (const m of res.fails) ok(false, m)
-checks += dirs.length + paths.length + dests.length + misses.length + suns.length + overs.length + shadows.length
+checks += dirs.length + paths.length + dests.length + misses.length + suns.length + overs.length + shadows.length + globes.reduce((n, g) => n + g.proj.length + g.lines.length + g.rings.length, 0)
 
 /* ------------------------------------------------------------------ the article: samples run, numbers stated */
 

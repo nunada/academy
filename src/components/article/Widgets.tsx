@@ -54,7 +54,7 @@ import { ConeBuild, ConeCut, ConeGlass, ConeNet } from './ConeWidgets'
 import { SphereBuild, SphereCap, SphereGlobe, SphereSlice } from './SphereWidgets'
 import { EulerCut, EulerFind, EulerPlatonic, EulerProof, EulerSolid } from './EulerWidgets'
 import { QuadGraph, QuadSolve, QuadSquare, QuadThrow, QuadVieta } from './QuadraticWidgets'
-import { QiblaFind, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
+import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
 import { TrigEqNumeric, TrigEqQuad, TrigEqSolve, TrigEqSteps } from './TrigEqWidgets'
@@ -1285,6 +1285,8 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <QuadThrow />
     case 'qbfind':
       return <QiblaFind />
+    case 'qbglobe':
+      return <QiblaGlobe />
     case 'qbmap':
       return <QiblaMap />
     case 'qbsun':
