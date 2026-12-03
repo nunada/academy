@@ -137,15 +137,35 @@ function cells(line) {
 }
 
 /** The block structure of lesson prose, as HTML: paragraphs, lists, tables. */
+/** The blocks of the prose, split as `richRuns` in src/components/ui.tsx splits them: by blank lines and by a change
+ *  between paragraph lines, `- ` bullets, `1. ` steps and `|` rows; an indented line under an item belongs to it. */
+function runs(text) {
+  const kindOf = (l) => (l.startsWith('- ') ? 'ul' : /^\d+\.\s/.test(l) ? 'ol' : l.startsWith('|') ? 'table' : 'p')
+  const out = []
+  for (const block of text.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)) {
+    let kind = ''
+    for (const raw of block.split('\n')) {
+      const line = raw.trim()
+      if ((kind === 'ul' || kind === 'ol') && /^\s+\S/.test(raw) && kindOf(line) === 'p') {
+        const run = out[out.length - 1]
+        run[run.length - 1] += `\n${line}`
+        continue
+      }
+      const k = kindOf(line)
+      if (k === kind) out[out.length - 1].push(line)
+      else out.push([line])
+      kind = k
+    }
+  }
+  return out
+}
+
 function rich(text) {
-  return text
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter(Boolean)
-    .map((block) => {
-      const lines = block.split('\n').map((l) => l.trim())
+  return runs(text)
+    .map((lines) => {
+      const block = lines.join('\n')
       if (lines.every((l) => l.startsWith('- '))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`
-      if (lines.every((l) => /^\d+\.\s/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`
+      if (lines.every((l) => /^\d+\.\s/.test(l))) return `<ol start="${/^\d+/.exec(lines[0])[0]}">${lines.map((l) => `<li>${inline(l.replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`
       if (lines.every((l) => l.startsWith('|'))) {
         const rows = lines.filter((l) => !/^\|[\s:|-]+\|?$/.test(l)).map(cells)
         const [head, ...body] = rows

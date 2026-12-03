@@ -342,7 +342,7 @@ $2x^2+x+6x+3=x(2x+1)+3(2x+1)=(2x+1)(x+3)$.
 
 **Reading the signs for $x^2+bx+c$.** If $c$ is positive the two numbers have the same sign, the sign of $b$: $x^2+7x+12=(x+3)(x+4)$ and $x^2-7x+12=(x-3)(x-4)$. If $c$ is negative they have opposite signs, and the larger one takes the sign of $b$: $x^2+2x-15=(x+5)(x-3)$.
 
-**Not everything factors.** An expression is *fully factored* when no factor can be broken further. The trinomial $x^2+x+1$ has no whole-number factors at all, and $x^2-2$ has none with whole numbers, although with radicals it is $(x-\sqrt2)(x+\sqrt2)$. The tool below follows the checklist and says which step it used.`,
+**Not everything factors.** An expression is *fully factored* when no factor can be broken further. The trinomial $x^2+x+1$ has no whole-number factors at all, and $x^2-2$ has none with whole numbers, although with radicals it is $(x-\sqrt2)(x+\sqrt2)$. Whether a quadratic factors at all is decided by its discriminant, and the ones that do not are solved by [completing the square or the quadratic formula](article:quadratic-equations#quadratic-formula). The tool below follows the checklist and says which step it used.`,
             T`**Memfaktorkan bentuk aljabar berarti menuliskannya sebagai hasil kali, kebalikan dari menjabarkan: $x^2-x-6$ menjadi $(x+2)(x-3)$.** Kerjakan daftar periksa yang sama setiap kali, dengan urutan ini, dan periksa jawabannya dengan menjabarkannya kembali.
 
 1. **Keluarkan faktor persekutuan.** $6x^2+9x=3x(2x+3)$, sebab 3 dan $x$ membagi kedua suku. Lakukan ini lebih dulu, karena langkah-langkah sesudahnya jadi lebih kecil.
@@ -355,7 +355,7 @@ $2x^2+x+6x+3=x(2x+1)+3(2x+1)=(2x+1)(x+3)$.
 
 **Membaca tanda pada $x^2+bx+c$.** Bila $c$ positif, kedua bilangan bertanda sama, yaitu tanda $b$: $x^2+7x+12=(x+3)(x+4)$ dan $x^2-7x+12=(x-3)(x-4)$. Bila $c$ negatif, tandanya berlawanan, dan yang lebih besar mengikuti tanda $b$: $x^2+2x-15=(x+5)(x-3)$.
 
-**Tidak semuanya dapat difaktorkan.** Sebuah bentuk *terfaktor sepenuhnya* bila tidak ada faktor yang dapat dipecah lagi. Trinomial $x^2+x+1$ sama sekali tidak punya faktor bilangan bulat, dan $x^2-2$ tidak punya faktor bilangan bulat, meskipun dengan akar ia menjadi $(x-\sqrt2)(x+\sqrt2)$. Alat di bawah mengikuti daftar periksa itu dan menyebutkan langkah yang dipakainya.`,
+**Tidak semuanya dapat difaktorkan.** Sebuah bentuk *terfaktor sepenuhnya* bila tidak ada faktor yang dapat dipecah lagi. Trinomial $x^2+x+1$ sama sekali tidak punya faktor bilangan bulat, dan $x^2-2$ tidak punya faktor bilangan bulat, meskipun dengan akar ia menjadi $(x-\sqrt2)(x+\sqrt2)$. Apakah suatu bentuk kuadrat dapat difaktorkan ditentukan oleh diskriminannya, dan yang tidak dapat difaktorkan diselesaikan dengan [melengkapkan kuadrat atau rumus abc](article:quadratic-equations#quadratic-formula). Alat di bawah mengikuti daftar periksa itu dan menyebutkan langkah yang dipakainya.`,
           ),
         },
         { kind: 'widget', name: 'factor' },

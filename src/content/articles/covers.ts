@@ -532,6 +532,24 @@ const eulerCover = (): string => {
   return s
 }
 
+const quadraticCover = (): string => {
+  // the parabola y = x² − 2x − 3 on axes: its two roots on the x-axis, the vertex and the dashed axis of symmetry; beside it the formula
+  const X = (x: number) => 30 + (x + 2.2) * 26
+  const Y = (y: number) => 112 - 17 * y
+  let s = line(X(-2.2), Y(0), X(4.3), Y(0), 'sm', 2) + line(X(0), Y(5.6), X(0), Y(-4.6), 'sm', 2)
+  s += line(X(1), Y(5.6), X(1), Y(-4.6), 'sm', 2, '6 4')
+  const pts: string[] = []
+  for (let i = 0; i <= 60; i++) {
+    const x = 1 - 3.08 + (6.16 * i) / 60
+    pts.push(`${i ? 'L' : 'M'}${n1(X(x))},${n1(Y(x * x - 2 * x - 3))}`)
+  }
+  s += `<path d="${pts.join(' ')}" class="sa" stroke-width="3.5" fill="none"/>`
+  s += dot(X(-1), Y(0), 'fr', 6) + dot(X(3), Y(0), 'fr', 6) + dot(X(1), Y(-4), 'fa', 5)
+  s += text(300, 92, 'ax² + bx + c = 0', 19, '')
+  s += text(300, 128, 'x = (−b ± √D) / 2a', 15, 'tm')
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1149,6 +1167,7 @@ const COVERS: Record<string, () => string> = {
   cone: coneCover,
   sphere: sphereCover,
   'euler-polyhedron-formula': eulerCover,
+  'quadratic-equations': quadraticCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

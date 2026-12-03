@@ -120,17 +120,43 @@ function tableCells(line: string): string[] {
   return cells
 }
 
+/** The blocks of lesson prose, each a list of trimmed lines of one kind: paragraph lines, `- ` bullets, `1. ` steps or
+ *  `|` table rows. Blank lines split blocks, and so does a change of kind, so a list or a table written right under the
+ *  line that introduces it, with no blank line between, is still drawn as a list or a table. An indented line under an
+ *  item belongs to that item. */
+export function richRuns(text: string): string[][] {
+  const kindOf = (l: string) => (l.startsWith('- ') ? 'ul' : /^\d+\.\s/.test(l) ? 'ol' : l.startsWith('|') ? 'table' : 'p')
+  const runs: string[][] = []
+  for (const block of text.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)) {
+    let kind = ''
+    for (const raw of block.split('\n')) {
+      const line = raw.trim()
+      // an indented line under a bullet or a step goes on with that item
+      if ((kind === 'ul' || kind === 'ol') && /^\s+\S/.test(raw) && kindOf(line) === 'p') {
+        const run = runs[runs.length - 1]
+        run[run.length - 1] += `\n${line}`
+        continue
+      }
+      const k = kindOf(line)
+      if (k === kind) runs[runs.length - 1].push(line)
+      else runs.push([line])
+      kind = k
+    }
+  }
+  return runs
+}
+
 /** Block structure for lesson prose, on top of `Rich`'s inline formatting:
  *  blank lines split paragraphs, a run of `- ` lines is a bullet list, and a
  *  run of `| a | b |` lines is a table (first row the header; a `|---|` divider
  *  row is optional). Plain single-paragraph text renders as one `<p>`, so
  *  existing content is unchanged. */
 export function RichBlock({ text }: { text: string }) {
-  const blocks = text.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)
+  const blocks = richRuns(text)
   return (
     <>
-      {blocks.map((block, i) => {
-        const lines = block.split('\n').map((l) => l.trim())
+      {blocks.map((lines, i) => {
+        const block = lines.join('\n')
         if (lines.every((l) => l.startsWith('- '))) {
           return (
             <ul className="richlist" key={i}>
@@ -144,7 +170,8 @@ export function RichBlock({ text }: { text: string }) {
         }
         if (lines.every((l) => /^\d+\.\s/.test(l))) {
           return (
-            <ol className="richlist" key={i}>
+            // a numbered list broken by a line of its own (a formula under step 1) goes on from its own number
+            <ol className="richlist" key={i} start={Number(/^\d+/.exec(lines[0])?.[0] ?? 1)}>
               {lines.map((l, j) => (
                 <li key={j}>
                   <Rich text={l.replace(/^\d+\.\s+/, '')} />

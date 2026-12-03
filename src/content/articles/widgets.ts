@@ -1601,6 +1601,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih jenis sisi dan banyaknya yang bertemu di satu titik sudut: jumlah sudutnya harus kurang dari 360°, sehingga tersisa tepat lima bangun, dan rumus Euler memberi banyak bagiannya.',
     },
   },
+  qdsolve: {
+    title: { en: 'Interactive: one equation, three methods', id: 'Interaktif: satu persamaan, tiga metode' },
+    description: {
+      en: 'Type a, b and c or pick an equation, and solve it by factoring, by completing the square or by the quadratic formula, with the discriminant and what it says about the roots.',
+      id: 'Ketik a, b, dan c atau pilih sebuah persamaan, lalu selesaikan dengan pemfaktoran, melengkapkan kuadrat, atau rumus abc, beserta diskriminannya dan apa yang dikatakannya tentang akar-akarnya.',
+    },
+  },
+  qdsquare: {
+    title: { en: 'Interactive: complete the square with areas', id: 'Interaktif: lengkapkan kuadrat dengan luas' },
+    description: {
+      en: 'Draw x² + bx as a square and two strips, add the missing corner, and read the positive root from the side of the big square, as al-Khwarizmi did with x² + 10x = 39.',
+      id: 'Gambar x² + bx sebagai persegi dan dua lajur, tambahkan pojok yang kurang, dan baca akar positifnya dari sisi persegi besar, seperti al-Khwarizmi pada x² + 10x = 39.',
+    },
+  },
+  qdgraph: {
+    title: { en: 'Interactive: the parabola of a quadratic', id: 'Interaktif: parabola persamaan kuadrat' },
+    description: {
+      en: 'Move a, b and c and watch the parabola: its roots on the x-axis, the vertex, the axis of symmetry, the y-intercept, and when it stays above or below the axis.',
+      id: 'Geser a, b, dan c dan perhatikan parabolanya: akar-akarnya di sumbu x, titik puncak, sumbu simetri, titik potong sumbu y, dan kapan ia tetap di atas atau di bawah sumbu.',
+    },
+  },
+  qdvieta: {
+    title: { en: 'Interactive: sum and product of the roots', id: 'Interaktif: jumlah dan hasil kali akar' },
+    description: {
+      en: 'Choose two roots and get the equation, the sum and the product; then build the equation whose roots are shifted, scaled, opposite, reciprocal or squared.',
+      id: 'Pilih dua akar dan dapatkan persamaannya, jumlah, dan hasil kalinya; lalu susun persamaan yang akar-akarnya digeser, dikali, dilawankan, dibalik, atau dikuadratkan.',
+    },
+  },
+  qdthrow: {
+    title: { en: 'Interactive: a ball thrown upward', id: 'Interaktif: bola yang dilempar ke atas' },
+    description: {
+      en: 'Set the speed, the start height and a target height: the quadratic gives two times, one or none, the top of the flight and the moment it lands.',
+      id: 'Atur kecepatan, tinggi awal, dan tinggi sasaran: persamaan kuadratnya memberi dua waktu, satu, atau tidak ada, puncak lintasan, dan saat bola mendarat.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {
