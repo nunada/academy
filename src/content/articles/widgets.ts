@@ -1664,6 +1664,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Bandingkan dua gempa menurut guncangan dan energinya, ubah desibel menjadi intensitas, dan pH menjadi ion hidrogen, untuk melihat arti satu tingkat pada skala logaritma.',
     },
   },
+  elstring: {
+    title: { en: 'Interactive: draw an ellipse with two pins and a string', id: 'Interaktif: menggambar elips dengan dua paku dan seutas tali' },
+    description: {
+      en: 'Set the length of the string and the distance between the pins, then move the pencil: the two distances to the pins change, but their sum stays the length of the string.',
+      id: 'Atur panjang tali dan jarak kedua paku, lalu geser pensilnya: kedua jarak ke paku berubah, tetapi jumlahnya tetap sama dengan panjang tali.',
+    },
+  },
+  elequation: {
+    title: { en: 'Interactive: the center, axes and foci from an equation', id: 'Interaktif: pusat, sumbu, dan titik api dari persamaan' },
+    description: {
+      en: 'Type the coefficients of Ax² + Cy² + Dx + Ey + F = 0: the squares are completed step by step, and the center, vertices, foci, eccentricity and directrices come out exactly, with the graph.',
+      id: 'Ketik koefisien Ax² + Cy² + Dx + Ey + F = 0: kuadratnya dilengkapkan langkah demi langkah, lalu pusat, titik puncak, titik api, eksentrisitas, dan direktrisnya muncul secara tepat, lengkap dengan grafiknya.',
+    },
+  },
+  elmeasure: {
+    title: { en: 'Interactive: the area and the perimeter of an ellipse', id: 'Interaktif: luas dan keliling elips' },
+    description: {
+      en: 'Choose the two semi-axes: the area πab, the exact perimeter, and how close Ramanujan’s formulas and two popular guesses come to it.',
+      id: 'Pilih kedua setengah sumbu: luas πab, keliling yang tepat, dan seberapa dekat rumus Ramanujan serta dua tebakan populer dengan nilai itu.',
+    },
+  },
+  elreflect: {
+    title: { en: 'Interactive: rays from one focus meet at the other', id: 'Interaktif: sinar dari satu titik api bertemu di titik api lainnya' },
+    description: {
+      en: 'Send a ray from one focus to any point of the ellipse and see it bounce to the other focus at equal angles, or send twenty-four rays at once.',
+      id: 'Kirim sinar dari satu titik api ke titik mana pun pada elips dan lihat sinar itu memantul ke titik api lainnya dengan sudut yang sama, atau kirim dua puluh empat sinar sekaligus.',
+    },
+  },
+  elorbit: {
+    title: { en: 'Interactive: planets and a comet on their ellipses', id: 'Interaktif: planet dan komet pada elipsnya' },
+    description: {
+      en: 'The orbits of Earth, Mercury, Mars, Jupiter, Pluto and Halley’s comet to scale, with the Sun at a focus: the period, the nearest and farthest distances, the speed, and equal areas in equal times.',
+      id: 'Orbit Bumi, Merkurius, Mars, Jupiter, Pluto, dan komet Halley sesuai skala, dengan Matahari di salah satu titik api: periode, jarak terdekat dan terjauh, kecepatan, dan luas yang sama dalam waktu yang sama.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

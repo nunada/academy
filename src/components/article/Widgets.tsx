@@ -55,6 +55,7 @@ import { SphereBuild, SphereCap, SphereGlobe, SphereSlice } from './SphereWidget
 import { EulerCut, EulerFind, EulerPlatonic, EulerProof, EulerSolid } from './EulerWidgets'
 import { QuadGraph, QuadSolve, QuadSquare, QuadThrow, QuadVieta } from './QuadraticWidgets'
 import { LogDefine, LogDigits, LogRules, LogScale, SlideRule } from './LogarithmWidgets'
+import { EllipseEquation, EllipseMeasure, EllipseOrbit, EllipseReflect, EllipseString } from './EllipseWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1296,6 +1297,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <LogScale />
     case 'lgslide':
       return <SlideRule />
+    case 'elstring':
+      return <EllipseString />
+    case 'elequation':
+      return <EllipseEquation />
+    case 'elmeasure':
+      return <EllipseMeasure />
+    case 'elreflect':
+      return <EllipseReflect />
+    case 'elorbit':
+      return <EllipseOrbit />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

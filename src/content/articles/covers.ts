@@ -577,6 +577,30 @@ const logCover = (): string => {
   return s
 }
 
+const ellipseCover = (): string => {
+  // the gardener's ellipse: two pins at the foci, the string from each pin to the pencil, and the sum that never changes
+  const cx = 200
+  const cy = 98
+  const a = 160
+  const b = 74
+  const c = Math.sqrt(a * a - b * b)
+  const pts: string[] = []
+  for (let i = 0; i <= 96; i++) {
+    const t = (i / 96) * 2 * Math.PI
+    pts.push(`${i ? 'L' : 'M'}${n1(cx + a * Math.cos(t))},${n1(cy - b * Math.sin(t))}`)
+  }
+  const t = (52 * Math.PI) / 180
+  const px = cx + a * Math.cos(t)
+  const py = cy - b * Math.sin(t)
+  let s = path(pts.join(' ') + 'Z', 'sa', 3.5)
+  s += line(cx - c, cy, px, py, 'sb', 3) + line(cx + c, cy, px, py, 'sc', 3)
+  s += line(cx - a, cy, cx + a, cy, 'sm', 1.4, '4 5')
+  s += dot(cx - c, cy, 'fr', 6) + dot(cx + c, cy, 'fr', 6) + dot(px, py, 'fa', 6.5)
+  s += text(cx - c, cy + 24, 'F₁', 15, '') + text(cx + c, cy + 24, 'F₂', 15, '') + text(px + 12, py - 10, 'P', 15, '', 'start')
+  s += text(cx, cy + 46, 'PF₁ + PF₂ = 2a', 17, '')
+  return s
+}
+
 const qiblaCover = (): string => {
   // a globe seen from above the Indian Ocean with its grid, the great circle from Jakarta to the Kaaba, and beside it a compass card
   // with the qibla arrow at 295° and the 25° turn from west
@@ -1267,6 +1291,7 @@ const COVERS: Record<string, () => string> = {
   'quadratic-equations': quadraticCover,
   'qibla-direction': qiblaCover,
   logarithms: logCover,
+  ellipse: ellipseCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
