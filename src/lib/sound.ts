@@ -90,18 +90,25 @@ const SOUNDS: Record<Sfx, Note[]> = {
   ],
   // a mistake: a low soft buzz, not harsh
   bad: [{ f: 196, to: 150, wave: 'sawtooth', len: 0.2, vol: 0.09 }],
-  // solved or won: a rising chord
+  // solved or won: a short fanfare, three quick notes up, a repeated high note, and a held major chord
   win: [
-    { f: C5, wave: 'triangle', len: 0.12, vol: 0.2 },
-    { f: E5, wave: 'triangle', at: 0.1, len: 0.12, vol: 0.2 },
-    { f: G5, wave: 'triangle', at: 0.2, len: 0.12, vol: 0.2 },
-    { f: C6, wave: 'triangle', at: 0.3, len: 0.35, vol: 0.22 },
+    { f: C5, wave: 'square', len: 0.11, vol: 0.09 },
+    { f: E5, wave: 'square', at: 0.11, len: 0.11, vol: 0.09 },
+    { f: G5, wave: 'square', at: 0.22, len: 0.11, vol: 0.09 },
+    { f: C6, wave: 'square', at: 0.33, len: 0.16, vol: 0.09 },
+    { f: G5, wave: 'square', at: 0.5, len: 0.1, vol: 0.08 },
+    { f: C6, wave: 'triangle', at: 0.62, len: 0.75, vol: 0.26 },
+    { f: E5 * 2, wave: 'triangle', at: 0.62, len: 0.75, vol: 0.18 },
+    { f: G5, wave: 'triangle', at: 0.62, len: 0.75, vol: 0.18 },
+    { f: C5, wave: 'sine', at: 0.62, len: 0.8, vol: 0.2 },
   ],
-  // lost a game against someone: three notes down
+  // lost: the sad trombone, three falling notes and a last one that sags
   lose: [
-    { f: G5 / 1.5, wave: 'triangle', len: 0.14, vol: 0.18 },
-    { f: E5 / 1.5, wave: 'triangle', at: 0.13, len: 0.14, vol: 0.18 },
-    { f: C5 / 1.5, wave: 'triangle', at: 0.26, len: 0.3, vol: 0.18 },
+    { f: 392, wave: 'sawtooth', len: 0.3, vol: 0.12 },
+    { f: 370, wave: 'sawtooth', at: 0.32, len: 0.3, vol: 0.12 },
+    { f: 349, wave: 'sawtooth', at: 0.64, len: 0.3, vol: 0.12 },
+    { f: 330, to: 262, wave: 'sawtooth', at: 0.96, len: 0.8, vol: 0.13 },
+    { f: 165, to: 131, wave: 'sine', at: 0.96, len: 0.8, vol: 0.2 },
   ],
   // the other player moved: your turn
   turn: [
@@ -129,7 +136,13 @@ export function sfx(name: Sfx): void {
     gain.gain.setValueAtTime(0.0001, start)
     gain.gain.exponentialRampToValueAtTime(v, start + 0.01)
     gain.gain.exponentialRampToValueAtTime(0.0001, start + n.len)
-    osc.connect(gain).connect(a.destination)
+    // a sawtooth is softened by a low-pass filter, so a buzz sounds like a muted brass note, not a harsh one
+    if (osc.type === 'sawtooth') {
+      const lp = a.createBiquadFilter()
+      lp.type = 'lowpass'
+      lp.frequency.value = 1400
+      osc.connect(lp).connect(gain).connect(a.destination)
+    } else osc.connect(gain).connect(a.destination)
     osc.start(start)
     osc.stop(start + n.len + 0.02)
   }
