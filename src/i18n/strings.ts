@@ -101,7 +101,7 @@ export const ui = {
     id: 'Matematika dan coding, satu kemenangan kecil setiap kali.',
   },
   heroBody: {
-    en: 'Programming courses and mathematics courses, built the same way: guided lessons that hand over control step by step, a mini project at the end of every submodule, and a certificate when you finish.',
+    en: 'Master math and coding step by step with interactive lessons and a mini project in every topic. Finish a course and earn a certificate to mark what you have achieved.',
     id: 'Kuasai matematika dan coding selangkah demi selangkah melalui pelajaran interaktif dan mini proyek di setiap submateri. Selesaikan kursus dan raih sertifikat sebagai pencapaian belajarmu.',
   },
   getStarted: { en: 'Get started — free', id: 'Mulai — gratis' },
