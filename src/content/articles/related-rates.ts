@@ -121,7 +121,7 @@ Baris tabung memakai aturan hasil kali, karena $r$ dan $h$ sama-sama berubah. Ba
 
 **Example 1: water filling a cone.** Water runs into a conical tank at $0.25\ \text{m}^3/\text{min}$. The tank stands point down, is $3$ m high and has a base radius of $1.5$ m. How fast is the water level rising when the water is $1.8$ m deep?
 
-Let $V$ be the volume of the water, $x$ the radius of its surface and $y$ its depth. The water is a cone, $V=\frac13\pi x^2y$, but nothing is known about $x$ or $\frac{dx}{dt}$, so eliminate $x$. Similar [triangles](article:triangles#congruence-similarity) give $\frac x y=\frac{1.5}{3}$, that is $x=\frac y2$, and so
+Let $V$ be the volume of the water, $x$ the radius of its surface and $y$ its depth. The water is a [cone](article:cone#volume), $V=\frac13\pi x^2y$, but nothing is known about $x$ or $\frac{dx}{dt}$, so eliminate $x$. Similar [triangles](article:triangles#congruence-similarity) give $\frac x y=\frac{1.5}{3}$, that is $x=\frac y2$, and so
 $$V=\frac13\pi\left(\frac y2\right)^2y=\frac{\pi y^3}{12}.$$
 Differentiate with respect to $t$:
 $$\frac{dV}{dt}=\frac{\pi y^2}{4}\frac{dy}{dt}.$$
@@ -138,7 +138,7 @@ The level is rising at about $0.098$ m per minute. Move the depth below: the sam
 
 **Contoh 1: air mengisi kerucut.** Air mengalir ke tangki berbentuk kerucut dengan laju $0{,}25\ \text{m}^3/\text{menit}$. Tangki berdiri dengan ujung di bawah, tingginya $3$ m dan jari-jari alasnya $1{,}5$ m. Seberapa cepat permukaan air naik ketika kedalaman air $1{,}8$ m?
 
-Misalkan $V$ volume air, $x$ jari-jari permukaannya, dan $y$ kedalamannya. Air membentuk kerucut, $V=\frac13\pi x^2y$, tetapi tidak ada informasi tentang $x$ atau $\frac{dx}{dt}$, jadi hilangkan $x$. [Segitiga](article:triangles#congruence-similarity) sebangun memberi $\frac x y=\frac{1{,}5}{3}$, yaitu $x=\frac y2$, sehingga
+Misalkan $V$ volume air, $x$ jari-jari permukaannya, dan $y$ kedalamannya. Air membentuk [kerucut](article:cone#volume), $V=\frac13\pi x^2y$, tetapi tidak ada informasi tentang $x$ atau $\frac{dx}{dt}$, jadi hilangkan $x$. [Segitiga](article:triangles#congruence-similarity) sebangun memberi $\frac x y=\frac{1{,}5}{3}$, yaitu $x=\frac y2$, sehingga
 $$V=\frac13\pi\left(\frac y2\right)^2y=\frac{\pi y^3}{12}.$$
 Turunkan terhadap $t$:
 $$\frac{dV}{dt}=\frac{\pi y^2}{4}\frac{dy}{dt}.$$

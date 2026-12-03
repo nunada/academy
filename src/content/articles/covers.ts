@@ -493,6 +493,32 @@ const cylinderCover = (): string => {
   return s
 }
 
+const coneCover = (): string => {
+  // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
+  const cx = 112
+  const rx = 66
+  const ry = 18
+  const ya = 26
+  const yb = 168
+  let s = `<path d="M${cx},${ya} L${cx - rx},${yb} A${rx},${ry} 0 0 0 ${cx + rx},${yb} Z" class="pa"/>`
+  s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 1 ${cx + rx},${yb}" class="sm" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`
+  s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 0 ${cx + rx},${yb}" class="st" stroke-width="3" fill="none"/>`
+  s += line(cx, ya, cx - rx, yb, 'st', 3) + line(cx, ya, cx + rx, yb, 'st', 3)
+  // the cut: an ellipse across the cone, tilted
+  s += `<ellipse cx="${cx + 4}" cy="112" rx="40" ry="11" transform="rotate(-14 ${cx + 4} 112)" class="sr" stroke-width="2.5"/>`
+  // the net: a sector of 130 degrees opening downwards from (300, 28), radius 100, and the base circle under its arc
+  const ax = 302
+  const ay = 22
+  const R = 96
+  const half = (65 * Math.PI) / 180
+  const p1: [number, number] = [ax - R * Math.sin(half), ay + R * Math.cos(half)]
+  const p2: [number, number] = [ax + R * Math.sin(half), ay + R * Math.cos(half)]
+  s += `<path d="M${ax},${ay} L${n1(p1[0])},${n1(p1[1])} A${R},${R} 0 0 0 ${n1(p2[0])},${n1(p2[1])} Z" class="pc"/>`
+  const rb = (R * 130) / 360
+  s += `<circle cx="${ax}" cy="${ay + R + rb}" r="${n1(rb)}" class="pb"/>`
+  return s
+}
+
 const pyramidCover = (): string => {
   // a square pyramid from the front and above, its hidden edges dashed, the height dashed in orange, and beside it the three pyramids that fill a cube
   const P = (x: number, y: number, z: number): [number, number] => [130 + x * 62 + y * 28, 176 - z * 62 - y * 22]
@@ -1067,6 +1093,7 @@ const COVERS: Record<string, () => string> = {
   antiderivatives: antiderivativesCover,
   pyramid: pyramidCover,
   cylinder: cylinderCover,
+  cone: coneCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

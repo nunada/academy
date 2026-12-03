@@ -1510,6 +1510,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Tangki tabung yang terbaring, terisi sampai kedalaman yang dipilih: tembereng cairan, volume dalam liter, dan tabel kedalaman saat tangki memuat 10, 25, 50, 75, dan 90 persen, yang dibutuhkan tongkat ukur.',
     },
   },
+  cobuild: {
+    title: { en: 'Interactive: build a cone', id: 'Interaktif: bangun sebuah kerucut' },
+    description: {
+      en: 'Choose the radius and the height, and the value of π (the true one, 22/7 or 3.14), and see the slant height, the volume ⅓πr²h, the lateral area πrs, the surface area πr(r + s), the sector of the net and the cylinder three times as large.',
+      id: 'Pilih jari-jari dan tinggi, serta nilai π (yang sebenarnya, 22/7, atau 3,14), lalu lihat garis pelukis, volume ⅓πr²h, luas selimut πrs, luas permukaan πr(r + s), juring jaring-jaringnya, dan tabung yang tiga kali lebih besar.',
+    },
+  },
+  conet: {
+    title: { en: 'Interactive: the net of a cone, and cones from a paper circle', id: 'Interaktif: jaring-jaring kerucut, dan kerucut dari lingkaran kertas' },
+    description: {
+      en: 'The side of a cone unrolls into a sector of radius s and angle 360° · r/s. Or start from a paper circle: cut a sector, roll it up, and look for the sector that holds the most, about 293.9°.',
+      id: 'Selimut kerucut terbuka menjadi juring berjari-jari s dengan sudut 360° · r/s. Atau mulai dari lingkaran kertas: potong juring, gulung, dan cari juring yang memuat paling banyak, sekitar 293,9°.',
+    },
+  },
+  coglass: {
+    title: { en: 'Interactive: how full is a cone-shaped glass?', id: 'Interaktif: seberapa penuh gelas berbentuk kerucut?' },
+    description: {
+      en: 'Fill a cone standing point down (a glass) or point up (a pile) to a chosen level and see the fraction of the volume, k³ or 1 − (1 − k)³, with a table of the levels for 10, 25, 50, 75 and 90 percent.',
+      id: 'Isi kerucut yang berdiri dengan ujung di bawah (gelas) atau di atas (tumpukan) sampai permukaan yang dipilih dan lihat bagian volumenya, k³ atau 1 − (1 − k)³, dengan tabel permukaan untuk 10, 25, 50, 75, dan 90 persen.',
+    },
+  },
+  cocut: {
+    title: { en: 'Interactive: cut a cone, get a conic section', id: 'Interaktif: potong kerucut, dapatkan irisan kerucut' },
+    description: {
+      en: 'Tilt a plane through a double cone and watch the cut change from a circle to an ellipse, a parabola and a hyperbola, with its eccentricity e = cos β / cos α.',
+      id: 'Miringkan bidang yang memotong kerucut ganda dan lihat potongannya berubah dari lingkaran menjadi elips, parabola, dan hiperbola, dengan eksentrisitas e = cos β / cos α.',
+    },
+  },
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {

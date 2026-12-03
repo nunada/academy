@@ -27,7 +27,6 @@ export const meta: ArticleMeta = {
   readingMinutes: 16,
   about: [
     { name: { en: 'Time derivative', id: 'Turunan waktu' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Time_derivative', id: 'https://id.wikipedia.org/wiki/Turunan_waktu' } },
-    { name: { en: 'Cone', id: 'Kerucut' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Cone', id: 'https://id.wikipedia.org/wiki/Kerucut' } },
     { name: { en: 'Pulley', id: 'Katrol' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Pulley', id: 'https://id.wikipedia.org/wiki/Katrol' } },
   ],
 }
