@@ -31,6 +31,7 @@ import {
 import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type NetEvent, type Session, type Snapshot } from '../../lib/dominonet'
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/dominorealtime'
 import { showBelowHeader } from '../../lib/intoview'
+import { sfx, type Sfx } from '../../lib/sound'
 import InviteCard from './InviteCard'
 
 /* ------------------------------------------------------------------------------------------------ settings */
@@ -207,8 +208,30 @@ function Table({ snap, hand, me, waiting, refusal, thinking, onAct: send, after 
     const lines = snap.events.map((e) => eventText(e, nameOf, me, t))
     for (const e of snap.events) if (e.k === 'play') lastEnd.current = e.end
     if (lines.length) setLog((prev) => [...prev, ...lines.map((text, i) => ({ key: snap.ver * 10 + i, text }))].slice(-4))
+    // one sound for what just happened: the end of the game, else my own move, else someone else's, else my turn coming
+    const ev = snap.events
+    const rank = snap.ranks?.find((r) => r.id === me)?.rank
+    const sound: Sfx | null =
+      snap.phase === 'over' && rank !== undefined
+        ? rank === 1
+          ? 'win'
+          : 'lose'
+        : ev.some((e) => e.k === 'miss' && e.id === me)
+          ? 'bad'
+          : ev.some((e) => e.k === 'play' && e.id === me)
+            ? 'place'
+            : snap.phase === 'play' && snap.turn === me && ev.some((e) => 'id' in e && e.id !== me)
+              ? 'turn'
+              : ev.some((e) => e.k === 'play' || e.k === 'draw')
+                ? 'tap'
+                : null
+    if (sound) sfx(sound)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snap.ver])
+
+  useEffect(() => {
+    if (refusal) sfx('bad')
+  }, [refusal])
 
   useEffect(() => {
     if (!refusal) return

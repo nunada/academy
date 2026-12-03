@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { sfx } from '../../lib/sound'
 import * as plain from '../../content/sudoku'
 import * as sums from '../../content/sumsudoku'
 import type { SdLevel, SdTier } from '../../content/sudoku'
@@ -93,9 +94,12 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
   }
 
-  const say = (text: string, info = false) => {
+  // a note that is not info is a problem; 'good' is info that the board is right so far
+  const say = (text: string, kind: boolean | 'good' = false) => {
+    const info = kind !== false
     said.current += 1
     setNote({ n: said.current, text, info })
+    sfx(kind === 'good' ? 'good' : info ? 'tap' : 'bad')
   }
   useEffect(() => {
     if (!note) return
@@ -137,6 +141,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
       reported.current = true
       const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
+      sfx('win')
       onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -157,11 +162,13 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
       if (marks.current[i] !== 0) return
       remember()
       notes.current = notes.current.map((m, j) => (j === i ? m ^ (1 << (d - 1)) : m))
+      sfx('tap')
       after()
       return
     }
     if (d === 0 && marks.current[i] === 0 && notes.current[i] === 0) return
     if (d !== 0 && marks.current[i] === d) d = 0
+    sfx(d === 0 ? 'remove' : 'place')
     remember()
     if (d === 0 && marks.current[i] === 0) notes.current = notes.current.map((m, j) => (j === i ? 0 : m))
     else {
@@ -189,6 +196,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   const doUndo = () => {
     const last = history.current.pop()
     if (!last) return
+    sfx('remove')
     marks.current = last.marks
     notes.current = last.notes
     reported.current = false
@@ -222,7 +230,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     if (first) say(t(...CONFLICT_TEXT[first]))
     else {
       const open = marks.current.filter((m) => m === 0).length
-      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'cell is' : 'cells are'} still empty.`, `Sejauh ini tidak ada yang salah. ${open} petak masih kosong.`), true)
+      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'cell is' : 'cells are'} still empty.`, `Sejauh ini tidak ada yang salah. ${open} petak masih kosong.`), 'good')
     }
   }
   const doHint = () => {

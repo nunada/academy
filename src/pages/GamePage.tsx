@@ -8,6 +8,7 @@ import { useRouteLang } from '../lib/useRouteLang'
 import { useI18n } from '../i18n'
 import { Rich, RichBlock } from '../components/ui'
 import { PageViews } from '../components/ViewCount'
+import { useSound } from '../lib/sound'
 import RealMatchGame from '../components/games/RealMatchGame'
 import NumberFishGame from '../components/games/NumberFishGame'
 import CodeMazeGame from '../components/games/CodeMazeGame'
@@ -43,6 +44,17 @@ const PLAYERS: Record<GameId, () => ReactNode> = {
   nonogram: () => <NonogramGame />,
 }
 
+/** the button that turns the game sounds on and off; the choice holds for every game */
+function SoundToggle({ lang }: { lang: string }) {
+  const { on, setOn } = useSound()
+  const id = lang === 'id'
+  return (
+    <button type="button" className="btn soft sm soundtoggle" aria-pressed={on} onClick={() => setOn(!on)}>
+      <span aria-hidden="true">{on ? '🔊' : '🔇'}</span> {on ? (id ? 'Suara nyala' : 'Sound on') : id ? 'Suara mati' : 'Sound off'}
+    </button>
+  )
+}
+
 /** A game's page: the game on top, then what it is, how to play it and what it practises, in words a visitor and a search engine can both read.
  *  The words come from `content/games.ts`, the same file the build draws the static HTML from. */
 export default function GamePage({ routeLang }: { routeLang: Lang }) {
@@ -71,6 +83,7 @@ export default function GamePage({ routeLang }: { routeLang: Lang }) {
           <h1>{tc(game.title)}</h1>
           <p className="artmeta">
             <PageViews kind="game" slug={game.id} />
+            <SoundToggle lang={lang} />
           </p>
         </header>
 

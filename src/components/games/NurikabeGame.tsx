@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { sfx } from '../../lib/sound'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NkLevel, type NkTier } from '../../content/nurikabe'
@@ -66,9 +67,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     window.setTimeout(() => wrapRef.current?.focus({ preventScroll: true }), 0)
   }
 
-  const say = (text: string, info = false) => {
+  // a note that is not info is a problem; 'good' is info that the board is right so far
+  const say = (text: string, kind: boolean | 'good' = false) => {
+    const info = kind !== false
     said.current += 1
     setNote({ n: said.current, text, info })
+    sfx(kind === 'good' ? 'good' : info ? 'tap' : 'bad')
   }
   useEffect(() => {
     if (!note) return
@@ -111,12 +115,14 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       reported.current = true
       const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
+      sfx('win')
       onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
 
   const edit = (changes: [number, Mark][]) => {
+    sfx('tap')
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -162,6 +168,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const doUndo = () => {
     const last = history.current.pop()
     if (!last) return
+    sfx('remove')
     marks.current = last
     reported.current = false
     setChecked(false)
@@ -191,7 +198,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     const a = analyze(puzzle, marks.current)
     const first = ORDER.find((k) => a.conflicts.some((c) => c.kind === k))
     if (first) say(t(...CONFLICT_TEXT[first]))
-    else say(t('Nothing is wrong so far. Keep going.', 'Sejauh ini tidak ada yang salah. Teruskan.'), true)
+    else say(t('Nothing is wrong so far. Keep going.', 'Sejauh ini tidak ada yang salah. Teruskan.'), 'good')
   }
   const doHint = () => {
     if (won) return

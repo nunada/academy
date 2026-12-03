@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
+import { sfx, useSfxWhen } from '../../lib/sound'
 import { PAIRS, approx, hueOfPair, evalSpec, isDone, isShown, newGame, pick, settle, stars, texOf, type GameState, type Level, type Mode } from '../../lib/realcards'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -61,6 +62,7 @@ export default function RealMatchGame() {
   const done = isDone(game)
   const pairs = PAIRS[game.level]
   const earned = stars(game.mistakes, pairs, game.mode)
+  useSfxWhen(done, 'win')
 
   const start = useCallback((lv: Level, md: Mode) => {
     setLevel(lv)
@@ -108,6 +110,10 @@ export default function RealMatchGame() {
     if (done) return
     if (!running) setRunning(true)
     const next = pick(game, i)
+    // the last pair plays the win sound instead (useSfxWhen below)
+    if (next.found.length > game.found.length) {
+      if (!isDone(next)) sfx('good')
+    } else sfx(next.miss ? 'bad' : 'tap')
     if (next.found.length > game.found.length) {
       const [a, b] = next.found[next.found.length - 1]
       setNote(`${tc(L('Match', 'Cocok'))}: ${texSpeech(texOf(next.cards[a].spec, lang), lang)} = ${texSpeech(texOf(next.cards[b].spec, lang), lang)}`)

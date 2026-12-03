@@ -28,6 +28,7 @@ import {
 import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type Session, type Snapshot } from '../../lib/trianglegamenet'
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/trianglegamerealtime'
 import InviteCard from './InviteCard'
+import { sfx, type Sfx } from '../../lib/sound'
 
 type T = (en: string, id: string) => string
 
@@ -413,15 +414,47 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
   const seat = (id: string | null) => snap.players.findIndex((p) => p.id === id)
 
   // a new move clears an old refusal
+  const lastLines = useRef(snap.lines.length)
+  const lastScore = useRef(0)
   useEffect(() => {
     if (snap.ver === lastVer.current) return
+    const first = lastVer.current === -1
     lastVer.current = snap.ver
     setSaid(null)
+    // one sound for what just happened: the end, a triangle closed, a line drawn, this screen's turn coming
+    const score = snap.players.reduce((s, p) => s + p.score, 0)
+    const drawn = snap.lines.length > lastLines.current
+    const closed = score > lastScore.current
+    lastLines.current = snap.lines.length
+    lastScore.current = score
+    if (first) return
+    const rank = me ? snap.ranks?.find((r) => r.id === me)?.rank : 1
+    const by = snap.lines[snap.lines.length - 1]?.p
+    const mineLine = drawn && (me === null || by === seat(me))
+    const sound: Sfx | null =
+      snap.phase === 'over' && snap.ranks
+        ? rank === 1
+          ? 'win'
+          : 'lose'
+        : closed
+          ? 'good'
+          : mineLine
+            ? 'place'
+            : me && snap.turn === me && drawn
+              ? 'turn'
+              : drawn
+                ? 'tap'
+                : null
+    if (sound) sfx(sound)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snap.ver])
   // a refusal from the referee (online) is said like one from the screen
   useEffect(() => {
     if (refusal) setSaid(refusal)
   }, [refusal])
+  useEffect(() => {
+    if (said) sfx('bad')
+  }, [said])
   useEffect(() => {
     if (!said) return
     const n = said.n

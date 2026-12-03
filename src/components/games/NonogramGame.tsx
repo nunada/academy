@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { sfx } from '../../lib/sound'
 import { fitNonoBoard, gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NgLevel, type NgTier } from '../../content/nonogram'
@@ -63,9 +64,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const rowEm = Math.max(...sideClues.map((li) => clueEm(clueOfLine(li))))
   const colCount = Math.max(...topClues.map((li) => clueOfLine(li).length))
 
-  const say = (text: string, info = false) => {
+  // a note that is not info is a problem; 'good' is info that the board is right so far
+  const say = (text: string, kind: boolean | 'good' = false) => {
+    const info = kind !== false
     said.current += 1
     setNote({ n: said.current, text, info })
+    sfx(kind === 'good' ? 'good' : info ? 'tap' : 'bad')
   }
   useEffect(() => {
     if (!note) return
@@ -105,12 +109,14 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       reported.current = true
       const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
+      sfx('win')
       onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
 
   const edit = (changes: [number, Mark][]) => {
+    sfx('tap')
     marks.current = marks.current.map((m, i) => {
       const c = changes.find(([j]) => j === i)
       return c ? c[1] : m
@@ -165,6 +171,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const doUndo = () => {
     const last = history.current.pop()
     if (!last) return
+    sfx('remove')
     marks.current = last
     reported.current = false
     setFlash(null)
@@ -192,7 +199,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     if (a.lines.some((l) => l.status === 'bad')) say(t('A row or a column can not show its numbers with the cells that are marked.', 'Sebuah baris atau kolom tidak mungkin menunjukkan angkanya dengan petak yang sudah ditandai.'))
     else {
       const open = a.lines.filter((l) => l.status !== 'ok').length
-      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'line does' : 'lines do'} not show its numbers yet.`, `Sejauh ini tidak ada yang salah. ${open} garis belum menunjukkan angkanya.`), true)
+      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'line does' : 'lines do'} not show its numbers yet.`, `Sejauh ini tidak ada yang salah. ${open} garis belum menunjukkan angkanya.`), 'good')
     }
   }
   const doHint = () => {

@@ -5,6 +5,7 @@ import { Rich } from '../ui'
 import { BlocksBoard, ProgramView } from '../BlocksBoard'
 import { checkLevel, countBlocks, emptyProgram, type LevelReport, type Program } from '../../lib/blocks'
 import { LEVELS, TIERS, levelById, type MazeLevel } from '../../content/codemaze'
+import { sfx } from '../../lib/sound'
 import { TIER_NEED, openTiers, parseProgress, parOf, record, starsFor, totalStars, type Progress } from '../../lib/codemaze'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -77,6 +78,7 @@ export default function CodeMazeGame() {
   function check() {
     const r = checkLevel(level.level, program)
     setReport(r)
+    sfx(r.ok ? 'win' : 'bad')
     if (!r.ok) {
       setResult(null)
       return

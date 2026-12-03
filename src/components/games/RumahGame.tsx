@@ -35,6 +35,7 @@ import { NAME_MAX, cleanName, parseRoomCode, type NetEvent, type Session, type S
 import { hostRoom, joinRoom, onlineAvailable } from '../../lib/rumahrealtime'
 import { randomId } from '../../lib/dominorealtime'
 import InviteCard from './InviteCard'
+import { sfx, type Sfx } from '../../lib/sound'
 
 /* ------------------------------------------------------------------------------------------------ settings */
 
@@ -287,6 +288,25 @@ function Table({ op, game, names, mine, thinking, away, awayLeft, timer, ver, ev
     lastVer.current = ver
     const lines = events.map((e) => eventText(e, nameOf, t, op))
     if (lines.length) setLog((prev) => [...prev, ...lines.map((text, i) => ({ key: ver * 10 + i, text }))].slice(-4))
+    // one sound for what just happened: the end, else a move of this screen, else the other player's, else this screen's turn coming
+    const own = (e: NetEvent) => 'c' in e && mine.includes(e.c)
+    const sound: Sfx | null =
+      game.status === 'over'
+        ? celebrate
+          ? 'win'
+          : game.winner && !mine.includes(game.winner)
+            ? 'lose'
+            : 'tap'
+        : events.some((e) => e.k === 'wrong' && own(e))
+          ? 'bad'
+          : events.some((e) => e.k === 'claim' && own(e))
+            ? 'place'
+            : mine.length === 1 && mine.includes(game.current) && events.some((e) => 'c' in e && !own(e))
+              ? 'turn'
+              : events.some((e) => e.k === 'pawn' || e.k === 'claim')
+                ? 'tap'
+                : null
+    if (sound) sfx(sound)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ver])
 
@@ -303,6 +323,7 @@ function Table({ op, game, names, mine, thinking, away, awayLeft, timer, ver, ev
     if (refusal && refusal.n !== refusalSeen.current) {
       refusalSeen.current = refusal.n
       say(refusalText(refusal.why, t))
+      sfx('bad')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refusal])

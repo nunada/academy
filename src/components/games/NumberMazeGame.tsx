@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { sfx } from '../../lib/sound'
 import { ALL_LEVELS, CHAPTERS, LEVEL_IDS, type MazeChapter, type MazeLevel } from '../../content/numbermaze'
 import {
   KEY_IDS,
@@ -174,17 +175,24 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
     setHintDir(null)
     const r = move(g, dir)
     if (!r.ok) {
-      if (r.blocked.reason !== 'finished') say(blockedText(r.blocked, t, lang))
+      if (r.blocked.reason !== 'finished') {
+        say(blockedText(r.blocked, t, lang))
+        sfx('bad')
+      }
       bump()
       return
     }
     setNote(null)
     bump()
+    sfx(r.won ? 'win' : 'tap')
     if (r.won) onSolved()
   }
   const doUndo = () => {
     setHintDir(null)
-    if (undo(g)) setNote(null)
+    if (undo(g)) {
+      setNote(null)
+      sfx('remove')
+    }
     bump()
   }
   const doReset = () => {

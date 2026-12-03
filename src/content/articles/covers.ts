@@ -543,8 +543,22 @@ const coneCover = (): string => {
   s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 1 ${cx + rx},${yb}" class="sm" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`
   s += `<path d="M${cx - rx},${yb} A${rx},${ry} 0 0 0 ${cx + rx},${yb}" class="st" stroke-width="3" fill="none"/>`
   s += line(cx, ya, cx - rx, yb, 'st', 3) + line(cx, ya, cx + rx, yb, 'st', 3)
-  // the cut: an ellipse across the cone, tilted
-  s += `<ellipse cx="${cx + 4}" cy="112" rx="40" ry="11" transform="rotate(-14 ${cx + 4} 112)" class="sr" stroke-width="2.5"/>`
+  // the cut: a tilted plane z = z0 + m·x through the cone, so the ellipse meets both slant sides. In the drawing a
+  // height z sits at yb − z, and a point (x, y) of a circle at cx + x, yb + y·ry/rx (y > 0 is the front)
+  const H = yb - ya
+  const z0 = 62
+  const m = 0.42
+  const cut = Array.from({ length: 73 }, (_, i) => {
+    const t = (i / 72) * 2 * Math.PI
+    const z = (z0 + m * rx * Math.cos(t)) / (1 + (m * rx * Math.cos(t)) / H)
+    const r = rx * (1 - z / H)
+    return { x: cx + r * Math.cos(t), y: yb - z + (r * Math.sin(t) * ry) / rx }
+  })
+  // points 0..36 have sin t ≥ 0 (the front half), 36..72 the back half
+  const arc = (front: boolean) =>
+    (front ? cut.slice(0, 37) : cut.slice(36)).map((p, i) => `${i ? 'L' : 'M'}${n1(p.x)},${n1(p.y)}`).join(' ')
+  s += `<path d="${arc(false)}" class="sr" stroke-width="2" stroke-dasharray="5 4" fill="none" opacity="0.7"/>`
+  s += `<path d="${arc(true)}" class="sr" stroke-width="2.5" fill="none"/>`
   // the net: a sector of 130 degrees opening downwards from (300, 28), radius 100, and the base circle under its arc
   const ax = 302
   const ay = 22

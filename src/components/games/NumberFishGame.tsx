@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { Bar, Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
+import { sfx } from '../../lib/sound'
 import { LIVES, TIERS, WORLD, createWorld, fishTex, isDigits, pondFor, starsOf, step, type Fish, type FishSpec, type GameEvent, type Input, type Level, type World } from '../../lib/fishgame'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -180,6 +181,10 @@ export default function NumberFishGame() {
 
   const handle = (events: GameEvent[]) => {
     let changed = false
+    // one sound per frame: the end of the game, else what the player's fish did
+    const end = events.find((e) => e.type === 'won' || e.type === 'lost')
+    const sound = end ? (end.type === 'won' ? 'win' : 'lose') : events.some((e) => e.type === 'hurt') ? 'bad' : events.some((e) => e.type === 'grow') ? 'good' : events.some((e) => e.type === 'eat') ? 'place' : events.some((e) => e.type === 'bump') ? 'tap' : null
+    if (sound) sfx(sound)
     for (const e of events) {
       if (e.type === 'spawn' || e.type === 'leave') changed = true
       else if (e.type === 'eat') {

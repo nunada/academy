@@ -1269,6 +1269,7 @@ a.chip.static { cursor: pointer; }
 .article-body p, .article-body li { overflow-wrap: break-word; }
 .artmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
 .artmeta a { color: var(--muted); }
+.gamepage .artmeta { align-items: center; }
 .artsection { margin-top: 38px; }
 .artsection > h2 { scroll-margin-top: 84px; font-size: 1.6rem; display: flex; align-items: baseline; gap: 8px; }
 .artsection .anchor { opacity: 0; font-size: 0.8em; text-decoration: none; color: var(--muted); }

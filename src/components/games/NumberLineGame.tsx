@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
 import { fishTex } from '../../lib/fishgame'
+import { sfx, useSfxWhen } from '../../lib/sound'
 import {
   LEVELS,
   REVEAL_AFTER,
@@ -77,6 +78,7 @@ export default function NumberLineGame() {
   const settled = game.phase === 'right' || game.phase === 'shown'
   const earned = stars(game.mistakes)
   const speak = (tex: string) => texSpeech(tex, lang)
+  useSfxWhen(done, 'win')
 
   const start = useCallback((level: Level) => {
     setGame(newGame(level, freshSeed()))
@@ -131,7 +133,13 @@ export default function NumberLineGame() {
   const onUp = () => {
     dragging.current = false
   }
-  const doCheck = () => setGame((g) => check(g))
+  const doCheck = () => {
+    if (game.mark === null) return
+    const next = check(game)
+    if (next.phase === 'right') sfx('good')
+    else if (next.phase === 'wrong') sfx('bad')
+    setGame(next)
+  }
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (done) return
     if (settled) {

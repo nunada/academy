@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
+import { sfx } from '../../lib/sound'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type HsLevel, type HsTier } from '../../content/hashi'
@@ -66,9 +67,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   }
   const deg = degrees(puzzle, bridges.current)
 
-  const say = (text: string, info = false) => {
+  // a note that is not info is a problem; 'good' is info that the board is right so far
+  const say = (text: string, kind: boolean | 'good' = false) => {
+    const info = kind !== false
     said.current += 1
     setNote({ n: said.current, text, info })
+    sfx(kind === 'good' ? 'good' : info ? 'tap' : 'bad')
   }
   useEffect(() => {
     if (!note) return
@@ -89,6 +93,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
       reported.current = true
       const r = resultOf(clock.watch.elapsed(), hinted.current, best)
       setResult(r)
+      sfx('win')
       onSolved(r.counted)
     }
     if (won) resultRef.current?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -109,6 +114,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     }
     history.current.push(bridges.current.slice())
     bridges.current = bridges.current.map((v, i) => (i === e ? nextCount(v) : v))
+    sfx(bridges.current[e] === 0 ? 'remove' : 'place')
     settle()
   }
   const tapIsland = (i: number) => {
@@ -145,6 +151,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const doUndo = () => {
     const last = history.current.pop()
     if (!last) return
+    sfx('remove')
     bridges.current = last
     reported.current = false
     settle()
@@ -171,7 +178,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     if (first) say(t(...CONFLICT_TEXT[first]))
     else {
       const open = deg.filter((d, i) => d < islands[i].n).length
-      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'island still needs' : 'islands still need'} bridges.`, `Sejauh ini tidak ada yang salah. ${open} pulau masih butuh jembatan.`), true)
+      say(t(`Nothing is wrong so far. ${open} ${open === 1 ? 'island still needs' : 'islands still need'} bridges.`, `Sejauh ini tidak ada yang salah. ${open} pulau masih butuh jembatan.`), 'good')
     }
   }
   const showEdge = (e: number, text: string) => {
