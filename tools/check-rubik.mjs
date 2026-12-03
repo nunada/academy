@@ -11,7 +11,10 @@
 //   - counting: positions at each distance from the solved cube by breadth-first search (half turns: 1, 18, 243, 3240, 43239, 574908; quarter turns 1, 12, 114,
 //     1068, 10011, 93840), the 2×2×2 by search over its corners, the number of sequences without a wasted turn, and what they say about God's number;
 //   - the algorithms the article teaches: what each does to the pieces;
-//   - the page: the text, the code samples and the numbers in them.
+//   - the page: the text, the code samples and the numbers in them;
+//   - the 3D pictures (src/lib/rubik3d.ts): turning the stickers of a position in space gives the stickers of the position after the move, for all 18
+//     moves; and what is painted on top at the middle of each sticker is that sticker exactly when a ray from it to the viewer meets no other cubie, in
+//     random views, with the cubies pulled apart and with a layer stopped part way through a turn.
 
 import fs from 'node:fs'
 import os from 'node:os'
@@ -24,7 +27,7 @@ const ROOT = process.cwd()
 const FAST = process.env.RUBIK_FAST === '1'
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rubik-'))
 const q = (p) => path.join(ROOT, p).split(path.sep).join('/')
-fs.writeFileSync(path.join(tmp, 'e.ts'), `export * from '${q('src/lib/rubik.ts')}'`)
+fs.writeFileSync(path.join(tmp, 'e.ts'), `export * from '${q('src/lib/rubik.ts')}'; export * from '${q('src/lib/rubik3d.ts')}'`)
 const outFile = path.join(tmp, 'e.mjs')
 await build({ entryPoints: [path.join(tmp, 'e.ts')], bundle: true, format: 'esm', outfile: outFile, logLevel: 'error' })
 const R = await import('file://' + outFile.split(path.sep).join('/'))
@@ -1022,7 +1025,7 @@ print(json.dumps([str(o) for o in orders]))`,
     ok(new RegExp(`\\b${fn}\\b`).test(ui.replace(/import[\s\S]*?from '..\/..\/lib\/rubik'/, '')), `the widgets use ${fn} from the engine`)
   ok(/role="img"/.test(ui) && (ui.match(/aria-live="polite"/g) ?? []).length >= 4 && /role="status" aria-live="polite"/.test(ui) && /aria-label/.test(ui), 'the net has a label and results are announced')
   const widgets = read('src/components/article/Widgets.tsx')
-  for (const [name, comp] of [['rbplay', 'RubikPlay'], ['rbcount', 'RubikCount'], ['rborder', 'RubikOrder'], ['rbparity', 'RubikParity']]) {
+  for (const [name, comp] of [['rb3d', 'RubikPieces'], ['rbplay', 'RubikPlay'],['rbcount', 'RubikCount'], ['rborder', 'RubikOrder'], ['rbparity', 'RubikParity']]) {
     ok(new RegExp(`case '${name}':\\s*return <${comp} />`).test(widgets), `Widgets.tsx shows ${name}`)
     ok(new RegExp(`\\| '${name}'`).test(read('src/content/articles/types.ts')), `${name} is a widget name`)
     ok(new RegExp(`\\b${name}: \\{\\s*title`).test(read('src/content/articles/widgets.ts')), `${name} is described`)
@@ -1039,6 +1042,123 @@ print(json.dumps([str(o) for o in orders]))`,
   // the net puts the faces where a net puts them
   ok(/U: \[1, 0\], L: \[0, 1\], F: \[1, 1\], R: \[2, 1\], B: \[3, 1\], D: \[1, 2\]/.test(ui), 'the net: U above F, then L F R B across, D below F')
   ok(/U: 0, R: 9, F: 18, D: 27, L: 36, B: 45/.test(ui), 'the faces start at 0, 9, 18, 27, 36, 45 in the 54 colors')
+}
+
+/* ------------------------------------------------------------------------------------------------ the 3D pictures */
+{
+  // the stickers: 54, one per (cubie, outward direction), on the outside of the cube, 3 on a corner, 2 on an edge, 1 on a center
+  const key = (s) => s.cubie.join(',') + '|' + s.normal.join(',')
+  ok(R.STICKERS.length === 54 && new Set(R.STICKERS.map(key)).size === 54 && R.STICKERS.every((s, i) => s.index === i), '54 stickers, each in its own place')
+  ok(R.STICKERS.every((s) => R.dot(s.cubie, s.normal) === 1 && s.normal.filter((x) => x !== 0).length === 1), 'every sticker is on the outside of its cubie')
+  ok(R.CUBIES.length === 26 && R.CUBIES.every((c) => R.STICKERS.filter((s) => s.cubie.join() === c.join()).length === { corner: 3, edge: 2, center: 1 }[R.kindOf(c)]), '3 stickers on a corner, 2 on an edge, 1 on a center')
+  ok(R.facelets(R.SOLVED).split('').every((ch, i) => ch === R.STICKERS[i].face), 'the solved cube: every sticker has the color of its face')
+  ok(R.STICKERS.every((s) => R.stickerAt(s.cubie, s.normal) === s.index) && R.stickerAt([0, 0, 1], [1, 0, 0]) === -1, 'stickerAt finds each sticker, and none where there is none')
+  // a move in space is the move of the engine
+  const rand = rng(31)
+  for (let trial = 0; trial < (FAST ? 4 : 30); trial++) {
+    const st = R.stateOf(R.scramble(1 + Math.floor(rand() * 1e9), 25))
+    for (const face of R.FACES)
+      for (const turns of [1, 2, 3]) {
+        const f = R.facelets(st)
+        const g = R.facelets(R.applyMove(st, { face, turns }))
+        const a = R.turnAngle(turns)
+        ok(
+          R.STICKERS.every((s) => {
+            const j = R.inLayer(s.cubie, face) ? R.stickerAt(R.rotate(s.cubie, R.NORMAL[face], a), R.rotate(s.normal, R.NORMAL[face], a)) : s.index
+            return g[j] === f[s.index]
+          }),
+          `turning the stickers in space by ${face}${['', '', '2', "'"][turns]} gives the engine's cube`,
+        )
+      }
+  }
+  ok(R.FACES.every((f) => R.CUBIES.filter((c) => R.inLayer(c, f)).length === 9), 'a layer holds 9 cubies')
+  // what is painted on top. A ray from the middle of a sticker toward the viewer: if it meets no cubie, the sticker must be on top there; if it passes
+  // through a cubie, it must not be.
+  const viewDir = (v) => [R.toView([1, 0, 0], v)[2], R.toView([0, 1, 0], v)[2], R.toView([0, 0, 1], v)[2]]
+  const inside = (pt, poly) => {
+    let sgn = 0
+    for (let i = 0; i < poly.length; i++) {
+      const [ax, ay] = poly[i]
+      const [bx, by] = poly[(i + 1) % poly.length]
+      const c = (bx - ax) * (pt[1] - ay) - (by - ay) * (pt[0] - ax)
+      if (Math.abs(c) < 1e-9) continue
+      if (sgn === 0) sgn = Math.sign(c)
+      else if (Math.sign(c) !== sgn) return false
+    }
+    return true
+  }
+  let tested = 0
+  let hidden = 0
+  let grazing = 0
+  const views = FAST ? 60 : 400
+  for (let k = 0; k < views; k++) {
+    const v = { yaw: (rand() - 0.5) * 2 * Math.PI, pitch: (rand() - 0.5) * 2.9 }
+    const gap = k % 3 === 0 ? rand() * 0.9 : 0
+    const t = k % 2 === 0 ? { face: R.FACES[Math.floor(rand() * 6)], angle: (rand() - 0.5) * 2 * Math.PI } : null
+    const polys = R.scene(v, { gap, turning: t })
+    const turned = (c) => !!t && R.inLayer(c, t.face)
+    const rot = (c, p) => (turned(c) ? R.rotate(p, R.NORMAL[t.face], t.angle) : p)
+    const d = viewDir(v)
+    const hits = (c, P, h) => {
+      // slab test of the ray P + s·d, s > 0, against the box of cubie c with half side h
+      const center = rot(c, c.map((x) => x * (1 + gap)))
+      let lo = 1e-7
+      let hi = Infinity
+      for (const e of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
+        const ax = rot(c, e)
+        const o = R.dot(ax, [P[0] - center[0], P[1] - center[1], P[2] - center[2]])
+        const dd = R.dot(ax, d)
+        if (Math.abs(dd) < 1e-12) {
+          if (Math.abs(o) > h) return false
+          continue
+        }
+        let s1 = (-h - o) / dd
+        let s2 = (h - o) / dd
+        if (s1 > s2) [s1, s2] = [s2, s1]
+        lo = Math.max(lo, s1)
+        hi = Math.min(hi, s2)
+      }
+      return hi > lo
+    }
+    for (const s of R.STICKERS) {
+      const n = rot(s.cubie, s.normal)
+      if (R.toView(n, v)[2] < 0.05) continue // edge-on or facing away
+      // the middle of the sticker and four points near its corners
+      const u = s.normal[0] !== 0 ? [0, 1, 0] : [1, 0, 0]
+      const wv = [s.normal[1] * u[2] - s.normal[2] * u[1], s.normal[2] * u[0] - s.normal[0] * u[2], s.normal[0] * u[1] - s.normal[1] * u[0]]
+      let fine = true
+      let where = ''
+      for (const [a, b] of [[0, 0], [0.37, 0.37], [-0.37, 0.37], [0.37, -0.37], [-0.37, -0.37]]) {
+        const P = rot(s.cubie, s.cubie.map((x, i) => x * (1 + gap) + s.normal[i] * 0.5005 + u[i] * a + wv[i] * b))
+        const w = R.toView(P, v)
+        const pt = [w[0], -w[1]]
+        let top = null
+        for (const p of polys) if (inside(pt, p.pts)) top = p
+        // a ray that only grazes a cubie (within 0.002 of its edge) is neither hidden nor in sight: skipped
+        const others = R.CUBIES.filter((c) => c.join() !== s.cubie.join())
+        const blocked = others.some((c) => hits(c, P, 0.499))
+        if (!blocked && others.some((c) => hits(c, P, 0.501))) {
+          grazing++
+          continue
+        }
+        tested++
+        if (blocked) hidden++
+        if (blocked ? top?.sticker === s.index : top?.sticker !== s.index) {
+          fine = false
+          where = `${blocked ? 'hidden' : 'in sight'} at (${a}, ${b})`
+          break
+        }
+      }
+      if (!ok(fine, `painted on top: sticker ${s.index} ${where} in view ${JSON.stringify(v)} gap ${gap} ${t ? t.face + ' ' + t.angle : ''}`)) break
+    }
+  }
+  ok(tested > views * 20 && hidden > views / 10 && grazing < tested / 50, `the painter's test met both cases (${tested} points, ${hidden} hidden, ${grazing} grazing skipped)`)
+  if (!FAST) console.log(`3D painter: ${tested} points tested, ${hidden} hidden, ${grazing} grazing skipped`)
+  // a whole cube at rest shows 3 faces from a corner view, 27 stickers, painted in the 105 polygons of the faces turned toward the viewer
+  const v0 = { yaw: -0.62, pitch: 0.52 }
+  ok(R.visibleStickers(v0).length === 27 && R.scene(v0).length === 105, 'the picture at rest: 27 stickers in sight, 105 faces')
+  ok(R.scene(v0, { gap: 0.5, core: true }).some((p) => p.sticker === -2) && !R.scene(v0).some((p) => p.sticker === -2), 'the core is drawn only when asked for')
+  ok(Math.abs(R.turnAngle(1) + Math.PI / 2) < 1e-12 && Math.abs(R.turnAngle(2) + Math.PI) < 1e-12 && Math.abs(R.turnAngle(3) - Math.PI / 2) < 1e-12, 'turn angles: a quarter clockwise, a half, a quarter back')
 }
 
 console.log(`rubik check: ${checks} checks, ${bad} failure(s)`)

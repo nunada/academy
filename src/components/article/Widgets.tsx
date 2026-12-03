@@ -46,7 +46,7 @@ import { CosineLawAngles, CosineLawHinge, CosineLawTrip } from './CosineLawWidge
 import { LinSysGraph, LinSysIll, LinSysSteps } from './LinSysWidgets'
 import { CubeMeasure, CubeNet, CubeSlice } from './CubeWidgets'
 import { BoxFit, BoxMeasure, BoxSameSurface } from './BoxWidgets'
-import { RubikCount, RubikOrder, RubikParity, RubikPlay } from './RubikWidgets'
+import { RubikCount, RubikOrder, RubikParity, RubikPieces, RubikPlay } from './RubikWidgets'
 import { PrismBuild, PrismCylinder, PrismLight, PrismNet } from './PrismWidgets'
 import { PyramidBuild, PyramidFrustum, PyramidNetView, PyramidSlices } from './PyramidWidgets'
 import { CylinderArchimedes, CylinderBuild, CylinderNet, CylinderTank } from './CylinderWidgets'
@@ -1216,6 +1216,8 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <BoxSameSurface />
     case 'bxfit':
       return <BoxFit />
+    case 'rb3d':
+      return <RubikPieces />
     case 'rbplay':
       return <RubikPlay />
     case 'rbcount':

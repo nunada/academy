@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactElement } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import {
@@ -33,6 +33,7 @@ import {
   type Move,
   type PositionRow,
 } from '../../lib/rubik'
+import { CUBIES, kindOf, scene, turnAngle, type V3, type View } from '../../lib/rubik3d'
 import { Frame, L, Tex } from './widgetKit'
 
 /** The colors of the six faces. A real cube looks the same in the light and the dark theme, so these are not theme tokens. */
@@ -86,6 +87,136 @@ const faceWords = (cube: Cube): string => {
 
 const freshSeed = () => Math.floor(Math.random() * 2 ** 31)
 
+/* ------------------------------------------------------------------------------- 3D */
+
+/** A color darkened in the shade: k = 1 keeps it, smaller is darker. */
+function shade(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (s: number) => Math.round(((n >> s) & 255) * k)
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`
+}
+const PLASTIC = '#222326'
+const prefersLessMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+/** The cube in 3D, turned by dragging or with the arrow keys. `stickers` is the 54-letter facelet string; a layer in the
+ *  middle of a turn, a gap that pulls the cubies apart, and a choice of cubies to show in full are optional. */
+function Cube3D({
+  stickers,
+  label,
+  turning = null,
+  gap = 0,
+  lit,
+  max = 300,
+}: {
+  stickers: string
+  label: string
+  turning?: { face: Face; angle: number } | null
+  gap?: number
+  lit?: (c: V3) => boolean
+  max?: number
+}) {
+  const { tc } = useI18n()
+  const [view, setView] = useState<View>({ yaw: -0.62, pitch: 0.52 })
+  const drag = useRef<{ x: number; y: number; v: View } | null>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  // the focus ring only for keyboard focus, not after a drag with the mouse or a finger
+  const [ring, setRing] = useState(false)
+  const polys = scene(view, { turning, gap, core: gap > 0.04 })
+  const R = (1.5 + gap) * Math.sqrt(3) + 0.08
+  const clampPitch = (p: number) => Math.max(-1.45, Math.min(1.45, p))
+  const onDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { x: e.clientX, y: e.clientY, v: view }
+  }
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const d = drag.current
+    if (!d || !svgRef.current) return
+    const k = (2 * R) / svgRef.current.getBoundingClientRect().width / 1.6
+    setView({ yaw: d.v.yaw + (e.clientX - d.x) * k, pitch: clampPitch(d.v.pitch + (e.clientY - d.y) * k) })
+  }
+  const onKey = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    const m: Record<string, [number, number]> = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }
+    if (!m[e.key]) return
+    e.preventDefault()
+    setRing(true)
+    setView((v) => ({ yaw: v.yaw + m[e.key][0], pitch: clampPitch(v.pitch + m[e.key][1]) }))
+  }
+  return (
+    <svg
+      ref={svgRef}
+      viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`}
+      role="img"
+      tabIndex={0}
+      aria-label={`${label} ${tc(L('Drag it or use the arrow keys to turn it.', 'Seret atau pakai tombol panah untuk memutarnya.'))}`}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={() => (drag.current = null)}
+      onPointerCancel={() => (drag.current = null)}
+      onKeyDown={onKey}
+      onFocus={(e) => setRing(e.currentTarget.matches(':focus-visible'))}
+      onBlur={() => setRing(false)}
+      style={{ width: '100%', maxWidth: max, display: 'block', margin: '6px auto', touchAction: 'none', cursor: 'grab', outline: ring ? undefined : 'none' }}
+    >
+      {polys.map((p, i) => {
+        const pts = p.pts.map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ')
+        const on = !lit || p.sticker === -2 || lit(p.cubie)
+        const k = 0.62 + 0.38 * p.light
+        if (p.sticker === -2) return <polygon key={i} points={pts} fill="#55575c" stroke="#111" strokeWidth={0.03} />
+        if (p.sticker === -1) return <polygon key={i} points={pts} fill={shade(PLASTIC, 0.7 + 0.6 * p.light)} fillOpacity={on ? 1 : 0.16} stroke="#0d0d0f" strokeOpacity={on ? 1 : 0.3} strokeWidth={0.025} strokeLinejoin="round" />
+        return <polygon key={i} points={pts} fill={shade(COLOR[stickers[p.sticker]], k)} fillOpacity={on ? 1 : 0.18} strokeLinejoin="round" />
+      })}
+    </svg>
+  )
+}
+
+/* -------------------------------------------------------------------------- the pieces */
+
+type PieceKind = 'all' | 'corner' | 'edge' | 'center'
+const SOLVED_STICKERS = facelets(SOLVED)
+
+export function RubikPieces() {
+  const { tc } = useI18n()
+  const [kind, setKind] = useState<PieceKind>('all')
+  const [gap, setGap] = useState(0)
+  const count = kind === 'all' ? 26 : CUBIES.filter((c) => kindOf(c) === kind).length
+  const names: Record<PieceKind, Loc> = { all: L('All 26', 'Semua 26'), corner: L('Corners (8)', 'Sudut (8)'), edge: L('Edges (12)', 'Rusuk (12)'), center: L('Centers (6)', 'Pusat (6)') }
+  const said: Record<PieceKind, Loc> = {
+    all: L('All 26 pieces: 8 corners, 12 edges and 6 centers.', 'Semua 26 keping: 8 sudut, 12 rusuk, dan 6 pusat.'),
+    corner: L('The 8 corner pieces, each with 3 stickers: 24 stickers.', '8 keping sudut, masing-masing dengan 3 stiker: 24 stiker.'),
+    edge: L('The 12 edge pieces, each with 2 stickers: 24 stickers.', '12 keping rusuk, masing-masing dengan 2 stiker: 24 stiker.'),
+    center: L('The 6 center pieces, each with 1 sticker, fixed to the core: 6 stickers.', '6 keping pusat, masing-masing dengan 1 stiker, melekat pada inti: 6 stiker.'),
+  }
+  return (
+    <Frame name="rb3d">
+      <div className="chips" style={{ justifyContent: 'center' }}>
+        {(['all', 'corner', 'edge', 'center'] as const).map((k) => (
+          <button key={k} type="button" className={`chip${kind === k ? ' on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>
+            {tc(names[k])}
+          </button>
+        ))}
+      </div>
+      <Cube3D
+        stickers={SOLVED_STICKERS}
+        gap={gap}
+        lit={kind === 'all' ? undefined : (c) => kindOf(c) === kind}
+        label={tc(L(`A Rubik's cube in 3D. ${tc(said[kind])}`, `Kubus Rubik dalam 3D. ${tc(said[kind])}`))}
+      />
+      <label className="lbl" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
+        {tc(L('Pull apart', 'Bongkar'))}
+        <input type="range" min={0} max={0.9} step={0.01} value={gap} onChange={(e) => setGap(Number(e.target.value))} aria-label={tc(L('Pull the pieces apart', 'Renggangkan keping-kepingnya'))} style={{ width: 180 }} />
+      </label>
+      <div className="wgtout" aria-live="polite">
+        <p className="okline">{tc(said[kind])}</p>
+        <p className="small">
+          {gap > 0.04
+            ? tc(L(`Pulled apart, the hidden core shows in the middle: the 6 centers are screwed to it, and the ${count === 26 ? '20 moving pieces' : 'other pieces'} are held in place only by their neighbors.`, `Setelah direnggangkan, inti tersembunyi tampak di tengah: 6 pusat disekrup padanya, dan ${count === 26 ? '20 keping yang berpindah' : 'keping-keping lain'} hanya ditahan oleh tetangga-tetangganya.`))
+            : tc(L('Drag the cube to look at it from every side, and pull it apart with the slider.', 'Seret kubus untuk melihatnya dari segala sisi, dan bongkar dengan penggeser.'))}
+        </p>
+      </div>
+    </Frame>
+  )
+}
+
 /* ------------------------------------------------------------------------------- play */
 
 const TURN_LABEL: ['', "'", '2'] = ['', "'", '2']
@@ -99,21 +230,83 @@ export function RubikPlay() {
   const solved = isSolved(cube)
   // the way back from here: the scramble and every move since, undone from the last
   const back = invertAlg([...scr, ...moves])
-  const turn = (face: Face, kind: 0 | 1 | 2) => setMoves((m) => [...m, { face, turns: kind === 0 ? 1 : kind === 1 ? 3 : 2 }])
+
+  // The picture runs behind the logical cube: `shown` plus the queued turns is always `cube`. Each queued turn is
+  // animated in turn; a scramble or a reset jumps without animation.
+  const [shown, setShown] = useState<Cube>(SOLVED)
+  const [queue, setQueue] = useState<{ m: Move; id: number }[]>([])
+  const [prog, setProg] = useState<number | null>(null)
+  const nextId = useRef(0)
+  const queueLen = useRef(0)
+  queueLen.current = queue.length
+  const enqueue = (ms: Move[]) => setQueue((q) => [...q, ...ms.map((m) => ({ m, id: nextId.current++ }))])
+  const head = queue[0]
+  useEffect(() => {
+    if (!head) return
+    const finish = () => {
+      setProg(null)
+      setShown((s) => applyMove(s, head.m))
+      setQueue((q) => q.slice(1))
+    }
+    if (prefersLessMotion()) {
+      finish()
+      return
+    }
+    // quicker when many turns are waiting, as for the way back
+    const dur = (queueLen.current > 3 ? 120 : 260) * (head.m.turns === 2 ? 1.4 : 1)
+    const t0 = performance.now()
+    let raf = 0
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur)
+      if (t < 1) {
+        setProg(t)
+        raf = requestAnimationFrame(step)
+      } else finish()
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [head?.id])
+  const jump = (to: Cube) => {
+    setQueue([])
+    setProg(null)
+    setShown(to)
+  }
+  const ease = (t: number) => t * t * (3 - 2 * t)
+  const turning = head && prog !== null ? { face: head.m.face, angle: turnAngle(head.m.turns) * ease(prog) } : null
+
+  const turn = (face: Face, kind: 0 | 1 | 2) => {
+    const m: Move = { face, turns: kind === 0 ? 1 : kind === 1 ? 3 : 2 }
+    setMoves((ms) => [...ms, m])
+    enqueue([m])
+  }
   const doScramble = () => {
     const sc = scramble(freshSeed(), 25)
     setScr(sc)
     setStart(applyAlg(SOLVED, sc))
     setMoves([])
+    jump(applyAlg(SOLVED, sc))
   }
   const reset = () => {
     setScr([])
     setStart(SOLVED)
     setMoves([])
+    jump(SOLVED)
+  }
+  const undo = () => {
+    const last = moves[moves.length - 1]
+    if (!last) return
+    setMoves((m) => m.slice(0, -1))
+    enqueue(invertAlg([last]))
   }
   return (
     <Frame name="rbplay">
-      <Net cube={cube} label={tc(L('The cube as a net of 54 colored squares', 'Kubus sebagai jaring dari 54 persegi berwarna'))} />
+      <Cube3D
+        stickers={facelets(shown)}
+        turning={turning}
+        label={tc(L('The cube in 3D; each turn is shown as it happens.', 'Kubus dalam 3D; setiap putaran ditampilkan saat terjadi.'))}
+        max={280}
+      />
+      <Net cube={shown} max={240} label={tc(L('The same cube as a net of 54 colored squares', 'Kubus yang sama sebagai jaring dari 54 persegi berwarna'))} />
       <div className="sr-only" role="status" aria-live="polite">
         {solved ? tc(L('The cube is solved.', 'Kubus sudah terpecahkan.')) : tc(L('The cube is not solved.', 'Kubus belum terpecahkan.'))} {faceWords(cube)}
       </div>
@@ -136,10 +329,16 @@ export function RubikPlay() {
         <button className="btn ghost sm" onClick={reset}>
           {tc(L('Reset', 'Reset'))}
         </button>
-        <button className="btn ghost sm" onClick={() => setMoves((m) => m.slice(0, -1))} disabled={moves.length === 0}>
+        <button className="btn ghost sm" onClick={undo} disabled={moves.length === 0}>
           {tc(L('Undo', 'Urungkan'))}
         </button>
-        <button className="btn ghost sm" onClick={() => setMoves((m) => [...m, ...back])} disabled={solved}
+        <button
+          className="btn ghost sm"
+          onClick={() => {
+            setMoves((m) => [...m, ...back])
+            enqueue(back)
+          }}
+          disabled={solved}
           title={tc(L('Apply the way back: the same moves backwards, each undone', 'Terapkan jalan kembali: gerakan yang sama mundur, masing-masing dibalik'))}
         >
           {tc(L('Apply the way back', 'Terapkan jalan kembali'))}

@@ -269,6 +269,7 @@ export type WidgetName =
   | 'qbmap'
   | 'qbsun'
   | 'qbground'
+  | 'rb3d'
   | 'rbplay'
   | 'rbcount'
   | 'rborder'

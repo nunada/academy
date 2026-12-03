@@ -1720,11 +1720,18 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Kirim sinar ke dalam prisma: ubah sudut puncak, indeks bias, dan sudut datang, dan lihat deviasi, deviasi minimum, pemantulan sempurna, dan dua warna yang terpisah.',
     },
   },
+  rb3d: {
+    title: { en: 'Interactive: the pieces of a Rubik’s cube in 3D', id: 'Interaktif: keping-keping kubus Rubik dalam 3D' },
+    description: {
+      en: 'Turn the cube in 3D by dragging, pick out the 8 corners, 12 edges or 6 centers, and pull the pieces apart to see the core that holds them.',
+      id: 'Putar kubus dalam 3D dengan menyeret, sorot 8 sudut, 12 rusuk, atau 6 pusat, dan renggangkan keping-kepingnya untuk melihat inti yang menahannya.',
+    },
+  },
   rbplay: {
     title: { en: 'Interactive: turn a Rubik’s cube', id: 'Interaktif: putar kubus Rubik' },
     description: {
-      en: 'Turn the six faces a quarter or a half turn either way, scramble the cube, undo moves, and see the way back: the same moves in the opposite order, each one undone.',
-      id: 'Putar keenam sisi seperempat atau setengah putaran ke arah mana pun, acak kubus, urungkan gerakan, dan lihat jalan kembali: gerakan yang sama dalam urutan terbalik, masing-masing dibalik.',
+      en: 'Turn the six faces a quarter or a half turn either way and watch the layer turn in 3D, scramble the cube, undo moves, and see the way back: the same moves in the opposite order, each one undone.',
+      id: 'Putar keenam sisi seperempat atau setengah putaran ke arah mana pun dan lihat lapisannya berputar dalam 3D, acak kubus, urungkan gerakan, dan lihat jalan kembali: gerakan yang sama dalam urutan terbalik, masing-masing dibalik.',
     },
   },
   rbcount: {

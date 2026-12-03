@@ -40,7 +40,7 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**A Rubik’s cube is made of $26$ small pieces, called cubies, held together around a hidden core: $8$ corner pieces with three colored stickers, $12$ edge pieces with two, and $6$ center pieces with one, which makes $54$ stickers.** The corners and the edges are the pieces that move. Each center is fixed to the core and only spins on the spot, so the centers never change places with one another and the color of a face is decided by its center. Turning an outer face moves $8$ pieces, $4$ corners and $4$ edges, and turns the center of that face in place.
+            T`**A Rubik’s cube is made of $26$ small pieces, called cubies, held together around a hidden core: $8$ corner pieces with three colored stickers, $12$ edge pieces with two, and $6$ center pieces with one, which makes $54$ stickers.** The corners and the edges are the pieces that move. Each center is fixed to the core and only spins on the spot, so the centers never change places with one another and the color of a face is decided by its center. Turning an outer face moves $8$ pieces, $4$ corners and $4$ edges, and turns the center of that face in place. Turn the cube in the picture below, pick out each kind of piece, and pull the pieces apart to see the core.
 
 | Kind of piece | How many | Stickers on each | Stickers together | What a turn of a face does to it |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ A piece never changes its kind: a corner piece is always in a corner place and a
 
 - for each of the $8$ corner places, which corner piece is there and how it is twisted, $0$, $1$ or $2$ thirds of a turn;
 - for each of the $12$ edge places, which edge piece is there and whether it is flipped, $0$ or $1$.`,
-            T`**Kubus Rubik terbuat dari $26$ keping kecil, yang disebut kubik, yang diikat mengelilingi inti tersembunyi: $8$ keping sudut dengan tiga stiker berwarna, $12$ keping rusuk dengan dua, dan $6$ keping pusat dengan satu, sehingga ada $54$ stiker.** Sudut dan rusuk adalah keping yang berpindah. Setiap pusat melekat pada inti dan hanya berputar di tempat, jadi pusat-pusat tak pernah bertukar tempat dan warna sebuah sisi ditentukan oleh pusatnya. Memutar sebuah sisi luar menggerakkan $8$ keping, $4$ sudut dan $4$ rusuk, dan memutar pusat sisi itu di tempatnya.
+            T`**Kubus Rubik terbuat dari $26$ keping kecil, yang disebut kubik, yang diikat mengelilingi inti tersembunyi: $8$ keping sudut dengan tiga stiker berwarna, $12$ keping rusuk dengan dua, dan $6$ keping pusat dengan satu, sehingga ada $54$ stiker.** Sudut dan rusuk adalah keping yang berpindah. Setiap pusat melekat pada inti dan hanya berputar di tempat, jadi pusat-pusat tak pernah bertukar tempat dan warna sebuah sisi ditentukan oleh pusatnya. Memutar sebuah sisi luar menggerakkan $8$ keping, $4$ sudut dan $4$ rusuk, dan memutar pusat sisi itu di tempatnya. Putar kubus pada gambar di bawah, sorot tiap jenis keping, dan renggangkan keping-kepingnya untuk melihat intinya.
 
 | Jenis keping | Banyaknya | Stiker pada tiap keping | Jumlah stiker | Yang dilakukan putaran sisi padanya |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@ Sebuah keping tak pernah berganti jenis: keping sudut selalu di tempat sudut dan
 - untuk setiap dari $12$ tempat rusuk, keping rusuk mana yang ada di sana dan apakah ia terbalik, $0$ atau $1$.`,
           ),
         },
+        { kind: 'widget', name: 'rb3d' },
       ],
     },
 
