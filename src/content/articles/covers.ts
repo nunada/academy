@@ -1292,7 +1292,7 @@ const earthCover = (): string => {
     s += line(200 + 30 * Math.cos(a), 108 + 30 * Math.sin(a), 200 + 38 * Math.cos(a), 108 + 38 * Math.sin(a), 'sc', 2.4)
   }
   s += earth(54, true) + earth(346, false)
-  s += text(54, 178, '21·06', 15, 'tm') + text(346, 178, '21·12', 15, 'tm') + text(200, 34, '23.44°', 20, '')
+  s += text(54, 178, '21·06', 15, 'tm') + text(346, 178, '22·12', 15, 'tm') + text(200, 34, '23.44°', 20, '')
   return s
 }
 

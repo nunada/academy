@@ -36,8 +36,8 @@ const MONTHS: Loc[] = [
   L('Jan', 'Jan'), L('Feb', 'Feb'), L('Mar', 'Mar'), L('Apr', 'Apr'), L('May', 'Mei'), L('Jun', 'Jun'),
   L('Jul', 'Jul'), L('Aug', 'Agu'), L('Sep', 'Sep'), L('Oct', 'Okt'), L('Nov', 'Nov'), L('Dec', 'Des'),
 ]
-const YEAR = 2026
-/** The Julian day of 00:00 UTC on day `n` (0: 1 January) of 2026. */
+const YEAR = 2027
+/** The Julian day of 00:00 UTC on day `n` (0: 1 January) of 2027. */
 const dayStart = (n: number) => jdOfDate(YEAR, 1, 1) + n
 const dayNumber = (m: number, d: number) => Math.round(jdOfDate(YEAR, m, d) - dayStart(0))
 
@@ -49,12 +49,12 @@ function useDate() {
   }
 }
 
-/** The equinoxes and solstices of 2026 as chips that set the day. */
+/** The equinoxes and solstices of 2027 (their dates in universal time) as chips that set the day. */
 const MARKS: { n: number; label: Loc }[] = [
   { n: dayNumber(3, 20), label: L('March equinox', 'ekuinoks Maret') },
   { n: dayNumber(6, 21), label: L('June solstice', 'solstis Juni') },
   { n: dayNumber(9, 23), label: L('September equinox', 'ekuinoks September') },
-  { n: dayNumber(12, 21), label: L('December solstice', 'solstis Desember') },
+  { n: dayNumber(12, 22), label: L('December solstice', 'solstis Desember') },
 ]
 
 function DayControl({ value, onChange }: { value: number; onChange: (n: number) => void }) {
@@ -332,10 +332,10 @@ export function EarthSeasons() {
         <ellipse cx={170} cy={80} rx={120} ry={56} fill="none" stroke="var(--fig-muted)" strokeDasharray="3 4" />
         <circle cx={170} cy={80} r={14} fill="var(--fig-c)" />
         {[
-          { a: 180, t: L('21 Mar', '21 Mar') },
+          { a: 180, t: L('20 Mar', '20 Mar') },
           { a: 270, t: L('21 Jun', '21 Jun') },
           { a: 0, t: L('23 Sep', '23 Sep') },
-          { a: 90, t: L('21 Dec', '21 Des') },
+          { a: 90, t: L('22 Dec', '22 Des') },
         ].map((m) => (
           <text key={m.a} x={170 + 142 * Math.cos(m.a * RAD)} y={80 - 70 * Math.sin(m.a * RAD) + 4} fontSize={11} textAnchor="middle" fill="var(--fig-muted)">
             {tc(m.t)}

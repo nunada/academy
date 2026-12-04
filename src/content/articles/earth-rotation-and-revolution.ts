@@ -199,40 +199,40 @@ Dalam satu zona pun Matahari terbit lebih lambat di barat. Banda Aceh, pada $95{
           text: L(
             T`**Seasons come from the tilt of the axis: for half of the orbit the Northern Hemisphere leans toward the Sun and gets higher, longer sunshine, and for the other half the Southern Hemisphere does.**
 
-In short, that is why we have seasons: the axial tilt of the Earth, held in a fixed direction while the planet goes round. The declination $\delta$ of the Sun is the latitude where it is straight overhead. It swings between $+23.44^\circ$ and $-23.44^\circ$, the Tropic of Cancer and the Tropic of Capricorn. The four turning points in 2026 and 2027 are (UTC, from the US Naval Observatory):
+In short, that is why we have seasons: the axial tilt of the Earth, held in a fixed direction while the planet goes round. The declination $\delta$ of the Sun is the latitude where it is straight overhead. It swings between $+23.44^\circ$ and $-23.44^\circ$, the Tropic of Cancer and the Tropic of Capricorn. The four turning points of 2027, from the US Naval Observatory, are:
 
-| Moment | 2026 | 2027 | Sun is overhead at |
+| Moment | 2027, UTC | 2027, WIB | Sun is overhead at |
 |---|---|---|---|
-| March equinox | 20 Mar 14:46 | 20 Mar 20:25 | equator |
-| June solstice | 21 Jun 08:24 | 21 Jun 14:11 | $23.44^\circ$ N |
-| September equinox | 23 Sep 00:05 | 23 Sep 06:02 | equator |
-| December solstice | 21 Dec 20:50 | 22 Dec 02:42 | $23.44^\circ$ S |
+| March equinox | 20 Mar 20:25 | 21 Mar 03:25 | equator |
+| June solstice | 21 Jun 14:11 | 21 Jun 21:11 | $23.44^\circ$ N |
+| September equinox | 23 Sep 06:02 | 23 Sep 13:02 | equator |
+| December solstice | 22 Dec 02:42 | 22 Dec 09:42 | $23.44^\circ$ S |
 
-In Indonesian western time add seven hours: the December solstice of 2026 falls on 22 December at $03{:}50$ WIB.
+WIB, western Indonesian time, is seven hours ahead of UTC, so in Jakarta the March equinox of 2027 falls on 21 March. In 2028, a leap year, the extra day pulls the four moments earlier: 20 March, 20 June, 22 September and 21 December in UTC.
 
-**It is not the distance.** The Earth is closest to the Sun, $147.1$ million km, on 3 January 2026, and farthest, $152.1$ million km, on 6 July. The sunlight is about $7\%$ stronger in January, yet it is winter in the north. The tilt matters far more: at $40^\circ$ N the noon Sun stands $73.4^\circ$ high in June and $26.6^\circ$ in December, and each square meter of ground receives about $\frac{\sin 73.4^\circ}{\sin 26.6^\circ}\approx2.1$ times as much light at noon in June. Why orbits are ellipses, and how the speed changes along them, is part of [the story of planetary orbits](article:ellipse#planet-orbits).
+**It is not the distance.** The Earth is closest to the Sun, $147.1$ million km, on 3 January 2027, and farthest, $152.1$ million km, on 5 July. The sunlight is about $7\%$ stronger in January, yet it is winter in the north. The tilt matters far more: at $40^\circ$ N the noon Sun stands $73.4^\circ$ high in June and $26.6^\circ$ in December, and each square meter of ground receives about $\frac{\sin 73.4^\circ}{\sin 26.6^\circ}\approx2.1$ times as much light at noon in June. Why orbits are ellipses, and how the speed changes along them, is part of [the story of planetary orbits](article:ellipse#planet-orbits).
 
 Because the Earth moves slowest near its farthest point, the northern spring and summer are the long seasons: about $92.7$ and $93.7$ days, against $89.9$ for autumn and $89.0$ for winter.
 
-**Near the equator** there is no cold season and hot season of the temperate kind; Indonesia's rainy and dry seasons follow the winds, which in turn follow the Sun. Twice a year the Sun passes straight overhead, a day without a shadow at noon: in Pontianak near the March and September equinoxes, and in Jakarta around 5 March and 9 October.`,
+**Near the equator** there is no cold season and hot season of the temperate kind; Indonesia's rainy and dry seasons follow the winds, which in turn follow the Sun. Twice a year the Sun passes straight overhead, a day without a shadow at noon: in Pontianak near the March and September equinoxes, and in Jakarta, in 2027, around 5 March and 9 October.`,
             T`**Musim berasal dari kemiringan sumbu: selama separuh orbit Belahan Bumi Utara condong ke arah Matahari sehingga disinari lebih tinggi dan lebih lama, dan selama separuh lainnya giliran Belahan Bumi Selatan.**
 
-Singkatnya, itulah sebab adanya musim: kemiringan sumbu Bumi yang arahnya tetap selagi planet ini beredar. Deklinasi $\delta$ Matahari adalah lintang tempat Matahari tepat di atas kepala. Nilainya berayun antara $+23{,}44^\circ$ dan $-23{,}44^\circ$, yaitu garis balik utara dan garis balik selatan. Empat titik baliknya pada 2026 dan 2027 (UTC, dari US Naval Observatory):
+Singkatnya, itulah sebab adanya musim: kemiringan sumbu Bumi yang arahnya tetap selagi planet ini beredar. Deklinasi $\delta$ Matahari adalah lintang tempat Matahari tepat di atas kepala. Nilainya berayun antara $+23{,}44^\circ$ dan $-23{,}44^\circ$, yaitu garis balik utara dan garis balik selatan. Empat titik baliknya pada 2027, dari US Naval Observatory:
 
-| Saat | 2026 | 2027 | Matahari tepat di atas |
+| Saat | 2027, UTC | 2027, WIB | Matahari tepat di atas |
 |---|---|---|---|
-| Ekuinoks Maret | 20 Mar 14:46 | 20 Mar 20:25 | khatulistiwa |
-| Solstis Juni | 21 Jun 08:24 | 21 Jun 14:11 | $23{,}44^\circ$ LU |
-| Ekuinoks September | 23 Sep 00:05 | 23 Sep 06:02 | khatulistiwa |
-| Solstis Desember | 21 Des 20:50 | 22 Des 02:42 | $23{,}44^\circ$ LS |
+| Ekuinoks Maret | 20 Mar 20:25 | 21 Mar 03:25 | khatulistiwa |
+| Solstis Juni | 21 Jun 14:11 | 21 Jun 21:11 | $23{,}44^\circ$ LU |
+| Ekuinoks September | 23 Sep 06:02 | 23 Sep 13:02 | khatulistiwa |
+| Solstis Desember | 22 Des 02:42 | 22 Des 09:42 | $23{,}44^\circ$ LS |
 
-Untuk waktu Indonesia bagian barat tambahkan tujuh jam: solstis Desember 2026 jatuh pada 22 Desember pukul $03{:}50$ WIB.
+WIB, waktu Indonesia bagian barat, tujuh jam di depan UTC, sehingga di Jakarta ekuinoks Maret 2027 jatuh pada 21 Maret. Pada 2028, tahun kabisat, tambahan satu hari menarik keempat saat itu lebih awal: 20 Maret, 20 Juni, 22 September, dan 21 Desember dalam UTC.
 
-**Bukan karena jarak.** Bumi paling dekat dengan Matahari, $147{,}1$ juta km, pada 3 Januari 2026, dan paling jauh, $152{,}1$ juta km, pada 6 Juli. Cahaya Matahari sekitar $7\%$ lebih kuat pada Januari, padahal di utara sedang musim dingin. Kemiringan jauh lebih menentukan: pada $40^\circ$ LU Matahari tengah hari setinggi $73{,}4^\circ$ pada Juni dan $26{,}6^\circ$ pada Desember, dan setiap meter persegi tanah menerima sekitar $\frac{\sin 73{,}4^\circ}{\sin 26{,}6^\circ}\approx2{,}1$ kali lebih banyak cahaya saat tengah hari pada Juni. Mengapa orbit berbentuk elips, dan bagaimana kecepatannya berubah sepanjang orbit, dibahas dalam [cerita orbit planet](article:ellipse#planet-orbits).
+**Bukan karena jarak.** Bumi paling dekat dengan Matahari, $147{,}1$ juta km, pada 3 Januari 2027, dan paling jauh, $152{,}1$ juta km, pada 5 Juli. Cahaya Matahari sekitar $7\%$ lebih kuat pada Januari, padahal di utara sedang musim dingin. Kemiringan jauh lebih menentukan: pada $40^\circ$ LU Matahari tengah hari setinggi $73{,}4^\circ$ pada Juni dan $26{,}6^\circ$ pada Desember, dan setiap meter persegi tanah menerima sekitar $\frac{\sin 73{,}4^\circ}{\sin 26{,}6^\circ}\approx2{,}1$ kali lebih banyak cahaya saat tengah hari pada Juni. Mengapa orbit berbentuk elips, dan bagaimana kecepatannya berubah sepanjang orbit, dibahas dalam [cerita orbit planet](article:ellipse#planet-orbits).
 
 Karena Bumi bergerak paling lambat di dekat titik terjauhnya, musim semi dan musim panas di utara adalah musim yang panjang: sekitar $92{,}7$ dan $93{,}7$ hari, sedangkan musim gugur $89{,}9$ dan musim dingin $89{,}0$ hari.
 
-**Di dekat khatulistiwa** tidak ada musim dingin dan musim panas seperti di daerah sedang; musim hujan dan musim kemarau di Indonesia mengikuti angin, yang pada gilirannya mengikuti Matahari. Dua kali setahun Matahari lewat tepat di atas kepala, yaitu hari tanpa bayangan saat tengah hari: di Pontianak dekat ekuinoks Maret dan September, dan di Jakarta sekitar 5 Maret dan 9 Oktober.`,
+**Di dekat khatulistiwa** tidak ada musim dingin dan musim panas seperti di daerah sedang; musim hujan dan musim kemarau di Indonesia mengikuti angin, yang pada gilirannya mengikuti Matahari. Dua kali setahun Matahari lewat tepat di atas kepala, yaitu hari tanpa bayangan saat tengah hari: di Pontianak dekat ekuinoks Maret dan September, dan di Jakarta, pada 2027, sekitar 5 Maret dan 9 Oktober.`,
           ),
         },
         { kind: 'widget', name: 'easeason' },
@@ -249,9 +249,9 @@ Karena Bumi bergerak paling lambat di dekat titik terjauhnya, musim semi dan mus
           text: L(
             T`**At latitude $\varphi$ with the Sun's declination $\delta$, sunrise and sunset come at an hour angle $H$ with $\cos H=\frac{\sin h_0-\sin\varphi\sin\delta}{\cos\varphi\cos\delta}$, and the day lasts $\frac{2H}{15}$ hours.** Here $h_0=-0.833^\circ$ is the altitude of the Sun's center when its upper edge touches the horizon, allowing for refraction.
 
-The noon altitude is simpler: $90^\circ-|\varphi-\delta|$. On 21 June in Jakarta, $\varphi=-6.2^\circ$ and $\delta=23.44^\circ$ give $60.4^\circ$, seen in the north; on 21 December the Sun is $72.8^\circ$ high in the south.
+The noon altitude is simpler: $90^\circ-|\varphi-\delta|$. On 21 June 2027 in Jakarta, $\varphi=-6.2^\circ$ and $\delta=23.44^\circ$ give $60.4^\circ$, seen in the north; on 22 December the Sun is $72.8^\circ$ high in the south.
 
-| Latitude | Daylight on 21 June | Daylight on 21 December |
+| Latitude | Daylight on 21 June 2027 | Daylight on 22 December 2027 |
 |---|---|---|
 | Equator | $12.1$ h | $12.1$ h |
 | Jakarta, $6.2^\circ$ S | $11.8$ h | $12.5$ h |
@@ -262,9 +262,9 @@ The noon altitude is simpler: $90^\circ-|\varphi-\delta|$. On 21 June in Jakarta
 Three things show in the table. On the equator the day hardly changes all year. The farther from the equator, the bigger the swing. And inside the polar circles, above $66.56^\circ$, there are days when the Sun never sets and days when it never rises. Even on an equinox the day is a little longer than $12$ hours, because refraction and the size of the Sun's disk count sunrise early and sunset late. The sine and cosine in these formulas are the same ones that shape [the graphs of trigonometric functions](article:trigonometric-graphs#from-the-circle).`,
             T`**Pada lintang $\varphi$ ketika deklinasi Matahari $\delta$, Matahari terbit dan terbenam pada sudut jam $H$ dengan $\cos H=\frac{\sin h_0-\sin\varphi\sin\delta}{\cos\varphi\cos\delta}$, dan siang berlangsung $\frac{2H}{15}$ jam.** Di sini $h_0=-0{,}833^\circ$ adalah tinggi pusat Matahari ketika tepi atasnya menyentuh ufuk, dengan memperhitungkan refraksi.
 
-Tinggi saat tengah hari lebih sederhana: $90^\circ-|\varphi-\delta|$. Pada 21 Juni di Jakarta, $\varphi=-6{,}2^\circ$ dan $\delta=23{,}44^\circ$ memberi $60{,}4^\circ$, tampak di utara; pada 21 Desember Matahari setinggi $72{,}8^\circ$ di selatan.
+Tinggi saat tengah hari lebih sederhana: $90^\circ-|\varphi-\delta|$. Pada 21 Juni 2027 di Jakarta, $\varphi=-6{,}2^\circ$ dan $\delta=23{,}44^\circ$ memberi $60{,}4^\circ$, tampak di utara; pada 22 Desember Matahari setinggi $72{,}8^\circ$ di selatan.
 
-| Lintang | Panjang siang 21 Juni | Panjang siang 21 Desember |
+| Lintang | Panjang siang 21 Juni 2027 | Panjang siang 22 Desember 2027 |
 |---|---|---|
 | Khatulistiwa | $12{,}1$ jam | $12{,}1$ jam |
 | Jakarta, $6{,}2^\circ$ LS | $11{,}8$ jam | $12{,}5$ jam |
@@ -286,22 +286,22 @@ Tiga hal terlihat pada tabel itu. Di khatulistiwa panjang siang hampir tidak ber
         {
           kind: 'text',
           text: L(
-            T`**Clocks keep a mean Sun that moves evenly, but the real Sun runs fast and slow, because the orbit is an ellipse and the axis is tilted; the difference, the equation of time, reaches $+16.5$ minutes in early November and $-14.2$ minutes in mid-February.**
+            T`**Clocks keep a mean Sun that moves evenly, but the real Sun runs fast and slow, because the orbit is an ellipse and the axis is tilted; the difference, the equation of time, reaches $+16.4$ minutes in early November and $-14.2$ minutes in mid-February.**
 
 - **The ellipse.** The Earth moves faster near perihelion in January, so in those weeks the Sun seems to drift eastward faster against the stars, and solar days are longer.
 - **The tilt.** The Sun moves along the ecliptic, which is tilted to the equator. Near the equinoxes part of its motion goes north or south and less of it counts as eastward; near the solstices more of it does.
 
-Added together they give a curve that is zero about 16 April, 13 June, 2 September and 25 December. Plot the Sun's declination against the equation of time through a year and you get the analemma, the figure eight you would see by photographing the sky at the same clock time every week.
+In 2027 the two added together give a curve that is zero about 16 April, 13 June, 2 September and 25 December. Plot the Sun's declination against the equation of time through a year and you get the analemma, the figure eight you would see by photographing the sky at the same clock time every week.
 
-For Jakarta ($106.83^\circ$ E, WIB) solar noon moves from about $12{:}07$ on 11 February to $11{:}36$ on 3 November, a swing of $31$ minutes. In Surabaya the Sun is already highest at $11{:}13$ on 3 November, and in Banda Aceh not until $12{:}53$ on 11 February. The same correction is built into [the timing of a qibla shadow](article:qibla-direction#shadow-any-day): that moment is fixed by the Sun's hour angle, counted from solar noon, not from $12{:}00$.`,
-            T`**Jam mengikuti Matahari rata-rata yang bergerak teratur, tetapi Matahari sebenarnya kadang cepat, kadang lambat, karena orbit berbentuk elips dan sumbu Bumi miring; selisihnya, yaitu perata waktu, mencapai $+16{,}5$ menit pada awal November dan $-14{,}2$ menit pada pertengahan Februari.**
+For Jakarta ($106.83^\circ$ E, WIB) in 2027, solar noon moves from about $12{:}07$ on 11 February to $11{:}36$ on 3 November, a swing of $31$ minutes. In Surabaya the Sun is already highest at $11{:}13$ on 3 November, and in Banda Aceh not until $12{:}53$ on 11 February. The same correction is built into [the timing of a qibla shadow](article:qibla-direction#shadow-any-day): that moment is fixed by the Sun's hour angle, counted from solar noon, not from $12{:}00$.`,
+            T`**Jam mengikuti Matahari rata-rata yang bergerak teratur, tetapi Matahari sebenarnya kadang cepat, kadang lambat, karena orbit berbentuk elips dan sumbu Bumi miring; selisihnya, yaitu perata waktu, mencapai $+16{,}4$ menit pada awal November dan $-14{,}2$ menit pada pertengahan Februari.**
 
 - **Elipsnya.** Bumi bergerak lebih cepat di dekat perihelion pada Januari, sehingga pada pekan-pekan itu Matahari tampak bergeser lebih cepat ke timur di antara bintang, dan hari mataharinya lebih panjang.
 - **Kemiringannya.** Matahari bergerak sepanjang ekliptika, yang miring terhadap khatulistiwa. Di dekat ekuinoks sebagian geraknya mengarah ke utara atau selatan sehingga lebih sedikit yang terhitung ke timur; di dekat solstis lebih banyak.
 
-Jika dijumlahkan, keduanya memberi kurva yang bernilai nol sekitar 16 April, 13 Juni, 2 September, dan 25 Desember. Gambarlah deklinasi Matahari terhadap perata waktu sepanjang setahun, dan hasilnya analemma, angka delapan yang akan terlihat jika langit dipotret pada jam yang sama setiap pekan.
+Pada 2027 jumlah keduanya memberi kurva yang bernilai nol sekitar 16 April, 13 Juni, 2 September, dan 25 Desember. Gambarlah deklinasi Matahari terhadap perata waktu sepanjang setahun, dan hasilnya analemma, angka delapan yang akan terlihat jika langit dipotret pada jam yang sama setiap pekan.
 
-Untuk Jakarta ($106{,}83^\circ$ BT, WIB) tengah hari matahari bergeser dari sekitar pukul $12{:}07$ pada 11 Februari ke pukul $11{:}36$ pada 3 November, ayunan $31$ menit. Di Surabaya Matahari sudah paling tinggi pukul $11{:}13$ pada 3 November, dan di Banda Aceh baru pukul $12{:}53$ pada 11 Februari. Koreksi yang sama tersimpan dalam [waktu bayangan kiblat](article:qibla-direction#shadow-any-day): saatnya ditentukan oleh sudut jam Matahari, yang dihitung dari tengah hari matahari, bukan dari pukul $12{:}00$.`,
+Untuk Jakarta ($106{,}83^\circ$ BT, WIB) pada 2027, tengah hari matahari bergeser dari sekitar pukul $12{:}07$ pada 11 Februari ke pukul $11{:}36$ pada 3 November, ayunan $31$ menit. Di Surabaya Matahari sudah paling tinggi pukul $11{:}13$ pada 3 November, dan di Banda Aceh baru pukul $12{:}53$ pada 11 Februari. Koreksi yang sama tersimpan dalam [waktu bayangan kiblat](article:qibla-direction#shadow-any-day): saatnya ditentukan oleh sudut jam Matahari, yang dihitung dari tengah hari matahari, bukan dari pukul $12{:}00$.`,
           ),
         },
         { kind: 'widget', name: 'eaanalemma' },
@@ -385,7 +385,7 @@ The Julian calendar added a leap day every fourth year, a mean year of $365.25$ 
 2. except a year divisible by $100$, which is not;
 3. unless it is also divisible by $400$.
 
-So 2000 was a leap year, 1900 was not and 2100 will not be; the next leap year after 2026 is 2028. There are $97$ leap days in every $400$ years, a mean year of $365.2425$ days, off by one day only after about $3\,200$ years.
+So 2000 was a leap year, 1900 was not and 2100 will not be. The year 2027 has $365$ days; the next leap year is 2028. There are $97$ leap days in every $400$ years, a mean year of $365.2425$ days, off by one day only after about $3\,200$ years.
 
 A lunar calendar solves a different problem. Twelve months of the Moon make about $354$ days, so [the Hijri year](article:moon-rotation-and-revolution#hijri-calendar) moves through all the seasons, and its months are set each month by the new crescent, as in [the start of Ramadan](article:start-of-ramadan#how-is-ramadan-decided).`,
             T`**Tahun musim, yaitu tahun tropis, lamanya $365{,}2422$ hari, bukan $365$; menambahkan satu hari pada tahun tertentu menjaga kalender tetap selaras dengan ekuinoks.**
@@ -396,7 +396,7 @@ Kalender Julian menambahkan hari kabisat setiap empat tahun, tahun rata-rata $36
 2. kecuali tahun yang habis dibagi $100$, bukan kabisat;
 3. kecuali jika juga habis dibagi $400$.
 
-Jadi 2000 adalah tahun kabisat, 1900 bukan, dan 2100 juga bukan; tahun kabisat berikutnya setelah 2026 adalah 2028. Ada $97$ hari kabisat dalam setiap $400$ tahun, tahun rata-rata $365{,}2425$ hari, yang baru meleset satu hari setelah sekitar $3\,200$ tahun.
+Jadi 2000 adalah tahun kabisat, 1900 bukan, dan 2100 juga bukan. Tahun 2027 berisi $365$ hari; tahun kabisat berikutnya adalah 2028. Ada $97$ hari kabisat dalam setiap $400$ tahun, tahun rata-rata $365{,}2425$ hari, yang baru meleset satu hari setelah sekitar $3\,200$ tahun.
 
 Kalender Bulan memecahkan persoalan lain. Dua belas bulan Bulan berjumlah sekitar $354$ hari, sehingga [tahun Hijriah](article:moon-rotation-and-revolution#hijri-calendar) melewati semua musim, dan bulannya ditetapkan setiap bulan dari hilal baru, seperti pada [awal Ramadan](article:start-of-ramadan#how-is-ramadan-decided).`,
           ),
@@ -664,7 +664,7 @@ precession: 25770 years
             id: 'p2',
             hints: [L(T`Use $90^\circ-|\varphi-\delta|$ with $\varphi=-6.2^\circ$ and $\delta=23.44^\circ$.`, T`Gunakan $90^\circ-|\varphi-\delta|$ dengan $\varphi=-6{,}2^\circ$ dan $\delta=23{,}44^\circ$.`), L(T`$|\varphi-\delta|=29.64^\circ$.`, T`$|\varphi-\delta|=29{,}64^\circ$.`)],
             explain: L(T`$90^\circ-29.64^\circ=60.36^\circ$, in the northern sky because $\delta>\varphi$.`, T`$90^\circ-29{,}64^\circ=60{,}36^\circ$, di langit utara karena $\delta>\varphi$.`),
-            prompt: L(T`How high is the noon Sun in Jakarta ($\varphi=-6.2^\circ$) on 21 June ($\delta=23.44^\circ$), in degrees to two decimal places?`, T`Berapa tinggi Matahari tengah hari di Jakarta ($\varphi=-6{,}2^\circ$) pada 21 Juni ($\delta=23{,}44^\circ$), dalam derajat sampai dua angka di belakang koma?`),
+            prompt: L(T`How high is the noon Sun in Jakarta ($\varphi=-6.2^\circ$) on 21 June 2027 ($\delta=23.44^\circ$), in degrees to two decimal places?`, T`Berapa tinggi Matahari tengah hari di Jakarta ($\varphi=-6{,}2^\circ$) pada 21 Juni 2027 ($\delta=23{,}44^\circ$), dalam derajat sampai dua angka di belakang koma?`),
             given: String.raw`\varphi=-6.2^\circ,\ \delta=23.44^\circ`,
             blanks: [{ label: '° ≈', answer: 90 - (23.44 + 6.2), tol: 0.01 }],
           },
@@ -859,8 +859,8 @@ precession: 25770 years
     {
       q: L('What happens on the equinox?', 'Apa yang terjadi saat ekuinoks?'),
       a: L(
-        'At an equinox the Sun is straight over the equator, rises close to due east and sets close to due west, and day and night are each close to 12 hours everywhere. In 2026 the equinoxes fall on 20 March and 23 September in universal time.',
-        'Saat ekuinoks Matahari tepat di atas khatulistiwa, terbit dekat timur sejati dan terbenam dekat barat sejati, dan siang serta malam masing-masing mendekati 12 jam di mana pun. Pada 2026 ekuinoks jatuh pada 20 Maret dan 23 September waktu universal.',
+        'At an equinox the Sun is straight over the equator, rises close to due east and sets close to due west, and day and night are each close to 12 hours everywhere. In 2027 the equinoxes fall on 20 March and 23 September in universal time, which is 21 March and 23 September in western Indonesia.',
+        'Saat ekuinoks Matahari tepat di atas khatulistiwa, terbit dekat timur sejati dan terbenam dekat barat sejati, dan siang serta malam masing-masing mendekati 12 jam di mana pun. Pada 2027 ekuinoks jatuh pada 20 Maret dan 23 September waktu universal, yaitu 21 Maret dan 23 September menurut waktu Indonesia barat.',
       ),
     },
     {
@@ -873,14 +873,14 @@ precession: 25770 years
     {
       q: L('When is the next leap year?', 'Kapan tahun kabisat berikutnya?'),
       a: L(
-        'The next leap year after 2026 is 2028, with 29 February. Leap years are those divisible by 4, except century years not divisible by 400, so 2100 will not be one while 2000 and 2400 are.',
-        'Tahun kabisat berikutnya setelah 2026 adalah 2028, dengan 29 Februari. Tahun kabisat adalah tahun yang habis dibagi 4, kecuali tahun abad yang tidak habis dibagi 400, sehingga 2100 bukan kabisat sedangkan 2000 dan 2400 kabisat.',
+        'The year 2027 is an ordinary year of 365 days; the next leap year is 2028, with 29 February. Leap years are those divisible by 4, except century years not divisible by 400, so 2100 will not be one while 2000 and 2400 are.',
+        'Tahun 2027 adalah tahun biasa berisi 365 hari; tahun kabisat berikutnya adalah 2028, dengan 29 Februari. Tahun kabisat adalah tahun yang habis dibagi 4, kecuali tahun abad yang tidak habis dibagi 400, sehingga 2100 bukan kabisat sedangkan 2000 dan 2400 kabisat.',
       ),
     },
   ],
 
   references: [
-    { title: 'Earth Seasons and Apsides, data service', author: 'US Naval Observatory', year: 2026, source: 'aa.usno.navy.mil' },
+    { title: 'Earth Seasons and Apsides, data service for 2027 and 2028', author: 'US Naval Observatory', year: 2026, source: 'aa.usno.navy.mil' },
     { title: 'Astronomical Algorithms, 2nd edition', author: 'Jean Meeus', year: 1998, source: 'Willmann-Bell, chapters 25, 27 and 28' },
     { title: 'Planetary Fact Sheet', author: 'NASA Goddard Space Flight Center', year: 2024, source: 'nssdc.gsfc.nasa.gov' },
     { title: 'IERS Conventions (2010), Technical Note 36', author: 'G. Petit, B. Luzum (editors)', year: 2010, source: 'International Earth Rotation and Reference Systems Service' },

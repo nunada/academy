@@ -1,8 +1,8 @@
 /** Checks src/lib/earth.ts (the engine of the "Rotation and Revolution of the Earth" article's widgets) and the numbers
  *  of the article against references that do not use it.
  *
- *   - the equinoxes, solstices, perihelion and aphelion of 2026 and 2027 as published by the US Naval Observatory;
- *   - Meeus's worked example 28.a for the equation of time, and Smart's closed formula for every day of 2026;
+ *   - the equinoxes, solstices, perihelion and aphelion of 2026 to 2028 as published by the US Naval Observatory;
+ *   - Meeus's worked example 28.a for the equation of time, and Smart's closed formula for every day of 2027;
  *   - the subsolar point against the equation of time and the clock;
  *   - the length of the day and the noon altitude against a vector computation sampled round the clock;
  *   - sunset on 19 March 2026 at 383 Indonesian places against BMKG's table (tools/data);
@@ -50,12 +50,13 @@ const unit = (lat, lon) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(
 
 /* ------------------------------------------------------------------ the US Naval Observatory's seasons and apsides */
 
-// https://aa.usno.navy.mil/api/seasons?year=2026 and ?year=2027, universal time
+// https://aa.usno.navy.mil/api/seasons?year=2026, 2027 and 2028, universal time
 const USNO = {
   2026: { perihelion: '2026-01-03T17:15Z', march: '2026-03-20T14:46Z', june: '2026-06-21T08:24Z', aphelion: '2026-07-06T17:30Z', september: '2026-09-23T00:05Z', december: '2026-12-21T20:50Z' },
   2027: { perihelion: '2027-01-03T02:33Z', march: '2027-03-20T20:25Z', june: '2027-06-21T14:11Z', aphelion: '2027-07-05T05:06Z', september: '2027-09-23T06:02Z', december: '2027-12-22T02:42Z' },
+  2028: { perihelion: '2028-01-05T12:28Z', march: '2028-03-20T02:17Z', june: '2028-06-20T20:02Z', aphelion: '2028-07-03T22:18Z', september: '2028-09-22T11:45Z', december: '2028-12-21T08:19Z' },
 }
-for (const y of [2026, 2027]) {
+for (const y of [2026, 2027, 2028]) {
   const s = E.seasons(y)
   for (const k of ['march', 'june', 'september', 'december']) ok(Math.abs(s[k] - jdOf(USNO[y][k])) * 1440 < 4, `${k} ${y}: ${iso(s[k])}, USNO ${USNO[y][k]}`)
   for (const [k, sign, month] of [['perihelion', 1, 1], ['aphelion', -1, 7]]) {
@@ -63,16 +64,16 @@ for (const y of [2026, 2027]) {
     ok(Math.abs(t - jdOf(USNO[y][k])) * 24 < 3, `${k} ${y}: ${iso(t)}, USNO ${USNO[y][k]}`)
   }
 }
-ok(near(E.sunAt(jdOf(USNO[2026].perihelion)).dist / 1e6, 147.1, 0.05), 'perihelion distance 147.1 million km')
-ok(near(E.sunAt(jdOf(USNO[2026].aphelion)).dist / 1e6, 152.1, 0.05), 'aphelion distance 152.1 million km')
-for (const k of ['march', 'september']) ok(Math.abs(E.sunAt(jdOf(USNO[2026][k])).dec) < 0.002, `declination 0 at the ${k} equinox`)
-for (const [k, d] of [['june', 23.437], ['december', -23.437]]) ok(near(E.sunAt(jdOf(USNO[2026][k])).dec, d, 0.003), `declination at the ${k} solstice: ${E.sunAt(jdOf(USNO[2026][k])).dec}`)
-ok(near(E.tilt(jdOf('2026-06-21T00:00Z')), 23.438, 0.002), 'the tilt of 2026')
+ok(near(E.sunAt(jdOf(USNO[2027].perihelion)).dist / 1e6, 147.1, 0.05), 'perihelion distance 147.1 million km')
+ok(near(E.sunAt(jdOf(USNO[2027].aphelion)).dist / 1e6, 152.1, 0.05), 'aphelion distance 152.1 million km')
+for (const k of ['march', 'september']) ok(Math.abs(E.sunAt(jdOf(USNO[2027][k])).dec) < 0.002, `declination 0 at the ${k} equinox`)
+for (const [k, d] of [['june', 23.437], ['december', -23.437]]) ok(near(E.sunAt(jdOf(USNO[2027][k])).dec, d, 0.003), `declination at the ${k} solstice: ${E.sunAt(jdOf(USNO[2027][k])).dec}`)
+ok(near(E.tilt(jdOf('2027-06-21T00:00Z')), 23.438, 0.002), 'the tilt of 2027')
 const len = [
-  (jdOf(USNO[2026].june) - jdOf(USNO[2026].march)),
-  (jdOf(USNO[2026].september) - jdOf(USNO[2026].june)),
-  (jdOf(USNO[2026].december) - jdOf(USNO[2026].september)),
-  (jdOf(USNO[2027].march) - jdOf(USNO[2026].december)),
+  (jdOf(USNO[2027].june) - jdOf(USNO[2027].march)),
+  (jdOf(USNO[2027].september) - jdOf(USNO[2027].june)),
+  (jdOf(USNO[2027].december) - jdOf(USNO[2027].september)),
+  (jdOf(USNO[2028].march) - jdOf(USNO[2027].december)),
 ]
 ok(len.map((d) => d.toFixed(1)).join() === '92.7,93.7,89.9,89.0', `season lengths ${len.map((d) => d.toFixed(2))}`)
 
@@ -90,8 +91,8 @@ const smart = (jd) => {
   return (v / RAD) * 4
 }
 const year = []
-for (let jd = jdOf('2026-01-01T12:00Z'); jd < jdOf('2027-01-01T00:00Z'); jd += 1) year.push({ jd, e: smart(jd) })
-const ana = E.analemma(2026)
+for (let jd = jdOf('2027-01-01T12:00Z'); jd < jdOf('2028-01-01T00:00Z'); jd += 1) year.push({ jd, e: smart(jd) })
+const ana = E.analemma(2027)
 ok(ana.length === 365, `analemma has ${ana.length} days`)
 for (let i = 0; i < year.length; i += FAST ? 7 : 1) {
   const a = ana[i]
@@ -100,16 +101,16 @@ for (let i = 0; i < year.length; i += FAST ? 7 : 1) {
 }
 const top = year.reduce((a, b) => (b.e > a.e ? b : a))
 const low = year.reduce((a, b) => (b.e < a.e ? b : a))
-ok(iso(top.jd).slice(0, 10).match(/2026-11-0[234]/) && near(top.e, 16.45, 0.1), `largest equation of time ${top.e} on ${iso(top.jd)}`)
-ok(iso(low.jd).slice(0, 10).match(/2026-02-1[012]/) && near(low.e, -14.2, 0.1), `smallest equation of time ${low.e} on ${iso(low.jd)}`)
+ok(iso(top.jd).slice(0, 10).match(/2027-11-0[234]/) && near(top.e, 16.45, 0.1), `largest equation of time ${top.e} on ${iso(top.jd)}`)
+ok(iso(low.jd).slice(0, 10).match(/2027-02-1[012]/) && near(low.e, -14.2, 0.1), `smallest equation of time ${low.e} on ${iso(low.jd)}`)
 const zeros = year.filter((p, i) => i > 0 && Math.sign(p.e) !== Math.sign(year[i - 1].e)).map((p) => p.jd)
-for (const d of ['2026-04-16', '2026-06-13', '2026-09-02', '2026-12-25']) ok(zeros.some((z) => Math.abs(z - jdOf(`${d}T12:00Z`)) <= 1.01), `the equation of time is zero about ${d}`)
+for (const d of ['2027-04-16', '2027-06-13', '2027-09-02', '2027-12-25']) ok(zeros.some((z) => Math.abs(z - jdOf(`${d}T12:00Z`)) <= 1.01), `the equation of time is zero about ${d}`)
 ok(zeros.length === 4, `four zeros in a year: ${zeros.length}`)
 
 /* ------------------------------------------------------------------ the point under the Sun */
 
 for (let i = 0; i < 400; i += FAST ? 20 : 1) {
-  const jd = jdOf('2026-01-01T00:00Z') + i * 0.917
+  const jd = jdOf('2027-01-01T00:00Z') + i * 0.917
   const sub = E.subsolar(jd)
   const hours = ((((jd + 0.5) % 1) + 1) % 1) * 24
   const lon = wrap180(-15 * (hours - 12) - E.sunAt(jd).eot / 4)
@@ -242,17 +243,18 @@ const c = (v) => String(v).replace('.', '{,}')
 // the table of equinoxes and solstices is the Naval Observatory's
 const EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const ID_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
+const wib = (s) => new Date(Date.parse(s) + 7 * 3600000).toISOString()
 const when = (s, mon) => {
   const d = new Date(Date.parse(s))
   return `${d.getUTCDate()} ${mon[d.getUTCMonth()]} ${s.slice(11, 16)}`
 }
 for (const [k, en, id] of [['march', 'March equinox', 'Ekuinoks Maret'], ['june', 'June solstice', 'Solstis Juni'], ['september', 'September equinox', 'Ekuinoks September'], ['december', 'December solstice', 'Solstis Desember']])
-  states(`| ${en} | ${when(USNO[2026][k], EN_MON)} | ${when(USNO[2027][k], EN_MON)} |`, `| ${id} | ${when(USNO[2026][k], ID_MON)} | ${when(USNO[2027][k], ID_MON)} |`)
-{
-  const wib = new Date(Date.parse(USNO[2026].december) + 7 * 3600000).toISOString()
-  ok(wib.startsWith('2026-12-22T03:50'), 'December solstice in WIB')
-  states('on 22 December at $03{:}50$ WIB', 'pada 22 Desember pukul $03{:}50$ WIB')
-}
+  states(`| ${en} | ${when(USNO[2027][k], EN_MON)} | ${when(wib(USNO[2027][k]), EN_MON)} |`, `| ${id} | ${when(USNO[2027][k], ID_MON)} | ${when(wib(USNO[2027][k]), ID_MON)} |`)
+ok(wib(USNO[2027].march).startsWith('2027-03-21'), 'the March equinox of 2027 falls on 21 March in WIB')
+states('in Jakarta the March equinox of 2027 falls on 21 March', 'di Jakarta ekuinoks Maret 2027 jatuh pada 21 Maret')
+ok(['march', 'june', 'september', 'december'].map((k) => USNO[2028][k].slice(5, 10)).join() === '03-20,06-20,09-22,12-21', 'the dates of 2028')
+ok(['march', 'june', 'september', 'december'].every((k) => Date.parse(USNO[2028][k]) < Date.parse(USNO[2027][k].replace('2027', '2028'))), '2028: the four moments come earlier in the calendar')
+states('20 March, 20 June, 22 September and 21 December in UTC', '20 Maret, 20 Juni, 22 September, dan 21 Desember dalam UTC')
 
 // the table of day lengths
 for (const [en, id, lat] of [
@@ -278,13 +280,14 @@ states('$72.8^\\circ$ high in the south', '$72{,}8^\\circ$ di selatan')
 states('$73.4^\\circ$ high in June and $26.6^\\circ$ in December', '$73{,}4^\\circ$ pada Juni dan $26{,}6^\\circ$ pada Desember')
 states('\\approx2.1$ times', '\\approx2{,}1$ kali')
 states('$7\\%$ stronger', '$7\\%$ lebih kuat')
-states('$147.1$ million km, on 3 January 2026, and farthest, $152.1$ million km, on 6 July', '$147{,}1$ juta km, pada 3 Januari 2026, dan paling jauh, $152{,}1$ juta km, pada 6 Juli')
+ok(USNO[2027].perihelion.startsWith('2027-01-03') && USNO[2027].aphelion.startsWith('2027-07-05'), 'the apsides of 2027')
+states('$147.1$ million km, on 3 January 2027, and farthest, $152.1$ million km, on 5 July', '$147{,}1$ juta km, pada 3 Januari 2027, dan paling jauh, $152{,}1$ juta km, pada 5 Juli')
 states('$92.7$ and $93.7$ days, against $89.9$ for autumn and $89.0$ for winter', '$92{,}7$ dan $93{,}7$ hari, sedangkan musim gugur $89{,}9$ dan musim dingin $89{,}0$ hari')
-for (const d of ['2026-03-05', '2026-10-09']) {
+for (const d of ['2027-03-05', '2027-10-09']) {
   const dec = E.sunAt(jdOf(`${d}T05:00Z`)).dec
   ok(near(dec, -6.2, 0.2), `the Sun over Jakarta on ${d}: ${dec}`)
 }
-states('around 5 March and 9 October', 'sekitar 5 Maret dan 9 Oktober')
+states('in Jakarta, in 2027, around 5 March and 9 October', 'di Jakarta, pada 2027, sekitar 5 Maret dan 9 Oktober')
 
 // the rotation
 states('$1\\,665$ km/h at Jakarta ($6.2^\\circ$ S), $1\\,186$ km/h at $45^\\circ$ and $839$ km/h at $60^\\circ$', '$1\\,665$ km/jam di Jakarta ($6{,}2^\\circ$ LS), $1\\,186$ km/jam di lintang $45^\\circ$, $839$ km/jam di lintang $60^\\circ$')
@@ -296,12 +299,14 @@ states('about $117$ days', 'sekitar $117$ hari')
 
 // the clock and the Sun
 const noon = (d, lon, tz) => E.clock(E.solarNoonClock(lon, tz, E.sunAt(jdOf(`${d}T05:00Z`)).eot))
-const noons = [noon('2026-02-11', 106.83, 7), noon('2026-11-03', 106.83, 7), noon('2026-11-03', 112.75, 7), noon('2026-02-11', 95.32, 7)]
+const noons = [noon('2027-02-11', 106.83, 7), noon('2027-11-03', 106.83, 7), noon('2027-11-03', 112.75, 7), noon('2027-02-11', 95.32, 7)]
 ok(noons.join() === '12:07,11:36,11:13,12:53', `solar noons ${noons}`)
 states('$12{:}07$ on 11 February to $11{:}36$ on 3 November, a swing of $31$ minutes', 'pukul $12{:}07$ pada 11 Februari ke pukul $11{:}36$ pada 3 November, ayunan $31$ menit')
 states('$11{:}13$ on 3 November, and in Banda Aceh not until $12{:}53$ on 11 February', '$11{:}13$ pada 3 November, dan di Banda Aceh baru pukul $12{:}53$ pada 11 Februari')
-ok(Math.max(...ana.map((a) => a.eot)).toFixed(1) === '16.5' && Math.min(...ana.map((a) => a.eot)).toFixed(1) === '-14.2', 'the extremes as typed')
-states('$+16.5$ minutes in early November and $-14.2$ minutes in mid-February', '$+16{,}5$ menit pada awal November dan $-14{,}2$ menit pada pertengahan Februari')
+ok(Math.max(...ana.map((a) => a.eot)).toFixed(1) === '16.4' && Math.min(...ana.map((a) => a.eot)).toFixed(1) === '-14.2', 'the extremes as typed')
+states('$+16.4$ minutes in early November and $-14.2$ minutes in mid-February', '$+16{,}4$ menit pada awal November dan $-14{,}2$ menit pada pertengahan Februari')
+states('In 2027 the two added together', 'Pada 2027 jumlah keduanya')
+states('WIB) in 2027, solar noon', 'WIB) pada 2027, tengah hari matahari')
 states('zero about 16 April, 13 June, 2 September and 25 December', 'nol sekitar 16 April, 13 Juni, 2 September, dan 25 Desember')
 ok((112.75 - 95.32).toFixed(1) === '17.4' && Math.round((112.75 - 95.32) * 4) === 70, 'Aceh and Surabaya')
 states('$17.4^\\circ$ west of Surabaya', '$17{,}4^\\circ$ di barat Surabaya')
@@ -317,7 +322,10 @@ ok(Math.round((E.orbitSpeed() * 3600) / 100) * 100 === 107200, 'km/h')
 states('\\approx29.78$ km/s, about $107\\,200$ km/h', '\\approx29{,}78$ km/detik, sekitar $107\\,200$ km/jam')
 states('one day every $128$ years', 'satu hari setiap $128$ tahun')
 states('after about $3\\,200$ years', 'setelah sekitar $3\\,200$ tahun')
-states('the next leap year after 2026 is 2028', 'tahun kabisat berikutnya setelah 2026 adalah 2028')
+states('The year 2027 has $365$ days; the next leap year is 2028', 'Tahun 2027 berisi $365$ hari; tahun kabisat berikutnya adalah 2028')
+ok(!E.isLeapGregorian(2027) && E.isLeapGregorian(2028), '2027 and 2028')
+// the examples are of 2027: no other year of this decade is left behind
+ok(!/\b2026\b/.test(text.replace(/year: 2026/g, '')), 'no example of 2026 is left in the article')
 ok(Math.round(365.24219 / (365.25636 - 365.24219)) === 25776, 'the typed precession sum')
 states('\\approx25\\,776$ years', '\\approx25\\,776$ tahun')
 states('$25\\,770$ years', '$25\\,770$ tahun')
@@ -340,7 +348,7 @@ ok(text.includes('answer: 1 / (1 / 24.6229 - 1 / (686.98 * 24)), tol: 0.01'), 'p
 // the widgets' places
 {
   const w = fs.readFileSync(path.join(ROOT, 'src/components/article/EarthWidgets.tsx'), 'utf8').replace(/\r\n/g, '\n')
-  for (const s of ["label: L('Jakarta', 'Jakarta'), lon: 106.83, tz: 7", "label: L('Surabaya', 'Surabaya'), lon: 112.75, tz: 7", "label: L('Banda Aceh', 'Banda Aceh'), lon: 95.32, tz: 7", "label: L('Makassar', 'Makassar'), lon: 119.43, tz: 8", "label: L('Jayapura', 'Jayapura'), lon: 140.7, tz: 9", "label: L('Tromsø', 'Tromsø'), lat: 69.7", "label: L('Paris', 'Paris'), lat: 48.85"]) ok(w.includes(s), `the widgets list ${s}`)
+  for (const s of ['const YEAR = 2027', 'dayNumber(12, 22)', "label: L('Jakarta', 'Jakarta'), lon: 106.83, tz: 7", "label: L('Surabaya', 'Surabaya'), lon: 112.75, tz: 7", "label: L('Banda Aceh', 'Banda Aceh'), lon: 95.32, tz: 7", "label: L('Makassar', 'Makassar'), lon: 119.43, tz: 8", "label: L('Jayapura', 'Jayapura'), lon: 140.7, tz: 9", "label: L('Tromsø', 'Tromsø'), lat: 69.7", "label: L('Paris', 'Paris'), lat: 48.85"]) ok(w.includes(s), `the widgets list ${s}`)
 }
 
 fs.rmSync(tmp, { recursive: true, force: true })
