@@ -254,6 +254,7 @@ jobs:
       - run: npm run check:logarithm
       - run: npm run check:ellipse
       - run: npm run check:moon
+      - run: npm run check:hilal
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

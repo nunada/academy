@@ -1734,6 +1734,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Gambar lintasan Bulan mengelilingi Matahari dan regangkan jarak Bumi–Bulan: pada jarak sebenarnya lintasannya selalu melengkung ke arah Matahari, dan hanya jarak yang jauh lebih besar yang membuat gelombang dan simpul.',
     },
   },
+  hlsky: {
+    title: { en: 'Interactive: the young Moon in the western sky', id: 'Interaktif: Bulan muda di langit barat' },
+    description: {
+      en: 'Pick an evening and a place and see the Sun and the crescent at sunset, with the altitude, elongation, age and lag, and which criteria are met there.',
+      id: 'Pilih sore dan tempat, lalu lihat Matahari dan hilal saat Matahari terbenam, lengkap dengan tinggi, elongasi, umur, lag, dan kriteria mana yang terpenuhi di sana.',
+    },
+  },
+  hlplane: {
+    title: { en: 'Interactive: altitude against elongation, MABIMS and KHGT', id: 'Interaktif: tinggi terhadap elongasi, MABIMS dan KHGT' },
+    description: {
+      en: 'Plot every Indonesian place on one evening and see whether any of them falls inside the MABIMS box of 3° and 6.4°, or the KHGT box of 5° and 8°.',
+      id: 'Gambarkan semua tempat di Indonesia pada satu sore dan lihat apakah ada yang masuk kotak MABIMS 3° dan 6,4°, atau kotak KHGT 5° dan 8°.',
+    },
+  },
+  hlmap: {
+    title: { en: 'Interactive: where on Earth the hilal meets the criteria', id: 'Interaktif: di mana saja di Bumi hilal memenuhi kriteria' },
+    description: {
+      en: 'A world map of one evening: where the Moon is still up at sunset, where MABIMS is met and where KHGT is met, and the day KHGT gives to the whole world.',
+      id: 'Peta dunia untuk satu sore: di mana Bulan masih di atas ufuk saat Matahari terbenam, di mana MABIMS terpenuhi dan di mana KHGT terpenuhi, serta tanggal yang diberikan KHGT untuk seluruh dunia.',
+    },
+  },
+  hlcompare: {
+    title: { en: 'Interactive: one month, five rules', id: 'Interaktif: satu bulan, lima kriteria' },
+    description: {
+      en: 'Choose Ramadan or Shawwal from 1446 to 1448 and compare the first day given by MABIMS, KHGT, wujudul hilal, Umm al-Qura and the old MABIMS with the dates announced.',
+      id: 'Pilih Ramadan atau Syawal dari 1446 sampai 1448 dan bandingkan hari pertama menurut MABIMS, KHGT, wujudul hilal, Umm al-Qura, dan MABIMS lama dengan tanggal yang diumumkan.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

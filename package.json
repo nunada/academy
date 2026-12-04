@@ -79,6 +79,7 @@
     "check:logarithm": "node tools/check-logarithm.mjs",
     "check:ellipse": "node tools/check-ellipse.mjs",
     "check:moon": "node tools/check-moon.mjs",
+    "check:hilal": "node tools/check-hilal.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",

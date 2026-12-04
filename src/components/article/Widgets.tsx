@@ -57,6 +57,7 @@ import { QuadGraph, QuadSolve, QuadSquare, QuadThrow, QuadVieta } from './Quadra
 import { LogDefine, LogDigits, LogRules, LogScale, SlideRule } from './LogarithmWidgets'
 import { EllipseEquation, EllipseMeasure, EllipseOrbit, EllipseReflect, EllipseString } from './EllipseWidgets'
 import { MoonLibration, MoonMonth, MoonPath, MoonPhase, MoonSync } from './MoonWidgets'
+import { HilalCompare, HilalMap, HilalPlane, HilalSky } from './HilalWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1318,6 +1319,14 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <MoonLibration />
     case 'mnpath':
       return <MoonPath />
+    case 'hlsky':
+      return <HilalSky />
+    case 'hlplane':
+      return <HilalPlane />
+    case 'hlmap':
+      return <HilalMap />
+    case 'hlcompare':
+      return <HilalCompare />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

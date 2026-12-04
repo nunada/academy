@@ -693,6 +693,28 @@ const moonCover = (): string => {
   return s
 }
 
+const hilalCover = (): string => {
+  // the western horizon at sunset: the Sun just below it, the thin young crescent above it turned toward the Sun,
+  // the 3° altitude line of MABIMS and the 5° line of KHGT, and the elongation from the Sun to the Moon
+  const yH = 150
+  const k = 12
+  const sx = 118
+  const sy = yH + 8
+  const mx = 214
+  const my = yH - 5.4 * k
+  const r = 17
+  let s = dot(sx, sy, 'pc', 22)
+  s += rect(0, yH, W, H - yH, 'pm', 0)
+  s += line(0, yH, W, yH, 'sm', 2)
+  s += line(0, yH - 3 * k, W, yH - 3 * k, 'sa', 2, '7 6') + text(392, yH - 3 * k - 6, '3°', 16, '', 'end')
+  s += line(0, yH - 5 * k, W, yH - 5 * k, 'sc', 2, '7 6') + text(392, yH - 5 * k - 6, '5°', 16, '', 'end')
+  s += line(sx, sy, mx, my, 'sm', 1.6, '3 4') + text((sx + mx) / 2 - 18, (sy + my) / 2 - 8, '6.4°', 16, 'tm')
+  const turn = (Math.atan2(sy - my, sx - mx) * 180) / Math.PI
+  s += dot(mx, my, 'pm', r)
+  s += `<path d="M0,${-r} A${r},${r} 0 0 1 0,${r} A${n1(0.72 * r)},${r} 0 0 0 0,${-r} Z" class="fc" transform="translate(${n1(mx)} ${n1(my)}) rotate(${n1(turn)})"/>`
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1315,6 +1337,7 @@ const COVERS: Record<string, () => string> = {
   logarithms: logCover,
   ellipse: ellipseCover,
   'moon-rotation-and-revolution': moonCover,
+  'start-of-ramadan': hilalCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
