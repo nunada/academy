@@ -1699,6 +1699,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Orbit Bumi, Merkurius, Mars, Jupiter, Pluto, dan komet Halley sesuai skala, dengan Matahari di salah satu titik api: periode, jarak terdekat dan terjauh, kecepatan, dan luas yang sama dalam waktu yang sama.',
     },
   },
+  mnsync: {
+    title: { en: 'Interactive: why we always see the same side of the Moon', id: 'Interaktif: mengapa kita selalu melihat sisi Bulan yang sama' },
+    description: {
+      en: 'Move the Moon round Earth and compare a Moon that turns once per orbit with one that does not turn at all: only the first keeps the same face toward Earth.',
+      id: 'Gerakkan Bulan mengelilingi Bumi dan bandingkan Bulan yang berputar sekali tiap orbit dengan Bulan yang tidak berputar sama sekali: hanya yang pertama selalu menghadapkan wajah yang sama ke Bumi.',
+    },
+  },
+  mnmonth: {
+    title: { en: 'Interactive: the sidereal month and the synodic month', id: 'Interaktif: bulan sideris dan bulan sinodis' },
+    description: {
+      en: 'Follow Earth and the Moon for thirty days after a new moon: after 27.32 days the Moon is back in line with the same star, but the next new moon needs 29.53.',
+      id: 'Ikuti Bumi dan Bulan selama tiga puluh hari setelah bulan baru: setelah 27,32 hari Bulan kembali segaris dengan bintang yang sama, tetapi bulan baru berikutnya memerlukan 29,53 hari.',
+    },
+  },
+  mnphase: {
+    title: { en: 'Interactive: the phases of the Moon', id: 'Interaktif: fase-fase Bulan' },
+    description: {
+      en: 'Change the age of the Moon and see it from above and from Earth, with the name of the phase, the lit part and when it rises and sets near the equator.',
+      id: 'Ubah umur Bulan dan lihat Bulan dari atas dan dari Bumi, lengkap dengan nama fase, bagian yang terang, serta waktu terbit dan terbenamnya di dekat khatulistiwa.',
+    },
+  },
+  mnlibration: {
+    title: { en: 'Interactive: libration, the nodding Moon', id: 'Interaktif: librasi, Bulan yang mengangguk' },
+    description: {
+      en: 'Watch the middle of the near side wander as the Moon moves on its ellipse and its tilted equator turns, uncovering thin strips of the far side.',
+      id: 'Amati titik tengah sisi dekat berkelana ketika Bulan bergerak pada elipsnya dan khatulistiwanya yang miring berputar, sehingga jalur tipis sisi jauh tersingkap.',
+    },
+  },
+  mnpath: {
+    title: { en: 'Interactive: the path of the Moon around the Sun', id: 'Interaktif: lintasan Bulan mengelilingi Matahari' },
+    description: {
+      en: 'Draw the Moon’s path around the Sun and stretch the Earth–Moon distance: at the real distance the path always bends toward the Sun, and only far larger distances make waves and loops.',
+      id: 'Gambar lintasan Bulan mengelilingi Matahari dan regangkan jarak Bumi–Bulan: pada jarak sebenarnya lintasannya selalu melengkung ke arah Matahari, dan hanya jarak yang jauh lebih besar yang membuat gelombang dan simpul.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

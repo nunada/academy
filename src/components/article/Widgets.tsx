@@ -56,6 +56,7 @@ import { EulerCut, EulerFind, EulerPlatonic, EulerProof, EulerSolid } from './Eu
 import { QuadGraph, QuadSolve, QuadSquare, QuadThrow, QuadVieta } from './QuadraticWidgets'
 import { LogDefine, LogDigits, LogRules, LogScale, SlideRule } from './LogarithmWidgets'
 import { EllipseEquation, EllipseMeasure, EllipseOrbit, EllipseReflect, EllipseString } from './EllipseWidgets'
+import { MoonLibration, MoonMonth, MoonPath, MoonPhase, MoonSync } from './MoonWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1307,6 +1308,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <EllipseReflect />
     case 'elorbit':
       return <EllipseOrbit />
+    case 'mnsync':
+      return <MoonSync />
+    case 'mnmonth':
+      return <MoonMonth />
+    case 'mnphase':
+      return <MoonPhase />
+    case 'mnlibration':
+      return <MoonLibration />
+    case 'mnpath':
+      return <MoonPath />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

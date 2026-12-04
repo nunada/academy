@@ -70,8 +70,9 @@ import { meta as quadraticEquations } from './quadratic-equations.meta'
 import { meta as qiblaDirection } from './qibla-direction.meta'
 import { meta as logarithms } from './logarithms.meta'
 import { meta as ellipse } from './ellipse.meta'
+import { meta as moon } from './moon-rotation-and-revolution.meta'
 
-export const ARTICLES: ArticleMeta[] = [ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
+export const ARTICLES: ArticleMeta[] = [moon, ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
 
 const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'real-numbers': () => import('./real-numbers'),
@@ -133,6 +134,7 @@ const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'qibla-direction': () => import('./qibla-direction'),
   logarithms: () => import('./logarithms'),
   ellipse: () => import('./ellipse'),
+  'moon-rotation-and-revolution': () => import('./moon-rotation-and-revolution'),
   'monotonic-functions-and-the-first-derivative-test': () => import('./monotonic-functions-and-the-first-derivative-test'),
   'the-derivative-as-a-rate-of-change': () => import('./the-derivative-as-a-rate-of-change'),
 }

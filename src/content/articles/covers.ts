@@ -671,6 +671,28 @@ const qiblaCover = (): string => {
   return s
 }
 
+const moonCover = (): string => {
+  // Earth with the Moon at eight places on its orbit, the Sun's light from the right lighting the right half of each Moon,
+  // and on each Moon the mark that always faces Earth; beside it the two months
+  const ex = 130
+  const ey = 100
+  const R = 72
+  const r = 11
+  let s = `<circle cx="${ex}" cy="${ey}" r="${R}" class="sm" stroke-width="1.4" fill="none" stroke-dasharray="4 5"/>`
+  for (let i = 0; i < 3; i++) s += line(392, 52 + i * 48, 330, 52 + i * 48, 'sc', 2.4, '7 6')
+  s += dot(ex, ey, 'pa', 17)
+  for (let k = 0; k < 8; k++) {
+    const t = (k * Math.PI) / 4
+    const mx = ex + R * Math.cos(t)
+    const my = ey - R * Math.sin(t)
+    s += dot(mx, my, 'pm', r)
+    s += path(`M${n1(mx)},${n1(my - r)} A${r},${r} 0 0 1 ${n1(mx)},${n1(my + r)} Z`, 'fc', 0)
+    s += dot(mx - (r - 3.5) * Math.cos(t), my + (r - 3.5) * Math.sin(t), 'fb', 3)
+  }
+  s += text(272, 84, '27.32 d', 17, '') + text(272, 128, '29.53 d', 17, 'tm')
+  return s
+}
+
 const coneCover = (): string => {
   // a cone with its base ellipse (back half dashed) and a tilted cut drawn as an ellipse on it, and beside it the net: a sector touching a circle
   const cx = 112
@@ -1292,6 +1314,7 @@ const COVERS: Record<string, () => string> = {
   'qibla-direction': qiblaCover,
   logarithms: logCover,
   ellipse: ellipseCover,
+  'moon-rotation-and-revolution': moonCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
