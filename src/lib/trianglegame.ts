@@ -5,9 +5,10 @@
  *  drawn any more, the player with the most triangles wins.
  *
  *  The dots lie on integers and every test of the geometry is an exact one (the sign of a cross product), except "does a line pass through a dot", which asks
- *  for a distance (a dot is drawn as a disc, and a line that cuts the disc touches it). The boards are made so that no line ever comes that close to a dot it
- *  does not end in (`newBoard`), which has a pleasant consequence the checker proves: with n dots, h of them on the outside, every finished game has drawn exactly
- *  3n - 3 - h lines and scored exactly 2n - 2 - h triangles (Euler's formula for a triangulation), however the players play. */
+ *  for a distance (a dot is drawn as a disc, and a line that cuts the disc touches it). Every board has exactly three dots in one straight line, so the long
+ *  line from end to end passes through the middle dot and may not be drawn; no other line ever comes that close to a dot it does not end in (`newBoard`).
+ *  That has a pleasant consequence the checker proves: with n dots, h of them on the outside (a dot in the middle of a straight side counts), every finished
+ *  game has drawn exactly 3n - 3 - h lines and scored exactly 2n - 2 - h triangles (Euler's formula for a triangulation), however the players play. */
 
 export type SizeId = 'small' | 'medium' | 'large'
 export const SIZES: SizeId[] = ['small', 'medium', 'large']
@@ -25,7 +26,9 @@ export const DOT_R = 9
 const MIN_GAP: Record<SizeId, number> = { small: 96, medium: 90, large: 84 }
 /** The dots keep this far from the edge. */
 const MARGIN = 46
-/** How far every dot lies from every segment between two other dots (a board is made so), per size: larger than the dot, so no line ever touches one. The more dots,
+/** The three dots in a row: the longest either of its two halves may be, in gaps (each half is at least one gap long). */
+const ROW_REACH = 2.2
+/** How far every dot lies from every segment between two other dots (a board is made so, the row of three apart), per size: larger than the dot, so no line ever touches one. The more dots,
  *  the less room there is to keep clear: these are about as much as a field of that many dots allows. */
 const CLEAR: Record<SizeId, number> = { small: 26, medium: 17, large: 15 }
 
@@ -79,14 +82,15 @@ function inside(a: Dot, b: Dot, c: Dot, d: Dot): boolean {
   return s1 !== 0 && s1 === s2 && s2 === s3 && s1 === sign(cross(a, b, c))
 }
 
-/** The number of dots on the outside of the field, the corners of the convex hull (Andrew's monotone chain; dots in a row along a side do not count). */
+/** The number of dots on the outside of the field, those on the edge of the convex hull (Andrew's monotone chain). A dot in the middle of a straight side counts:
+ *  it has to be joined to both its neighbors along that side. */
 export function hullSize(dots: Dot[]): number {
   const p = [...dots].sort((u, v) => u.x - v.x || u.y - v.y)
   if (p.length < 3) return p.length
   const half = (pts: Dot[]): Dot[] => {
     const h: Dot[] = []
     for (const q of pts) {
-      while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop()
+      while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], q) < 0) h.pop()
       h.push(q)
     }
     h.pop()
@@ -179,7 +183,7 @@ export function geoOf(board: Board): Geo {
   return geo
 }
 
-/** What a finished game on a board comes to when no line is ever blocked by a dot: 3n - 3 - h lines and 2n - 2 - h triangles (h = dots on the outside). */
+/** What a finished game on a board comes to: 3n - 3 - h lines and 2n - 2 - h triangles (h = dots on the outside). */
 export const finalLines = (n: number, hull: number): number => 3 * n - 3 - hull
 export const finalTriangles = (n: number, hull: number): number => 2 * n - 2 - hull
 
@@ -205,16 +209,40 @@ function fits(dots: Dot[], p: Dot, clear: number, gap: number): boolean {
   return true
 }
 
-/** A field of dots. The dots keep apart and clear of the edge, and no dot lies near a line between two others: so a line, whatever two dots it joins, passes
- *  no other dot, and every game on it ends with the same number of lines and triangles (see the top of the file). When no more dots fit, one of those placed
- *  is taken away and the placing goes on. The same seed gives the same board. */
+/** Three dots exactly on one straight line, in any direction: the middle one, and one on each side of it a whole number of the same small step away. */
+function threeInARow(rand: () => number, gap: number): Dot[] {
+  const fitsField = (d: Dot): boolean => d.x >= MARGIN && d.x < FIELD_W - MARGIN && d.y >= MARGIN && d.y < FIELD_H - MARGIN
+  for (;;) {
+    const angle = rand() * Math.PI
+    const ux = Math.round(24 * Math.cos(angle))
+    const uy = Math.round(24 * Math.sin(angle))
+    const step = Math.hypot(ux, uy)
+    const least = Math.ceil(gap / step)
+    const most = Math.floor((ROW_REACH * gap) / step)
+    const before = least + Math.floor(rand() * (most - least + 1))
+    const after = least + Math.floor(rand() * (most - least + 1))
+    const mx = MARGIN + Math.floor(rand() * (FIELD_W - 2 * MARGIN))
+    const my = MARGIN + Math.floor(rand() * (FIELD_H - 2 * MARGIN))
+    const row = [
+      { x: mx - before * ux, y: my - before * uy },
+      { x: mx, y: my },
+      { x: mx + after * ux, y: my + after * uy },
+    ]
+    if (row.every(fitsField)) return row
+  }
+}
+
+/** A field of dots. Three of them are in one straight line. The dots keep apart and clear of the edge, and apart from that row no dot lies near a line between
+ *  two others: so every line but the long one of the row passes no other dot, and every game on a field ends with the same number of lines and triangles (see
+ *  the top of the file). When no more dots fit, one of those placed after the row is taken away and the placing goes on. The same seed gives the same board. */
 export function newBoard(size: SizeId, seed: number): Board {
   const want = DOTS[size]
   const clear = CLEAR[size]
   const gap = MIN_GAP[size]
   const rand = makeRng(seed)
   for (let round = 0; round < 30; round++) {
-    const dots: Dot[] = []
+    const dots: Dot[] = threeInARow(rand, gap)
+    const row = dots.length
     for (let step = 0; step < 6000 && dots.length < want; step++) {
       let placed = false
       for (let tries = 0; tries < 120 && !placed; tries++) {
@@ -224,7 +252,7 @@ export function newBoard(size: SizeId, seed: number): Board {
           placed = true
         }
       }
-      if (!placed) dots.splice(Math.floor(rand() * dots.length), 1)
+      if (!placed && dots.length > row) dots.splice(row + Math.floor(rand() * (dots.length - row)), 1)
     }
     if (dots.length === want) return { w: FIELD_W, h: FIELD_H, dots }
   }

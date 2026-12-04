@@ -8,7 +8,8 @@
  *     (an exact squared distance, the engine a float one) and "how many dots are on the outside" (a dot is not, if it is inside a triangle of three others; the engine
  *     runs a convex hull). Thousands of games are played at random and at every step the set of lines that can be drawn, the reason a line is refused, the triangles
  *     there are and who scored each, must be what the reference says;
- *   - the boards: the dots are apart, inside the field, and clear of every line between two others; the same seed gives the same board;
+ *   - the boards: the dots are apart and inside the field; exactly three of them are on one straight line (checked with exact integers), and apart from the long
+ *     line of that row every line between two dots is clear of the others; the same seed gives the same board;
  *   - the sum: every finished game, however it was played, has 3n - 3 - h lines and 2n - 2 - h triangles (n dots, h on the outside), the scores add up to that, and every
  *     triangle belongs to the player who drew the last of its three lines;
  *   - hand-made boards: a dot in the way, a dot inside a triangle, a line that closes two triangles at once;
@@ -103,17 +104,27 @@ function refInside(a, b, c, d) {
   const z = abs(refCross(d, c, a))
   return x > 0n && y > 0n && z > 0n && x + y + z === whole
 }
-/** the dots on the outside: those that are not inside a triangle of three others (the dots are in general position) */
+/** the dots on the outside, a dot in the middle of a straight side included: those with a straight line through them and another dot that leaves no dot on one side */
 function refHull(dots) {
-  let h = 0
-  for (let p = 0; p < dots.length; p++) {
-    let inner = false
-    for (let a = 0; a < dots.length && !inner; a++)
-      for (let b = a + 1; b < dots.length && !inner; b++)
-        for (let c = b + 1; c < dots.length && !inner; c++) if (a !== p && b !== p && c !== p && refInside(dots[a], dots[b], dots[c], dots[p])) inner = true
-    if (!inner) h++
-  }
-  return h
+  return dots.filter((p, i) =>
+    dots.some((q, j) => {
+      if (i === j) return false
+      const sides = dots.map((r) => refCross(p, q, r))
+      return sides.every((s) => s >= 0n) || sides.every((s) => s <= 0n)
+    }),
+  ).length
+}
+/** every three dots on one straight line, each as [end, middle, end] */
+function refRows(dots) {
+  const out = []
+  for (let a = 0; a < dots.length; a++)
+    for (let b = a + 1; b < dots.length; b++)
+      for (let c = b + 1; c < dots.length; c++) {
+        if (refCross(dots[a], dots[b], dots[c]) !== 0n) continue
+        const between = (m, u, v) => (dots[u].x - dots[m].x) * (dots[v].x - dots[m].x) + (dots[u].y - dots[m].y) * (dots[v].y - dots[m].y) < 0
+        out.push(between(a, b, c) ? [b, a, c] : between(b, a, c) ? [a, b, c] : [a, c, b])
+      }
+  return out
 }
 const key = (a, b) => (a < b ? `${a},${b}` : `${b},${a}`)
 
@@ -158,8 +169,27 @@ ok(T.EXACT_LINES === 16, 'the hardest computer plays the last 16 lines out')
 
 {
   const seeds = FAST ? 12 : 40
+  // over many boards (cheap on the small field) the row turns every way, and lies sometimes along the outside and sometimes across the field
+  {
+    const angles = new Set()
+    let onSide = 0
+    let within = 0
+    for (let s = 1; s <= 150; s++) {
+      const b = T.newBoard('small', s * 104729)
+      const row = refRows(b.dots)[0]
+      if (!row) continue
+      const [e1, , e2] = row.map((i) => b.dots[i])
+      angles.add(Math.floor(((Math.atan2(e2.y - e1.y, e2.x - e1.x) / Math.PI + 1) % 1) * 6))
+      const sides = b.dots.map((r) => refCross(e1, e2, r))
+      if (sides.every((x) => x >= 0n) || sides.every((x) => x <= 0n)) onSide++
+      else within++
+    }
+    ok(angles.size === 6, `the rows lie in all directions (${[...angles]})`)
+    ok(onSide > 5 && within > 50, `some rows are along the outside (${onSide}) and most cut through the field (${within})`)
+  }
   for (const size of T.SIZES) {
     const gap = { small: 90, medium: 84, large: 78 }[size]
+    const most = { small: 96, medium: 90, large: 84 }[size] * 2.2
     let hulls = new Set()
     for (let s = 1; s <= seeds; s++) {
       const b = T.newBoard(size, s * 7919)
@@ -167,11 +197,23 @@ ok(T.EXACT_LINES === 16, 'the hardest computer plays the last 16 lines out')
       ok(b.dots.every((d) => Number.isInteger(d.x) && Number.isInteger(d.y) && d.x >= 40 && d.x <= 960 && d.y >= 40 && d.y <= 660), `${size} ${s}: every dot inside the field and off the edge`)
       let near = 1e9
       let clear = 1e9
+      const rows = refRows(b.dots)
+      ok(rows.length === 1, `${size} ${s}: exactly one row of three dots, found ${rows.length}`)
+      const [e1, mid, e2] = rows[0] ?? [-1, -1, -1]
+      if (rows.length === 1) {
+        const half = [e1, e2].map((e) => Math.hypot(b.dots[e].x - b.dots[mid].x, b.dots[e].y - b.dots[mid].y))
+        ok(half.every((h) => h >= gap && h <= most + 1), `${size} ${s}: the two halves of the row are ${half.map((h) => h.toFixed(0))} long`)
+        // the rules about the row: the long line is refused, the two short ones are not, and the three make no triangle
+        const g = T.newGame(b, 2)
+        ok(T.whyNot(g, e1, e2) === 'touches' && T.whyNot(g, e1, mid) === null && T.whyNot(g, mid, e2) === null, `${size} ${s}: the long line of the row is refused, the short ones are not`)
+        ok(!T.geoOf(b).tris.some((t) => [t.a, t.b, t.c].every((d) => rows[0].includes(d))), `${size} ${s}: three dots in a row are no triangle`)
+      }
       for (let i = 0; i < b.dots.length; i++)
         for (let j = i + 1; j < b.dots.length; j++) {
           near = Math.min(near, Math.hypot(b.dots[i].x - b.dots[j].x, b.dots[i].y - b.dots[j].y))
           for (let k = 0; k < b.dots.length; k++) {
             if (k === i || k === j) continue
+            if (k === mid && Math.min(i, j) === Math.min(e1, e2) && Math.max(i, j) === Math.max(e1, e2)) continue
             // the exact test of the reference, at the radius of a dot plus a margin
             if (refTouch(b.dots[k], b.dots[i], b.dots[j], T.DOT_R + 5)) clear = Math.min(clear, 0)
           }
@@ -271,6 +313,39 @@ for (const size of T.SIZES) {
   const near10 = mk([[100, 100], [500, 100], [300, 110], [300, 400]])
   ok(T.whyNot(T.newGame(near9, 2), 0, 1) === 'touches' && T.whyNot(T.newGame(near10, 2), 0, 1) === null, 'a dot 9 units from a line touches it, one 10 units away does not')
   ok(refWhy(near9, [], 0, 1, false) === 'touches' && refWhy(near10, [], 0, 1, false) === null, 'and the reference agrees')
+  // a row along a side of the outside: its middle dot counts as outside, and the sum holds
+  for (const [what, dots] of [
+    ['a row on the bottom', [[100, 500], [500, 500], [900, 500], [200, 100], [800, 100]]],
+    ['a row on the left', [[100, 100], [100, 350], [100, 600], [700, 150], [700, 550]]],
+    ['a row on the right', [[900, 100], [900, 350], [900, 600], [300, 150], [300, 550]]],
+    ['a row on a slant', [[100, 100], [300, 200], [500, 300], [100, 600], [600, 600]]],
+  ]) {
+    const b = mk(dots)
+    const rand = seedRng(17)
+    ok(T.hullSize(b.dots) === 5 && refHull(b.dots) === 5, `${what}: all five dots are on the outside (${T.hullSize(b.dots)}, ${refHull(b.dots)})`)
+    for (let k = 0; k < 20; k++) {
+      let g = T.newGame(b, 2)
+      while (g.status === 'play') {
+        const mv = T.legalMoves(g)
+        g = T.act(g, g.turn, ...mv[Math.floor(rand() * mv.length)]).g
+      }
+      ok(g.lines.length === 7 && g.tris.length === 3, `${what}: ${g.lines.length} lines and ${g.tris.length} triangles, not 7 and 3`)
+    }
+  }
+  // a row inside: a big triangle around three dots in a line
+  const within = mk([[500, 40], [60, 660], [940, 660], [300, 400], [500, 400], [700, 400]])
+  ok(T.hullSize(within.dots) === 3 && refHull(within.dots) === 3 && T.whyNot(T.newGame(within, 2), 3, 5) === 'touches', 'a row inside the field is not outside, and its long line is refused')
+  {
+    const rand = seedRng(18)
+    for (let k = 0; k < 20; k++) {
+      let g = T.newGame(within, 2)
+      while (g.status === 'play') {
+        const mv = T.legalMoves(g)
+        g = T.act(g, g.turn, ...mv[Math.floor(rand() * mv.length)]).g
+      }
+      ok(g.lines.length === 12 && g.tris.length === 7, `a row inside: ${g.lines.length} lines and ${g.tris.length} triangles, not 12 and 7`)
+    }
+  }
   // a dot inside a triangle: the triangle of the outer three scores nothing, the three small ones do
   const inner = mk([[100, 500], [500, 500], [300, 100], [300, 350]])
   let g = T.newGame(inner, 2)

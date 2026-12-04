@@ -2181,7 +2181,7 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
       '**Triangles adalah game titik dan garis untuk dua sampai empat pemain: bergiliran menarik satu garis lurus di antara dua titik, dan dapat satu poin setiap kali garismu menutup sebuah segitiga yang tidak berisi titik di dalamnya.** Garis tidak boleh saling memotong atau melewati sebuah titik. Bila tidak ada garis lagi yang bisa ditarik, pemain dengan segitiga terbanyak menang. Lawan komputer, mainkan bergiliran di satu layar, atau main online dengan teman.',
     ),
     published: '2026-12-02',
-    updated: '2026-12-02',
+    updated: '2026-12-05',
     sections: [
       {
         id: 'how-to-play',
@@ -2212,6 +2212,7 @@ Setiap pemain punya warna, bentuk, dan nomor (biru ●1, emas ■2, hijau ▲3, 
 | One line a turn | you must draw exactly one straight line between two dots |
 | No crossing | a new line may not cross a line that is already there; it may share a dot with it |
 | No touching | a line may not pass through a dot it does not end in |
+| Three in a row | every field has three dots on one straight line: the long line from end to end would pass through the middle dot, so only the two short lines can be drawn, and those three dots make no triangle |
 | A triangle scores | a triangle is three lines between three dots; it scores for the player whose line closes it, if **no dot is inside** |
 | Two at once | one line can close two triangles, one on each side, and then it scores both |
 | The end | the game is over when no line can be drawn; most triangles wins, and equal numbers are a tie |
@@ -2222,6 +2223,7 @@ A triangle with a dot inside it is allowed, it just scores nothing. But the dot 
 | Satu garis per giliran | kamu harus menarik tepat satu garis lurus di antara dua titik |
 | Tidak boleh memotong | garis baru tidak boleh memotong garis yang sudah ada; boleh berbagi satu titik dengannya |
 | Tidak boleh menyentuh | garis tidak boleh melewati titik yang bukan ujungnya |
+| Tiga titik segaris | setiap bidang punya tiga titik pada satu garis lurus: garis panjang dari ujung ke ujung akan melewati titik tengah, jadi hanya dua garis pendeknya yang bisa ditarik, dan ketiga titik itu tidak membentuk segitiga |
 | Segitiga mendapat poin | segitiga adalah tiga garis di antara tiga titik; poinnya untuk pemain yang garisnya menutupnya, bila **tidak ada titik di dalamnya** |
 | Dua sekaligus | satu garis bisa menutup dua segitiga, satu di tiap sisi, dan kemudian mendapat kedua poinnya |
 | Akhir | permainan selesai bila tidak ada garis lagi yang bisa ditarik; segitiga terbanyak menang, dan jumlah yang sama berarti seri |
@@ -2253,7 +2255,7 @@ Komputer pada **Mudah** bermain hampir acak, pada **Sedang** mengambil segitiga 
         id: 'the-maths',
         heading: L('Why does every game end with the same number of triangles?', 'Mengapa setiap permainan berakhir dengan jumlah segitiga yang sama?'),
         text: L(
-          `The fields are made so that no line comes near a dot it does not end in, and then something nice happens: however the players play, a finished game always has the same number of lines and triangles. With $n$ dots, of which $h$ lie on the outside (the corners of the smallest convex shape that holds all the dots), the finished picture has
+          `A line may never pass through a dot, and the fields are made so that, apart from the long line along the three dots in a row, no line even comes near a dot it does not end in. Then something nice happens: however the players play, a finished game always has the same number of lines and triangles. With $n$ dots, of which $h$ lie on the outside (on the edge of the smallest convex shape that holds all the dots, including a dot in the middle of a straight side), the finished picture has
 
 - $3n-3-h$ **lines**, and
 - $2n-2-h$ **triangles**.
@@ -2263,7 +2265,7 @@ For example, a field of 12 dots with 6 on the outside ends with $3\\cdot12-3-6=2
 The reason is Euler's formula for flat drawings, which says that the corners, the lines and the faces of a connected drawing are tied by one equation. Every inner face of a finished game is a triangle, because as long as a face has more than three sides, a line can still be drawn across it. Counting the faces, the sides and the corners then gives the two numbers above. This is also why the game can show **how many lines and triangles are left**, and why, with two players, an odd number of triangles means nobody can tie.
 
 The shape on the outside is the **convex hull** of the dots; it is what $h$ counts. You can read more about the pieces of this in the article on [triangles](article:triangles).`,
-          `Bidang dibuat sedemikian rupa sehingga tidak ada garis yang dekat dengan titik yang bukan ujungnya, dan lalu terjadi hal yang menarik: bagaimanapun para pemain bermain, permainan yang selesai selalu punya jumlah garis dan segitiga yang sama. Dengan $n$ titik, di mana $h$ di antaranya terletak di sisi luar (sudut-sudut bangun cembung terkecil yang memuat semua titik), gambar yang selesai punya
+          `Garis tidak pernah boleh melewati sebuah titik, dan bidang dibuat sedemikian rupa sehingga, selain garis panjang sepanjang tiga titik segaris, tidak ada garis yang bahkan dekat dengan titik yang bukan ujungnya. Lalu terjadi hal yang menarik: bagaimanapun para pemain bermain, permainan yang selesai selalu punya jumlah garis dan segitiga yang sama. Dengan $n$ titik, di mana $h$ di antaranya terletak di sisi luar (pada tepi bangun cembung terkecil yang memuat semua titik, termasuk titik di tengah sisi yang lurus), gambar yang selesai punya
 
 - $3n-3-h$ **garis**, dan
 - $2n-2-h$ **segitiga**.
@@ -2316,6 +2318,13 @@ Ruangan online bekerja seperti di Domino Matematika. Browser tuan rumah menyimpa
         a: L(
           'No. A triangle scores only if there is no dot inside it. You may still draw one; it just gives nothing. The dot inside can then be joined to the corners, and the smaller triangles that makes score as usual.',
           'Tidak. Segitiga hanya mendapat poin bila tidak ada titik di dalamnya. Kamu tetap boleh menggambarnya; hanya saja tidak memberi apa-apa. Titik di dalamnya kemudian bisa dihubungkan ke sudut-sudutnya, dan segitiga yang lebih kecil yang terbentuk mendapat poin seperti biasa.',
+        ),
+      },
+      {
+        q: L('Can three dots in a straight line make a triangle?', 'Bisakah tiga titik yang segaris membentuk segitiga?'),
+        a: L(
+          'No. Three dots on one straight line enclose no area. Every field has one such row: the long line between its two ends would pass through the middle dot, so it cannot be drawn. Draw the two short lines instead, and use them as sides of triangles with other dots.',
+          'Tidak. Tiga titik pada satu garis lurus tidak membatasi daerah apa pun. Setiap bidang punya satu deret seperti itu: garis panjang di antara kedua ujungnya akan melewati titik tengah, jadi tidak bisa ditarik. Tarik saja dua garis pendeknya, lalu jadikan sisi segitiga bersama titik-titik lain.',
         ),
       },
       {

@@ -955,7 +955,7 @@ export default function TriangleGame() {
     <section className="tggame" aria-label={title}>
       <h2 className="dmh">{t('1. Choose the field', '1. Pilih bidangnya')}</h2>
       <SizePicker size={cfg.size} onChange={(size) => update({ size })} />
-      <p className="small muted">{t('More dots, more triangles, and a longer game.', 'Makin banyak titik, makin banyak segitiga, dan permainan makin panjang.')}</p>
+      <p className="small muted">{t('More dots, more triangles, and a longer game. Every field has three dots in one straight line.', 'Makin banyak titik, makin banyak segitiga, dan permainan makin panjang. Setiap bidang punya tiga titik yang segaris.')}</p>
 
       <div className="dmways">
         <div className="dmway">
