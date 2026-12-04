@@ -1270,6 +1270,32 @@ const rubikCover = (): string => {
   return art
 }
 
+/* the tilted Earth on both sides of the Sun: the axis keeps its direction all the way round */
+const earthCover = (): string => {
+  const earth = (cx: number, sunRight: boolean): string => {
+    const cy = 108
+    const r = 25
+    const dx = r * 1.6 * Math.sin((23.44 * Math.PI) / 180)
+    const dy = r * 1.6 * Math.cos((23.44 * Math.PI) / 180)
+    return (
+      dot(cx, cy, 'fa', r) +
+      path(`M${cx},${cy - r}A${r},${r} 0 0 ${sunRight ? 0 : 1} ${cx},${cy + r}Z`, 'fm', 1) +
+      line(cx - dx, cy + dy, cx + dx, cy - dy, 'sb', 3) +
+      dot(cx + dx, cy - dy, 'fb', 3.5)
+    )
+  }
+  let s = path('M54,108A146,58 0 1 0 346,108A146,58 0 1 0 54,108', 'sm', 1.6, '5 5')
+  s += path('M196,160L210,166L196,172', 'sm', 2.4)
+  s += dot(200, 108, 'fc', 24)
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4
+    s += line(200 + 30 * Math.cos(a), 108 + 30 * Math.sin(a), 200 + 38 * Math.cos(a), 108 + 38 * Math.sin(a), 'sc', 2.4)
+  }
+  s += earth(54, true) + earth(346, false)
+  s += text(54, 178, '21·06', 15, 'tm') + text(346, 178, '21·12', 15, 'tm') + text(200, 34, '23.44°', 20, '')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1338,6 +1364,7 @@ const COVERS: Record<string, () => string> = {
   ellipse: ellipseCover,
   'moon-rotation-and-revolution': moonCover,
   'start-of-ramadan': hilalCover,
+  'earth-rotation-and-revolution': earthCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

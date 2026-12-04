@@ -1762,6 +1762,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih Ramadan atau Syawal dari 1446 sampai 1448 dan bandingkan hari pertama menurut MABIMS, KHGT, wujudul hilal, Umm al-Qura, dan MABIMS lama dengan tanggal yang diumumkan.',
     },
   },
+  eaglobe: {
+    title: { en: 'Interactive: day and night on a turning globe', id: 'Interaktif: siang dan malam pada globe yang berputar' },
+    description: {
+      en: 'Set the date and the time and watch the line between day and night cross the globe, with the point where the Sun is straight overhead and the twilight bands.',
+      id: 'Atur tanggal dan jam, lalu amati garis batas siang dan malam melintasi globe, lengkap dengan titik tempat Matahari tepat di atas kepala dan pita senja.',
+    },
+  },
+  eaday: {
+    title: { en: 'Interactive: the day against the stars and against the Sun', id: 'Interaktif: hari terhadap bintang dan terhadap Matahari' },
+    description: {
+      en: 'Turn a toy planet while it goes round the Sun and see why the solar day is longer than one turn, then compare Earth, Mars, Mercury, Venus and Jupiter.',
+      id: 'Putar planet mainan sambil mengelilingi Matahari dan lihat mengapa hari matahari lebih panjang daripada satu putaran, lalu bandingkan Bumi, Mars, Merkurius, Venus, dan Jupiter.',
+    },
+  },
+  easeason: {
+    title: { en: 'Interactive: the seasons from the tilt of the axis', id: 'Interaktif: musim dari kemiringan sumbu' },
+    description: {
+      en: 'Pick a date and a latitude and see where Earth is on its orbit, the path of the Sun across the sky, its noon altitude and the length of the day.',
+      id: 'Pilih tanggal dan lintang, lalu lihat posisi Bumi pada orbitnya, lintasan Matahari di langit, tinggi saat tengah hari, dan panjang siang.',
+    },
+  },
+  eaanalemma: {
+    title: { en: 'Interactive: the equation of time and the analemma', id: 'Interaktif: perata waktu dan analemma' },
+    description: {
+      en: 'Move through the year along the figure-eight of the analemma and see how far a sundial is from a clock and what time the Sun crosses your meridian.',
+      id: 'Telusuri setahun di sepanjang angka delapan analemma dan lihat seberapa jauh jam matahari dari jam biasa serta pukul berapa Matahari melintasi meridianmu.',
+    },
+  },
+  eafoucault: {
+    title: { en: 'Interactive: Foucault’s pendulum at any latitude', id: 'Interaktif: bandul Foucault di sembarang lintang' },
+    description: {
+      en: 'Choose a latitude and let hours pass: the swing plane of the pendulum turns, fastest at the poles, not at all on the equator, and the other way in the south.',
+      id: 'Pilih lintang dan biarkan jam berlalu: bidang ayun bandul berputar, paling cepat di kutub, tidak sama sekali di khatulistiwa, dan ke arah sebaliknya di selatan.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

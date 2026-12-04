@@ -271,7 +271,7 @@ Di dekat khatulistiwa dan pada jarak yang tidak terlalu jauh, selisihnya kecil, 
 - May 28 at 09:18 UTC: 12:18 in Mecca, 16:18 WIB, 17:18 WITA;
 - July 16 at 09:27 UTC: 12:27 in Mecca, 16:27 WIB, 17:27 WITA.
 
-The sun then passes within $0.03^\circ$ and $0.06^\circ$ of the point above the Kaaba. In Jakarta it is $18.8^\circ$ high, at azimuth $295.18^\circ$ in May and $295.09^\circ$ in July, against the qibla $295.15^\circ$. The clock times differ by nine minutes because of the equation of time, the drift of the real sun against clock time between May and July; the dates move by a day with leap years.
+The sun then passes within $0.03^\circ$ and $0.06^\circ$ of the point above the Kaaba. In Jakarta it is $18.8^\circ$ high, at azimuth $295.18^\circ$ in May and $295.09^\circ$ in July, against the qibla $295.15^\circ$. The clock times differ by nine minutes because of [the equation of time](article:earth-rotation-and-revolution#equation-of-time), the drift of the real sun against clock time between May and July; the dates move by a day with leap years.
 
 **Where it does not work.** At 18:18 WIT the sun has already set in Papua: in Jayapura it is $11^\circ$ below the horizon, and in Ambon only $0.2^\circ$ above it. There, and on any other day, the daily method of the next section is used. Choose your city and year below.`,
             T`**Dua kali setahun matahari melintas tepat di atas Ka’bah: sekitar 27–28 Mei pukul 12:18 dan sekitar 15–16 Juli pukul 12:27 waktu Mekah (09:18 dan 09:27 UTC). Pada saat itu, di mana pun matahari terlihat, matahari tepat berada di arah kiblat, sehingga bayangan tongkat tegak menunjuk tepat membelakangi kiblat.** Di Indonesia saat ini disebut rashdul qiblat, dari bahasa Arab yang berarti pengamatan kiblat.
@@ -282,7 +282,7 @@ The sun then passes within $0.03^\circ$ and $0.06^\circ$ of the point above the 
 - 28 Mei pukul 09:18 UTC: 12:18 di Mekah, 16:18 WIB, 17:18 WITA;
 - 16 Juli pukul 09:27 UTC: 12:27 di Mekah, 16:27 WIB, 17:27 WITA.
 
-Matahari saat itu lewat dalam jarak $0{,}03^\circ$ dan $0{,}06^\circ$ dari titik di atas Ka’bah. Di Jakarta matahari setinggi $18{,}8^\circ$, pada azimut $295{,}18^\circ$ di bulan Mei dan $295{,}09^\circ$ di bulan Juli, dibandingkan kiblat $295{,}15^\circ$. Jam keduanya berbeda sembilan menit karena perata waktu (equation of time), yaitu pergeseran matahari sebenarnya terhadap jam antara Mei dan Juli; tanggalnya bergeser sehari karena tahun kabisat.
+Matahari saat itu lewat dalam jarak $0{,}03^\circ$ dan $0{,}06^\circ$ dari titik di atas Ka’bah. Di Jakarta matahari setinggi $18{,}8^\circ$, pada azimut $295{,}18^\circ$ di bulan Mei dan $295{,}09^\circ$ di bulan Juli, dibandingkan kiblat $295{,}15^\circ$. Jam keduanya berbeda sembilan menit karena [perata waktu (equation of time)](article:earth-rotation-and-revolution#equation-of-time), yaitu pergeseran matahari sebenarnya terhadap jam antara Mei dan Juli; tanggalnya bergeser sehari karena tahun kabisat.
 
 **Di mana tidak berlaku.** Pada pukul 18:18 WIT matahari sudah terbenam di Papua: di Jayapura matahari $11^\circ$ di bawah ufuk, dan di Ambon hanya $0{,}2^\circ$ di atasnya. Di sana, dan pada hari lain, dipakai cara harian pada bagian berikutnya. Pilih kota dan tahunmu di bawah.`,
           ),

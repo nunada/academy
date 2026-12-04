@@ -130,7 +130,7 @@ Kelajuannya di sepanjang orbit sekitar $1{,}02$ km/s, yaitu lingkaran berjari-ja
 
 **The catch-up formula.** Against the stars the Moon moves $\frac{360^\circ}{27.32}\approx13.18^\circ$ a day eastward, and the Sun seems to move $\frac{360^\circ}{365.26}\approx0.99^\circ$ a day the same way, because Earth goes around it. The Moon gains on the Sun $12.19^\circ$ a day and needs $\frac{360^\circ}{12.19^\circ}\approx29.53$ days to gain a whole turn. Dividing by $360^\circ$,
 $$\frac1S=\frac1P-\frac1Y,\qquad \frac1S=\frac{1}{27.32}-\frac{1}{365.26}\ \Rightarrow\ S\approx29.53\ \text{days},$$
-with $P$ the sidereal month, $Y$ the year against the stars and $S$ the synodic month. It is the same reasoning that tells when the [hands of a clock](article:angles#clock-angles) meet again.
+with $P$ the sidereal month, $Y$ the year against the stars and $S$ the synodic month. It is the same reasoning that tells when the [hands of a clock](article:angles#clock-angles) meet again, and why [a solar day on Earth is longer than a sidereal day](article:earth-rotation-and-revolution#sidereal-and-solar-day).
 
 **Four months for four questions.** Astronomers count a month from different starting lines, and each one matters for something.
 
@@ -146,7 +146,7 @@ The synodic month is an average: the real one varies by several hours, because t
 
 **Rumus menyusul.** Terhadap bintang Bulan bergerak $\frac{360^\circ}{27{,}32}\approx13{,}18^\circ$ sehari ke timur, dan Matahari tampak bergerak $\frac{360^\circ}{365{,}26}\approx0{,}99^\circ$ sehari ke arah yang sama, karena Bumi mengelilinginya. Bulan unggul atas Matahari $12{,}19^\circ$ sehari dan memerlukan $\frac{360^\circ}{12{,}19^\circ}\approx29{,}53$ hari untuk unggul satu putaran penuh. Setelah dibagi $360^\circ$,
 $$\frac1S=\frac1P-\frac1Y,\qquad \frac1S=\frac{1}{27{,}32}-\frac{1}{365{,}26}\ \Rightarrow\ S\approx29{,}53\ \text{hari},$$
-dengan $P$ bulan sideris, $Y$ tahun terhadap bintang, dan $S$ bulan sinodis. Penalarannya sama dengan menentukan kapan [jarum-jarum jam](article:angles#clock-angles) bertemu lagi.
+dengan $P$ bulan sideris, $Y$ tahun terhadap bintang, dan $S$ bulan sinodis. Penalarannya sama dengan menentukan kapan [jarum-jarum jam](article:angles#clock-angles) bertemu lagi, dan mengapa [hari matahari di Bumi lebih panjang daripada hari sideris](article:earth-rotation-and-revolution#sidereal-and-solar-day).
 
 **Empat bulan untuk empat pertanyaan.** Para astronom menghitung satu bulan dari garis awal yang berbeda-beda, dan masing-masing penting untuk sesuatu.
 

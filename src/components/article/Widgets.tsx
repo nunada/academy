@@ -58,6 +58,7 @@ import { LogDefine, LogDigits, LogRules, LogScale, SlideRule } from './Logarithm
 import { EllipseEquation, EllipseMeasure, EllipseOrbit, EllipseReflect, EllipseString } from './EllipseWidgets'
 import { MoonLibration, MoonMonth, MoonPath, MoonPhase, MoonSync } from './MoonWidgets'
 import { HilalCompare, HilalMap, HilalPlane, HilalSky } from './HilalWidgets'
+import { EarthAnalemma, EarthDay, EarthFoucault, EarthGlobe, EarthSeasons } from './EarthWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1327,6 +1328,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <HilalMap />
     case 'hlcompare':
       return <HilalCompare />
+    case 'eaglobe':
+      return <EarthGlobe />
+    case 'eaday':
+      return <EarthDay />
+    case 'easeason':
+      return <EarthSeasons />
+    case 'eaanalemma':
+      return <EarthAnalemma />
+    case 'eafoucault':
+      return <EarthFoucault />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

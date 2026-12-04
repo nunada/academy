@@ -344,7 +344,7 @@ Di $(3,\ 2{,}4)$ pada $\frac{x^2}{25}+\frac{y^2}{9}=1$ garis singgungnya $\frac{
 
 The nearest and farthest distances are the two ends of the major axis, seen from the focus:
 $$r_{\min}=a(1-e),\qquad r_{\max}=a(1+e).$$
-For Earth, $a=149.6$ million km and $e=0.0167$, so the Sun is $c=ae\approx2.5$ million km from the center of the orbit. Earth is nearest, $147.1$ million km, in early January and farthest, $152.1$ million km, in early July, moving at about $30.3$ and $29.3$ km/s. The seasons come from the tilt of Earth's axis, not from the distance: the north has winter when Earth is nearest the Sun.
+For Earth, $a=149.6$ million km and $e=0.0167$, so the Sun is $c=ae\approx2.5$ million km from the center of the orbit. Earth is nearest, $147.1$ million km, in early January and farthest, $152.1$ million km, in early July, moving at about $30.3$ and $29.3$ km/s. [The seasons come from the tilt of Earth's axis](article:earth-rotation-and-revolution#seasons), not from the distance: the north has winter when Earth is nearest the Sun.
 
 | Body | $a$ (AU) | $e$ | Nearest (AU) | Farthest (AU) | Period (years) |
 |---|---|---|---|---|---|
@@ -363,7 +363,7 @@ Halley's comet comes inside the orbit of Venus and goes out beyond Neptune; it l
 
 Jarak terdekat dan terjauh adalah kedua ujung sumbu mayor, dilihat dari titik api:
 $$r_{\min}=a(1-e),\qquad r_{\max}=a(1+e).$$
-Untuk Bumi, $a=149{,}6$ juta km dan $e=0{,}0167$, sehingga Matahari berjarak $c=ae\approx2{,}5$ juta km dari pusat orbit. Bumi paling dekat, $147{,}1$ juta km, pada awal Januari dan paling jauh, $152{,}1$ juta km, pada awal Juli, dengan kecepatan sekitar $30{,}3$ dan $29{,}3$ km/s. Musim disebabkan kemiringan sumbu Bumi, bukan jaraknya: belahan utara mengalami musim dingin ketika Bumi paling dekat dengan Matahari.
+Untuk Bumi, $a=149{,}6$ juta km dan $e=0{,}0167$, sehingga Matahari berjarak $c=ae\approx2{,}5$ juta km dari pusat orbit. Bumi paling dekat, $147{,}1$ juta km, pada awal Januari dan paling jauh, $152{,}1$ juta km, pada awal Juli, dengan kecepatan sekitar $30{,}3$ dan $29{,}3$ km/s. [Musim disebabkan kemiringan sumbu Bumi](article:earth-rotation-and-revolution#seasons), bukan jaraknya: belahan utara mengalami musim dingin ketika Bumi paling dekat dengan Matahari.
 
 | Benda | $a$ (SA) | $e$ | Terdekat (SA) | Terjauh (SA) | Periode (tahun) |
 |---|---|---|---|---|---|
