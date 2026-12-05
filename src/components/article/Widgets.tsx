@@ -59,6 +59,7 @@ import { EllipseEquation, EllipseMeasure, EllipseOrbit, EllipseReflect, EllipseS
 import { MoonLibration, MoonMonth, MoonPath, MoonPhase, MoonSync } from './MoonWidgets'
 import { HilalCompare, HilalMap, HilalPlane, HilalSky } from './HilalWidgets'
 import { EarthAnalemma, EarthDay, EarthFoucault, EarthGlobe, EarthSeasons } from './EarthWidgets'
+import { PrayerAltitude, PrayerCompare, PrayerSchedule, PrayerShadow, PrayerYear } from './PrayerWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1338,6 +1339,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <EarthAnalemma />
     case 'eafoucault':
       return <EarthFoucault />
+    case 'slschedule':
+      return <PrayerSchedule />
+    case 'slaltitude':
+      return <PrayerAltitude />
+    case 'slshadow':
+      return <PrayerShadow />
+    case 'slcompare':
+      return <PrayerCompare />
+    case 'slyear':
+      return <PrayerYear />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

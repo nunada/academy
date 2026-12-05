@@ -1296,6 +1296,27 @@ const earthCover = (): string => {
   return s
 }
 
+/* the Sun through one day: the horizon, the twilight angles and the moments that open the prayers */
+const prayerCover = (): string => {
+  const H = 122
+  const Y = (x: number) => H + 62 * Math.cos(((x - 20) / 360) * 2 * Math.PI)
+  const at = (below: number) => 20 + (360 * Math.acos(below / 62)) / (2 * Math.PI)
+  const fajr = at(26)
+  const isha = 400 - at(22)
+  let s = poly([[20, H], [380, H], [380, 196], [20, 196]], 'fm')
+  s += line(20, H, 380, H, 'st', 2)
+  s += line(20, H + 26, 200, H + 26, 'sa', 1.8, '5 4') + line(200, H + 22, 380, H + 22, 'sb', 1.8, '5 4')
+  s += curve((x) => Y(x), 20, 380, (x) => x, (y) => y, 'sc')
+  // a stick and its shadow, with the ray from the afternoon Sun
+  s += line(250, Y(250), 200, 96, 'sc', 1.4, '3 3') + line(200, 96, 128, H, 'sc', 1.4, '3 3')
+  s += line(200, H, 200, 96, 'st', 4) + line(200, H, 128, H, 'st', 6)
+  s += dot(fajr, Y(fajr), 'fa', 5) + dot(110, H, 'fr', 5) + dot(200, Y(200), 'fr', 5) + dot(290, H, 'fr', 5) + dot(isha, Y(isha), 'fb', 5)
+  s += dot(250, Y(250), 'fc', 11)
+  s += text(48, H + 44, '−20°', 15, '') + text(352, H + 40, '−18°', 15, '') + text(200, 45, '12:10', 18, '') + text(292, 76, '15:25', 15, 'tm')
+  s += text(80, H - 8, '05:54', 14, 'tm') + text(322, H - 8, '18:20', 14, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1365,6 +1386,7 @@ const COVERS: Record<string, () => string> = {
   'moon-rotation-and-revolution': moonCover,
   'start-of-ramadan': hilalCover,
   'earth-rotation-and-revolution': earthCover,
+  'prayer-times': prayerCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

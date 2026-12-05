@@ -60,7 +60,7 @@ Three words come up again and again:
 - **Hisab**: calculating the positions of the Sun and the Moon in advance, as astronomers do for eclipses.
 - **Istikmal**: completing the month to $30$ days when the hilal is not seen or does not meet the criterion.
 
-A Hijri day begins at sunset, at Maghrib. So the hilal is looked for on the evening of the 29th, and if it counts, that same night is already the first night of the new month: the first tarawih prayer is that night and the first fast is the next morning. A month never has fewer than $29$ days or more than $30$.
+A Hijri day begins at sunset, at Maghrib, a moment [computed like every prayer time](article:prayer-times#sunrise-and-maghrib). So the hilal is looked for on the evening of the 29th, and if it counts, that same night is already the first night of the new month: the first tarawih prayer is that night and the first fast is the next morning. A month never has fewer than $29$ days or more than $30$.
 
 Groups that start Ramadan on different days do not disagree about the sky. Modern calculations give the Moon's place to a small fraction of a degree, and every calendar body uses them. They disagree about the rule: how high the hilal must be, how far from the Sun, measured from where, and whether a hilal in one place counts for a whole country or for the whole world. Why a month is about $29.5$ days long is explained in [the section on the Hijri calendar](article:moon-rotation-and-revolution#hijri-calendar) of the article on the Moon.`,
             T`**Ramadan dimulai sehari setelah sore tanggal 29 Syakban ketika hilal terlihat atau memenuhi kriteria hisab; jika tidak, Syakban digenapkan menjadi $30$ hari dan Ramadan dimulai sehari sesudahnya.** Aturan ini berasal dari hadis yang memerintahkan umat Islam berpuasa ketika melihat hilal, berhenti berpuasa ketika melihatnya lagi, dan menggenapkan tiga puluh hari jika hilal tertutup dari pandangan.
@@ -70,7 +70,7 @@ Tiga istilah akan sering muncul:
 - **Hisab**: menghitung posisi Matahari dan Bulan jauh sebelumnya, seperti para astronom menghitung gerhana.
 - **Istikmal**: menggenapkan bulan menjadi $30$ hari ketika hilal tidak terlihat atau tidak memenuhi kriteria.
 
-Hari Hijriah dimulai saat Matahari terbenam, yaitu waktu Magrib. Karena itu hilal dicari pada sore tanggal 29, dan jika memenuhi, malam itu juga sudah menjadi malam pertama bulan baru: salat tarawih pertama dilakukan malam itu dan puasa pertama keesokan paginya. Satu bulan tidak pernah kurang dari $29$ hari atau lebih dari $30$ hari.
+Hari Hijriah dimulai saat Matahari terbenam, yaitu waktu Magrib, saat yang [dihitung seperti waktu salat lainnya](article:prayer-times#sunrise-and-maghrib). Karena itu hilal dicari pada sore tanggal 29, dan jika memenuhi, malam itu juga sudah menjadi malam pertama bulan baru: salat tarawih pertama dilakukan malam itu dan puasa pertama keesokan paginya. Satu bulan tidak pernah kurang dari $29$ hari atau lebih dari $30$ hari.
 
 Kelompok yang memulai Ramadan pada hari berbeda tidak berselisih tentang langit. Perhitungan modern memberi posisi Bulan sampai sebagian kecil derajat, dan semua lembaga kalender memakainya. Yang berbeda adalah kriterianya: seberapa tinggi hilal harus berada, seberapa jauh dari Matahari, diukur dari mana, dan apakah hilal di satu tempat berlaku untuk satu negara atau untuk seluruh dunia. Mengapa satu bulan panjangnya sekitar $29{,}5$ hari dijelaskan di [bagian kalender Hijriah](article:moon-rotation-and-revolution#hijri-calendar) pada artikel tentang Bulan.`,
           ),
@@ -804,5 +804,5 @@ k 335: mean 2027-02-06 08:16 UT; true one 7.7 h later
     { title: 'Kalender Hijriah Global Tunggal', author: 'Majelis Tarjih dan Tajdid PP Muhammadiyah', year: 2024, source: 'muhammadiyah.or.id' },
   ],
 
-  related: ['moon-rotation-and-revolution', 'qibla-direction', 'angles', 'basic-trigonometry'],
+  related: ['moon-rotation-and-revolution', 'qibla-direction', 'prayer-times', 'basic-trigonometry'],
 }

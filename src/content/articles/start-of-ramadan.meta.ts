@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'cara menentukan awal ramadan, awal ramadan 2026, awal ramadan 2027, kriteria mabims, kriteria baru mabims untuk hilal, kalender hijriah global tunggal, khgt muhammadiyah, kriteria wujudul hilal, imkan rukyat, rukyatul hilal dan hisab, sidang isbat kementerian agama, mengapa awal ramadan bisa berbeda, mengapa indonesia dan arab saudi berbeda, kalender umm al-qura, visibilitas hilal, limit danjon, kriteria visibilitas odeh, tinggi dan elongasi hilal, umur bulan dan lag saat matahari terbenam, idulfitri 1447, awal ramadan 1448, menghitung hilal dengan python',
   },
   published: '2026-12-04',
-  updated: '2026-12-04',
+  updated: '2026-12-05',
   readingMinutes: 21,
   about: [
     { name: { en: 'Ramadan', id: 'Ramadan' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Ramadan', id: 'https://id.wikipedia.org/wiki/Ramadan' } },

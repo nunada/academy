@@ -1797,6 +1797,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Pilih lintang dan biarkan jam berlalu: bidang ayun bandul berputar, paling cepat di kutub, tidak sama sekali di khatulistiwa, dan ke arah sebaliknya di selatan.',
     },
   },
+  slschedule: {
+    title: { en: 'Interactive: a prayer schedule for any city and date', id: 'Interaktif: jadwal salat untuk sembarang kota dan tanggal' },
+    description: {
+      en: 'Choose a city or your own location, a date and a calculation method: the table gives Imsak to Isha with the computed second and the altitude of the Sun at each moment.',
+      id: 'Pilih kota atau lokasimu sendiri, tanggal, dan metode hitung: tabelnya memberi Imsak sampai Isya beserta hasil hitung sampai detik dan tinggi Matahari pada tiap saat.',
+    },
+  },
+  slaltitude: {
+    title: { en: 'Interactive: the Sun’s altitude through one day', id: 'Interaktif: tinggi Matahari sepanjang satu hari' },
+    description: {
+      en: 'Follow the altitude curve of the Sun from midnight to midnight, see where it crosses the twilight angles and the horizon, and read which prayer window a clock time falls in.',
+      id: 'Ikuti kurva tinggi Matahari dari tengah malam ke tengah malam, lihat di mana ia memotong sudut senja dan ufuk, dan baca suatu jam termasuk waktu salat yang mana.',
+    },
+  },
+  slshadow: {
+    title: { en: 'Interactive: the shadow that starts Asr', id: 'Interaktif: bayangan yang menandai masuknya Asar' },
+    description: {
+      en: 'Move the hours after noon and watch the shadow of a stick grow past its noon length plus one and plus two sticks, the two rules for the beginning of Asr.',
+      id: 'Geser lama waktu setelah kulminasi dan lihat bayangan tongkat melampaui panjang siangnya ditambah satu dan dua tongkat, dua aturan awal waktu Asar.',
+    },
+  },
+  slcompare: {
+    title: { en: 'Interactive: Fajr and Isha under thirteen methods', id: 'Interaktif: Subuh dan Isya menurut tiga belas metode' },
+    description: {
+      en: 'Compare the Fajr and Isha times that Kemenag, Muhammadiyah, MUIS, JAKIM, the Muslim World League, ISNA and others give for the same city on the same date.',
+      id: 'Bandingkan waktu Subuh dan Isya yang dihasilkan Kemenag, Muhammadiyah, MUIS, JAKIM, Liga Muslim Dunia, ISNA, dan lainnya untuk kota dan tanggal yang sama.',
+    },
+  },
+  slyear: {
+    title: { en: 'Interactive: prayer times through a whole year', id: 'Interaktif: waktu salat sepanjang satu tahun' },
+    description: {
+      en: 'See how every prayer time of a city drifts through 2027, where the clocks jump for summer time, and where Fajr disappears at high latitudes unless a rule is applied.',
+      id: 'Lihat tiap waktu salat sebuah kota bergeser sepanjang 2027, di mana jam melompat karena waktu musim panas, dan di mana Subuh hilang di lintang tinggi tanpa aturan khusus.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

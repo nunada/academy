@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'arah kiblat, cara menentukan arah kiblat, rumus arah kiblat, menghitung azimut kiblat, trigonometri bola arah kiblat, segitiga bola kutub utara ka’bah, koordinat ka’bah, arah kiblat dari indonesia, arah kiblat jakarta, mengapa kiblat amerika utara ke timur laut, kesalahan arah kiblat pada peta mercator, loksodrom dan lingkaran besar, matahari di atas ka’bah dua kali setahun, menentukan arah kiblat dengan bayangan, jam rashdul qiblat, arah kiblat dengan kompas dan deklinasi magnetik, menandai garis kiblat di tanah, titik antipoda ka’bah, arah kiblat di python',
   },
   published: '2026-12-04',
-  updated: '2026-12-04',
+  updated: '2026-12-05',
   readingMinutes: 17,
   about: [
     { name: { en: 'Qibla', id: 'Kiblat' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Qibla', id: 'https://id.wikipedia.org/wiki/Kiblat' } },

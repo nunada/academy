@@ -293,7 +293,7 @@ Tiga hal terlihat pada tabel itu. Di khatulistiwa panjang siang hampir tidak ber
 
 In 2027 the two added together give a curve that is zero about 16 April, 13 June, 2 September and 25 December. Plot the Sun's declination against the equation of time through a year and you get the analemma, the figure eight you would see by photographing the sky at the same clock time every week.
 
-For Jakarta ($106.83^\circ$ E, WIB) in 2027, solar noon moves from about $12{:}07$ on 11 February to $11{:}36$ on 3 November, a swing of $31$ minutes. In Surabaya the Sun is already highest at $11{:}13$ on 3 November, and in Banda Aceh not until $12{:}53$ on 11 February. The same correction is built into [the timing of a qibla shadow](article:qibla-direction#shadow-any-day): that moment is fixed by the Sun's hour angle, counted from solar noon, not from $12{:}00$.`,
+For Jakarta ($106.83^\circ$ E, WIB) in 2027, solar noon moves from about $12{:}07$ on 11 February to $11{:}36$ on 3 November, a swing of $31$ minutes. In Surabaya the Sun is already highest at $11{:}13$ on 3 November, and in Banda Aceh not until $12{:}53$ on 11 February. The same correction is built into [the timing of a qibla shadow](article:qibla-direction#shadow-any-day): that moment is fixed by the Sun's hour angle, counted from solar noon, not from $12{:}00$. It also sets the Dhuhr line of every table of [prayer times](article:prayer-times#dhuhr).`,
             T`**Jam mengikuti Matahari rata-rata yang bergerak teratur, tetapi Matahari sebenarnya kadang cepat, kadang lambat, karena orbit berbentuk elips dan sumbu Bumi miring; selisihnya, yaitu perata waktu, mencapai $+16{,}4$ menit pada awal November dan $-14{,}2$ menit pada pertengahan Februari.**
 
 - **Elipsnya.** Bumi bergerak lebih cepat di dekat perihelion pada Januari, sehingga pada pekan-pekan itu Matahari tampak bergeser lebih cepat ke timur di antara bintang, dan hari mataharinya lebih panjang.
@@ -301,7 +301,7 @@ For Jakarta ($106.83^\circ$ E, WIB) in 2027, solar noon moves from about $12{:}0
 
 Pada 2027 jumlah keduanya memberi kurva yang bernilai nol sekitar 16 April, 13 Juni, 2 September, dan 25 Desember. Gambarlah deklinasi Matahari terhadap perata waktu sepanjang setahun, dan hasilnya analemma, angka delapan yang akan terlihat jika langit dipotret pada jam yang sama setiap pekan.
 
-Untuk Jakarta ($106{,}83^\circ$ BT, WIB) pada 2027, tengah hari matahari bergeser dari sekitar pukul $12{:}07$ pada 11 Februari ke pukul $11{:}36$ pada 3 November, ayunan $31$ menit. Di Surabaya Matahari sudah paling tinggi pukul $11{:}13$ pada 3 November, dan di Banda Aceh baru pukul $12{:}53$ pada 11 Februari. Koreksi yang sama tersimpan dalam [waktu bayangan kiblat](article:qibla-direction#shadow-any-day): saatnya ditentukan oleh sudut jam Matahari, yang dihitung dari tengah hari matahari, bukan dari pukul $12{:}00$.`,
+Untuk Jakarta ($106{,}83^\circ$ BT, WIB) pada 2027, tengah hari matahari bergeser dari sekitar pukul $12{:}07$ pada 11 Februari ke pukul $11{:}36$ pada 3 November, ayunan $31$ menit. Di Surabaya Matahari sudah paling tinggi pukul $11{:}13$ pada 3 November, dan di Banda Aceh baru pukul $12{:}53$ pada 11 Februari. Koreksi yang sama tersimpan dalam [waktu bayangan kiblat](article:qibla-direction#shadow-any-day): saatnya ditentukan oleh sudut jam Matahari, yang dihitung dari tengah hari matahari, bukan dari pukul $12{:}00$. Hal yang sama menentukan baris Zuhur pada setiap [jadwal sholat](article:prayer-times#dhuhr).`,
           ),
         },
         { kind: 'widget', name: 'eaanalemma' },

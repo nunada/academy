@@ -256,6 +256,7 @@ jobs:
       - run: npm run check:moon
       - run: npm run check:hilal
       - run: npm run check:earth
+      - run: npm run check:prayer
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

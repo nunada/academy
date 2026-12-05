@@ -81,6 +81,7 @@
     "check:moon": "node tools/check-moon.mjs",
     "check:hilal": "node tools/check-hilal.mjs",
     "check:earth": "node tools/check-earth.mjs",
+    "check:prayer": "node tools/check-prayer.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",

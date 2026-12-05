@@ -59,7 +59,7 @@ export const body: ArticleBody = {
           text: L(
             T`**In mathematics the qibla direction is an azimuth: the angle, measured clockwise from true north, at which the great circle from your place to the Kaaba sets off. Mecca is far away and the Earth is round, so the direction is worked out on a sphere, not on a flat map.**
 
-The qibla, Arabic for "the direction that is faced", is the direction Muslims face in prayer, toward the Kaaba in Mecca. Beside the Kaaba it is simply the direction of the building; far away, where it cannot be seen, it has to be found. Many scholars hold that someone far from Mecca faces the direction of the Kaaba by their best effort, and the mathematics below gives that direction as exactly as the coordinates allow.
+The qibla, Arabic for "the direction that is faced", is the direction Muslims face in prayer, toward the Kaaba in Mecca. Beside the Kaaba it is simply the direction of the building; far away, where it cannot be seen, it has to be found. Many scholars hold that someone far from Mecca faces the direction of the Kaaba by their best effort, and the mathematics below gives that direction as exactly as the coordinates allow. The moment to pray is found from the Sun too, as explained in [how prayer times are computed](article:prayer-times).
 
 Three things are needed:
 - **Coordinates.** The latitude $\varphi$ (north positive) and longitude $\lambda$ (east positive) of your place and of the Kaaba, $\varphi_K=21.4225^\circ$ and $\lambda_K=39.8262^\circ$.
@@ -69,7 +69,7 @@ Three things are needed:
 An azimuth is a [compass bearing](article:angles#directions): $0^\circ$ is north, $90^\circ$ east, $180^\circ$ south and $270^\circ$ west. Choose a city below, or type your own coordinates, and see the qibla on a compass card with every step of the calculation.`,
             T`**Dalam matematika arah kiblat adalah azimut: sudut yang diukur searah jarum jam dari utara sejati, tempat lingkaran besar dari tempatmu menuju Ka’bah berangkat. Mekah jauh dan Bumi bulat, sehingga arahnya dihitung pada bola, bukan pada peta datar.**
 
-Kiblat, dari bahasa Arab yang berarti "arah yang dihadapi", adalah arah yang dihadapi umat Islam ketika salat, yaitu ke Ka’bah di Mekah. Di dekat Ka’bah, kiblat cukup arah bangunannya; dari jauh, ketika Ka’bah tidak terlihat, arahnya harus dicari. Banyak ulama berpendapat bahwa orang yang jauh dari Mekah menghadap arah Ka’bah dengan usaha terbaiknya, dan matematika di bawah memberi arah itu setepat yang dimungkinkan oleh koordinatnya.
+Kiblat, dari bahasa Arab yang berarti "arah yang dihadapi", adalah arah yang dihadapi umat Islam ketika salat, yaitu ke Ka’bah di Mekah. Di dekat Ka’bah, kiblat cukup arah bangunannya; dari jauh, ketika Ka’bah tidak terlihat, arahnya harus dicari. Banyak ulama berpendapat bahwa orang yang jauh dari Mekah menghadap arah Ka’bah dengan usaha terbaiknya, dan matematika di bawah memberi arah itu setepat yang dimungkinkan oleh koordinatnya. Saat salatnya pun ditentukan dari Matahari, seperti dijelaskan dalam [cara menghitung jadwal sholat](article:prayer-times).
 
 Tiga hal diperlukan:
 - **Koordinat.** Lintang $\varphi$ (utara positif) dan bujur $\lambda$ (timur positif) tempatmu dan Ka’bah, $\varphi_K=21{,}4225^\circ$ dan $\lambda_K=39{,}8262^\circ$.
@@ -845,5 +845,5 @@ distance 7920 km and a 1 degree error misses by 105.3 km
     { title: 'The Determination of the Coordinates of Positions for the Correction of Distances between Cities', author: 'Abu al-Rayhan al-Biruni', year: 1025, source: 'translated by Jamil Ali, American University of Beirut, 1967' },
   ],
 
-  related: ['sphere', 'angles', 'law-of-cosines', 'basic-trigonometry'],
+  related: ['sphere', 'prayer-times', 'law-of-cosines', 'basic-trigonometry'],
 }
