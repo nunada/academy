@@ -74,8 +74,9 @@ import { meta as moon } from './moon-rotation-and-revolution.meta'
 import { meta as ramadan } from './start-of-ramadan.meta'
 import { meta as earth } from './earth-rotation-and-revolution.meta'
 import { meta as prayer } from './prayer-times.meta'
+import { meta as finiteSums } from './area-and-estimating-with-finite-sums.meta'
 
-export const ARTICLES: ArticleMeta[] = [prayer, earth, ramadan, moon, ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
+export const ARTICLES: ArticleMeta[] = [finiteSums, prayer, earth, ramadan, moon, ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
 
 const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'real-numbers': () => import('./real-numbers'),
@@ -141,6 +142,7 @@ const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'start-of-ramadan': () => import('./start-of-ramadan'),
   'earth-rotation-and-revolution': () => import('./earth-rotation-and-revolution'),
   'prayer-times': () => import('./prayer-times'),
+  'area-and-estimating-with-finite-sums': () => import('./area-and-estimating-with-finite-sums'),
   'monotonic-functions-and-the-first-derivative-test': () => import('./monotonic-functions-and-the-first-derivative-test'),
   'the-derivative-as-a-rate-of-change': () => import('./the-derivative-as-a-rate-of-change'),
 }

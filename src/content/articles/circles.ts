@@ -141,7 +141,7 @@ For $r=7$ the circumference is $14\pi\approx43.98$ and the area is $49\pi\approx
 
 A word problem: a round pond has a diameter of $14$ m and is to be fenced, with $\pi\approx\frac{22}{7}$. The fence is $C=\frac{22}{7}\cdot14=44$ m long, and at 12 dollars per meter it costs $44\cdot12=528$ dollars.
 
-Archimedes found bounds for $\pi$ by squeezing the circle between two polygons. The tool below repeats his doubling, from the hexagon to a polygon with thousands of sides.`,
+Archimedes found bounds for $\pi$ by squeezing the circle between two polygons. The tool below repeats his doubling, from the hexagon to a polygon with thousands of sides. A different squeeze, [with rectangles under a quarter circle](article:area-and-estimating-with-finite-sums#estimating-pi), gives bounds as well.`,
             T`**Bilangan $\pi\approx3{,}14159$ adalah perbandingan keliling lingkaran mana pun terhadap diameternya, sehingga keliling adalah $K=\pi d=2\pi r$, dan luas cakram adalah $L=\pi r^2$.**
 
 | Diketahui | Keliling | Luas |
@@ -159,7 +159,7 @@ Untuk $r=7$ kelilingnya $14\pi\approx43{,}98$ dan luasnya $49\pi\approx153{,}94$
 
 Soal cerita: sebuah kolam bundar berdiameter $14$ m akan dipagari, dengan $\pi\approx\frac{22}{7}$. Panjang pagar $K=\frac{22}{7}\cdot14=44$ m, dan dengan harga Rp50.000 per meter biayanya 44 kali Rp50.000, yaitu Rp2.200.000.
 
-Archimedes menemukan batas-batas $\pi$ dengan mengapit lingkaran di antara dua segibanyak. Alat di bawah mengulangi penggandaannya, dari segienam sampai segibanyak dengan ribuan sisi.`,
+Archimedes menemukan batas-batas $\pi$ dengan mengapit lingkaran di antara dua segibanyak. Alat di bawah mengulangi penggandaannya, dari segienam sampai segibanyak dengan ribuan sisi. Jepitan lain, [dengan persegi panjang di bawah seperempat lingkaran](article:area-and-estimating-with-finite-sums#estimating-pi), juga memberi batas.`,
           ),
         },
         { kind: 'widget', name: 'pibound' },

@@ -1832,6 +1832,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Lihat tiap waktu salat sebuah kota bergeser sepanjang 2027, di mana jam melompat karena waktu musim panas, dan di mana Subuh hilang di lintang tinggi tanpa aturan khusus.',
     },
   },
+  fsrects: {
+    title: { en: 'Interactive: rectangles under a curve', id: 'Interaktif: persegi panjang di bawah kurva' },
+    description: {
+      en: 'Choose a function, where each rectangle reads its height and how many rectangles to use, and compare the total with the exact area.',
+      id: 'Pilih fungsi, tempat tiap persegi panjang membaca tingginya, dan banyaknya, lalu bandingkan jumlahnya dengan luas eksak.',
+    },
+  },
+  fsbounds: {
+    title: { en: 'Interactive: squeezing the area between lower and upper sums', id: 'Interaktif: menjepit luas di antara jumlah bawah dan atas' },
+    description: {
+      en: 'Watch the band between the lower and the upper rectangles shrink, read the table for doubled numbers of rectangles and find how many a chosen accuracy needs.',
+      id: 'Amati pita antara persegi panjang bawah dan atas menyusut, baca tabel untuk banyak yang digandakan, dan cari berapa yang diperlukan untuk ketelitian tertentu.',
+    },
+  },
+  fsreadings: {
+    title: { en: 'Interactive: estimating from readings only', id: 'Interaktif: menaksir dari data ukur saja' },
+    description: {
+      en: 'Turn the speed readings of a motorbike into a distance, or the widths of a pond into an area, with left, right or midpoint rectangles.',
+      id: 'Ubah data kecepatan motor menjadi jarak, atau data lebar kolam menjadi luas, dengan persegi panjang kiri, kanan, atau titik tengah.',
+    },
+  },
+  fstrip: {
+    title: { en: 'Interactive: a ball that goes up and comes down', id: 'Interaktif: bola yang naik lalu turun' },
+    description: {
+      en: 'Add velocity or speed over short time steps and see how the displacement and the distance traveled part company once the ball turns back.',
+      id: 'Jumlahkan kecepatan bertanda atau kelajuan pada selang pendek dan lihat perpindahan serta jarak tempuh berpisah begitu bola berbalik.',
+    },
+  },
+  fsaverage: {
+    title: { en: 'Interactive: the average value of a function', id: 'Interaktif: nilai rata-rata suatu fungsi' },
+    description: {
+      en: 'Sample a function at evenly spread points, level the samples into one height and compare it with the true average value.',
+      id: 'Ambil sampel fungsi pada titik yang tersebar rata, ratakan menjadi satu tinggi, lalu bandingkan dengan nilai rata-rata sebenarnya.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

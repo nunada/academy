@@ -335,6 +335,8 @@ which gives $t\approx-1.90$ and $t\approx2.63$. The negative root has no meaning
 
 **Example 7, braking.** A car moving at $30$ m/s brakes with a constant deceleration of $6$ m/s². Then $v=30-6t$, which is $0$ at $t=5$ s, and $s=30t-3t^2$ with $s(0)=0$, so it stops after $s(5)=150-75=75$ m.
 
+When a speed is known only as a table of readings, there is nothing to antidifferentiate, and [finite sums](article:area-and-estimating-with-finite-sums#distance-from-speed-readings) estimate the distance instead.
+
 Change the starting speed, the height and the gravity below. On the Moon, with $1.6$ m/s², the same package takes about $8.22$ s.`,
             T`**Kecepatan adalah antiturunan percepatan dan posisi adalah antiturunan kecepatan, sehingga percepatan yang diketahui beserta kecepatan dan posisi awal memberi seluruh gerak melalui dua masalah nilai awal.** Inilah [gerak sepanjang garis](article:the-derivative-as-a-rate-of-change#free-fall-and-throws) dari artikel laju perubahan, yang dikerjakan mundur.
 
@@ -349,6 +351,8 @@ $$t=\frac{3{,}6\pm\sqrt{493{,}16}}{9{,}8},$$
 yang memberi $t\approx-1{,}90$ dan $t\approx2{,}63$. Akar negatif tidak bermakna di sini, sehingga paket mendarat sekitar $2{,}63$ detik setelah dijatuhkan. Dalam perjalanannya paket naik dulu: $v=0$ pada $t=\frac{3{,}6}{9{,}8}\approx0{,}367$ detik, ketika tingginya $25{,}16$ m, dan paket mendarat dengan kecepatan sekitar $22{,}2$ m/detik.
 
 **Contoh 7, mengerem.** Mobil yang melaju $30$ m/detik mengerem dengan perlambatan tetap $6$ m/detik². Maka $v=30-6t$, yang bernilai $0$ pada $t=5$ detik, dan $s=30t-3t^2$ dengan $s(0)=0$, sehingga mobil berhenti setelah $s(5)=150-75=75$ m.
+
+Jika kelajuan hanya diketahui sebagai tabel pembacaan, tidak ada yang bisa diantiturunkan, dan [jumlah hingga](article:area-and-estimating-with-finite-sums#distance-from-speed-readings) menaksir jaraknya.
 
 Ubah kecepatan awal, ketinggian, dan gravitasi di bawah. Di Bulan, dengan $1{,}6$ m/detik², paket yang sama membutuhkan sekitar $8{,}22$ detik.`,
           ),
@@ -839,5 +843,5 @@ exact 2.6334 s
     { title: 'A History of Mathematical Notations, Volume II', author: 'Florian Cajori', year: 1929, source: 'Open Court' },
   ],
 
-  related: ['the-mean-value-theorem', 'the-derivative-as-a-rate-of-change', 'differentiation-rules', 'the-chain-rule'],
+  related: ['area-and-estimating-with-finite-sums', 'the-mean-value-theorem', 'the-derivative-as-a-rate-of-change', 'the-chain-rule'],
 }

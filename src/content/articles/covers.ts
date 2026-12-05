@@ -1317,6 +1317,20 @@ const prayerCover = (): string => {
   return s
 }
 
+/* rectangles at the midpoints under a falling parabola */
+const finiteSumCover = (): string => {
+  const X = (x: number) => 62 + x * 92
+  const Y = (y: number) => 172 - y * 16
+  const f = (x: number) => 9 - x * x
+  let s = ''
+  for (let k = 0; k < 6; k++) s += rect(X(k / 2), Y(f(k / 2 + 0.25)), 46, 172 - Y(f(k / 2 + 0.25)), k % 2 ? 'pb' : 'pa', 0)
+  s += axis(40, 372, 172) + line(62, 188, 62, 14, 'sm', 2)
+  s += curve(f, 0, 3, X, Y, 'sc')
+  for (let k = 0; k < 6; k++) s += dot(X(k / 2 + 0.25), Y(f(k / 2 + 0.25)), 'fr', 4)
+  s += text(300, 52, 'Σ f(c)Δx', 22, '') + text(320, 82, '18', 22, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1387,6 +1401,7 @@ const COVERS: Record<string, () => string> = {
   'start-of-ramadan': hilalCover,
   'earth-rotation-and-revolution': earthCover,
   'prayer-times': prayerCover,
+  'area-and-estimating-with-finite-sums': finiteSumCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'lingkaran, unsur-unsur lingkaran, jari-jari, diameter, tali busur, busur, juring, tembereng, garis singgung, garis potong, pi, rumus keliling lingkaran, luas lingkaran, panjang busur, luas juring, radian dan derajat, sudut pusat, sudut keliling, teorema Thales, segiempat tali busur, garis singgung tegak lurus jari-jari, panjang garis singgung, teorema perpotongan tali busur, persamaan lingkaran, bentuk umum lingkaran, lingkaran melalui tiga titik, kedudukan garis terhadap lingkaran, dua lingkaran bersinggungan, soal cerita lingkaran, cara mencari keliling dan luas lingkaran, cara mencari panjang busur dan luas juring, cara mencari pusat dan jari-jari dari bentuk umum',
   },
   published: '2026-10-10',
-  updated: '2026-10-10',
+  updated: '2026-12-05',
   readingMinutes: 18,
   about: [
     { name: { en: 'Circle', id: 'Lingkaran' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Circle', id: 'https://id.wikipedia.org/wiki/Lingkaran' } },
