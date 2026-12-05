@@ -501,7 +501,7 @@ $$S_n=\tfrac58+\tfrac{1}{8n}$$
 
 The number of pieces grows without end, but the sums approach $0.625$, not $0.5$. The one wide rectangle never improves.
 
-When $f$ is continuous on $[a,b]$, every choice of partitions with $\Vert P\Vert\to0$, and every choice of sample points, leads to the same limit. That number is the definite integral. Try it in the widget with random cuts and random points.`,
+When $f$ is continuous on $[a,b]$, every choice of partitions with $\Vert P\Vert\to0$, and every choice of sample points, leads to the same limit. That number is the [definite integral](article:definite-integral). Try it in the widget with random cuts and random points.`,
             T`**Norma adalah lebar bagian terlebar, dan norma itulah yang harus mengecil menuju nol agar jumlahnya menetap pada satu nilai; banyaknya bagian saja tidak cukup.** Ia ditulis $\Vert P\Vert$.
 
 Untuk partisi $0;\ 0{,}5;\ 1{,}5;\ 2;\ 3$ lebarnya $0{,}5;\ 1;\ 0{,}5;\ 1$, sehingga $\Vert P\Vert=1$.
@@ -518,7 +518,7 @@ $$S_n=\tfrac58+\tfrac{1}{8n}$$
 
 Banyak bagiannya membesar tanpa batas, tetapi jumlahnya mendekati $0{,}625$, bukan $0{,}5$. Satu persegi panjang yang lebar itu tidak pernah membaik.
 
-Jika $f$ kontinu pada $[a,b]$, setiap pilihan partisi dengan $\Vert P\Vert\to0$, dan setiap pilihan titik sampel, menuju limit yang sama. Bilangan itu adalah integral tentu. Cobalah pada widget dengan potongan acak dan titik acak.`,
+Jika $f$ kontinu pada $[a,b]$, setiap pilihan partisi dengan $\Vert P\Vert\to0$, dan setiap pilihan titik sampel, menuju limit yang sama. Bilangan itu adalah [integral tentu](article:definite-integral). Cobalah pada widget dengan potongan acak dan titik acak.`,
           ),
         },
         { kind: 'widget', name: 'sgriemann' },
@@ -985,5 +985,5 @@ Langkah berikutnya adalah memberi nama dan lambang tersendiri pada limit bersama
     { title: 'The Aryabhatiya of Aryabhata', author: 'Walter Eugene Clark (translator)', year: 1930, source: 'University of Chicago Press' },
   ],
 
-  related: ['area-and-estimating-with-finite-sums', 'arithmetic-sequences-and-series', 'geometric-sequences-and-series', 'antiderivatives'],
+  related: ['definite-integral', 'area-and-estimating-with-finite-sums', 'arithmetic-sequences-and-series', 'antiderivatives'],
 }

@@ -62,6 +62,7 @@ import { EarthAnalemma, EarthDay, EarthFoucault, EarthGlobe, EarthSeasons } from
 import { FsAverage, FsBounds, FsReadings, FsRectangles, FsTrip } from './FiniteSumWidgets'
 import { PrayerAltitude, PrayerCompare, PrayerSchedule, PrayerShadow, PrayerYear } from './PrayerWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
+import { DiAdd, DiBounds, DiEps, DiGeo, DiJump, DiSigned } from './DefIntWidgets'
 import { SgExpand, SgLimit, SgPowers, SgRiemann, SgRules, SgTelescope } from './SigmaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1373,6 +1374,18 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <SgLimit />
     case 'sgriemann':
       return <SgRiemann />
+    case 'dieps':
+      return <DiEps />
+    case 'dijump':
+      return <DiJump />
+    case 'disigned':
+      return <DiSigned />
+    case 'digeom':
+      return <DiGeo />
+    case 'diadd':
+      return <DiAdd />
+    case 'dibounds':
+      return <DiBounds />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

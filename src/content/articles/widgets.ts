@@ -1909,6 +1909,48 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Potong selang secara rata, pada titik kuadrat, secara acak, atau dengan satu bagian tak dipotong, pilih titik sampel, lalu amati norma dan jumlahnya.',
     },
   },
+  dieps: {
+    title: { en: 'Interactive: the epsilon and delta challenge', id: 'Interaktif: tantangan epsilon dan delta' },
+    description: {
+      en: 'Name a tolerance, see the delta that wins it and test thirty random partitions, or loosen the norm, take right ends and watch the sums escape.',
+      id: 'Sebutkan toleransi, lihat delta yang memenangkannya, uji tiga puluh partisi acak, atau longgarkan normanya, ambil ujung kanan, dan lihat jumlahnya lolos.',
+    },
+  },
+  dijump: {
+    title: { en: 'Interactive: which functions are integrable?', id: 'Interaktif: fungsi mana yang terintegralkan?' },
+    description: {
+      en: 'Compare lower and upper sums of a continuous function, a function with one jump and the Dirichlet function as the pieces get thinner.',
+      id: 'Bandingkan jumlah bawah dan atas dari fungsi kontinu, fungsi dengan satu lompatan, dan fungsi Dirichlet ketika bagiannya makin tipis.',
+    },
+  },
+  disigned: {
+    title: { en: 'Interactive: signed area and total area', id: 'Interaktif: luas bertanda dan luas total' },
+    description: {
+      en: 'Move both limits of integration, even past each other, and read the area above the axis, the area below, the integral and the total area.',
+      id: 'Geser kedua batas integrasi, bahkan saling melewati, lalu baca luas di atas sumbu, luas di bawah, integral, dan luas total.',
+    },
+  },
+  digeom: {
+    title: { en: 'Interactive: integrals from geometry', id: 'Interaktif: integral dari geometri' },
+    description: {
+      en: 'Pick an integral and see its region cut into rectangles, triangles and parts of circles, each added with its sign.',
+      id: 'Pilih sebuah integral lalu lihat daerahnya dipotong menjadi persegi panjang, segitiga, dan bagian lingkaran yang dijumlahkan sesuai tandanya.',
+    },
+  },
+  diadd: {
+    title: { en: 'Interactive: splitting an integral at a point', id: 'Interaktif: memecah integral di sebuah titik' },
+    description: {
+      en: 'Move the start, the split point and the end, inside or outside each other, and check that the two integrals always add to the whole one.',
+      id: 'Geser titik awal, titik pisah, dan titik akhir, di dalam atau di luar selang, lalu periksa bahwa kedua integral selalu berjumlah integral utuhnya.',
+    },
+  },
+  dibounds: {
+    title: { en: 'Interactive: bounding an integral', id: 'Interaktif: membatasi nilai integral' },
+    description: {
+      en: 'Hold an integrand between its smallest and largest values or between two closer functions and see how narrow the window for the integral gets.',
+      id: 'Apit integran di antara nilai terkecil dan terbesarnya atau di antara dua fungsi yang lebih dekat, lalu lihat seberapa sempit jendela integralnya.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

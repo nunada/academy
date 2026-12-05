@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'notasi sigma, limit jumlah hingga, cara membaca notasi sigma, sifat sifat notasi sigma, sifat penjumlahan jumlah hingga, rumus jumlah n bilangan kuadrat, rumus jumlah n bilangan kubik, cara membuktikan jumlah kuadrat, contoh deret teleskopik, mengubah batas indeks sigma, menghitung nilai notasi sigma, limit jumlah saat n tak hingga, luas sebagai limit jumlah, jumlah riemann dengan lebar tak sama, norma suatu partisi, jumlah kuadrat dengan python, notasi sigma dalam kalkulus',
   },
   published: '2026-12-05',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   readingMinutes: 14,
   about: [
     { name: { en: 'Summation', id: 'Notasi sigma' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Summation', id: 'https://id.wikipedia.org/wiki/Notasi_Sigma' } },

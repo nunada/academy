@@ -84,6 +84,7 @@
     "check:prayer": "node tools/check-prayer.mjs",
     "check:finitesums": "node tools/check-finitesums.mjs",
     "check:sigma": "node tools/check-sigma.mjs",
+    "check:defint": "node tools/check-defint.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",

@@ -1344,6 +1344,18 @@ const sigmaCover = (): string => {
   return s
 }
 
+/* y = x - 1 from 0 to 3: the small triangle below the axis and the large one above it */
+const defintCover = (): string => {
+  const X = (x: number) => 40 + x * 82
+  const Y = (y: number) => 128 - y * 48
+  let s = poly([[X(0), Y(0)], [X(1), Y(0)], [X(0), Y(-1)]], 'pb') + poly([[X(1), Y(0)], [X(3), Y(0)], [X(3), Y(2)]], 'pa')
+  s += axis(24, 310, Y(0)) + line(X(0), 18, X(0), 190, 'sm', 2)
+  s += line(X(0), Y(-1), X(3), Y(2), 'sc')
+  s += text(324, 76, '∫', 70, '') + text(356, 28, 'b', 18, 'tm') + text(314, 106, 'a', 18, 'tm') + text(364, 70, 'f dx', 22, '')
+  s += text(350, 158, '2 − ½', 22, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1416,6 +1428,7 @@ const COVERS: Record<string, () => string> = {
   'prayer-times': prayerCover,
   'area-and-estimating-with-finite-sums': finiteSumCover,
   'sigma-notation-and-limits-of-finite-sums': sigmaCover,
+  'definite-integral': defintCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

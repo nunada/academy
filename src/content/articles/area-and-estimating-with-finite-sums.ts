@@ -511,7 +511,7 @@ $$f(c_1)\,\Delta x+f(c_2)\,\Delta x+\dots+f(c_n)\,\Delta x$$
 | average | any value | a length | $(b-a)$ times the average |
 | pond | a width | a length | area |
 
-Sums of this shape are called Riemann sums. Two questions remain open: how to write a sum with a thousand terms compactly, and what number the sums approach as $n$ grows without end. The first is answered by [sigma notation](article:sigma-notation-and-limits-of-finite-sums). The second defines the definite integral, written $\int_a^b f(x)\,dx$.
+Sums of this shape are called Riemann sums. Two questions remain open: how to write a sum with a thousand terms compactly, and what number the sums approach as $n$ grows without end. The first is answered by [sigma notation](article:sigma-notation-and-limits-of-finite-sums). The second defines the [definite integral](article:definite-integral), written $\int_a^b f(x)\,dx$.
 
 The Fundamental Theorem of Calculus then gives a shortcut: if $F'=f$, the integral equals $F(b)-F(a)$. For our parabola, $F(x)=9x-\frac{x^3}{3}$ gives $F(3)-F(0)=18$ in one line. Finding such an $F$ is the subject of [antiderivatives](article:antiderivatives). Finite sums remain the tool whenever $F$ cannot be written down or only data exist.`,
             T`**Semuanya adalah jumlah hasil kali: nilai fungsi pada titik pilihan, kali lebar bagian di sekitarnya.**
@@ -526,7 +526,7 @@ $$f(c_1)\,\Delta x+f(c_2)\,\Delta x+\dots+f(c_n)\,\Delta x$$
 | rata-rata | nilai apa saja | panjang | $(b-a)$ kali rata-rata |
 | kolam | lebar | panjang | luas |
 
-Jumlah berbentuk ini disebut jumlah Riemann. Dua pertanyaan masih terbuka: bagaimana menulis jumlah bersuku seribu dengan ringkas, dan bilangan apa yang didekati jumlah itu ketika $n$ membesar tanpa batas. Yang pertama dijawab oleh [notasi sigma](article:sigma-notation-and-limits-of-finite-sums). Yang kedua mendefinisikan integral tentu, ditulis $\int_a^b f(x)\,dx$.
+Jumlah berbentuk ini disebut jumlah Riemann. Dua pertanyaan masih terbuka: bagaimana menulis jumlah bersuku seribu dengan ringkas, dan bilangan apa yang didekati jumlah itu ketika $n$ membesar tanpa batas. Yang pertama dijawab oleh [notasi sigma](article:sigma-notation-and-limits-of-finite-sums). Yang kedua mendefinisikan [integral tentu](article:definite-integral), ditulis $\int_a^b f(x)\,dx$.
 
 Teorema Dasar Kalkulus lalu memberi jalan pintas: jika $F'=f$, integralnya sama dengan $F(b)-F(a)$. Untuk parabola kita, $F(x)=9x-\frac{x^3}{3}$ memberi $F(3)-F(0)=18$ dalam satu baris. Mencari $F$ seperti itu adalah pokok bahasan [antiturunan](article:antiderivatives). Jumlah hingga tetap menjadi alatnya ketika $F$ tidak bisa dituliskan atau yang ada hanya data.`,
           ),
@@ -946,5 +946,5 @@ Langkah berikutnya dalam kalkulus adalah membiarkan $n$ membesar tanpa batas. Bi
     { title: 'Über die Darstellbarkeit einer Function durch eine trigonometrische Reihe', author: 'Bernhard Riemann', year: 1868, source: 'Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen' },
   ],
 
-  related: ['sigma-notation-and-limits-of-finite-sums', 'antiderivatives', 'monotonic-functions-and-the-first-derivative-test', 'circles'],
+  related: ['sigma-notation-and-limits-of-finite-sums', 'definite-integral', 'antiderivatives', 'circles'],
 }

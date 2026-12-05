@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'antiturunan, integral tak tentu, antidiferensiasi, antiturunan umum ditambah C, konstanta integrasi, tabel rumus antiturunan, aturan pangkat untuk antiturunan, antiturunan 1/x adalah ln nilai mutlak, antiturunan sin kx dan cos kx, aturan jumlah dan kelipatan konstanta antiturunan, memeriksa antiturunan dengan menurunkan, masalah nilai awal, persamaan diferensial dy/dx = f(x), penyelesaian khusus dari syarat awal, kecepatan dan posisi dari percepatan, medan arah, sympy integrate dan dsolve',
   },
   published: '2026-12-03',
-  updated: '2026-12-05',
+  updated: '2026-12-06',
   readingMinutes: 16,
   about: [
     { name: { en: 'Antiderivative', id: 'Antiturunan' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Antiderivative', id: 'https://id.wikipedia.org/wiki/Antiturunan' } },
