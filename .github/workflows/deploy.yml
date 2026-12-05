@@ -258,6 +258,7 @@ jobs:
       - run: npm run check:earth
       - run: npm run check:prayer
       - run: npm run check:finitesums
+      - run: npm run check:sigma
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

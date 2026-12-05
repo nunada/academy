@@ -1331,6 +1331,19 @@ const finiteSumCover = (): string => {
   return s
 }
 
+/* the square of side 1 + 2 + 3 + 4 cut into the strips of areas 1, 8, 27 and 64, beside the sigma */
+const sigmaCover = (): string => {
+  let s = ''
+  const u = 16
+  for (const k of [4, 3, 2, 1]) {
+    const side = ((k * (k + 1)) / 2) * u
+    s += rect(190, 180 - side, side, side, k % 2 ? 'pa' : 'pb', 0)
+  }
+  s += text(96, 118, 'Σ', 92, '') + text(98, 40, 'n', 20, 'tm') + text(98, 150, 'k = 1', 18, 'tm') + text(150, 106, 'k³', 22, '')
+  s += text(378, 40, '10²', 20, 'tm', 'end')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1402,6 +1415,7 @@ const COVERS: Record<string, () => string> = {
   'earth-rotation-and-revolution': earthCover,
   'prayer-times': prayerCover,
   'area-and-estimating-with-finite-sums': finiteSumCover,
+  'sigma-notation-and-limits-of-finite-sums': sigmaCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

@@ -1867,6 +1867,48 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Ambil sampel fungsi pada titik yang tersebar rata, ratakan menjadi satu tinggi, lalu bandingkan dengan nilai rata-rata sebenarnya.',
     },
   },
+  sgexpand: {
+    title: { en: 'Interactive: write a sigma sum out', id: 'Interaktif: menjabarkan jumlah sigma' },
+    description: {
+      en: 'Choose a general term, the first index and the number of terms, and see the sum written out, drawn as bars and added exactly.',
+      id: 'Pilih suku umum, indeks awal, dan banyak suku, lalu lihat jumlahnya dijabarkan, digambar sebagai batang, dan dihitung eksak.',
+    },
+  },
+  sgrules: {
+    title: { en: 'Interactive: which statements about sums are rules?', id: 'Interaktif: pernyataan mana yang benar-benar sifat sigma?' },
+    description: {
+      en: 'Test the four rules and two tempting false ones on three pairs of lists and any constant, with both sides computed.',
+      id: 'Uji empat sifat dan dua pernyataan keliru yang menggoda pada tiga pasang daftar dan konstanta apa saja, dengan kedua ruas dihitung.',
+    },
+  },
+  sgpowers: {
+    title: { en: 'Interactive: pictures of the sums of integers, squares and cubes', id: 'Interaktif: gambar jumlah bilangan asli, kuadrat, dan kubik' },
+    description: {
+      en: 'Switch between the first, second and third powers and see the staircase, the row of squares and the nested L-shaped strips of Nicomachus.',
+      id: 'Berpindah antara pangkat satu, dua, dan tiga, lalu lihat tangga, deretan persegi, dan pita berbentuk L bersarang dari Nikomakhos.',
+    },
+  },
+  sgtelescope: {
+    title: { en: 'Interactive: sums that collapse like a telescope', id: 'Interaktif: jumlah yang runtuh seperti teleskop' },
+    description: {
+      en: 'Watch neighboring terms cancel in a sum of fractions and in a sum of differences of cubes, which yields the formula for the squares.',
+      id: 'Amati suku bersebelahan saling menghapus pada jumlah pecahan dan pada jumlah selisih kubik, yang menghasilkan rumus jumlah kuadrat.',
+    },
+  },
+  sglimit: {
+    title: { en: 'Interactive: finite sums approaching their limit', id: 'Interaktif: jumlah hingga mendekati limitnya' },
+    description: {
+      en: 'Raise the number of pieces up to a million, compare left, midpoint and right sums with the limit and find how many pieces an accuracy needs.',
+      id: 'Naikkan banyak bagian sampai sejuta, bandingkan jumlah kiri, titik tengah, dan kanan dengan limitnya, serta cari berapa bagian yang diperlukan.',
+    },
+  },
+  sgriemann: {
+    title: { en: 'Interactive: Riemann sums on any partition', id: 'Interaktif: jumlah Riemann pada partisi apa saja' },
+    description: {
+      en: 'Cut the interval evenly, at squared points, at random or with one piece never cut, choose the sample points and watch the norm and the sum.',
+      id: 'Potong selang secara rata, pada titik kuadrat, secara acak, atau dengan satu bagian tak dipotong, pilih titik sampel, lalu amati norma dan jumlahnya.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

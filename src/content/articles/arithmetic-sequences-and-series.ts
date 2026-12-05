@@ -276,7 +276,7 @@ In every column the sum is the same, $a_1+a_n$, because moving one place along a
 
 **Three sums worth knowing.** $1+2+\cdots+n=\frac{n(n+1)}{2}$ (the triangular numbers 1, 3, 6, 10, 15); the first $n$ odd numbers add to $n^2$, since $1+3+5+\cdots+(2n-1)=\frac n2\cdot2n$; and the first $n$ even numbers add to $n(n+1)$.
 
-**Sigma notation** writes a series compactly: $\sum_{k=1}^{n}(a_1+(k-1)d)$ means "add the terms for $k=1$ up to $k=n$". For example $\sum_{k=1}^{10}(3k+2)=5+8+\cdots+32=\frac{10}{2}(5+32)=185$.
+**Sigma notation** writes a series compactly: $\sum_{k=1}^{n}(a_1+(k-1)d)$ means "add the terms for $k=1$ up to $k=n$". For example $\sum_{k=1}^{10}(3k+2)=5+8+\cdots+32=\frac{10}{2}(5+32)=185$. The rules of the symbol, and the formulas for squares and cubes, are in [sigma notation and limits of finite sums](article:sigma-notation-and-limits-of-finite-sums).
 
 **$S_n$ is quadratic in $n$.** Expanding gives $S_n=\frac d2n^2+\bigl(a_1-\frac d2\bigr)n$, a quadratic with no constant term, which is how to recognize one. And you can run it backward: $a_n=S_n-S_{n-1}$ for $n\ge2$ (and $a_1=S_1$). If $S_n=2n^2+3n$ then $a_1=5$ and $a_n=\bigl(2n^2+3n\bigr)-\bigl(2(n-1)^2+3(n-1)\bigr)=4n+1$, which is the sequence $5,9,13,\ldots$ again.
 
@@ -299,7 +299,7 @@ Pada setiap kolom jumlahnya sama, $a_1+a_n$, karena bergeser satu tempat menamba
 
 **Tiga jumlah yang layak diketahui.** $1+2+\cdots+n=\frac{n(n+1)}{2}$ (bilangan segitiga 1, 3, 6, 10, 15); $n$ bilangan ganjil pertama berjumlah $n^2$, sebab $1+3+5+\cdots+(2n-1)=\frac n2\cdot2n$; dan $n$ bilangan genap pertama berjumlah $n(n+1)$.
 
-**Notasi sigma** menulis deret secara ringkas: $\sum_{k=1}^{n}(a_1+(k-1)b)$ berarti "jumlahkan suku-suku untuk $k=1$ sampai $k=n$". Misalnya $\sum_{k=1}^{10}(3k+2)=5+8+\cdots+32=\frac{10}{2}(5+32)=185$.
+**Notasi sigma** menulis deret secara ringkas: $\sum_{k=1}^{n}(a_1+(k-1)b)$ berarti "jumlahkan suku-suku untuk $k=1$ sampai $k=n$". Misalnya $\sum_{k=1}^{10}(3k+2)=5+8+\cdots+32=\frac{10}{2}(5+32)=185$. Sifat-sifat lambang itu, serta rumus jumlah kuadrat dan kubik, ada pada [notasi sigma dan limit jumlah hingga](article:sigma-notation-and-limits-of-finite-sums).
 
 **$S_n$ kuadrat dalam $n$.** Menjabarkan memberi $S_n=\frac b2n^2+\bigl(a_1-\frac b2\bigr)n$, sebuah kuadrat tanpa suku konstanta, yang menjadi cara mengenalinya. Dan kamu dapat menjalankannya mundur: $a_n=S_n-S_{n-1}$ untuk $n\ge2$ (dan $a_1=S_1$). Jika $S_n=2n^2+3n$ maka $a_1=5$ dan $a_n=\bigl(2n^2+3n\bigr)-\bigl(2(n-1)^2+3(n-1)\bigr)=4n+1$, yaitu barisan $5,9,13,\ldots$ lagi.
 
@@ -898,13 +898,6 @@ Kata *aritmetika* berasal dari bahasa Yunani *arithmos*, bilangan.`,
       a: L(
         'No. The squares 1, 4, 9, 16 differ by 3, 5, 7, which are not equal, so the list is not arithmetic. The differences themselves form an arithmetic sequence with difference 2, which makes the squares a quadratic sequence, one level above arithmetic.',
         'Bukan. Bilangan kuadrat 1, 4, 9, 16 berselisih 3, 5, 7 yang tidak sama, sehingga daftarnya bukan aritmetika. Selisihnya sendiri membentuk barisan aritmetika dengan beda 2, yang menjadikan bilangan kuadrat barisan kuadratik, satu tingkat di atas aritmetika.',
-      ),
-    },
-    {
-      q: L('How do you write a sum in sigma notation?', 'Bagaimana menulis jumlah dengan notasi sigma?'),
-      a: L(
-        'Put the sigma sign, write the first and the last value of the index below and above it, and the formula for the term beside it. The sum of 3k plus 2 for k from 1 to 10 means 5 plus 8 and so on up to 32, which is 185.',
-        'Taruh tanda sigma, tulis nilai pertama dan terakhir indeks di bawah dan di atasnya, dan rumus suku di sampingnya. Jumlah 3k ditambah 2 untuk k dari 1 sampai 10 berarti 5 ditambah 8 dan seterusnya sampai 32, yaitu 185.',
       ),
     },
     {
