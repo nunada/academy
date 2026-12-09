@@ -771,7 +771,7 @@ Augustin-Louis Cauchy, dalam Résumé 1823, mendefinisikan integral sebagai limi
 | total change | $\int_a^b\vert F'\vert$ | cut where the rate changes sign |
 | no formula | $\int_0^x e^{-t^2}\,dt$ | still has derivative $e^{-x^2}$ |
 
-What is still missing is a way to find antiderivatives that are not in the basic table. The next technique, substitution, turns the chain rule around to supply them.`,
+What is still missing is a way to find antiderivatives that are not in the basic table. The next technique, [integration by substitution](article:integration-by-substitution), turns the chain rule around to supply them.`,
             T`**Teorema Dasar menghubungkan integral dan turunan: Bagian 1 menurunkan fungsi luas kembali ke integrannya, dan Bagian 2 menghitung integral tentu dari nilai-nilai antiturunan.**
 
 | Gagasan | Rumus | Ingat |
@@ -784,7 +784,7 @@ What is still missing is a way to find antiderivatives that are not in the basic
 | perubahan total | $\int_a^b\vert F'\vert$ | potong di tempat laju berganti tanda |
 | tanpa rumus | $\int_0^x e^{-t^2}\,dt$ | tetap berturunan $e^{-x^2}$ |
 
-Yang masih kurang adalah cara mencari antiturunan yang tidak ada di tabel dasar. Teknik berikutnya, substitusi, membalik aturan rantai untuk menyediakannya.`,
+Yang masih kurang adalah cara mencari antiturunan yang tidak ada di tabel dasar. Teknik berikutnya, [integrasi dengan substitusi](article:integration-by-substitution), membalik aturan rantai untuk menyediakannya.`,
           ),
         },
       ],

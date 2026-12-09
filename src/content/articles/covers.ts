@@ -1388,6 +1388,35 @@ const ftcCover = (): string => {
   return s
 }
 
+const substCover = (): string => {
+  // the area under 2x cos(x²) on the left becomes the area under cos u on the right, with an arrow marked u = x²
+  const f = (t: number) => 2 * t * Math.cos(t * t)
+  const x1 = 1.2
+  const X = (t: number) => 26 + t * 56
+  const Y = (v: number) => 128 - v * 34
+  const U = (t: number) => 236 + t * 40
+  const YU = (v: number) => 128 - v * 62
+  const pts: [number, number][] = [[X(0), Y(0)]]
+  for (let i = 0; i <= 40; i++) {
+    const t = (x1 * i) / 40
+    pts.push([X(t), Y(f(t))])
+  }
+  pts.push([X(x1), Y(0)])
+  const u1 = x1 * x1
+  const pu: [number, number][] = [[U(0), YU(0)]]
+  for (let i = 0; i <= 40; i++) {
+    const t = (u1 * i) / 40
+    pu.push([U(t), YU(Math.cos(t))])
+  }
+  pu.push([U(u1), YU(0)])
+  let s = poly(pts, 'pa') + poly(pu, 'pa') + axis(18, 196, Y(0)) + line(26, 20, 26, 150, 'sm', 2) + axis(228, 392, YU(0)) + line(236, 20, 236, 150, 'sm', 2)
+  s += curve(f, 0, 1.35, X, Y, 'sa', 3.4) + curve(Math.cos, 0, 1.9, U, YU, 'sa', 3.4)
+  s += line(200, 90, 226, 90, 'sc', 3.4) + poly([[226, 90], [216, 83], [216, 97]], 'fc')
+  s += text(213, 76, 'u = x²', 17, 'tm') + text(56, 40, 'dx', 20, '') + text(262, 40, 'du', 20, '')
+  s += text(204, 182, '∫ f(g(x)) g′(x) dx = ∫ f(u) du', 17, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1462,6 +1491,7 @@ const COVERS: Record<string, () => string> = {
   'sigma-notation-and-limits-of-finite-sums': sigmaCover,
   'definite-integral': defintCover,
   'fundamental-theorem-of-calculus': ftcCover,
+  'integration-by-substitution': substCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

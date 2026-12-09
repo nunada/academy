@@ -1986,6 +1986,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Integralkan suatu laju untuk benda bergerak, tangki air, atau biaya produksi: perubahan bersih adalah integral lajunya, perubahan total memerlukan nilai mutlak, dan jumlah akhir adalah awal ditambah perubahan bersih.',
     },
   },
+  sbpick: {
+    title: { en: 'Interactive: choose u and see if it works', id: 'Interaktif: pilih u dan lihat apakah berhasil' },
+    description: {
+      en: 'Pick an integral and a choice of u, see du, the rewritten integral and the answer in x, or see why a choice leaves x behind or makes the integral no easier.',
+      id: 'Pilih integral dan pilihan u, lihat du, integral yang ditulis ulang, dan jawaban dalam x, atau lihat mengapa suatu pilihan meninggalkan x atau tidak membuat integral lebih mudah.',
+    },
+  },
+  sbtwo: {
+    title: { en: 'Interactive: two substitutions, two answers', id: 'Interaktif: dua substitusi, dua jawaban' },
+    description: {
+      en: 'Integrate the same function with two different choices of u and compare the graphs of the two answers: they are copies of each other, shifted by a constant.',
+      id: 'Integralkan fungsi yang sama dengan dua pilihan u yang berbeda dan bandingkan grafik kedua jawaban: keduanya salinan satu sama lain, bergeser sebesar sebuah konstanta.',
+    },
+  },
+  sbarea: {
+    title: { en: 'Interactive: the limits change with u', id: 'Interaktif: batas berubah bersama u' },
+    description: {
+      en: 'Slide x along a definite integral and watch the area under f(x) match the area under the new integrand in u between the new limits, then see what goes wrong if the old limits are kept.',
+      id: 'Geser x sepanjang integral tentu dan lihat luas di bawah f(x) sama dengan luas di bawah integran baru dalam u di antara batas baru, lalu lihat apa yang salah bila batas lama dipertahankan.',
+    },
+  },
+  sbcheck: {
+    title: { en: 'Interactive: check an answer by differentiating', id: 'Interaktif: periksa jawaban dengan menurunkan' },
+    description: {
+      en: 'Differentiate a proposed answer and compare its slope with the integrand at every x: a ratio of 1 means an antiderivative, a constant ratio shows a missing factor.',
+      id: 'Turunkan jawaban yang diajukan dan bandingkan kemiringannya dengan integran di setiap x: rasio 1 berarti antiturunan, rasio konstan menunjukkan faktor yang hilang.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {
