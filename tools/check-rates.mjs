@@ -115,7 +115,9 @@ for (let i = 0; i < 600; i++) {
     if (s !== 0 && prev !== 0 && s !== prev) changes++
     if (s !== 0) prev = s
   }
-  if (closest > 0.02) {
+  // a root sitting on the scan edge (such as -10 for (x/2+5)(x^2-1)) gives a zero sample there, not a sign change
+  const onEdge = gaps.some((g) => Math.abs(Math.abs(g) - 10) < 0.01)
+  if (closest > 0.02 && !onEdge) {
     scanChecked++
     eq(changes, found.length, `grid sign changes equal the roots found for ${poly.map(txt).join(',')}`)
   }
