@@ -256,7 +256,7 @@ For $x-1$ on $[0,3]$ there is a triangle of area $\frac12$ below the axis and a 
 
 $$\int_0^3(x-1)\,dx=2-\frac12=\frac32$$
 
-The total area between graph and axis is different: $2+\frac12=\frac52$. It is the integral of the absolute value, $\int_0^3\left\vert x-1\right\vert dx$.
+The total area between graph and axis is different: $2+\frac12=\frac52$. It is the integral of the absolute value, $\int_0^3\left\vert x-1\right\vert dx$. The same idea, applied to the gap between two graphs instead of a graph and the axis, gives the [area between curves](article:area-between-curves).
 
 | Integral | Area above | Area below | Value | Total area |
 |---|---|---|---|---|
@@ -273,7 +273,7 @@ Untuk $x-1$ pada $[0,3]$ ada segitiga seluas $\frac12$ di bawah sumbu dan segiti
 
 $$\int_0^3(x-1)\,dx=2-\frac12=\frac32$$
 
-Luas total antara grafik dan sumbu berbeda: $2+\frac12=\frac52$. Itu integral dari nilai mutlaknya, $\int_0^3\left\vert x-1\right\vert dx$.
+Luas total antara grafik dan sumbu berbeda: $2+\frac12=\frac52$. Itu integral dari nilai mutlaknya, $\int_0^3\left\vert x-1\right\vert dx$. Gagasan yang sama, diterapkan pada jarak antara dua grafik dan bukan antara grafik dan sumbu, menghasilkan [luas di antara kurva](article:area-between-curves).
 
 | Integral | Luas di atas | Luas di bawah | Nilai | Luas total |
 |---|---|---|---|---|

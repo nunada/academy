@@ -87,6 +87,7 @@
     "check:defint": "node tools/check-defint.mjs",
     "check:ftc": "node tools/check-ftc.mjs",
     "check:subst": "node tools/check-subst.mjs",
+    "check:areabetween": "node tools/check-areabetween.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",
     "check:sipil": "node tools/check-sipil.mjs",

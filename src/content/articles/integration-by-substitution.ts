@@ -681,7 +681,7 @@ Notasi membantu. Diferensial Leibniz memungkinkan $du=g'(x)\,dx$ dituliskan dan 
 | two substitutions | answers differ by a constant | $+C$ absorbs it |
 | check | differentiate the answer | slope ÷ integrand shows the missing factor |
 
-The next step with integrals is to use them for areas between curves, where a difference of two functions is integrated.`,
+The next step with integrals is to use them for [areas between curves](article:area-between-curves), where a difference of two functions is integrated.`,
             T`**Substitusi mengganti integral komposit dengan yang lebih sederhana dalam peubah baru: pilih $u$, ganti $du$, integralkan, lalu kembali ke $x$ atau pakai batas baru.**
 
 | Gagasan | Rumus | Ingat |
@@ -694,7 +694,7 @@ The next step with integrals is to use them for areas between curves, where a di
 | dua substitusi | jawaban berselisih konstanta | $+C$ menyerapnya |
 | pemeriksaan | turunkan jawabannya | kemiringan ÷ integran menunjukkan faktor yang hilang |
 
-Langkah berikutnya dengan integral adalah memakainya untuk luas di antara kurva, tempat selisih dua fungsi diintegralkan.`,
+Langkah berikutnya dengan integral adalah memakainya untuk [luas di antara kurva](article:area-between-curves), tempat selisih dua fungsi diintegralkan.`,
           ),
         },
       ],

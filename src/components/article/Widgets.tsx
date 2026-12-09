@@ -65,6 +65,7 @@ import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaW
 import { DiAdd, DiBounds, DiEps, DiGeo, DiJump, DiSigned } from './DefIntWidgets'
 import { FtAccum, FtChain, FtDiff, FtEval, FtNet } from './FtcWidgets'
 import { SbArea, SbCheck, SbPick, SbTwo } from './SubstWidgets'
+import { AbCross, AbSlice, AbSym, AbXY } from './AreaBetweenWidgets'
 import { SgExpand, SgLimit, SgPowers, SgRiemann, SgRules, SgTelescope } from './SigmaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1406,6 +1407,14 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <SbArea />
     case 'sbcheck':
       return <SbCheck />
+    case 'abslice':
+      return <AbSlice />
+    case 'abcross':
+      return <AbCross />
+    case 'abxy':
+      return <AbXY />
+    case 'absym':
+      return <AbSym />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

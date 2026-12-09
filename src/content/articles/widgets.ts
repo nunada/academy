@@ -2014,6 +2014,34 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Turunkan jawaban yang diajukan dan bandingkan kemiringannya dengan integran di setiap x: rasio 1 berarti antiturunan, rasio konstan menunjukkan faktor yang hilang.',
     },
   },
+  abslice: {
+    title: { en: 'Interactive: cut the region into strips', id: 'Interaktif: potong daerah menjadi irisan' },
+    description: {
+      en: 'Cut the region between two graphs into thin strips, each as tall as top minus bottom, and watch the sum of their areas close in on the exact area as the strips get thinner.',
+      id: 'Potong daerah di antara dua grafik menjadi irisan tipis, masing-masing setinggi atas dikurangi bawah, dan lihat jumlah luasnya mendekati luas eksak ketika irisan makin tipis.',
+    },
+  },
+  abcross: {
+    title: { en: 'Interactive: when the curves cross', id: 'Interaktif: saat kurva berpotongan' },
+    description: {
+      en: 'Move the right end past the crossing points and compare the signed integral of f minus g, where the parts cancel, with the true area between the curves, where every part counts.',
+      id: 'Geser ujung kanan melewati titik potong dan bandingkan integral bertanda f dikurangi g, tempat bagian-bagiannya saling meniadakan, dengan luas sebenarnya di antara kurva, tempat setiap bagian dihitung.',
+    },
+  },
+  abxy: {
+    title: { en: 'Interactive: strips across or along', id: 'Interaktif: irisan tegak atau datar' },
+    description: {
+      en: 'Cut the same region into upright strips and into flat strips: see how many integrals each choice needs and which formulas bound the strip as it moves.',
+      id: 'Potong daerah yang sama menjadi irisan tegak dan irisan datar: lihat berapa integral yang dibutuhkan setiap pilihan dan rumus mana yang membatasi irisan saat ia bergerak.',
+    },
+  },
+  absym: {
+    title: { en: 'Interactive: even and odd functions on a symmetric interval', id: 'Interaktif: fungsi genap dan ganjil pada selang simetris' },
+    description: {
+      en: 'Compare the integral of f from minus a to 0 with the one from 0 to a for even, odd and neither functions, and see which halves match, which cancel, and what symmetry predicts.',
+      id: 'Bandingkan integral f dari minus a sampai 0 dengan yang dari 0 sampai a untuk fungsi genap, ganjil, dan bukan keduanya, dan lihat setengah mana yang sama, mana yang saling meniadakan, dan apa yang diramalkan simetri.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {

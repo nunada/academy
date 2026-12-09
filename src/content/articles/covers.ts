@@ -1417,6 +1417,27 @@ const substCover = (): string => {
   return s
 }
 
+const areaBetweenCover = (): string => {
+  // the lens between y = √x and y = x², cut into upright strips, with the formula under it
+  const X = (t: number) => 90 + t * 220
+  const Y = (v: number) => 152 - v * 112
+  const top = Math.sqrt
+  const bot = (t: number) => t * t
+  const outline: [number, number][] = []
+  for (let i = 0; i <= 60; i++) outline.push([X(i / 60), Y(top(i / 60))])
+  for (let i = 60; i >= 0; i--) outline.push([X(i / 60), Y(bot(i / 60))])
+  let s = poly(outline, 'pa')
+  const n = 10
+  for (let i = 0; i < n; i++) {
+    const m = (i + 0.5) / n
+    s += line(X(m), Y(top(m)), X(m), Y(bot(m)), 'sm', 2)
+  }
+  s += axis(70, 336, Y(0)) + line(90, 26, 90, 160, 'sm', 2)
+  s += curve(top, 0, 1, X, Y, 'sa', 3.6) + curve(bot, 0, 1, X, Y, 'sc', 3.6)
+  s += text(200, 190, 'A = ∫ (top − bottom) dx', 17, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1492,6 +1513,7 @@ const COVERS: Record<string, () => string> = {
   'definite-integral': defintCover,
   'fundamental-theorem-of-calculus': ftcCover,
   'integration-by-substitution': substCover,
+  'area-between-curves': areaBetweenCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
