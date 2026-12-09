@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'luas di bawah kurva, menaksir dengan jumlah hingga, cara menaksir luas di bawah kurva, luas dengan persegi panjang kalkulus, jumlah kiri dan jumlah kanan, aturan titik tengah untuk luas, jumlah atas dan jumlah bawah, banyak persegi panjang untuk galat tertentu, batas galat hampiran persegi panjang, menaksir pi dengan persegi panjang, jarak tempuh dari data kecepatan, perbedaan perpindahan dan jarak tempuh, nilai rata-rata suatu fungsi, menaksir luas bangun tidak beraturan, menaksir jarak dengan jumlah hingga, jumlah riemann dengan persegi panjang, luas di bawah kurva dengan python',
   },
   published: '2026-12-05',
-  updated: '2026-12-06',
+  updated: '2026-12-10',
   readingMinutes: 17,
   about: [
     { name: { en: 'Riemann sum', id: 'Jumlah Riemann' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Riemann_sum', id: 'https://id.wikipedia.org/wiki/Jumlah_Riemann' } },

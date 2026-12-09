@@ -63,6 +63,7 @@ import { FsAverage, FsBounds, FsReadings, FsRectangles, FsTrip } from './FiniteS
 import { PrayerAltitude, PrayerCompare, PrayerSchedule, PrayerShadow, PrayerYear } from './PrayerWidgets'
 import { QiblaFind, QiblaGlobe, QiblaGround, QiblaMap, QiblaSun } from './QiblaWidgets'
 import { DiAdd, DiBounds, DiEps, DiGeo, DiJump, DiSigned } from './DefIntWidgets'
+import { FtAccum, FtChain, FtDiff, FtEval, FtNet } from './FtcWidgets'
 import { SgExpand, SgLimit, SgPowers, SgRiemann, SgRules, SgTelescope } from './SigmaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
 import { TrigGraphFit, TrigGraphRead, TrigGraphSix, TrigGraphSum, TrigGraphTransform } from './TrigGraphWidgets'
@@ -1386,6 +1387,16 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <DiAdd />
     case 'dibounds':
       return <DiBounds />
+    case 'ftaccum':
+      return <FtAccum />
+    case 'ftdiff':
+      return <FtDiff />
+    case 'ftchain':
+      return <FtChain />
+    case 'fteval':
+      return <FtEval />
+    case 'ftnet':
+      return <FtNet />
     case 'qbfind':
       return <QiblaFind />
     case 'qbglobe':

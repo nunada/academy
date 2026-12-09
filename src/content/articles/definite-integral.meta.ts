@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'integral tentu, pengertian integral tentu, definisi integral tentu, definisi integral epsilon delta, integral sebagai limit jumlah riemann, sifat sifat integral tentu, apakah integral tentu bisa negatif, luas bertanda di bawah grafik, perbedaan luas total dan integral, menghitung integral dengan geometri, fungsi terintegralkan dan tidak terintegralkan, fungsi dirichlet tidak terintegralkan, membatasi integral tanpa menghitung, ketaksamaan maks min untuk integral, nilai rata-rata dengan integral, hampiran integral dengan aturan titik tengah, integral tentu dengan python, menghitung integral tentu dari definisi',
   },
   published: '2026-12-06',
-  updated: '2026-12-06',
+  updated: '2026-12-10',
   readingMinutes: 14,
   about: [
     { name: { en: 'Integral', id: 'Integral' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Integral', id: 'https://id.wikipedia.org/wiki/Integral' } },

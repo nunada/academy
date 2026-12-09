@@ -404,7 +404,7 @@ Together with the sum and multiple properties this covers every polynomial of de
 
 $$\int_1^3\left(3x^2-2x+4\right)dx=3\cdot\frac{26}{3}-2\cdot 4+4\cdot 2=26$$
 
-The pattern $\frac{b^{p+1}-a^{p+1}}{p+1}$ continues to higher powers. Explaining why an [antiderivative](article:antiderivatives) shows up here, for every continuous function, is the work of the Fundamental Theorem of Calculus.`,
+The pattern $\frac{b^{p+1}-a^{p+1}}{p+1}$ continues to higher powers. Explaining why an [antiderivative](article:antiderivatives) shows up here, for every continuous function, is the work of the [Fundamental Theorem of Calculus](article:fundamental-theorem-of-calculus#part-2).`,
             T`**Untuk batas $a$ dan $b$ mana pun: $\int_a^b c\,dx=c(b-a)$, $\int_a^b x\,dx=\frac{b^2-a^2}{2}$, dan $\int_a^b x^2\,dx=\frac{b^3-a^3}{3}$.**
 
 Yang pertama sebuah persegi panjang. Untuk yang lain, [limit jumlah pada $[0,b]$](article:sigma-notation-and-limits-of-finite-sums#areas-under-power-functions) memberi $\frac{b^2}{2}$ dan $\frac{b^3}{3}$, dan keaditifan memindahkan titik awalnya:
@@ -417,7 +417,7 @@ Bersama sifat jumlah dan kelipatan, ini mencakup setiap polinomial berderajat du
 
 $$\int_1^3\left(3x^2-2x+4\right)dx=3\cdot\frac{26}{3}-2\cdot 4+4\cdot 2=26$$
 
-Pola $\frac{b^{p+1}-a^{p+1}}{p+1}$ berlanjut ke pangkat lebih tinggi. Menjelaskan mengapa [antiturunan](article:antiderivatives) muncul di sini, untuk setiap fungsi kontinu, adalah tugas Teorema Dasar Kalkulus.`,
+Pola $\frac{b^{p+1}-a^{p+1}}{p+1}$ berlanjut ke pangkat lebih tinggi. Menjelaskan mengapa [antiturunan](article:antiderivatives) muncul di sini, untuk setiap fungsi kontinu, adalah tugas [Teorema Dasar Kalkulus](article:fundamental-theorem-of-calculus#part-2).`,
           ),
         },
       ],
@@ -871,7 +871,7 @@ Pada 1902 Henri Lebesgue membangun integral yang lebih kuat, yang memotong nilai
 | average | $\frac{1}{b-a}\int_a^b f$ | limit of ordinary averages |
 | midpoint rule | $\frac{b-a}{n}\sum f(c_k)$ | error falls about as $\frac{1}{n^2}$ |
 
-What is still missing is a quick way to compute these numbers. The Fundamental Theorem of Calculus supplies it by linking the definite integral to antiderivatives.`,
+What is still missing is a quick way to compute these numbers. The [Fundamental Theorem of Calculus](article:fundamental-theorem-of-calculus) supplies it by linking the definite integral to antiderivatives.`,
             T`**Integral tentu adalah limit bersama semua jumlah Riemann, mengukur luas bertanda, dan sederet sifat mengubah integral yang sudah diketahui menjadi integral baru.**
 
 | Gagasan | Rumus | Ingat |
@@ -886,7 +886,7 @@ What is still missing is a quick way to compute these numbers. The Fundamental T
 | rata-rata | $\frac{1}{b-a}\int_a^b f$ | limit rata-rata biasa |
 | aturan titik tengah | $\frac{b-a}{n}\sum f(c_k)$ | galatnya turun kira-kira seperti $\frac{1}{n^2}$ |
 
-Yang masih kurang adalah cara cepat menghitung bilangan-bilangan ini. Teorema Dasar Kalkulus menyediakannya dengan menghubungkan integral tentu dengan antiturunan.`,
+Yang masih kurang adalah cara cepat menghitung bilangan-bilangan ini. [Teorema Dasar Kalkulus](article:fundamental-theorem-of-calculus) menyediakannya dengan menghubungkan integral tentu dengan antiturunan.`,
           ),
         },
       ],
@@ -971,5 +971,5 @@ Yang masih kurang adalah cara cepat menghitung bilangan-bilangan ini. Teorema Da
     { title: "A Radical Approach to Lebesgue's Theory of Integration", author: 'David M. Bressoud', year: 2008, source: 'Cambridge University Press' },
   ],
 
-  related: ['sigma-notation-and-limits-of-finite-sums', 'area-and-estimating-with-finite-sums', 'antiderivatives', 'circles'],
+  related: ['sigma-notation-and-limits-of-finite-sums', 'fundamental-theorem-of-calculus', 'antiderivatives', 'area-and-estimating-with-finite-sums'],
 }

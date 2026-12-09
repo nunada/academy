@@ -228,7 +228,7 @@ Ketik sebuah fungsi di bawah. Widget memecahnya menjadi suku, menyebut rumus mas
 $$\int2x\,dx=x^2+C$$
 means "the antiderivatives of $2x$ are $x^2+C$", and the equals sign is between two families of functions, not two numbers.
 
-The $dx$ is not decoration. In $\int t\,dx$ the variable is $x$ and $t$ is a constant, so the answer is $tx+C$; in $\int t\,dt$ it is $\frac{t^2}{2}+C$. The reason for the long S and the $dx$ comes from the [definite integral](article:definite-integral), a limit of sums $\sum f(x)\,\Delta x$, and the Fundamental Theorem of Calculus that connects those sums with antiderivatives. For now $\int f(x)\,dx$ is a name for the family $F(x)+C$.
+The $dx$ is not decoration. In $\int t\,dx$ the variable is $x$ and $t$ is a constant, so the answer is $tx+C$; in $\int t\,dt$ it is $\frac{t^2}{2}+C$. The reason for the long S and the $dx$ comes from the [definite integral](article:definite-integral), a limit of sums $\sum f(x)\,\Delta x$, and the [Fundamental Theorem of Calculus](article:fundamental-theorem-of-calculus) that connects those sums with antiderivatives. For now $\int f(x)\,dx$ is a name for the family $F(x)+C$.
 
 Example 1 in this notation:
 $$\int\cos x\,dx=\sin x+C$$
@@ -237,7 +237,7 @@ $$\int\left(\frac1x+2e^{2x}\right)dx=\ln|x|+e^{2x}+C.$$`,
 $$\int2x\,dx=x^2+C$$
 berarti "antiturunan $2x$ adalah $x^2+C$", dan tanda sama dengan berada di antara dua keluarga fungsi, bukan dua bilangan.
 
-$dx$ bukan hiasan. Pada $\int t\,dx$ peubahnya $x$ dan $t$ sebuah konstanta, sehingga jawabannya $tx+C$; pada $\int t\,dt$ jawabannya $\frac{t^2}{2}+C$. Alasan huruf S panjang dan $dx$ berasal dari [integral tentu](article:definite-integral), limit jumlah $\sum f(x)\,\Delta x$, dan Teorema Dasar Kalkulus yang menghubungkan jumlah itu dengan antiturunan. Untuk sekarang $\int f(x)\,dx$ adalah nama bagi keluarga $F(x)+C$.
+$dx$ bukan hiasan. Pada $\int t\,dx$ peubahnya $x$ dan $t$ sebuah konstanta, sehingga jawabannya $tx+C$; pada $\int t\,dt$ jawabannya $\frac{t^2}{2}+C$. Alasan huruf S panjang dan $dx$ berasal dari [integral tentu](article:definite-integral), limit jumlah $\sum f(x)\,\Delta x$, dan [Teorema Dasar Kalkulus](article:fundamental-theorem-of-calculus) yang menghubungkan jumlah itu dengan antiturunan. Untuk sekarang $\int f(x)\,dx$ adalah nama bagi keluarga $F(x)+C$.
 
 Contoh 1 dalam notasi ini:
 $$\int\cos x\,dx=\sin x+C$$

@@ -260,6 +260,7 @@ jobs:
       - run: npm run check:finitesums
       - run: npm run check:sigma
       - run: npm run check:defint
+      - run: npm run check:ftc
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

@@ -1356,6 +1356,38 @@ const defintCover = (): string => {
   return s
 }
 
+const ftcCover = (): string => {
+  // a hump f on the left with the area up to x shaded, the area function F on the right with its tangent at x
+  const f = (t: number) => Math.exp(-((t - 1.5) ** 2) * 1.5)
+  const x0 = 0.25
+  const x1 = 1.65
+  const X = (t: number) => 28 + t * 58
+  const Y = (v: number) => 148 - v * 84
+  const area = (t: number) => {
+    let s = 0
+    const n = 200
+    for (let i = 0; i < n; i++) s += f(x0 + ((t - x0) * (i + 0.5)) / n)
+    return (s * (t - x0)) / n
+  }
+  const X2 = (t: number) => 226 + t * 52
+  const Y2 = (v: number) => 148 - v * 62
+  const pts: [number, number][] = [[X(x0), Y(0)]]
+  for (let i = 0; i <= 40; i++) {
+    const t = x0 + ((x1 - x0) * i) / 40
+    pts.push([X(t), Y(f(t))])
+  }
+  pts.push([X(x1), Y(0)])
+  let s = poly(pts, 'pa') + axis(20, 206, Y(0)) + line(28, 18, 28, 152, 'sm', 2) + axis(218, 388, Y2(0)) + line(226, 18, 226, 152, 'sm', 2)
+  s += curve(f, 0, 3, X, Y, 'sa', 3.4) + line(X(x1), Y(0), X(x1), Y(f(x1)), 'sm', 1.6, '4 4')
+  s += curve((t) => (t <= x0 ? 0 : area(t)), 0, 3, X2, Y2, 'sc', 3.4)
+  const slope = (-f(x1) * 62) / 52
+  const px = X2(x1)
+  const py = Y2(area(x1))
+  s += line(px - 40, py - 40 * slope, px + 40, py + 40 * slope, 'sm', 2.2, '5 4') + dot(px, py, 'fc', 5.5)
+  s += text(40, 36, 'f', 22, '') + text(240, 36, 'F', 22, '') + text(204, 182, 'F′ = f', 22, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1429,6 +1461,7 @@ const COVERS: Record<string, () => string> = {
   'area-and-estimating-with-finite-sums': finiteSumCover,
   'sigma-notation-and-limits-of-finite-sums': sigmaCover,
   'definite-integral': defintCover,
+  'fundamental-theorem-of-calculus': ftcCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

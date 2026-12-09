@@ -1951,6 +1951,41 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Apit integran di antara nilai terkecil dan terbesarnya atau di antara dua fungsi yang lebih dekat, lalu lihat seberapa sempit jendela integralnya.',
     },
   },
+  ftaccum: {
+    title: { en: 'Interactive: the area-so-far function', id: 'Interaktif: fungsi luas sampai titik ini' },
+    description: {
+      en: 'Drag the upper limit and watch the area from a to x build up as a function F(x), with its slope at every x equal to the height of the original graph.',
+      id: 'Geser batas atas dan lihat luas dari a sampai x terkumpul menjadi fungsi F(x), dengan kemiringan di setiap x sama dengan tinggi grafik aslinya.',
+    },
+  },
+  ftdiff: {
+    title: { en: 'Interactive: why the derivative of the area is the height', id: 'Interaktif: mengapa turunan luas adalah tingginya' },
+    description: {
+      en: 'Shrink the width h of a thin strip of area and watch the difference quotient close in on the height f(x), squeezed between the smallest and largest value of f on the strip.',
+      id: 'Kecilkan lebar h sebuah jalur luas yang tipis dan lihat hasil bagi selisih mendekati tinggi f(x), terapit antara nilai terkecil dan terbesar f pada jalur itu.',
+    },
+  },
+  ftchain: {
+    title: { en: 'Interactive: integrals with limits that depend on x', id: 'Interaktif: integral dengan batas yang bergantung pada x' },
+    description: {
+      en: 'Pick an integral whose limits are formulas in x, see the two terms of the rule g(u)u′ − g(v)v′ computed, and compare with the slope of the curve measured directly.',
+      id: 'Pilih integral yang batasnya rumus dalam x, lihat dua suku aturan g(u)u′ − g(v)v′ dihitung, lalu bandingkan dengan kemiringan kurva yang diukur langsung.',
+    },
+  },
+  fteval: {
+    title: { en: 'Interactive: evaluate an integral with an antiderivative', id: 'Interaktif: menghitung integral dengan antiturunan' },
+    description: {
+      en: 'Compute F(b) − F(a) for an integral, change the constant C to see that it cancels, and compare with Riemann sums that creep toward the same number.',
+      id: 'Hitung F(b) − F(a) untuk suatu integral, ubah konstanta C untuk melihat bahwa ia saling meniadakan, dan bandingkan dengan jumlah Riemann yang merayap ke bilangan yang sama.',
+    },
+  },
+  ftnet: {
+    title: { en: 'Interactive: net change and total change', id: 'Interaktif: perubahan bersih dan perubahan total' },
+    description: {
+      en: 'Integrate a rate for a moving object, a water tank or a production cost: the net change is the integral of the rate, the total change needs the absolute value, and the final amount is the start plus the net change.',
+      id: 'Integralkan suatu laju untuk benda bergerak, tangki air, atau biaya produksi: perubahan bersih adalah integral lajunya, perubahan total memerlukan nilai mutlak, dan jumlah akhir adalah awal ditambah perubahan bersih.',
+    },
+  },
   lgslide: {
     title: { en: 'Interactive: multiply on a slide rule', id: 'Interaktif: mengalikan dengan mistar hitung' },
     description: {
