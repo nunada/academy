@@ -686,14 +686,14 @@ n = 10000: loop 17.99865; formula 17.99865
         {
           kind: 'text',
           text: L(
-            T`**The capital Greek sigma appears as a sign for a sum in Leonhard Euler's 1755 book on differential calculus; S is the first letter of the Latin word summa.** Other authors, Lagrange among them, took it up gradually in the following decades.
+            T`**Leonhard Euler introduced the capital Greek sigma for a sum in 1755, in his book on differential calculus, where Σ undoes the difference sign Δ; S is the first letter of the Latin word summa.** Other authors, Lagrange among them, took it up gradually in the following decades.
 
 The sums themselves are far older. Archimedes used a sum of squares to find the area inside a spiral. Around the year $100$, Nicomachus of Gerasa described how the cubes arise from consecutive odd numbers, $8=3+5$ and $27=7+9+11$, which leads to the formula for a sum of cubes. In 499 the Indian astronomer Aryabhata stated rules for the sums of squares and cubes in the Aryabhatiya.
 
 In the seventeenth century Johann Faulhaber computed formulas for much higher powers, and Jacob Bernoulli found the general pattern behind them, published after his death in 1713, using numbers that now carry his name.
 
 Leibniz chose a stretched letter S, ∫, for the limit of sums in which the widths become infinitely small. In 1854 Bernhard Riemann gave the definition with arbitrary partitions and sample points used above.`,
-            T`**Sigma kapital Yunani muncul sebagai lambang jumlah dalam buku Leonhard Euler tentang kalkulus diferensial pada 1755; S adalah huruf pertama kata Latin summa.** Penulis lain, antara lain Lagrange, memakainya sedikit demi sedikit pada dasawarsa berikutnya.
+            T`**Leonhard Euler memperkenalkan sigma kapital Yunani untuk jumlah pada 1755, dalam bukunya tentang kalkulus diferensial, tempat Σ membalikkan lambang selisih Δ; S adalah huruf pertama kata Latin summa.** Penulis lain, antara lain Lagrange, memakainya sedikit demi sedikit pada dasawarsa berikutnya.
 
 Jumlahnya sendiri jauh lebih tua. Archimedes memakai jumlah kuadrat untuk mencari luas di dalam spiral. Sekitar tahun $100$, Nikomakhos dari Gerasa menjelaskan bagaimana bilangan kubik muncul dari bilangan ganjil berurutan, $8=3+5$ dan $27=7+9+11$, yang mengantar ke rumus jumlah bilangan kubik. Pada 499 astronom India Aryabhata menyatakan aturan jumlah kuadrat dan kubik dalam Aryabhatiya.
 
