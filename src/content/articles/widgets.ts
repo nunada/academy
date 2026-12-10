@@ -2014,6 +2014,27 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Turunkan jawaban yang diajukan dan bandingkan kemiringannya dengan integran di setiap x: rasio 1 berarti antiturunan, rasio konstan menunjukkan faktor yang hilang.',
     },
   },
+  vsslab: {
+    title: { en: 'Interactive: build a solid from slabs', id: 'Interaktif: susun benda dari lempeng' },
+    description: {
+      en: 'Choose a flat base and the shape of the cross-sections, stack more and more thin slabs on it, and compare the sum of their volumes with the exact integral of the slice areas.',
+      id: 'Pilih alas datar dan bentuk penampang, susun lempeng tipis yang makin banyak di atasnya, dan bandingkan jumlah volumenya dengan integral eksak dari luas irisan.',
+    },
+  },
+  vsspin: {
+    title: { en: 'Interactive: turn a region about a line', id: 'Interaktif: putar daerah mengelilingi garis' },
+    description: {
+      en: 'Revolve a region about a horizontal or vertical line that you can move, slide one washer along the axis, and see the outer radius, the inner radius and the volume of the solid.',
+      id: 'Putar sebuah daerah mengelilingi garis mendatar atau tegak yang dapat digeser, gerakkan satu cincin sepanjang sumbu, dan lihat jari-jari luar, jari-jari dalam, serta volume bendanya.',
+    },
+  },
+  vsclassic: {
+    title: { en: 'Interactive: slice four famous solids', id: 'Interaktif: iris empat benda terkenal' },
+    description: {
+      en: 'Move a cutting plane through a wedge, two crossed cylinders, a torus or a twisted column, and watch the shape of the cross-section, the graph of its area and the volume so far.',
+      id: 'Gerakkan bidang pemotong melalui baji, dua tabung bersilang, torus, atau tiang terpuntir, dan amati bentuk penampang, grafik luasnya, serta volume yang sudah terkumpul.',
+    },
+  },
   abslice: {
     title: { en: 'Interactive: cut the region into strips', id: 'Interaktif: potong daerah menjadi irisan' },
     description: {

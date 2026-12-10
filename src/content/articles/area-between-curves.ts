@@ -606,7 +606,7 @@ Archimedes: 4.50000
 | odd function | $\int_{-a}^{a}f=0$ | the area is still positive |
 | parabolic segment | $\frac{(q-p)^3}{6}=\frac43$ of the triangle | Archimedes |
 
-The area under a curve also feeds the next step in integral calculus: the same strips, turned about an axis, build solids.`,
+The area under a curve also feeds the next step in integral calculus: the same strips, turned about an axis, build solids, whose [volumes come from their cross-sections](article:volumes-using-cross-sections).`,
             T`**Luas di antara kurva adalah selisih tinggi yang diintegralkan sepanjang daerah: atas dikurangi bawah dengan irisan tegak, kanan dikurangi kiri dengan irisan datar, dibagi di setiap titik potong kurva.**
 
 | Gagasan | Rumus | Ingat |
@@ -619,7 +619,7 @@ The area under a curve also feeds the next step in integral calculus: the same s
 | fungsi ganjil | $\int_{-a}^{a}f=0$ | luasnya tetap positif |
 | segmen parabola | $\frac{(q-p)^3}{6}=\frac43$ segitiga | Archimedes |
 
-Luas di bawah kurva juga mengisi langkah berikutnya dalam kalkulus integral: irisan yang sama, diputar mengelilingi sumbu, membentuk benda ruang.`,
+Luas di bawah kurva juga mengisi langkah berikutnya dalam kalkulus integral: irisan yang sama, diputar mengelilingi sumbu, membentuk benda ruang yang [volumenya dihitung dari penampangnya](article:volumes-using-cross-sections).`,
           ),
         },
       ],

@@ -1438,6 +1438,27 @@ const areaBetweenCover = (): string => {
   return s
 }
 
+const volumesCover = (): string => {
+  // y = √x turned about the x axis, with disks across it and one of them picked out
+  const X = (t: number) => 62 + t * 62
+  const cy = 90
+  const R = (t: number) => Math.sqrt(t) * 36
+  const disk = (t: number, cls: string, w = 2) => {
+    const rx = R(t) * 0.28
+    return path(`M${n1(X(t) - rx)},${cy}a${n1(rx)},${n1(R(t))} 0 1,0 ${n1(2 * rx)},0a${n1(rx)},${n1(R(t))} 0 1,0 ${n1(-2 * rx)},0`, cls, w)
+  }
+  const outline: [number, number][] = []
+  for (let i = 0; i <= 60; i++) outline.push([X((4 * i) / 60), cy - R((4 * i) / 60)])
+  for (let i = 60; i >= 0; i--) outline.push([X((4 * i) / 60), cy + R((4 * i) / 60)])
+  let s = poly(outline, 'pa')
+  s += line(36, cy, 364, cy, 'sm', 2, '7 4')
+  for (const t of [0.8, 1.6, 3.2, 4]) s += disk(t, 'sa', 2)
+  s += disk(2.4, 'sc', 4) + line(X(2.4), cy, X(2.4), cy - R(2.4), 'sc', 3) + text(X(2.4) + 22, cy - 26, 'R', 18, '')
+  s += curve(Math.sqrt, 0, 4, X, (v) => cy - v * 36, 'sa', 3.6) + curve(Math.sqrt, 0, 4, X, (v) => cy + v * 36, 'sa', 3.6)
+  s += text(200, 190, 'V = π ∫ R² dx', 18, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1514,6 +1535,7 @@ const COVERS: Record<string, () => string> = {
   'fundamental-theorem-of-calculus': ftcCover,
   'integration-by-substitution': substCover,
   'area-between-curves': areaBetweenCover,
+  'volumes-using-cross-sections': volumesCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
