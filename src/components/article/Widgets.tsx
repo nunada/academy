@@ -67,6 +67,7 @@ import { FtAccum, FtChain, FtDiff, FtEval, FtNet } from './FtcWidgets'
 import { SbArea, SbCheck, SbPick, SbTwo } from './SubstWidgets'
 import { AbCross, AbSlice, AbSym, AbXY } from './AreaBetweenWidgets'
 import { VsClassic, VsSlab, VsSpin } from './VolumeWidgets'
+import { ArChain, ArPoly, ArWalk } from './ArcWidgets'
 import { ShBoth, ShBuild, ShRing } from './ShellWidgets'
 import { SgExpand, SgLimit, SgPowers, SgRiemann, SgRules, SgTelescope } from './SigmaWidgets'
 import { SineLawAmbiguous, SineLawRatio, SineLawSurvey } from './SineLawWidgets'
@@ -1423,6 +1424,12 @@ export function ArticleWidget({ name }: { name: WidgetName }) {
       return <VsSpin />
     case 'vsclassic':
       return <VsClassic />
+    case 'arpoly':
+      return <ArPoly />
+    case 'arwalk':
+      return <ArWalk />
+    case 'archain':
+      return <ArChain />
     case 'shbuild':
       return <ShBuild />
     case 'shboth':

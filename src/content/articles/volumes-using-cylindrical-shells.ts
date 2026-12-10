@@ -689,7 +689,7 @@ sqrt(pi): 1.7725
 | drilled sphere | $x$ | $2\sqrt{R^2-x^2}$ | $dx$ |
 | bell hill | $r$ | $e^{-r^2}$ | $dr$ |
 
-Volumes are now settled in two ways. The next question in integral calculus is about the curve itself: how long it is.`,
+Volumes are now settled in two ways. The next question in integral calculus is about the curve itself: [how long it is](article:arc-length#length-of-a-curve).`,
             T`**Gambar pias sejajar sumbu, baca jari-jari dan panjangnya, lalu integralkan $2\pi rh$.**
 
 | Kasus | Jari-jari | Tinggi | Peubah |
@@ -699,7 +699,7 @@ Volumes are now settled in two ways. The next question in integral calculus is a
 | bola berlubang | $x$ | $2\sqrt{R^2-x^2}$ | $dx$ |
 | bukit lonceng | $r$ | $e^{-r^2}$ | $dr$ |
 
-Volume kini dapat dihitung dengan dua cara. Pertanyaan berikutnya dalam kalkulus integral menyangkut kurvanya sendiri: berapa panjangnya.`,
+Volume kini dapat dihitung dengan dua cara. Pertanyaan berikutnya dalam kalkulus integral menyangkut kurvanya sendiri: [berapa panjangnya](article:arc-length#length-of-a-curve).`,
           ),
         },
       ],

@@ -2035,6 +2035,27 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Gerakkan bidang pemotong melalui baji, dua tabung bersilang, torus, atau tiang terpuntir, dan amati bentuk penampang, grafik luasnya, serta volume yang sudah terkumpul.',
     },
   },
+  arpoly: {
+    title: { en: 'Interactive: measure a curve with straight segments', id: 'Interaktif: ukur kurva dengan ruas garis' },
+    description: {
+      en: 'Choose a curve and the number of straight segments on it, measure any one segment with Pythagoras, and watch the total close in on the length of the curve.',
+      id: 'Pilih kurva dan banyak ruas garis padanya, ukur satu ruas dengan Pythagoras, lalu lihat jumlahnya mendekati panjang kurva.',
+    },
+  },
+  arwalk: {
+    title: { en: 'Interactive: walk along a curve', id: 'Interaktif: berjalan di sepanjang kurva' },
+    description: {
+      en: 'Move a point a chosen distance along a curve, read where it is, and see the arc length function beside the curve, with marks at equal distances.',
+      id: 'Pindahkan titik sejauh jarak tertentu sepanjang kurva, baca posisinya, dan lihat fungsi panjang busur di samping kurva, dengan tanda pada jarak yang sama.',
+    },
+  },
+  archain: {
+    title: { en: 'Interactive: the hanging chain', id: 'Interaktif: rantai gantung' },
+    description: {
+      en: 'Hang a chain between two posts, change the distance and the slack, and compare its shape, length and sag with a parabola.',
+      id: 'Gantungkan rantai di antara dua tiang, ubah jarak dan kelonggarannya, lalu bandingkan bentuk, panjang, dan lendutannya dengan parabola.',
+    },
+  },
   shbuild: {
     title: { en: 'Interactive: add up cylindrical shells', id: 'Interaktif: jumlahkan kulit silinder' },
     description: {

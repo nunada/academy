@@ -1475,6 +1475,23 @@ const shellsCover = (): string => {
   return s
 }
 
+const arcCover = (): string => {
+  // a curve measured by four straight segments, with the small right triangle of one of them
+  const X = (x: number) => 52 + x * 74
+  const Y = (y: number) => 156 - y * 30
+  const f = (x: number) => 0.2 + 3.6 * Math.sin((x * Math.PI) / 5.4) ** 2
+  const pts: [number, number][] = [0, 1, 2, 3, 4].map((x) => [X(x), Y(f(x))])
+  let s = axis(36, 374, 166)
+  s += curve(f, 0, 4, X, Y, 'sa', 6)
+  for (let i = 1; i < pts.length; i++) s += line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], i === 2 ? 'sc' : 'sm', i === 2 ? 4 : 2.4)
+  const [p, q] = [pts[1], pts[2]]
+  s += line(p[0], p[1], q[0], p[1], 'sc', 2, '5 4') + line(q[0], p[1], q[0], q[1], 'sc', 2, '5 4')
+  s += text((p[0] + q[0]) / 2, p[1] + 18, 'dx', 17, '') + text(q[0] + 16, (p[1] + q[1]) / 2 + 4, 'dy', 17, '')
+  for (const [x, y] of pts) s += dot(x, y, 'pa', 4)
+  s += text(320, 36, 'L = ∫ ds', 20, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1553,6 +1570,7 @@ const COVERS: Record<string, () => string> = {
   'area-between-curves': areaBetweenCover,
   'volumes-using-cross-sections': volumesCover,
   'volumes-using-cylindrical-shells': shellsCover,
+  'arc-length': arcCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }
