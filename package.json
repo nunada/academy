@@ -89,6 +89,7 @@
     "check:subst": "node tools/check-subst.mjs",
     "check:areabetween": "node tools/check-areabetween.mjs",
     "check:volumes": "node tools/check-volumes.mjs",
+    "check:shells": "node tools/check-shells.mjs",
     "check:range": "node tools/check-range.mjs",
     "check:rubik": "node tools/check-rubik.mjs",
     "check:scene3d": "node tools/check-scene3d.mjs",

@@ -42,17 +42,17 @@ import { Range } from '../RangeInput'
 /** The three widgets of the "Volumes Using Cross-Sections" article. */
 
 /** At most `d` decimals, no trailing zeros, with the reader's decimal mark. */
-const num = (x: number, sep: string, d = 4): string => {
+export const num = (x: number, sep: string, d = 4): string => {
   const s = String(Number((Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d)))
   return sep === ',' ? s.replace('.', ',') : s
 }
 /** The same for running text, with a true minus sign. */
-const txt = (x: number, sep: string, d = 4): string => num(x, sep, d).replace(/^-/, '−')
+export const txt = (x: number, sep: string, d = 4): string => num(x, sep, d).replace(/^-/, '−')
 
 /** = when four decimals say it all, ≈ otherwise. */
-const rel = (x: number): string => (Math.abs(x - Number(x.toFixed(4))) < 1e-9 ? '=' : '\\approx ')
+export const rel = (x: number): string => (Math.abs(x - Number(x.toFixed(4))) < 1e-9 ? '=' : '\\approx ')
 
-function Chips<T extends string | number>({ label, value, options, onChange }: { label: Loc; value: T; options: { key: T; label: ReactNode }[]; onChange: (k: T) => void }) {
+export function Chips<T extends string | number>({ label, value, options, onChange }: { label: Loc; value: T; options: { key: T; label: ReactNode }[]; onChange: (k: T) => void }) {
   const { tc } = useI18n()
   return (
     <div className="chips" role="group" aria-label={tc(label)}>
@@ -65,7 +65,7 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, step = 1, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; at?: (v: number) => number; shown: string }) {
+export function Slider({ label, value, min, max, step = 1, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; at?: (v: number) => number; shown: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
@@ -75,13 +75,13 @@ function Slider({ label, value, min, max, step = 1, onChange, shown, at }: { lab
   )
 }
 
-const SVG_STYLE = { width: '100%', maxWidth: 480, display: 'block', margin: '6px auto' } as const
+export const SVG_STYLE = { width: '100%', maxWidth: 480, display: 'block', margin: '6px auto' } as const
 
-type P = [number, number]
-const path = (pts: P[]): string => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')
+export type P = [number, number]
+export const path = (pts: P[]): string => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')
 
 /** A label that stays readable on top of lines. */
-function Mark({ x, y, children, anchor = 'middle' }: { x: number; y: number; children: ReactNode; anchor?: 'start' | 'middle' | 'end' }) {
+export function Mark({ x, y, children, anchor = 'middle' }: { x: number; y: number; children: ReactNode; anchor?: 'start' | 'middle' | 'end' }) {
   return (
     <text x={x} y={y} fontSize={10} textAnchor={anchor} fill="var(--text)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke">
       {children}
@@ -90,7 +90,7 @@ function Mark({ x, y, children, anchor = 'middle' }: { x: number; y: number; chi
 }
 
 /** A filled face: solid underneath, tinted on top, so that nearer faces hide farther ones. */
-function Face({ pts, tint, color = 'var(--fig-a)' }: { pts: P[]; tint: number; color?: string }) {
+export function Face({ pts, tint, color = 'var(--fig-a)' }: { pts: P[]; tint: number; color?: string }) {
   const d = path(pts)
   return (
     <>
@@ -212,7 +212,7 @@ export function VsSlab() {
 
 /* ------------------------------------------------------------------------ 2. solids of revolution */
 
-const REGION_TEX: Record<RegionKey, string> = { lens: 'x^2\\le y\\le x', root: '0\\le y\\le\\sqrt x,\\ x\\le 4', bowl: 'x^2\\le y\\le 4,\\ x\\ge 0' }
+export const REGION_TEX: Record<RegionKey, string> = { lens: 'x^2\\le y\\le x', root: '0\\le y\\le\\sqrt x,\\ x\\le 4', bowl: 'x^2\\le y\\le 4,\\ x\\ge 0' }
 const SPIN_STEPS = 100
 
 export function VsSpin() {

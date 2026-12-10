@@ -680,7 +680,7 @@ exact: 144.0000
 | two crossed cylinders | square | $\frac{16}{3}r^3$ |
 | torus | ring | $2\pi^2a^2b$ |
 
-Some solids of revolution are awkward to slice across the axis. Slicing them parallel to the axis, into thin cylindrical shells, is the next method of integral calculus.`,
+Some solids of revolution are awkward to slice across the axis. Slicing them parallel to the axis, into thin cylindrical shells, is the [shell method](article:volumes-using-cylindrical-shells).`,
             T`**Volume adalah integral luas penampangnya; seluruh keterampilannya adalah memilih irisan dan menuliskan luasnya.**
 
 | Benda | Irisan | Volume |
@@ -693,7 +693,7 @@ Some solids of revolution are awkward to slice across the axis. Slicing them par
 | dua tabung bersilang | persegi | $\frac{16}{3}r^3$ |
 | torus | cincin | $2\pi^2a^2b$ |
 
-Sebagian benda putar sulit diiris melintang sumbu. Mengirisnya sejajar sumbu, menjadi kulit tabung yang tipis, adalah metode berikutnya dalam kalkulus integral.`,
+Sebagian benda putar sulit diiris melintang sumbu. Mengirisnya sejajar sumbu, menjadi kulit tabung yang tipis, adalah [metode kulit silinder](article:volumes-using-cylindrical-shells).`,
           ),
         },
       ],

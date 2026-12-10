@@ -2035,6 +2035,27 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
       id: 'Gerakkan bidang pemotong melalui baji, dua tabung bersilang, torus, atau tiang terpuntir, dan amati bentuk penampang, grafik luasnya, serta volume yang sudah terkumpul.',
     },
   },
+  shbuild: {
+    title: { en: 'Interactive: add up cylindrical shells', id: 'Interaktif: jumlahkan kulit silinder' },
+    description: {
+      en: 'Build a solid of revolution from nested cylindrical shells, open any one of them into a flat slab, and compare the sum of the shells with the exact volume.',
+      id: 'Susun benda putar dari kulit silinder bersarang, buka salah satunya menjadi lempeng datar, dan bandingkan jumlah kulitnya dengan volume eksak.',
+    },
+  },
+  shboth: {
+    title: { en: 'Interactive: shells or washers', id: 'Interaktif: kulit atau cincin' },
+    description: {
+      en: 'Turn one region about a line and switch between a strip parallel to the axis and one across it, to see a shell or a washer and the same volume from both integrals.',
+      id: 'Putar satu daerah mengelilingi sebuah garis dan ganti antara pias sejajar sumbu dan pias melintang, untuk melihat kulit atau cincin dan volume yang sama dari kedua integral.',
+    },
+  },
+  shring: {
+    title: { en: 'Interactive: the napkin ring', id: 'Interaktif: cincin serbet' },
+    description: {
+      en: 'Change the sphere and the height of the ring left after drilling it, and compare the slice of the ring with the slice of a small ball at the same height.',
+      id: 'Ubah besar bola dan tinggi cincin yang tersisa setelah dibor, lalu bandingkan irisan cincin dengan irisan bola kecil pada ketinggian yang sama.',
+    },
+  },
   abslice: {
     title: { en: 'Interactive: cut the region into strips', id: 'Interaktif: potong daerah menjadi irisan' },
     description: {

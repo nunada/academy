@@ -1459,6 +1459,22 @@ const volumesCover = (): string => {
   return s
 }
 
+const shellsCover = (): string => {
+  // a parabola turned about a vertical line, with three nested shells and one of them picked out
+  const cx = 200
+  const base = 152
+  const squash = 0.26
+  const height = (r: number) => 96 * Math.sin((Math.PI * (r - 24)) / 118)
+  const ring = (r: number, y: number, cls: string, w: number) => path(`M${n1(cx - r)},${n1(y)}a${n1(r)},${n1(r * squash)} 0 1,0 ${n1(2 * r)},0a${n1(r)},${n1(r * squash)} 0 1,0 ${n1(-2 * r)},0`, cls, w)
+  const shell = (r: number, cls: string, w: number) => ring(r, base, cls, w) + ring(r, base - height(r), cls, w) + line(cx - r, base, cx - r, base - height(r), cls, w) + line(cx + r, base, cx + r, base - height(r), cls, w)
+  let s = line(cx, 190 - 12, cx, 22, 'sm', 2, '7 4')
+  for (const r of [46, 120]) s += shell(r, 'sa', 2)
+  s += shell(83, 'sc', 3.6)
+  s += line(cx, base - 100, cx + 83, base - 100, 'sc', 2) + text(cx + 42, base - 108, 'r', 18, '') + text(cx + 98, base - 44, 'h', 18, '')
+  s += text(70, 36, 'V = ∫ 2πrh dx', 17, 'tm')
+  return s
+}
+
 const generic = (): string => {
   const X = (x: number) => 60 + x * 70
   const Y = (y: number) => 160 - y * 60
@@ -1536,6 +1552,7 @@ const COVERS: Record<string, () => string> = {
   'integration-by-substitution': substCover,
   'area-between-curves': areaBetweenCover,
   'volumes-using-cross-sections': volumesCover,
+  'volumes-using-cylindrical-shells': shellsCover,
   'concavity-and-curve-sketching': concavityCover,
   'monotonic-functions-and-the-first-derivative-test': monotonic,
 }

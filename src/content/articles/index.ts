@@ -81,8 +81,9 @@ import { meta as fundamentalTheorem } from './fundamental-theorem-of-calculus.me
 import { meta as integrationBySubstitution } from './integration-by-substitution.meta'
 import { meta as areaBetweenCurves } from './area-between-curves.meta'
 import { meta as volumesCrossSections } from './volumes-using-cross-sections.meta'
+import { meta as volumesShells } from './volumes-using-cylindrical-shells.meta'
 
-export const ARTICLES: ArticleMeta[] = [volumesCrossSections, areaBetweenCurves, integrationBySubstitution, fundamentalTheorem, definiteIntegral, sigmaNotation, finiteSums, prayer, earth, ramadan, moon, ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
+export const ARTICLES: ArticleMeta[] = [volumesShells, volumesCrossSections, areaBetweenCurves, integrationBySubstitution, fundamentalTheorem, definiteIntegral, sigmaNotation, finiteSums, prayer, earth, ramadan, moon, ellipse, logarithms, qiblaDirection, quadraticEquations, eulerFormula, sphere, cone, cylinder, pyramid, antiderivatives, rubiksCube, prism, cuboid, cube, linearSystems, lawOfCosines, lawOfSines, graphs, equations, identities, basicTrig, constructions, angles, latex, hanoi, fibonacci, binarySearch, bigO, floatingPoint, newtonsMethod, optimization, lhopital, concavity, monotonic, meanValue, extremeValues, linearization, relatedRates, inverseTrig, inverseLogs, implicitDiff, chainRule, trigDerivatives, rateOfChange, differentiationRules, derivativeFunction, tangentLines, pythagoreanTheorem, circles, triangles, quadrilaterals, geometricSequences, arithmeticSequences, binaryNumbers, irrationalNumbers, rationalNumbers, integers, algebraicExpressions, exponentsAndRadicals, chineseNumbers, realNumbers]
 
 const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'real-numbers': () => import('./real-numbers'),
@@ -155,6 +156,7 @@ const BODIES: Record<string, () => Promise<{ body: ArticleBody }>> = {
   'integration-by-substitution': () => import('./integration-by-substitution'),
   'area-between-curves': () => import('./area-between-curves'),
   'volumes-using-cross-sections': () => import('./volumes-using-cross-sections'),
+  'volumes-using-cylindrical-shells': () => import('./volumes-using-cylindrical-shells'),
   'monotonic-functions-and-the-first-derivative-test': () => import('./monotonic-functions-and-the-first-derivative-test'),
   'the-derivative-as-a-rate-of-change': () => import('./the-derivative-as-a-rate-of-change'),
 }
