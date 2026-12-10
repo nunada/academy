@@ -35,6 +35,7 @@ import {
 } from '../../lib/rubik'
 import { CUBIES, kindOf, scene, turnAngle, type V3, type View } from '../../lib/rubik3d'
 import { Frame, L, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The colors of the six faces. A real cube looks the same in the light and the dark theme, so these are not theme tokens. */
 const COLOR: Record<string, string> = { U: '#f4f4ee', R: '#d4412b', F: '#2f9e55', D: '#f2c230', L: '#ef8a2c', B: '#2c6fc4' }
@@ -203,7 +204,7 @@ export function RubikPieces() {
       />
       <label className="lbl" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
         {tc(L('Pull apart', 'Bongkar'))}
-        <input type="range" min={0} max={0.9} step={0.01} value={gap} onChange={(e) => setGap(Number(e.target.value))} aria-label={tc(L('Pull the pieces apart', 'Renggangkan keping-kepingnya'))} style={{ width: 180 }} />
+        <Range min={0} max={0.9} step={0.01} value={gap} onChange={(e) => setGap(Number(e.target.value))} aria-label={tc(L('Pull the pieces apart', 'Renggangkan keping-kepingnya'))} style={{ width: 180 }} />
       </label>
       <div className="wgtout" aria-live="polite">
         <p className="okline">{tc(said[kind])}</p>
@@ -531,7 +532,7 @@ export function RubikOrder() {
             <button className="btn ghost sm" onClick={() => setK(Math.max(0, kk - 1))} disabled={kk === 0} aria-label={tc(L('One repeat fewer', 'Kurangi satu pengulangan'))}>
               −
             </button>
-            <input type="range" min={0} max={order} value={kk} onChange={(e) => setK(Number(e.target.value))} aria-label={tc(L('Number of repeats', 'Banyak pengulangan'))} style={{ flex: '1 1 160px', maxWidth: 320 }} />
+            <Range min={0} max={order} value={kk} onChange={(e) => setK(Number(e.target.value))} aria-label={tc(L('Number of repeats', 'Banyak pengulangan'))} style={{ flex: '1 1 160px', maxWidth: 320 }} />
             <button className="btn ghost sm" onClick={() => setK(Math.min(order, kk + 1))} disabled={kk === order} aria-label={tc(L('One repeat more', 'Tambah satu pengulangan'))}>
               +
             </button>

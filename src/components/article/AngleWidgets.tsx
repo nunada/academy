@@ -40,6 +40,7 @@ import {
   type Vec,
 } from '../../lib/angles'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with up to `digits` significant digits and no trailing zeros, with the reader's decimal mark. */
 function num(x: number, sep: string, digits = 8): string {
@@ -224,7 +225,7 @@ export function AngleTransversal() {
     <Frame name="angletransversal">
       <label className="lbl slider">
         α = <b>{alpha}°</b>
-        <input type="range" min={25} max={155} value={alpha} aria-label="α" onChange={(e) => setAlpha(Number(e.target.value))} />
+        <Range min={25} max={155} value={alpha} aria-label="α" onChange={(e) => setAlpha(Number(e.target.value))} />
       </label>
       <div className="chips">
         {(Object.keys(PAIRS) as PairKind[]).map((k) => (
@@ -296,7 +297,7 @@ export function AnglePolygon() {
     <Frame name="anglepolygon">
       <label className="lbl slider">
         n = <b>{n}</b> {tc(L('sides', 'sisi'))}
-        <input type="range" min={3} max={20} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={3} max={20} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <svg viewBox="0 0 200 200" role="img" aria-label={tc(L('A regular polygon with its interior angles marked', 'Segi banyak beraturan dengan sudut dalamnya ditandai'))} style={{ width: '100%', maxWidth: 260, display: 'block', margin: '6px auto' }}>
         <polygon points={pts.map((q) => `${f1(q[0])},${f1(q[1])}`).join(' ')} fill="color-mix(in srgb, var(--brand) 14%, transparent)" stroke="var(--brand)" strokeWidth={2} />
@@ -380,15 +381,15 @@ export function AngleClock() {
     <Frame name="angleclock">
       <label className="lbl slider">
         {tc(L('hours', 'jam'))} <b>{h}</b>
-        <input type="range" min={0} max={11} value={h} aria-label={tc(L('hours', 'jam'))} onChange={(e) => setH(Number(e.target.value))} />
+        <Range min={0} max={11} value={h} aria-label={tc(L('hours', 'jam'))} onChange={(e) => setH(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('minutes', 'menit'))} <b>{m}</b>
-        <input type="range" min={0} max={59} value={m} aria-label={tc(L('minutes', 'menit'))} onChange={(e) => setM(Number(e.target.value))} />
+        <Range min={0} max={59} value={m} aria-label={tc(L('minutes', 'menit'))} onChange={(e) => setM(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('seconds', 'detik'))} <b>{s}</b>
-        <input type="range" min={0} max={59} value={s} aria-label={tc(L('seconds', 'detik'))} onChange={(e) => setS(Number(e.target.value))} />
+        <Range min={0} max={59} value={s} aria-label={tc(L('seconds', 'detik'))} onChange={(e) => setS(Number(e.target.value))} />
       </label>
       <svg viewBox="0 0 200 200" role="img" aria-label={tc(L('A clock with the angle between the hands shaded', 'Jam dengan sudut di antara jarumnya diarsir'))} style={{ width: '100%', maxWidth: 260, display: 'block', margin: '6px auto' }}>
         <circle cx={cx} cy={cy} r={90} fill="var(--surface)" stroke="var(--text)" strokeWidth={2} />
@@ -477,11 +478,11 @@ export function AngleCircle() {
     <Frame name="anglecircle">
       <label className="lbl slider">
         {tc(L('central angle AOB', 'sudut pusat AOB'))} <b>{central}°</b>
-        <input type="range" min={10} max={350} value={central} aria-label={tc(L('central angle', 'sudut pusat'))} onChange={(e) => setCentral(Number(e.target.value))} />
+        <Range min={10} max={350} value={central} aria-label={tc(L('central angle', 'sudut pusat'))} onChange={(e) => setCentral(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('position of P', 'posisi P'))} <b>{point}°</b>
-        <input type="range" min={1} max={359} value={point} aria-label={tc(L('position of P', 'posisi P'))} onChange={(e) => setPoint(Number(e.target.value))} />
+        <Range min={1} max={359} value={point} aria-label={tc(L('position of P', 'posisi P'))} onChange={(e) => setPoint(Number(e.target.value))} />
       </label>
       <svg viewBox="0 0 220 220" role="img" aria-label={tc(L('A circle with a central angle and an angle at a point P of the circle', 'Lingkaran dengan sudut pusat dan sudut di titik P pada lingkaran'))} style={{ width: '100%', maxWidth: 300, display: 'block', margin: '6px auto' }}>
         <circle cx={cx} cy={cy} r={R} fill="none" stroke="var(--border)" strokeWidth={1.5} />
@@ -602,7 +603,7 @@ export function AngleVectors() {
         <>
           <label className="lbl slider">
             {tc(L('mathematical angle (counterclockwise from east)', 'sudut matematika (berlawanan arah jarum jam dari timur)'))} <b>{deg}°</b>
-            <input type="range" min={0} max={359} value={deg} aria-label={tc(L('angle', 'sudut'))} onChange={(e) => setDeg(Number(e.target.value))} />
+            <Range min={0} max={359} value={deg} aria-label={tc(L('angle', 'sudut'))} onChange={(e) => setDeg(Number(e.target.value))} />
           </label>
           <div className="wgtout" aria-live="polite">
             <p className="okline">

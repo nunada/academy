@@ -8,6 +8,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { num, rt, show, small } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 const floatFn = (p: Poly) => {
   const cs = p.map(num)
@@ -331,7 +332,7 @@ export function GeometricRates() {
       <div className="amctl">
         <label className="lbl slider">
           {g.x[lang]} = <b>{show(x, sep)}</b>
-          <input type="range" min={0.5} max={10} step={0.1} value={x} aria-label={g.x[lang]} onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.1} value={x} aria-label={g.x[lang]} onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <p className="okline">

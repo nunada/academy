@@ -22,6 +22,7 @@ import {
 import { AlgebraError } from '../../lib/algebra'
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -194,11 +195,11 @@ export function TangentZoom() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('point a', 'titik a'))} = <b>{show(a, sep)}</b>
-          <input type="range" min={fn.lo} max={fn.hi} step={0.05} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={fn.lo} max={fn.hi} step={0.05} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('zoom', 'perbesaran'))} = <b>×{show(2 ** z, sep)}</b>
-          <input type="range" min={0} max={8} step={0.5} value={z} aria-label={tc(L('zoom', 'perbesaran'))} onChange={(e) => setZ(Number(e.target.value))} />
+          <Range min={0} max={8} step={0.5} at={(q) => 2 ** q} free value={z} aria-label={tc(L('zoom', 'perbesaran'))} onChange={(e) => setZ(Number(e.target.value))} />
         </label>
       </div>
       <Graph
@@ -263,11 +264,11 @@ export function TangentSecant() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('point a', 'titik a'))} = <b>{show(a, sep)}</b>
-          <input type="range" min={fn.lo} max={fn.hi} step={0.05} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={fn.lo} max={fn.hi} step={0.05} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           |h| = <b>{show(HS[i], sep)}</b>
-          <input type="range" min={0} max={HS.length - 1} step={1} value={i} aria-label="|h|" onChange={(e) => setI(Number(e.target.value))} />
+          <Range min={0} max={HS.length - 1} step={1} at={(q) => HS[q]} value={i} aria-label="|h|" onChange={(e) => setI(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">
@@ -727,7 +728,7 @@ export function TangentNoDerivative() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('zoom', 'perbesaran'))} = <b>×{show(w === 0 ? 1 : c.w0 / w, sep)}</b>
-          <input type="range" min={0} max={6} step={0.5} value={z} aria-label={tc(L('zoom', 'perbesaran'))} onChange={(e) => setZ(Number(e.target.value))} />
+          <Range min={0} max={6} step={0.5} at={(q) => 10 ** (q / 2)} free value={z} aria-label={tc(L('zoom', 'perbesaran'))} onChange={(e) => setZ(Number(e.target.value))} />
         </label>
       </div>
       <Graph

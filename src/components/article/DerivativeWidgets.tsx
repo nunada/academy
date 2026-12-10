@@ -23,6 +23,7 @@ import { polyTex } from '../../lib/tangent'
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { num, rt, show, small } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ the drawing */
 
@@ -158,7 +159,7 @@ export function DerivativeGraph() {
       <div className="amctl">
         <label className="lbl slider">
           x = <b>{show(xv, sep)}</b>
-          <input type="range" min={x0} max={x1} step={span / 300} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={x0} max={x1} step={span / 300} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <p className="small muted">{tc(L('Graph of f, with its tangent line at x', 'Grafik f, dengan garis singgungnya di x'))}</p>

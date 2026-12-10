@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import { STABLE, SORT_ALGOS, binarySearch, bisectRoot, isqrtSteps, makeInput, sortTrace, type Pattern, type SearchMode, type SortAlgo } from '../../lib/sorting'
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** Up to fifteen decimals, without trailing zeros: bisection brackets differ in the late digits. */
 const long = (x: number, sep: string): string => x.toFixed(15).replace(/0+$/, '').replace(/\.$/, '').replace('.', sep)
@@ -239,7 +240,7 @@ export function SortViz() {
       </div>
       <label className="lbl slider">
         n = <b>{n}</b>
-        <input type="range" min={4} max={40} value={n} aria-label="n" onChange={(e) => { setN(Number(e.target.value)); reset() }} />
+        <Range min={4} max={40} value={n} aria-label="n" onChange={(e) => { setN(Number(e.target.value)); reset() }} />
       </label>
       <div className="sortbars" role="img" aria-label={`${tc(L('Bars: the height is the number', 'Batang: tinggi adalah bilangannya'))}: ${f.arr.join(', ')}`}>
         {f.arr.map((v, i) => (
@@ -262,7 +263,7 @@ export function SortViz() {
       </div>
       <label className="lbl slider">
         {tc(L('event', 'kejadian'))} <b>{Math.min(pos, last)}</b> / {last}
-        <input type="range" min={0} max={last} value={Math.min(pos, last)} aria-label={tc(L('event', 'kejadian'))} onChange={(e) => { setPlaying(false); setPos(Number(e.target.value)) }} />
+        <Range min={0} max={last} value={Math.min(pos, last)} aria-label={tc(L('event', 'kejadian'))} onChange={(e) => { setPlaying(false); setPos(Number(e.target.value)) }} />
       </label>
       <div className="wgtout" aria-live="polite">
         <p>
@@ -498,7 +499,7 @@ export function BisectAnswer() {
           </div>
           <label className="lbl slider">
             {tc(L('halvings', 'pembagian dua'))} <b>{count}</b>
-            <input type="range" min={1} max={50} value={count} aria-label={tc(L('halvings', 'pembagian dua'))} onChange={(e) => setCount(Number(e.target.value))} />
+            <Range min={1} max={50} value={count} aria-label={tc(L('halvings', 'pembagian dua'))} onChange={(e) => setCount(Number(e.target.value))} />
           </label>
         </>
       ) : (

@@ -27,6 +27,7 @@ import {
   type TwoKey,
 } from '../../lib/subst'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The four widgets of the "Integration by Substitution" article. */
 
@@ -51,12 +52,12 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, onChange, shown }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; shown: string }) {
+function Slider({ label, value, min, max, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; at?: (v: number) => number; shown: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown}</b>
-      <input type="range" min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -188,7 +189,7 @@ export function SbTwo() {
     <Frame name="sbtwo">
       <Chips label={L('integral', 'integral')} value={key} onChange={setKey} options={TWO_KEYS.map((q) => ({ key: q, label: <Tex src={TWO_NAMES[q]} /> }))} />
       <div className="amctl">
-        <Slider label={L('place x', 'tempat x')} value={kk} min={0} max={twoMax(c)} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('place x', 'tempat x')} at={(q) => twoX(c, q)} value={kk} min={0} max={twoMax(c)} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 140"
@@ -276,7 +277,7 @@ export function SbArea() {
         ]}
       />
       <div className="amctl">
-        <Slider label={L('place x', 'tempat x')} value={k} min={0} max={AREA_STEPS} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('place x', 'tempat x')} at={(q) => areaX(c, q)} value={k} min={0} max={AREA_STEPS} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 126"
@@ -395,7 +396,7 @@ export function SbCheck() {
       />
       <Chips label={L('proposed answer', 'jawaban yang diajukan')} value={Math.min(ci, c.candidates.length - 1)} onChange={setCi} options={c.candidates.map((q, i) => ({ key: i, label: <Tex src={`${q.tex}+C`} /> }))} />
       <div className="amctl">
-        <Slider label={L('place x', 'tempat x')} value={kk} min={0} max={checkMax(c)} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('place x', 'tempat x')} at={(q) => checkX(c, q)} value={kk} min={0} max={checkMax(c)} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 140"

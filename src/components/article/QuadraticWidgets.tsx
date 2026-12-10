@@ -34,6 +34,7 @@ import {
   type Transform,
 } from '../../lib/quadratic'
 import { Frame, L, Tex, dec, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ small pieces */
 
@@ -236,11 +237,11 @@ export function QuadSquare() {
       <div className="amctl">
         <label className="lbl slider">
           b = <b>{b}</b>
-          <input type="range" min={1} max={20} step={1} value={b} aria-label="b" onChange={(e) => setBC([Number(e.target.value), c])} />
+          <Range min={1} max={20} step={1} value={b} aria-label="b" onChange={(e) => setBC([Number(e.target.value), c])} />
         </label>
         <label className="lbl slider">
           c = <b>{c}</b>
-          <input type="range" min={1} max={100} step={1} value={c} aria-label="c" onChange={(e) => setBC([b, Number(e.target.value)])} />
+          <Range min={1} max={100} step={1} value={c} aria-label="c" onChange={(e) => setBC([b, Number(e.target.value)])} />
         </label>
       </div>
       <svg
@@ -418,15 +419,15 @@ export function QuadGraph() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{a}</b>
-          <input type="range" min={-3} max={3} step={1} value={a} aria-label="a" onChange={(e) => Number(e.target.value) !== 0 && setABC([Number(e.target.value), b, c])} />
+          <Range min={-3} max={3} step={1} value={a} aria-label="a" onChange={(e) => Number(e.target.value) !== 0 && setABC([Number(e.target.value), b, c])} />
         </label>
         <label className="lbl slider">
           b = <b>{b}</b>
-          <input type="range" min={-8} max={8} step={1} value={b} aria-label="b" onChange={(e) => setABC([a, Number(e.target.value), c])} />
+          <Range min={-8} max={8} step={1} value={b} aria-label="b" onChange={(e) => setABC([a, Number(e.target.value), c])} />
         </label>
         <label className="lbl slider">
           c = <b>{c}</b>
-          <input type="range" min={-8} max={8} step={1} value={c} aria-label="c" onChange={(e) => setABC([a, b, Number(e.target.value)])} />
+          <Range min={-8} max={8} step={1} value={c} aria-label="c" onChange={(e) => setABC([a, b, Number(e.target.value)])} />
         </label>
       </div>
       <svg
@@ -507,11 +508,11 @@ export function QuadVieta() {
       <div className="amctl">
         <label className="lbl slider">
           α = <b>{r1}</b>
-          <input type="range" min={-6} max={6} step={1} value={r1} aria-label="alpha" onChange={(e) => setR1(Number(e.target.value))} />
+          <Range min={-6} max={6} step={1} value={r1} aria-label="alpha" onChange={(e) => setR1(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           β = <b>{r2}</b>
-          <input type="range" min={-6} max={6} step={1} value={r2} aria-label="beta" onChange={(e) => setR2(Number(e.target.value))} />
+          <Range min={-6} max={6} step={1} value={r2} aria-label="beta" onChange={(e) => setR2(Number(e.target.value))} />
         </label>
       </div>
       <div className="wgtout" aria-live="polite">
@@ -570,15 +571,15 @@ export function QuadThrow() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('speed', 'kecepatan'))} v = <b>{v}</b> m/s
-          <input type="range" min={5} max={25} step={1} value={v} aria-label="v" onChange={(e) => setV(Number(e.target.value))} />
+          <Range min={5} max={25} step={1} value={v} aria-label="v" onChange={(e) => setV(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('start height', 'tinggi awal'))} h₀ = <b>{h0}</b> m
-          <input type="range" min={0} max={20} step={1} value={h0} aria-label="h0" onChange={(e) => setH0(Number(e.target.value))} />
+          <Range min={0} max={20} step={1} value={h0} aria-label="h0" onChange={(e) => setH0(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('target height', 'tinggi sasaran'))} H = <b>{dec(String(H), sep)}</b> m
-          <input type="range" min={0} max={40} step={0.5} value={H} aria-label="H" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0} max={40} step={0.5} value={H} aria-label="H" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg

@@ -5,6 +5,7 @@ import { cosDeg, sinDeg, tanDeg, toDeg, type BasicFn } from '../../lib/trigbasic
 import { evalNode, parseExpr } from '../../lib/trigident'
 import { EQUATIONS, NUMERIC_EQUATIONS, PERIOD, bisect, newton, solveMulti, solveQuadratic, type Why } from '../../lib/trigeq'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {
@@ -137,7 +138,7 @@ export function TrigEqSolve() {
       </div>
       <label className="lbl slider">
         b = <b>{b}°</b>
-        <input type="range" min={-90} max={90} step={5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+        <Range min={-90} max={90} step={5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
       </label>
       <div className="chips">
         {levels.map((l, i) => (
@@ -292,15 +293,15 @@ export function TrigEqQuad() {
       </div>
       <label className="lbl slider">
         a = <b>{a}</b>
-        <input type="range" min={-3} max={3} step={1} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+        <Range min={-3} max={3} step={1} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         b = <b>{b}</b>
-        <input type="range" min={-6} max={6} step={1} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+        <Range min={-6} max={6} step={1} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         c = <b>{c}</b>
-        <input type="range" min={-6} max={6} step={1} value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
+        <Range min={-6} max={6} step={1} value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
       </label>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 460, display: 'block', margin: '6px auto' }}>
         <line x1={14} y1={Y(0)} x2={W - 14} y2={Y(0)} stroke="var(--muted)" strokeWidth={1} />
@@ -556,7 +557,7 @@ export function TrigEqNumeric() {
       </div>
       <label className="lbl slider">
         {tc(L('rows shown', 'baris ditampilkan'))} = <b>{count}</b>
-        <input type="range" min={1} max={Math.max(1, rows.length)} step={1} value={count} aria-label={tc(L('rows shown', 'baris ditampilkan'))} onChange={(e) => setShown(Number(e.target.value))} />
+        <Range min={1} max={Math.max(1, rows.length)} step={1} value={count} aria-label={tc(L('rows shown', 'baris ditampilkan'))} onChange={(e) => setShown(Number(e.target.value))} />
       </label>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 460, display: 'block', margin: '6px auto' }}>
         <line x1={14} y1={Y(0)} x2={W - 14} y2={Y(0)} stroke="var(--muted)" strokeWidth={1} />

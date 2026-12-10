@@ -24,6 +24,7 @@ import {
   type SolidId,
 } from '../../lib/euler'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ words */
 
@@ -131,7 +132,7 @@ function TurnSlider({ turn, setTurn }: { turn: number; setTurn: (t: number) => v
   return (
     <label className="lbl slider">
       {tc(L('turn', 'putar'))} <b>{turn}°</b>
-      <input type="range" min={0} max={360} step={5} value={turn} aria-label={tc(L('turn the solid', 'putar bangun'))} onChange={(e) => setTurn(Number(e.target.value))} />
+      <Range min={0} max={360} step={5} value={turn} aria-label={tc(L('turn the solid', 'putar bangun'))} onChange={(e) => setTurn(Number(e.target.value))} />
     </label>
   )
 }
@@ -327,7 +328,7 @@ export function EulerProof() {
       </div>
       <label className="lbl slider">
         {tc(L('step', 'langkah'))} <b>{k}</b> / {N}
-        <input type="range" min={0} max={N} value={k} aria-label={tc(L('step', 'langkah'))} aria-valuetext={`${tc(L('step', 'langkah'))} ${k} ${tc(L('of', 'dari'))} ${N}`} onChange={(e) => setK(Number(e.target.value))} />
+        <Range min={0} max={N} value={k} aria-label={tc(L('step', 'langkah'))} aria-valuetext={`${tc(L('step', 'langkah'))} ${k} ${tc(L('of', 'dari'))} ${N}`} onChange={(e) => setK(Number(e.target.value))} />
       </label>
       <svg viewBox={`0 0 ${S} ${S}`} role="img" aria-label={tc(L('The flattened solid: corners, edges and the regions between them', 'Bangun yang diratakan: titik sudut, rusuk, dan daerah di antaranya'))} style={{ width: '100%', maxWidth: 280, display: 'block', margin: '6px auto' }}>
         {net.faces.map((f, i) => (
@@ -404,7 +405,7 @@ export function EulerCut() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('corners cut off', 'titik sudut dipotong'))} <b>{kk}</b> / {n}
-          <input type="range" min={0} max={n} value={kk} aria-label={tc(L('corners cut off', 'titik sudut dipotong'))} onChange={(e) => setK(Number(e.target.value))} />
+          <Range min={0} max={n} value={kk} aria-label={tc(L('corners cut off', 'titik sudut dipotong'))} onChange={(e) => setK(Number(e.target.value))} />
         </label>
       </div>
       <Wire solid={solid} yaw={(turn * Math.PI) / 180} label={tc(L(`A ${tc(SOLID_NAME[id])} with ${kk} corners cut off`, `${tc(SOLID_NAME[id])} dengan ${kk} titik sudut dipotong`))} />

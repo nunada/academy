@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import { INVERSES, eLimit, expSlopeAtZero, inverse, lnLimit } from '../../lib/inverse'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */
 const tx = (x: number, sep: string): string => show(x, sep).replace('−', '-')
@@ -97,7 +98,7 @@ export function InverseSlope() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{show(a, sep)}</b>
-          <input type="range" min={0} max={1} step={0.005} value={t} aria-label="a" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => x0 + q * (x1 - x0)} free value={t} aria-label="a" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <SquareGraph
@@ -146,7 +147,7 @@ export function LogLimits() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{show(a, sep)}</b>
-          <input type="range" min={1.1} max={10} step={0.1} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1.1} max={10} step={0.1} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">

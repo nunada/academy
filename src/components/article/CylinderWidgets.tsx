@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { archimedes, cylinder, segmentArea, tankDepth, tankVolume, type PiMode } from '../../lib/cylinder'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark, without trailing zeros. */
 function short(x: number, sep: string, digits = 2): string {
@@ -70,11 +71,11 @@ export function CylinderBuild() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('radius', 'jari-jari'))} r = <b>{short(r, sep)}</b>
-          <input type="range" min={0.5} max={20} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.5} max={20} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('height', 'tinggi'))} h = <b>{short(h, sep)}</b>
-          <input type="range" min={0.5} max={30} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.5} max={30} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <CylinderPicture r={r} h={h} label={tc(L('The cylinder with its radius and height', 'Tabung dengan jari-jari dan tingginya'))} />
@@ -117,11 +118,11 @@ export function CylinderNet() {
       <div className="amctl">
         <label className="lbl slider">
           r = <b>{short(r, sep)}</b>
-          <input type="range" min={0.5} max={6} step={0.25} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.5} max={6} step={0.25} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           h = <b>{short(h, sep)}</b>
-          <input type="range" min={0.5} max={15} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.5} max={15} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${Hs}`} role="img" aria-label={tc(L('The net of the cylinder: a rectangle between two circles', 'Jaring-jaring tabung: persegi panjang di antara dua lingkaran'))} style={{ width: '100%', maxWidth: 320, display: 'block', margin: '6px auto' }}>
@@ -166,7 +167,7 @@ export function CylinderArchimedes() {
       <div className="amctl">
         <label className="lbl slider">
           r = <b>{short(r, sep)}</b>
-          <input type="range" min={0.5} max={10} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${Hs}`} role="img" aria-label={tc(L('A cylinder seen from the side with the sphere and the cone inside, and bars for their volumes', 'Tabung dilihat dari samping dengan bola dan kerucut di dalamnya, dan batang untuk volumenya'))} style={{ width: '100%', maxWidth: 340, display: 'block', margin: '6px auto' }}>
@@ -228,15 +229,15 @@ export function CylinderTank() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('depth', 'kedalaman'))} = <b>{short(frac * 100, sep, 1)}%</b> {tc(L('of the diameter', 'dari diameter'))}
-          <input type="range" min={0} max={1} step={0.005} value={frac} aria-label={tc(L('depth', 'kedalaman'))} onChange={(e) => setFrac(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => q * 100} free suffix="%" value={frac} aria-label={tc(L('depth', 'kedalaman'))} onChange={(e) => setFrac(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           r = <b>{short(r, sep)}</b> m
-          <input type="range" min={0.25} max={2} step={0.05} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.25} max={2} step={0.05} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('length', 'panjang'))} = <b>{short(len, sep)}</b> m
-          <input type="range" min={0.5} max={10} step={0.5} value={len} aria-label={tc(L('length', 'panjang'))} onChange={(e) => setLen(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.5} value={len} aria-label={tc(L('length', 'panjang'))} onChange={(e) => setLen(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} 200`} role="img" aria-label={tc(L('The end of a tank lying on its side, filled to the chosen depth', 'Ujung tangki yang terbaring, terisi sampai kedalaman yang dipilih'))} style={{ width: '100%', maxWidth: 240, display: 'block', margin: '6px auto' }}>

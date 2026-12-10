@@ -34,6 +34,7 @@ import {
 } from '../../lib/defint'
 import { range, type SampleRule } from '../../lib/sigma'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The six widgets of the "The Definite Integral" article. */
 
@@ -60,12 +61,12 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, onChange, shown }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; shown?: string }) {
+function Slider({ label, value, min, max, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; at?: (v: number) => number; shown?: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown ?? value}</b>
-      <input type="range" min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -288,8 +289,8 @@ export function DiSigned() {
     <Frame name="disigned">
       <Chips label={L('function', 'fungsi')} value={key} onChange={choose} options={SIGNED_KEYS.map((k) => ({ key: k, label: <Tex src={SIGNED[k].tex} /> }))} />
       <div className="amctl">
-        <Slider label={L('lower limit a', 'batas bawah a')} value={i} min={0} max={c.marks.length - 1} onChange={(v) => setEnds([v, j])} shown={plain(c.markTex[i], sep)} />
-        <Slider label={L('upper limit b', 'batas atas b')} value={j} min={0} max={c.marks.length - 1} onChange={(v) => setEnds([i, v])} shown={plain(c.markTex[j], sep)} />
+        <Slider label={L('lower limit a', 'batas bawah a')} at={(q) => c.marks[q]} value={i} min={0} max={c.marks.length - 1} onChange={(v) => setEnds([v, j])} shown={plain(c.markTex[i], sep)} />
+        <Slider label={L('upper limit b', 'batas atas b')} at={(q) => c.marks[q]} value={j} min={0} max={c.marks.length - 1} onChange={(v) => setEnds([i, v])} shown={plain(c.markTex[j], sep)} />
       </div>
       <svg
         viewBox="0 0 360 174"
@@ -416,7 +417,7 @@ export function DiAdd() {
   const Y = (y: number) => 164 - ((y + 1.6) / 10.2) * 154
   const shade = (u: number, v: number, fill: string) => u !== v && <polygon points={between(Math.min(u, v), Math.max(u, v), (x) => ADD.f(x), () => 0, X, Y)} fill={fill} fillOpacity={0.4} />
   const show = (v: number) => mark(String(v), sep)
-  const slider = (label: Loc, v: number, set: (x: number) => void) => <Slider label={label} value={v} min={0} max={ADD.marks.length - 1} onChange={set} shown={txt(ADD.marks[v], sep)} />
+  const slider = (label: Loc, v: number, set: (x: number) => void) => <Slider at={(q) => ADD.marks[q]} label={label} value={v} min={0} max={ADD.marks.length - 1} onChange={set} shown={txt(ADD.marks[v], sep)} />
   return (
     <Frame name="diadd">
       <div className="amctl">

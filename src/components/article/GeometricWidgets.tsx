@@ -7,6 +7,7 @@ import { analyse as arithmeticAnalyse } from '../../lib/sequences'
 import { analyse, firstTerm, infiniteSum, partialSum, partialSums, ratioFromTwoTerms, ratPow, rat, terms, type Rat } from '../../lib/geometric'
 import { listTex, seqTex, twoTermsTex } from '../../lib/exprtex'
 import { Frame, L, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -206,7 +207,7 @@ export function GeometricExplorer() {
       </div>
       <label className="lbl slider">
         n = <b>{n}</b>
-        <input type="range" min={1} max={16} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={16} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div className="chips">
         {[['3', '2'], ['64', '1/2'], ['5', '-2'], ['1', '1.1'], ['10', '3/5']].map(([x, y]) => (

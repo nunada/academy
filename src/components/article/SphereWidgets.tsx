@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { CITIES, EARTH_RADIUS, cap, cavalieri, greatCircle, sphere, tankDepth, tankFraction, type PiMode } from '../../lib/sphere'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark, without trailing zeros. */
 function short(x: number, sep: string, digits = 2): string {
@@ -43,7 +44,7 @@ export function SphereBuild() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('radius', 'jari-jari'))} r = <b>{short(r, sep)}</b>
-          <input type="range" min={0.5} max={30} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.5} max={30} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} 210`} role="img" aria-label={tc(L('A sphere with its center, radius and a great circle', 'Bola dengan titik pusat, jari-jari, dan sebuah lingkaran besar'))} style={{ width: '100%', maxWidth: 240, display: 'block', margin: '6px auto' }}>
@@ -90,7 +91,7 @@ export function SphereSlice() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('height of the slice', 'tinggi irisan'))} z = <b>{short(z, sep)}</b> r
-          <input type="range" min={0} max={1} step={0.01} value={z} aria-label="z" onChange={(e) => setZ(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.01} value={z} aria-label="z" onChange={(e) => setZ(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 300 122" role="img" aria-label={tc(L('A half ball and a cylinder with a cone taken out, cut at the same height', 'Setengah bola dan tabung yang dikurangi kerucut, dipotong pada ketinggian yang sama'))} style={{ width: '100%', maxWidth: 360, display: 'block', margin: '6px auto' }}>
@@ -138,11 +139,11 @@ export function SphereCap() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('depth', 'kedalaman'))} = <b>{short(frac * 100, sep, 1)}%</b> {tc(L('of the diameter', 'dari diameter'))}
-          <input type="range" min={0} max={1} step={0.005} value={frac} aria-label={tc(L('depth', 'kedalaman'))} onChange={(e) => setFrac(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => q * 100} free suffix="%" value={frac} aria-label={tc(L('depth', 'kedalaman'))} onChange={(e) => setFrac(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           r = <b>{short(r, sep)}</b> m
-          <input type="range" min={0.25} max={3} step={0.05} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.25} max={3} step={0.05} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} 200`} role="img" aria-label={tc(L('A spherical tank from the side, filled to the chosen depth', 'Tangki bola dilihat dari samping, terisi sampai kedalaman yang dipilih'))} style={{ width: '100%', maxWidth: 240, display: 'block', margin: '6px auto' }}>

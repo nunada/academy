@@ -263,6 +263,7 @@ jobs:
       - run: npm run check:ftc
       - run: npm run check:subst
       - run: npm run check:areabetween
+      - run: npm run check:range
       - run: npm run check:rubik
       - run: npm run check:scene3d
       - run: npm run check:sipil

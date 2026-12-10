@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { applyMove, discAtMove, frameStewart, hanoiGraph, moveCount, solveFrom, stateAfter, topDisc } from '../../lib/hanoi'
 import { Frame, L, groupNumber, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 const PEG = ['A', 'B', 'C']
 const DISC_COLORS = ['var(--coral)', 'var(--sun)', 'var(--leaf)', 'var(--fig-b, #3b7fb0)', 'var(--gold)', 'var(--bad)', 'var(--muted)', 'var(--brand)']
@@ -174,7 +175,7 @@ export function HanoiTime() {
     <Frame name="hanoitime">
       <label className="lbl slider">
         n = <b>{n}</b> {tc(L('discs', 'cakram'))}
-        <input type="range" min={1} max={64} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={64} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div className="chips">
         {RATES.map((q, i) => (
@@ -259,8 +260,7 @@ export function HanoiState() {
     <Frame name="hanoistate">
       <label className="lbl slider">
         n = <b>{n}</b> {tc(L('discs', 'cakram'))}
-        <input
-          type="range"
+        <Range
           min={1}
           max={64}
           value={n}
@@ -432,7 +432,7 @@ export function HanoiPegs() {
       </div>
       <label className="lbl slider">
         n = <b>{n}</b> {tc(L('discs', 'cakram'))}
-        <input type="range" min={1} max={64} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={64} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div className="wgtout" aria-live="polite">
         <p className="okline" style={{ overflowWrap: 'anywhere' }}>

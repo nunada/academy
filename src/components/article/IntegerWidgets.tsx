@@ -16,6 +16,7 @@ import {
   type RuleKind,
 } from '../../lib/integers'
 import { Frame, L, groupNumber, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -76,7 +77,7 @@ export function IntegerNumberLine() {
   const slider = (name: string, v: number, set: (n: number) => void) => (
     <label className="lbl slider">
       {name} = <b>{v}</b>
-      <input type="range" min={-10} max={10} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={-10} max={10} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
 

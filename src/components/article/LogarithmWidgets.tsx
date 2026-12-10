@@ -25,6 +25,7 @@ import {
 } from '../../lib/logarithm'
 import { Rich } from '../ui'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ number helpers */
 
@@ -599,7 +600,7 @@ export function LogScale() {
           <div className="amctl">
             <label className="lbl slider">
               {tc(L('sound level', 'tingkat suara'))} = <b>{db}</b> dB
-              <input type="range" min={0} max={140} step={1} value={db} onChange={(e) => setDb(Number(e.target.value))} aria-label={tc(L('sound level in decibels', 'tingkat suara dalam desibel'))} />
+              <Range min={0} max={140} step={1} value={db} onChange={(e) => setDb(Number(e.target.value))} aria-label={tc(L('sound level in decibels', 'tingkat suara dalam desibel'))} />
             </label>
           </div>
           <ScaleBar lo={0} hi={140} value={db} unit="dB" marks={SOUNDS.map((s) => ({ v: s.db, label: name(s) }))} />
@@ -618,7 +619,7 @@ export function LogScale() {
           <div className="amctl">
             <label className="lbl slider">
               pH = <b>{fx(ph, sep, 1)}</b>
-              <input type="range" min={0} max={14} step={0.1} value={ph} onChange={(e) => setPh(Number(e.target.value))} aria-label="pH" />
+              <Range min={0} max={14} step={0.1} value={ph} onChange={(e) => setPh(Number(e.target.value))} aria-label="pH" />
             </label>
           </div>
           <ScaleBar lo={0} hi={14} value={ph} unit="pH" marks={ACIDS.map((s) => ({ v: s.ph, label: name(s) }))} />
@@ -677,11 +678,11 @@ export function SlideRule() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{fmt(a)}</b>
-          <input type="range" min={1} max={9.9} step={0.05} value={a} onChange={(e) => setA(Number(e.target.value))} aria-label="a" />
+          <Range min={1} max={9.9} step={0.05} value={a} onChange={(e) => setA(Number(e.target.value))} aria-label="a" />
         </label>
         <label className="lbl slider">
           b = <b>{fmt(b)}</b>
-          <input type="range" min={1} max={9.9} step={0.05} value={b} onChange={(e) => setB(Number(e.target.value))} aria-label="b" />
+          <Range min={1} max={9.9} step={0.05} value={b} onChange={(e) => setB(Number(e.target.value))} aria-label="b" />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} 132`} role="img" aria-label={tc(L(`A slide rule: the sliding C scale is moved so that ${op === 'mul' ? `its index sits over ${fmt(a)} on the D scale; under ${fmt(b)} on C the D scale reads ${fmt(s.reading)}` : `${fmt(b)} on it sits over ${fmt(a)} on the D scale; under its index the D scale reads ${fmt(s.reading)}`}.`, `Mistar hitung: skala C digeser sehingga ${op === 'mul' ? `indeksnya di atas ${fmt(a)} pada skala D; di bawah ${fmt(b)} pada C skala D terbaca ${fmt(s.reading)}` : `${fmt(b)} padanya di atas ${fmt(a)} pada skala D; di bawah indeksnya skala D terbaca ${fmt(s.reading)}`}.`))} style={{ width: '100%', maxWidth: 520, display: 'block', margin: '8px auto' }}>

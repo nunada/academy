@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { exactTex, exactValue, cosDeg, sinDeg, toRad } from '../../lib/trigbasic'
 import { CATALOG, EXACT_ANGLES, FALSE_CLAIMS, PROOFS, compareSources, evalNode, exprValue, harmonic, parseExpr, rotation, solveHarmonic, waveSum, type ParseError, type Reason } from '../../lib/trigident'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {
@@ -237,11 +238,11 @@ export function TrigIdentRotate() {
     <Frame name="idrotate">
       <label className="lbl slider">
         x = <b>{x}°</b>
-        <input type="range" min={0} max={360} step={1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+        <Range min={0} max={360} step={1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         y = <b>{y}°</b>
-        <input type="range" min={0} max={360} step={1} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
+        <Range min={0} max={360} step={1} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
       </label>
       <div className="chips">
         <button className={`chip ${!minus ? 'on' : ''}`} onClick={() => setMinus(false)} aria-pressed={!minus}>
@@ -437,11 +438,11 @@ export function TrigIdentHarmonic() {
     <Frame name="idharmonic">
       <label className="lbl slider">
         a = <b>{short(a, sep, 1)}</b>
-        <input type="range" min={0} max={AB.length - 1} step={1} value={ai} aria-label="a" aria-valuetext={String(a)} onChange={(e) => setAi(Number(e.target.value))} />
+        <Range min={0} max={AB.length - 1} step={1} at={(q) => AB[q]} value={ai} aria-label="a" aria-valuetext={String(a)} onChange={(e) => setAi(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         b = <b>{short(b, sep, 1)}</b>
-        <input type="range" min={0} max={AB.length - 1} step={1} value={bi} aria-label="b" aria-valuetext={String(b)} onChange={(e) => setBi(Number(e.target.value))} />
+        <Range min={0} max={AB.length - 1} step={1} at={(q) => AB[q]} value={bi} aria-label="b" aria-valuetext={String(b)} onChange={(e) => setBi(Number(e.target.value))} />
       </label>
       {h ? (
         <>

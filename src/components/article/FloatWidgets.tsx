@@ -26,6 +26,7 @@ import {
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
 import { numOf } from './ExtremeWidgets'
+import { Range } from '../RangeInput'
 
 /** A typed number: a decimal, a fraction such as 1/3, a power such as 2^53, or inf, -inf, nan and -0. */
 function parseNumber(s: string): number | null {
@@ -215,19 +216,19 @@ export function FloatToy() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('exponent bits', 'bit eksponen'))} = <b>{eb}</b>
-          <input type="range" min={2} max={4} step={1} value={eb} aria-label="exponent bits" onChange={(e) => (setEb(Number(e.target.value)), setPick(1), setCap(2))} />
+          <Range min={2} max={4} step={1} value={eb} aria-label="exponent bits" onChange={(e) => (setEb(Number(e.target.value)), setPick(1), setCap(2))} />
         </label>
         <label className="lbl slider">
           {tc(L('fraction bits', 'bit pecahan'))} = <b>{mb}</b>
-          <input type="range" min={1} max={4} step={1} value={mb} aria-label="fraction bits" onChange={(e) => (setMb(Number(e.target.value)), setPick(1))} />
+          <Range min={1} max={4} step={1} value={mb} aria-label="fraction bits" onChange={(e) => (setMb(Number(e.target.value)), setPick(1))} />
         </label>
         <label className="lbl slider">
           {tc(L('show the numbers up to', 'tampilkan bilangan sampai'))} 2^<b>{capExp}</b> = <b>{four(limit, sep)}</b>
-          <input type="range" min={e0} max={bias(f) + 1} step={1} value={capExp} aria-label="cap" onChange={(e) => setCap(Number(e.target.value))} />
+          <Range min={e0} max={bias(f) + 1} step={1} value={capExp} aria-label="cap" onChange={(e) => setCap(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('number', 'bilangan'))} #<b>{Math.min(pick, all.length - 1)}</b> / {all.length - 1}
-          <input type="range" min={0} max={all.length - 1} step={1} value={Math.min(pick, all.length - 1)} aria-label="number" onChange={(e) => setPick(Number(e.target.value))} />
+          <Range min={0} max={all.length - 1} step={1} value={Math.min(pick, all.length - 1)} aria-label="number" onChange={(e) => setPick(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} 80`} className="dersvg" role="img" aria-label={tc(L('The non-negative numbers of the format on a line: crowded near zero and wider apart with each power of two', 'Bilangan tak negatif dalam format ini pada satu garis: rapat di dekat nol dan makin renggang di setiap pangkat dua'))}>
@@ -342,7 +343,7 @@ export function FloatSum() {
       )}
       <label className="lbl slider">
         n = <b>{n.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</b>
-        <input type="range" min={0} max={SUM_COUNTS.length - 1} step={1} value={ci} aria-label="n" onChange={(e) => setCi(Number(e.target.value))} />
+        <Range min={0} max={SUM_COUNTS.length - 1} step={1} at={(q) => SUM_COUNTS[q]} value={ci} aria-label="n" onChange={(e) => setCi(Number(e.target.value))} />
       </label>
       {result === null ? (
         <p className="noline">{tc(L('Type a finite number to add.', 'Ketik bilangan terhingga untuk dijumlahkan.'))}</p>
@@ -426,7 +427,7 @@ export function FloatCancel() {
       </div>
       <label className="lbl slider">
         {id === 'root' ? 'b' : 'x'} = <b>{x.toExponential(2).replace('.', sep).replace('e', ' × 10^').replace('^+', '^')}</b>
-        <input type="range" min={0} max={1} step={0.01} value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
+        <Range min={0} max={1} step={0.01} at={(q) => 10 ** (Math.round((c.lo + q * (c.hi - c.lo)) * 4) / 4)} free value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
       </label>
       <div style={{ overflowX: 'auto' }}>
         <table className="rtable">

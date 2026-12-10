@@ -4,6 +4,7 @@ import { INVTRIGS, bestDistance, maxViewAngle, refTriangle, viewAngle, viewAngle
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */
 const tx = (x: number, sep: string): string => show(x, sep).replace('−', '-')
@@ -36,7 +37,7 @@ export function InverseTrigSlope() {
       <div className="amctl">
         <label className="lbl slider">
           x = <b>{show(xv, sep)}</b>
-          <input type="range" min={x0} max={x1} step={(x1 - x0) / 400} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={x0} max={x1} step={(x1 - x0) / 400} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <p className="small muted">{tc(L('Graph of the function, with its tangent line at x', 'Grafik fungsi, dengan garis singgungnya di x'))}</p>
@@ -129,7 +130,7 @@ export function ReferenceTriangle() {
       <div className="amctl">
         <label className="lbl slider">
           x = <b>{show(xv, sep)}</b>
-          <input type="range" min={lo} max={hi} step={0.01} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={lo} max={hi} step={0.01} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 330 290" className="dersvg" style={{ maxWidth: 330 }} role="img" aria-label={tc(L('The right triangle that has the angle θ = arcsin x, arctan x or arcsec x', 'Segitiga siku-siku yang memiliki sudut θ = arcsin x, arctan x, atau arcsec x'))}>
@@ -174,15 +175,15 @@ export function ViewingAngle() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('lower edge', 'tepi bawah'))} p = <b>{show(p, sep)}</b> m
-          <input type="range" min={0.5} max={4} step={0.5} value={p} aria-label="p" onChange={(e) => setP(Number(e.target.value))} />
+          <Range min={0.5} max={4} step={0.5} value={p} aria-label="p" onChange={(e) => setP(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('upper edge', 'tepi atas'))} q = <b>{show(qv, sep)}</b> m
-          <input type="range" min={1} max={9} step={0.5} value={qv} aria-label="q" onChange={(e) => setQ(Number(e.target.value))} />
+          <Range min={1} max={9} step={0.5} value={qv} aria-label="q" onChange={(e) => setQ(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           x = <b>{show(x, sep)}</b> m
-          <input type="range" min={0.3} max={14} step={0.1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={0.3} max={14} step={0.1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <Plot

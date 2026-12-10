@@ -870,7 +870,7 @@ const EI = 20000
   const view = read('src/components/StepView.tsx')
   ok(/lazy\(\(\) => import\('\.\/Scene3DView'\)/.test(view) && /step\.scene3d &&/.test(view) && /<Scene3DView scene=\{step\.scene3d\} \/>/.test(view), 'StepView draws the scene, loaded only when needed')
   const sv = read('src/components/Scene3DView.tsx')
-  ok(/role="img"/.test(sv) && /aria-live="polite"/.test(sv) && /type="range"/.test(sv) && /aria-label=\{p\.label \?\? p\.name\}/.test(sv), 'the scene has a label, sliders with names and readouts that are announced')
+  ok(/role="img"/.test(sv) && /aria-live="polite"/.test(sv) && /<Range /.test(sv) && /aria-label=\{p\.label \?\? p\.name\}/.test(sv), 'the scene has a label, sliders with names and readouts that are announced')
   ok(/const place = \(p: V3\): \[number, number, number\] => \[p\[0\], p\[2\], -p\[1\]\]/.test(sv), 'the scene is drawn with z up: (x, y, z) goes to (x, z, -y)')
   ok(/turn\(-30\)/.test(sv) && /turn\(30\)/.test(sv) && /home\(\)/.test(sv), 'the scene can be turned and reset without a mouse')
   const pkg = JSON.parse(read('package.json'))

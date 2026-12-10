@@ -43,6 +43,7 @@ import {
   type SumRule,
 } from '../../lib/ftc'
 import { Frame, L, Tex, groupNumber, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The five widgets of the "The Fundamental Theorem of Calculus" article. */
 
@@ -67,12 +68,12 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, onChange, shown }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; shown: string }) {
+function Slider({ label, value, min, max, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; at?: (v: number) => number; shown: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown}</b>
-      <input type="range" min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -160,7 +161,7 @@ export function FtAccum() {
       <Chips label={L('function', 'fungsi')} value={key} onChange={setKey} options={ACC_KEYS.map((q) => ({ key: q, label: q === 'jump' ? <>{tc(L('with a jump', 'dengan lompatan'))}</> : ACC_NAMES[q] }))} />
       <Chips label={L('lower limit', 'batas bawah')} value={a} onChange={setA} options={LOWERS.map((v) => ({ key: v, label: <Tex src={`a=${v}`} /> }))} />
       <div className="amctl">
-        <Slider label={L('upper limit x', 'batas atas x')} value={kk} min={0} max={kMax(c)} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('upper limit x', 'batas atas x')} at={(q) => xAt(c, q)} value={kk} min={0} max={kMax(c)} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 130"
@@ -255,7 +256,7 @@ export function FtDiff() {
       <Chips label={L('function', 'fungsi')} value={key} onChange={setKey} options={DIFF_KEYS.map((q) => ({ key: q, label: DIFF_NAMES[q] }))} />
       <Chips label={L('width h', 'lebar h')} value={hi} onChange={setHi} options={DIFF_HS.map((v, i) => ({ key: i, label: <Tex src={`h=${num(v, sep)}`} /> }))} />
       <div className="amctl">
-        <Slider label={L('place x', 'tempat x')} value={kk} min={0} max={diffMax(c)} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('place x', 'tempat x')} at={(q) => xAt(c, q)} value={kk} min={0} max={diffMax(c)} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 134"
@@ -330,7 +331,7 @@ export function FtChain() {
     <Frame name="ftchain">
       <Chips label={L('integral', 'integral')} value={key} onChange={setKey} options={CHAIN_KEYS.map((q) => ({ key: q, label: <Tex src={CHAIN_NAMES[q]} /> }))} />
       <div className="amctl">
-        <Slider label={L('place x', 'tempat x')} value={kk} min={0} max={chainMax(c)} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('place x', 'tempat x')} at={(q) => chainX(c, q)} value={kk} min={0} max={chainMax(c)} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 140"
@@ -490,8 +491,8 @@ export function FtNet() {
     <Frame name="ftnet">
       <Chips label={L('situation', 'situasi')} value={key} onChange={pick} options={NET_KEYS.map((q) => ({ key: q, label: <>{tc(NET_TEXT[q].name)}</> }))} />
       <div className="amctl">
-        <Slider label={L('start', 'awal')} value={Math.min(from, top - 1)} min={0} max={top - 1} onChange={setFrom} shown={num(s, sep, 2)} />
-        <Slider label={L('end', 'akhir')} value={Math.max(Math.min(to, top), Math.min(from, top - 1) + 1)} min={1} max={top} onChange={setTo} shown={num(T, sep, 2)} />
+        <Slider label={L('start', 'awal')} at={(q) => netAt(c, q)} value={Math.min(from, top - 1)} min={0} max={top - 1} onChange={setFrom} shown={num(s, sep, 2)} />
+        <Slider label={L('end', 'akhir')} at={(q) => netAt(c, q)} value={Math.max(Math.min(to, top), Math.min(from, top - 1) + 1)} min={1} max={top} onChange={setTo} shown={num(T, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 118"

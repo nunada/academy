@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { anglesBetweenDiagonals, bestVolumeForSurface, cubeEdgeForSurface, directionAngles, exactSqrt, fitsRod, heightForSurface, measures } from '../../lib/cuboid'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {
@@ -75,7 +76,7 @@ export function BoxMeasure() {
   const slider = (name: string, v: number, set: (x: number) => void) => (
     <label className="lbl slider">
       {name} = <b>{short(v, sep)}</b>
-      <input type="range" min={1} max={12} step={0.5} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={1} max={12} step={0.5} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
   const label = `${tc(L('A box', 'Sebuah balok'))} ${short(l, sep)} × ${short(w, sep)} × ${short(h, sep)}: ${tc(L('volume', 'volume'))} ${fmt(m.volume, sep, 2)}, ${tc(L('surface', 'luas permukaan'))} ${fmt(m.surface, sep, 2)}`
@@ -188,15 +189,15 @@ export function BoxSameSurface() {
       </div>
       <label className="lbl slider">
         {tc(L('surface area S', 'luas permukaan S'))} = <b>{S}</b>
-        <input type="range" min={24} max={300} step={6} value={S} aria-label="S" onChange={(e) => setS(Number(e.target.value))} />
+        <Range min={24} max={300} step={6} value={S} aria-label="S" onChange={(e) => setS(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         l = <b>{short(l, sep)}</b>
-        <input type="range" min={0.5} max={14} step={0.25} value={l} aria-label="l" onChange={(e) => setL(Number(e.target.value))} />
+        <Range min={0.5} max={14} step={0.25} value={l} aria-label="l" onChange={(e) => setL(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         w = <b>{short(w, sep)}</b>
-        <input type="range" min={0.5} max={14} step={0.25} value={w} aria-label="w" onChange={(e) => setW(Number(e.target.value))} />
+        <Range min={0.5} max={14} step={0.25} value={w} aria-label="w" onChange={(e) => setW(Number(e.target.value))} />
       </label>
       {valid && <BoxPicture l={l} w={w} h={h} label={label} diagonals={false} />}
       <div className="wgtout" aria-live="polite">

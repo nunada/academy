@@ -27,6 +27,7 @@ import {
   type Step,
 } from '../../lib/construct'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 const fmt = (x: number, sep: string, digits = 4): string => x.toFixed(digits).replace('.', sep)
@@ -244,7 +245,7 @@ function StepBar({ k, N, setK }: { k: number; N: number; setK: (k: number) => vo
       </div>
       <label className="lbl slider">
         {tc(L('step', 'langkah'))} <b>{k}</b> / {N}
-        <input type="range" min={0} max={N} value={k} aria-label={tc(L('step', 'langkah'))} aria-valuetext={`${tc(L('step', 'langkah'))} ${k} ${tc(L('of', 'dari'))} ${N}`} onChange={(e) => setK(Number(e.target.value))} />
+        <Range min={0} max={N} value={k} aria-label={tc(L('step', 'langkah'))} aria-valuetext={`${tc(L('step', 'langkah'))} ${k} ${tc(L('of', 'dari'))} ${N}`} onChange={(e) => setK(Number(e.target.value))} />
       </label>
     </>
   )
@@ -633,7 +634,7 @@ export function ConstructTrisect() {
     <Frame name="constructtrisect">
       <label className="lbl slider">
         {tc(L('angle', 'sudut'))} = <b>{deg}°</b>
-        <input type="range" min={3} max={177} step={1} value={deg} aria-label={tc(L('angle in degrees', 'sudut dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
+        <Range min={3} max={177} step={1} value={deg} aria-label={tc(L('angle in degrees', 'sudut dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
       </label>
       <svg viewBox="-2.35 -1.2 3.75 2.4" role="img" aria-label={label} style={{ width: '100%', maxWidth: 560, display: 'block', margin: '8px auto' }}>
         <circle cx={0} cy={0} r={1} fill="none" stroke="var(--muted)" strokeWidth={0.012} />

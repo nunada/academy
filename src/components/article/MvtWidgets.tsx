@@ -9,6 +9,7 @@ import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
 import { aText, numOf } from './ExtremeWidgets'
+import { Range } from '../RangeInput'
 
 const four = (x: number, sep: string): string => show(Number(x.toPrecision(5)), sep)
 
@@ -359,11 +360,11 @@ export function ShiftCurves() {
       <div className="amctl">
         <label className="lbl slider">
           {p.v}₀ = <b>{four(px, sep)}</b>
-          <input type="range" min={p.xr[0]} max={p.xr[1]} step={(p.xr[1] - p.xr[0]) / 100} value={px} aria-label={`${p.v}0`} onChange={(e) => setX0(Number(e.target.value))} />
+          <Range min={p.xr[0]} max={p.xr[1]} step={(p.xr[1] - p.xr[0]) / 100} value={px} aria-label={`${p.v}0`} onChange={(e) => setX0(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           y₀ = <b>{four(py, sep)}</b>
-          <input type="range" min={p.yr[0]} max={p.yr[1]} step={(p.yr[1] - p.yr[0]) / 100} value={py} aria-label="y0" onChange={(e) => setY0(Number(e.target.value))} />
+          <Range min={p.yr[0]} max={p.yr[1]} step={(p.yr[1] - p.yr[0]) / 100} value={py} aria-label="y0" onChange={(e) => setY0(Number(e.target.value))} />
         </label>
       </div>
       <Plot

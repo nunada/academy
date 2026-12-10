@@ -30,6 +30,7 @@ import {
 import { ratDiv, ratMul, ratSub, roundedDecimal } from '../../lib/rationals'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { frame } from './SineLawWidgets'
+import { Range } from '../RangeInput'
 
 const ERRORS: Record<ParseError, Loc> = {
   empty: L('Type an equation, such as 2x + 3y = 7.', 'Ketik sebuah persamaan, misalnya 2x + 3y = 7.'),
@@ -529,11 +530,11 @@ export function LinSysIll() {
     <Frame name="lsill">
       <label className="lbl slider">
         <Tex src="\varepsilon" /> = 10<sup>−{k}</sup>
-        <input type="range" min={1} max={17} step={1} value={k} aria-label="epsilon" onChange={(e) => setK(Number(e.target.value))} />
+        <Range min={1} max={17} step={1} value={k} aria-label="epsilon" onChange={(e) => setK(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         <Tex src="\delta" /> = 10<sup>−{m}</sup>
-        <input type="range" min={2} max={14} step={1} value={m} aria-label="delta" onChange={(e) => setM(Number(e.target.value))} />
+        <Range min={2} max={14} step={1} value={m} aria-label="delta" onChange={(e) => setM(Number(e.target.value))} />
       </label>
       <p className="small" style={{ overflowX: 'auto' }}>
         <Tex src={`\\begin{cases} x+y=2 \\\\ x+(1+\\varepsilon)\\,y=2+\\delta \\end{cases}`} />

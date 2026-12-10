@@ -25,6 +25,7 @@ import {
   type Graph,
 } from '../../lib/triggraph'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {
@@ -177,7 +178,7 @@ export function TrigGraphSix() {
       <UnitChips unit={unit} setUnit={setUnit} />
       <label className="lbl slider">
         x = <b>{unit === 'rad' ? radText(x) || `${x}°` : `${x}°`}</b>
-        <input type="range" min={x0} max={x1} step={5} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+        <Range min={x0} max={x1} step={5} typeStep={1} suffix="°" value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
       </label>
       <Plot x0={x0} x1={x1} y0={-ymax} y1={ymax} xticks={degTicks(x0, x1, 90, unit)} yticks={integerTicks(-ymax, ymax)} label={label}>
         {(X, Y) => (
@@ -272,18 +273,20 @@ export function TrigGraphTransform() {
   const sep = useSep()
   const [fn, setFn] = useState<GFn>('tan')
   const [unit, setUnit] = useState<Unit>('deg')
-  const [ai, setAi] = useState(6)
+  const [a, setA] = useState(1)
   const [bi, setBi] = useState(3)
   const [c, setC] = useState(0)
   const [d, setD] = useState(0)
   const [shape, setShape] = useState<'shift' | 'bx'>('shift')
-  const g: Graph = { fn, a: A_VALUES[ai], b: B_VALUES[bi], c, d }
+  const g: Graph = { fn, a, b: B_VALUES[bi], c, d }
+  // the slider steps through the usual coefficients; the box takes any non-zero a
+  const ai = A_VALUES.reduce((best, q, i) => (Math.abs(q - a) < Math.abs(A_VALUES[best] - a) ? i : best), 0)
   const parent: Graph = { fn, a: 1, b: 1, c: 0, d: 0 }
   const x0 = -180
   const x1 = 540
   const wave = fn === 'sin' || fn === 'cos'
   const ymax = wave ? Math.max(2, Math.abs(d) + Math.abs(g.a) + 0.5) : 6
-  const segs = useMemo(() => curveSegments(g, x0, x1, 1080, ymax * 3), [fn, ai, bi, c, d, ymax])
+  const segs = useMemo(() => curveSegments(g, x0, x1, 1080, ymax * 3), [fn, a, bi, c, d, ymax])
   const parentSegs = useMemo(() => curveSegments(parent, x0, x1, 720, ymax * 3), [fn, ymax])
   const poles = asymptotes(g, x0, x1)
   const kps = keyPoints(g, x0, x1).filter((p) => Math.abs(p.y) <= ymax)
@@ -305,7 +308,7 @@ export function TrigGraphTransform() {
       <UnitChips unit={unit} setUnit={setUnit} />
       <label className="lbl slider">
         a = <b>{short(g.a, sep, 2)}</b>
-        <input type="range" min={0} max={A_VALUES.length - 1} step={1} value={ai} aria-label="a" onChange={(e) => setAi(Number(e.target.value))} />
+        <Range min={0} max={A_VALUES.length - 1} step={1} box={{ value: a, min: -3, max: 3, step: 0.01, set: (q) => q !== 0 && setA(q) }} value={ai} aria-label="a" onChange={(e) => setA(A_VALUES[Number(e.target.value)])} />
       </label>
       <div className="chips">
         {B_VALUES.map((q, i) => (
@@ -316,11 +319,11 @@ export function TrigGraphTransform() {
       </div>
       <label className="lbl slider">
         c = <b>{unit === 'rad' ? radText(c) || `${c}°` : `${c}°`}</b>
-        <input type="range" min={-180} max={180} step={cStep} value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
+        <Range min={-180} max={180} step={cStep} typeStep={1} suffix="°" value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         d = <b>{short(d, sep, 2)}</b>
-        <input type="range" min={-2} max={2} step={0.5} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
+        <Range min={-2} max={2} step={0.5} typeStep={0.01} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
       </label>
       <div className="chips">
         <button className={`chip ghost ${shape === 'shift' ? 'on' : ''}`} onClick={() => setShape('shift')} aria-pressed={shape === 'shift'}>
@@ -606,15 +609,15 @@ export function TrigGraphSum() {
       </div>
       <label className="lbl slider">
         A₁ = <b>{short(amp1, sep, 2)}</b>
-        <input type="range" min={0.5} max={2} step={0.5} value={amp1} aria-label="A1" onChange={(e) => setAmp1(Number(e.target.value))} />
+        <Range min={0.5} max={2} step={0.5} value={amp1} aria-label="A1" onChange={(e) => setAmp1(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         A₂ = <b>{short(amp2, sep, 2)}</b>
-        <input type="range" min={0.5} max={2} step={0.5} value={amp2} aria-label="A2" onChange={(e) => setAmp2(Number(e.target.value))} />
+        <Range min={0.5} max={2} step={0.5} value={amp2} aria-label="A2" onChange={(e) => setAmp2(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         φ = <b>{phi}°</b>
-        <input type="range" min={0} max={345} step={15} value={phi} aria-label="phi" onChange={(e) => setPhi(Number(e.target.value))} />
+        <Range min={0} max={345} step={15} typeStep={1} suffix="°" value={phi} aria-label="phi" onChange={(e) => setPhi(Number(e.target.value))} />
       </label>
       <Plot x0={x0} x1={x1} y0={-ymax} y1={ymax} xticks={degTicks(x0, x1, 90, 'deg')} yticks={integerTicks(-ymax, ymax)} label={label}>
         {(X, Y) => (

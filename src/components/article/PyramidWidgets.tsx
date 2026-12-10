@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { regularBase } from '../../lib/prism'
 import { frustum, pyramid, pyramidCounts, pyramidNet, regularPyramid, sliceSums, type P2, type P3 } from '../../lib/pyramid'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark, without trailing zeros. */
 function short(x: number, sep: string, digits = 2): string {
@@ -111,15 +112,15 @@ export function PyramidBuild() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('side of the base', 'sisi alas'))} s = <b>{short(s, sep)}</b>
-          <input type="range" min={1} max={12} step={0.5} value={s} aria-label="s" onChange={(e) => setS(Number(e.target.value))} />
+          <Range min={1} max={12} step={0.5} value={s} aria-label="s" onChange={(e) => setS(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('height', 'tinggi'))} h = <b>{short(h, sep)}</b>
-          <input type="range" min={1} max={20} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={1} max={20} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('apex moved sideways', 'puncak digeser ke samping'))} = <b>{short(lean, sep)}</b>
-          <input type="range" min={0} max={12} step={0.5} value={lean} aria-label={tc(L('apex moved sideways', 'puncak digeser ke samping'))} onChange={(e) => setLean(Number(e.target.value))} />
+          <Range min={0} max={12} step={0.5} value={lean} aria-label={tc(L('apex moved sideways', 'puncak digeser ke samping'))} onChange={(e) => setLean(Number(e.target.value))} />
         </label>
       </div>
       <PyramidPicture base={base} apex={apex} label={tc(L('The pyramid drawn from the front and above, with its height dashed', 'Limas digambar dari depan atas, dengan tingginya putus-putus'))} />
@@ -173,7 +174,7 @@ export function PyramidSlices() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('number of slabs', 'banyak lempeng'))} k = <b>{k}</b>
-          <input type="range" min={1} max={40} step={1} value={k} aria-label="k" onChange={(e) => setK(Number(e.target.value))} />
+          <Range min={1} max={40} step={1} value={k} aria-label="k" onChange={(e) => setK(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${Hh}`} role="img" aria-label={tc(L('A pyramid seen from the side, filled with k slabs from inside and covered with k slabs from outside', 'Limas dilihat dari samping, diisi k lempeng dari dalam dan ditutup k lempeng dari luar'))} style={{ width: '100%', maxWidth: 340, display: 'block', margin: '6px auto' }}>
@@ -239,15 +240,15 @@ export function PyramidFrustum() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('bottom side', 'sisi bawah'))} = <b>{short(s1, sep)}</b>
-          <input type="range" min={1} max={12} step={0.5} value={s1} aria-label={tc(L('bottom side', 'sisi bawah'))} onChange={(e) => setS1(Number(e.target.value))} />
+          <Range min={1} max={12} step={0.5} value={s1} aria-label={tc(L('bottom side', 'sisi bawah'))} onChange={(e) => setS1(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('top side', 'sisi atas'))} = <b>{short(top, sep)}</b>
-          <input type="range" min={0.5} max={11.5} step={0.5} value={s2} aria-label={tc(L('top side', 'sisi atas'))} onChange={(e) => setS2(Number(e.target.value))} />
+          <Range min={0.5} max={11.5} step={0.5} at={(q) => Math.min(q, s1 - 0.5)} value={s2} aria-label={tc(L('top side', 'sisi atas'))} onChange={(e) => setS2(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('height', 'tinggi'))} h = <b>{short(h, sep)}</b>
-          <input type="range" min={0.5} max={12} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.5} max={12} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${Hh}`} role="img" aria-label={tc(L('The frustum seen from the side, with the cut-off tip dashed', 'Limas terpancung dilihat dari samping, dengan ujung yang terpotong putus-putus'))} style={{ width: '100%', maxWidth: 340, display: 'block', margin: '6px auto' }}>
@@ -295,11 +296,11 @@ export function PyramidNetView() {
       <div className="amctl">
         <label className="lbl slider">
           s = <b>{short(s, sep)}</b>
-          <input type="range" min={1} max={8} step={0.5} value={s} aria-label="s" onChange={(e) => setS(Number(e.target.value))} />
+          <Range min={1} max={8} step={0.5} value={s} aria-label="s" onChange={(e) => setS(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           h = <b>{short(h, sep)}</b>
-          <input type="range" min={0.1} max={10} step={0.1} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.1} max={10} step={0.1} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={tc(L('The net: the base in the middle and a triangle folded out over each side', 'Jaring-jaring: alas di tengah dan satu segitiga terlipat keluar di setiap sisi'))} style={{ width: '100%', maxWidth: 300, display: 'block', margin: '6px auto' }}>

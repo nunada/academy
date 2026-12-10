@@ -13,6 +13,7 @@ import { readoutValue, resolveScene, showNumber, startValues, type Scene3D, type
 import { useI18n } from '../i18n'
 import { useTheme } from '../lib/theme'
 import { Rich } from './ui'
+import { Range } from './RangeInput'
 
 /** Materials look the same in the light and the dark theme: water is blue either way. */
 const MATERIAL: Partial<Record<SceneColor, string>> = {
@@ -272,7 +273,7 @@ export function Scene3DView({ scene }: { scene: Scene3D }) {
               <span>
                 <i>{p.label ?? p.name}</i> = {showNumber(values[p.name], places(p.step), lang)}
               </span>
-              <input type="range" min={p.min} max={p.max} step={stepOf(p.step)} value={values[p.name]} aria-label={p.label ?? p.name} onChange={(e) => setValues((v) => ({ ...v, [p.name]: Number(e.target.value) }))} />
+              <Range min={p.min} max={p.max} step={stepOf(p.step)} value={values[p.name]} aria-label={p.label ?? p.name} onChange={(e) => setValues((v) => ({ ...v, [p.name]: Number(e.target.value) }))} />
             </label>
           ))}
         </div>

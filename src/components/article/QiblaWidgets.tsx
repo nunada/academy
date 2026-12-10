@@ -21,6 +21,7 @@ import {
 import { arc, clipLine, clipRing, densify, fullCircle, project, toLatLon, vec, view, type Pt, type Vec3 } from '../../lib/globe'
 import { LAND } from '../../lib/worldOutline'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark (trailing zeros kept, so columns line up). */
 function fx(x: number, sep: string, digits = 2): string {
@@ -782,15 +783,15 @@ export function QiblaGround() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('baseline', 'garis dasar'))} = <b>{len}</b> m
-          <input type="range" min={1} max={20} step={1} value={len} aria-label={tc(L('baseline length in meters', 'panjang garis dasar dalam meter'))} onChange={(e) => setLen(Number(e.target.value))} />
+          <Range min={1} max={20} step={1} value={len} aria-label={tc(L('baseline length in meters', 'panjang garis dasar dalam meter'))} onChange={(e) => setLen(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('error', 'kesalahan'))} = <b>{fx(err, sep, 1)}</b>°
-          <input type="range" min={0} max={5} step={0.1} value={err} aria-label={tc(L('error of the angle in degrees', 'kesalahan sudut dalam derajat'))} onChange={(e) => setErr(Number(e.target.value))} />
+          <Range min={0} max={5} step={0.1} value={err} aria-label={tc(L('error of the angle in degrees', 'kesalahan sudut dalam derajat'))} onChange={(e) => setErr(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('magnetic declination', 'deklinasi magnetik'))} = <b>{fx(decl, sep, 1)}</b>°
-          <input type="range" min={-5} max={5} step={0.1} value={decl} aria-label={tc(L('magnetic declination in degrees, east positive', 'deklinasi magnetik dalam derajat, timur positif'))} onChange={(e) => setDecl(Number(e.target.value))} />
+          <Range min={-5} max={5} step={0.1} value={decl} aria-label={tc(L('magnetic declination in degrees, east positive', 'deklinasi magnetik dalam derajat, timur positif'))} onChange={(e) => setDecl(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`${minX} ${minY} ${w} ${h}`} role="img" aria-label={tc(L(`On the ground, north up: ${len} m toward ${CARD_WORD.en[c.from]}, then ${fx(g.offset, '.')} m toward ${CARD_WORD.en[c.toward]}; the line from the start to that point is the qibla.`, `Di tanah, utara di atas: ${len} m ke ${CARD_WORD.id[c.from]}, lalu ${fx(g.offset, ',')} m ke ${CARD_WORD.id[c.toward]}; garis dari titik awal ke titik itu adalah kiblat.`))} style={{ width: '100%', maxWidth: 300, display: 'block', margin: '6px auto' }}>

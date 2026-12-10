@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { bestPaperCone, cone, coneFromSector, conic, conicCurve, fillDepth, fillFraction, type ConicKind, type PiMode } from '../../lib/cone'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark, without trailing zeros. */
 function short(x: number, sep: string, digits = 2): string {
@@ -74,11 +75,11 @@ export function ConeBuild() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('radius', 'jari-jari'))} r = <b>{short(r, sep)}</b>
-          <input type="range" min={0.5} max={20} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+          <Range min={0.5} max={20} step={0.5} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('height', 'tinggi'))} h = <b>{short(h, sep)}</b>
-          <input type="range" min={0.5} max={30} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.5} max={30} step={0.5} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <ConePicture r={r} h={h} label={tc(L('The cone with its radius, height and slant height', 'Kerucut dengan jari-jari, tinggi, dan garis pelukisnya'))} />
@@ -153,17 +154,17 @@ export function ConeNet() {
         {paper ? (
           <label className="lbl slider">
             {tc(L('sector', 'juring'))} θ = <b>{short(theta, sep, 1)}°</b>
-            <input type="range" min={10} max={355} step={0.5} value={theta} aria-label="θ" onChange={(e) => setTheta(Number(e.target.value))} />
+            <Range min={10} max={355} step={0.5} value={theta} aria-label="θ" onChange={(e) => setTheta(Number(e.target.value))} />
           </label>
         ) : (
           <>
             <label className="lbl slider">
               r = <b>{short(r, sep)}</b>
-              <input type="range" min={0.5} max={8} step={0.25} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
+              <Range min={0.5} max={8} step={0.25} value={r} aria-label="r" onChange={(e) => setR(Number(e.target.value))} />
             </label>
             <label className="lbl slider">
               h = <b>{short(h, sep)}</b>
-              <input type="range" min={0.5} max={15} step={0.25} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+              <Range min={0.5} max={15} step={0.25} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
             </label>
           </>
         )}
@@ -236,7 +237,7 @@ export function ConeGlass() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('level', 'permukaan'))} = <b>{short(k * 100, sep, 1)}%</b> {tc(L('of the height', 'dari tinggi'))}
-          <input type="range" min={0} max={1} step={0.005} value={k} aria-label={tc(L('level', 'permukaan'))} onChange={(e) => setK(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => q * 100} free suffix="%" value={k} aria-label={tc(L('level', 'permukaan'))} onChange={(e) => setK(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${Hs}`} role="img" aria-label={tc(L('A cone from the side, filled to the chosen level', 'Kerucut dilihat dari samping, terisi sampai permukaan yang dipilih'))} style={{ width: '100%', maxWidth: 240, display: 'block', margin: '6px auto' }}>
@@ -327,11 +328,11 @@ export function ConeCut() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('cone, axis to side', 'kerucut, sumbu ke selimut'))} α = <b>{alpha}°</b>
-          <input type="range" min={15} max={60} step={1} value={alpha} aria-label="α" onChange={(e) => setAlpha(Number(e.target.value))} />
+          <Range min={15} max={60} step={1} value={alpha} aria-label="α" onChange={(e) => setAlpha(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('plane, to the axis', 'bidang, terhadap sumbu'))} β = <b>{beta}°</b>
-          <input type="range" min={5} max={90} step={1} value={beta} aria-label="β" onChange={(e) => setBeta(Number(e.target.value))} />
+          <Range min={5} max={90} step={1} value={beta} aria-label="β" onChange={(e) => setBeta(Number(e.target.value))} />
         </label>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>

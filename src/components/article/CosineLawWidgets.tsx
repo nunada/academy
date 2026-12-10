@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { angleNaive, angleStable, correction, kindOfAngle, sideRange, thirdSide, trip, type AngleKind } from '../../lib/cosinelaw'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { arc, frame } from './SineLawWidgets'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {
@@ -63,15 +64,15 @@ export function CosineLawHinge() {
       </div>
       <label className="lbl slider">
         a = <b>{short(a, sep, 1)}</b>
-        <input type="range" min={2} max={10} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+        <Range min={2} max={10} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         b = <b>{short(b, sep, 1)}</b>
-        <input type="range" min={2} max={10} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+        <Range min={2} max={10} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         C = <b>{C}°</b>
-        <input type="range" min={1} max={179} step={1} value={C} aria-label="C" onChange={(e) => setC(Number(e.target.value))} />
+        <Range min={1} max={179} step={1} value={C} aria-label="C" onChange={(e) => setC(Number(e.target.value))} />
       </label>
       <svg viewBox={`0 0 ${f.W} ${f.H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 420, display: 'block', margin: '6px auto' }}>
         <polygon points={`${pt([0, 0])} ${pt(B)} ${pt(A)}`} fill="var(--brand)" fillOpacity={0.12} />
@@ -283,19 +284,19 @@ export function CosineLawTrip() {
       </div>
       <label className="lbl slider">
         d₁ = <b>{d1} km</b>
-        <input type="range" min={10} max={200} step={5} value={d1} aria-label="d1" onChange={(e) => setD1(Number(e.target.value))} />
+        <Range min={10} max={200} step={5} value={d1} aria-label="d1" onChange={(e) => setD1(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('bearing', 'arah'))} 1 = <b>{bearing(b1)}</b>
-        <input type="range" min={0} max={359} step={1} value={b1} aria-label={tc(L('first bearing', 'arah pertama'))} onChange={(e) => setB1(Number(e.target.value))} />
+        <Range min={0} max={359} step={1} value={b1} aria-label={tc(L('first bearing', 'arah pertama'))} onChange={(e) => setB1(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         d₂ = <b>{d2} km</b>
-        <input type="range" min={10} max={200} step={5} value={d2} aria-label="d2" onChange={(e) => setD2(Number(e.target.value))} />
+        <Range min={10} max={200} step={5} value={d2} aria-label="d2" onChange={(e) => setD2(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('bearing', 'arah'))} 2 = <b>{bearing(b2)}</b>
-        <input type="range" min={0} max={359} step={1} value={b2} aria-label={tc(L('second bearing', 'arah kedua'))} onChange={(e) => setB2(Number(e.target.value))} />
+        <Range min={0} max={359} step={1} value={b2} aria-label={tc(L('second bearing', 'arah kedua'))} onChange={(e) => setB2(Number(e.target.value))} />
       </label>
       {t && (
         <svg viewBox={`0 0 ${f.W} ${f.H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 440, display: 'block', margin: '6px auto' }}>

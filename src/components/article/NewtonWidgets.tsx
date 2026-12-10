@@ -7,6 +7,7 @@ import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
 import { numOf } from './ExtremeWidgets'
+import { Range } from '../RangeInput'
 
 const four = (x: number, sep: string): string => show(Number(x.toPrecision(6)), sep)
 const SUB = '₀₁₂₃₄₅₆₇₈₉'
@@ -112,7 +113,7 @@ export function NewtonTool() {
         <>
           <label className="lbl slider">
             {tc(L('steps shown', 'langkah yang ditampilkan'))} = <b>{shown}</b> / {n}
-            <input type="range" min={0} max={Math.max(n, 1)} step={1} value={Math.min(k, n)} aria-label="steps" onChange={(e) => setK(Number(e.target.value))} />
+            <Range min={0} max={Math.max(n, 1)} step={1} value={Math.min(k, n)} aria-label="steps" onChange={(e) => setK(Number(e.target.value))} />
           </label>
           <StepsPlot run={run} k={shown} xr={w.xr} yr={w.yr} />
           <div style={{ overflowX: 'auto' }}>
@@ -529,17 +530,17 @@ export function NewtonRoots() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{four(a, sep)}</b>
-          <input type="range" min={mode === 'root' ? 1 : 0.5} max={mode === 'root' ? 100 : 20} step={mode === 'root' ? 1 : 0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={mode === 'root' ? 1 : 0.5} max={mode === 'root' ? 100 : 20} step={mode === 'root' ? 1 : 0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         {mode === 'root' && (
           <label className="lbl slider">
             n = <b>{n}</b>
-            <input type="range" min={2} max={6} step={1} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+            <Range min={2} max={6} step={1} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
           </label>
         )}
         <label className="lbl slider">
           x₀ = <b>{four(x0, sep)}</b>
-          <input type="range" min={0.02} max={1} step={0.01} value={t} aria-label="x0" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0.02} max={1} step={0.01} at={(q) => (mode === 'root' ? 0.5 + q * 2 * Math.max(a ** (1 / n), 1) : q * (2 / a) * 1.15)} free value={t} aria-label="x0" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <div style={{ overflowX: 'auto' }}>

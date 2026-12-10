@@ -6,6 +6,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 type Loc = { en: string; id: string }
 
@@ -264,11 +265,11 @@ export function AntiField() {
       <div className="amctl">
         <label className="lbl slider">
           x₀ = <b>{four(x0, sep)}</b>
-          <input type="range" min={xa} max={xb} step={(xb - xa) / 48} value={x0} aria-label="x0" onChange={(e) => setX0(Number(e.target.value))} />
+          <Range min={xa} max={xb} step={(xb - xa) / 48} value={x0} aria-label="x0" onChange={(e) => setX0(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           y₀ = <b>{four(y0, sep)}</b>
-          <input type="range" min={ya} max={yb} step={(yb - ya) / 40} value={y0} aria-label="y0" onChange={(e) => setY0(Number(e.target.value))} />
+          <Range min={ya} max={yb} step={(yb - ya) / 40} value={y0} aria-label="y0" onChange={(e) => setY0(Number(e.target.value))} />
         </label>
       </div>
       <Plot
@@ -346,19 +347,19 @@ export function AntiFall() {
       <div className="amctl">
         <label className="lbl slider">
           v₀ = <b>{four(v0, sep)}</b> m/s
-          <input type="range" min={-10} max={20} step={0.1} value={v0} aria-label="v0" onChange={(e) => setV0(Number(e.target.value))} />
+          <Range min={-10} max={20} step={0.1} value={v0} aria-label="v0" onChange={(e) => setV0(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           s₀ = <b>{four(h0, sep)}</b> m
-          <input type="range" min={0} max={60} step={0.5} value={h0} aria-label="s0" onChange={(e) => setH0(Number(e.target.value))} />
+          <Range min={0} max={60} step={0.5} value={h0} aria-label="s0" onChange={(e) => setH0(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           g = <b>{four(g, sep)}</b> m/s²
-          <input type="range" min={1} max={25} step={0.1} value={g} aria-label="g" onChange={(e) => setG(Number(e.target.value))} />
+          <Range min={1} max={25} step={0.1} value={g} aria-label="g" onChange={(e) => setG(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           t = <b>{four(t, sep)}</b> s
-          <input type="range" min={0} max={1} step={0.005} value={frac} aria-label="t" onChange={(e) => setFrac(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => m.tLand * q} free value={frac} aria-label="t" onChange={(e) => setFrac(Number(e.target.value))} />
         </label>
       </div>
       {m.tLand > 0 ? (

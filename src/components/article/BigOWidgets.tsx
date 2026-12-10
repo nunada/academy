@@ -7,6 +7,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 const four = (x: number, sep: string): string => show(Number(x.toPrecision(5)), sep)
 
@@ -187,7 +188,7 @@ export function BigOGrowth() {
     <Frame name="bigogrowth">
       <label className="lbl slider">
         n = <b>{n.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</b>
-        <input type="range" min={0} max={7} step={0.05} value={t} aria-label="n" onChange={(e) => setT(Number(e.target.value))} />
+        <Range min={0} max={7} step={0.05} at={(q) => Math.max(1, Math.round(10 ** q))} free value={t} aria-label="n" onChange={(e) => setT(Number(e.target.value))} />
       </label>
       <div className="chips">
         {RATES.map((q, i) => (

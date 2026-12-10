@@ -6,6 +6,7 @@ import { ratAdd, ratMul } from '../../lib/rationals'
 import { sqrtParts } from '../../lib/triangle'
 import { circle, inscribedAngles, lineMeets, polygonBounds, power, position, rat, relation, sectorOf, tangentsFrom, type Circle, type LineMeet, type Pt, type Rat, type Relation } from '../../lib/circle'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -212,7 +213,7 @@ export function CircleCalc() {
         <Field label={tc(GIVENS.find((g) => g.id === given)!.label)} value={text} set={setText} width="7em" />
         <label className="lbl slider">
           θ = <b>{theta}°</b>
-          <input type="range" min={0} max={360} value={theta} aria-label="θ" onChange={(e) => setTheta(Number(e.target.value))} />
+          <Range min={0} max={360} value={theta} aria-label="θ" onChange={(e) => setTheta(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">
@@ -256,7 +257,7 @@ export function CircleAngles() {
         {sliders.map(([name, val, set]) => (
           <label key={name} className="lbl slider">
             {name} = <b>{val}°</b>
-            <input type="range" min={0} max={359} value={val} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+            <Range min={0} max={359} value={val} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
           </label>
         ))}
       </div>
@@ -590,7 +591,7 @@ export function PiBounds() {
     <Frame name="pibound">
       <label className="lbl slider">
         {tc(L('Sides', 'Sisi'))} n = <b>{b.n}</b>
-        <input type="range" min={0} max={12} value={k} aria-label="n" onChange={(e) => setK(Number(e.target.value))} />
+        <Range min={0} max={12} at={(q) => polygonBounds(q).n} value={k} aria-label="n" onChange={(e) => setK(Number(e.target.value))} />
       </label>
       <div className="chips">
         {[0, 1, 2, 3, 4, 6, 9].map((kk) => (

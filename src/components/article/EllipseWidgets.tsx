@@ -32,6 +32,7 @@ import {
 } from '../../lib/ellipse'
 import { Rich } from '../ui'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ number helpers */
 
@@ -84,8 +85,7 @@ export function EllipseString() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('string', 'tali'))} <Tex src={`2a=${tc0(len, sep)}`} />
-          <input
-            type="range"
+          <Range
             min={4}
             max={12}
             step={0.5}
@@ -100,11 +100,11 @@ export function EllipseString() {
         </label>
         <label className="lbl slider">
           {tc(L('pins', 'paku'))} <Tex src={`2c=${tc0(2 * c, sep)}`} />
-          <input type="range" min={0} max={len - 0.5} step={0.5} value={Math.min(pins, len - 0.5)} aria-label={tc(L('distance between the two pins, 2c', 'jarak kedua paku, 2c'))} onChange={(e) => setPins(Number(e.target.value))} />
+          <Range min={0} max={len - 0.5} step={0.5} value={Math.min(pins, len - 0.5)} aria-label={tc(L('distance between the two pins, 2c', 'jarak kedua paku, 2c'))} onChange={(e) => setPins(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('pencil', 'pensil'))} <b>{deg}°</b>
-          <input type="range" min={0} max={360} step={1} value={deg} aria-label={tc(L('how far round the pencil has gone, in degrees', 'seberapa jauh pensil sudah berputar, dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
+          <Range min={0} max={360} step={1} value={deg} aria-label={tc(L('how far round the pencil has gone, in degrees', 'seberapa jauh pensil sudah berputar, dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -473,11 +473,11 @@ export function EllipseMeasure() {
       <div className="amctl">
         <label className="lbl slider">
           <Tex src={`a=${tc0(aIn, sep)}`} />
-          <input type="range" min={0.5} max={10} step={0.5} value={aIn} aria-label={tc(L('semi-axis a', 'setengah sumbu a'))} onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.5} value={aIn} aria-label={tc(L('semi-axis a', 'setengah sumbu a'))} onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           <Tex src={`b=${tc0(bIn, sep)}`} />
-          <input type="range" min={0.5} max={10} step={0.5} value={bIn} aria-label={tc(L('semi-axis b', 'setengah sumbu b'))} onChange={(e) => setB(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.5} value={bIn} aria-label={tc(L('semi-axis b', 'setengah sumbu b'))} onChange={(e) => setB(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -559,11 +559,11 @@ export function EllipseReflect() {
       <div className="amctl">
         <label className="lbl slider">
           <Tex src={`e=${tn(ecc, sep, 2)}`} />
-          <input type="range" min={0} max={0.95} step={0.01} value={ecc} aria-label={tc(L('eccentricity', 'eksentrisitas'))} onChange={(e) => setEcc(Number(e.target.value))} />
+          <Range min={0} max={0.95} step={0.01} value={ecc} aria-label={tc(L('eccentricity', 'eksentrisitas'))} onChange={(e) => setEcc(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('point', 'titik'))} <b>{deg}°</b>
-          <input type="range" min={0} max={359} step={1} value={deg} aria-label={tc(L('where the ray meets the ellipse, as an angle', 'tempat sinar mengenai elips, sebagai sudut'))} onChange={(e) => setDeg(Number(e.target.value))} />
+          <Range min={0} max={359} step={1} value={deg} aria-label={tc(L('where the ray meets the ellipse, as an angle', 'tempat sinar mengenai elips, sebagai sudut'))} onChange={(e) => setDeg(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">
@@ -670,7 +670,7 @@ export function EllipseOrbit() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('time since perihelion', 'waktu sejak perihelion'))} <b>{timeText}</b>
-          <input type="range" min={0} max={1} step={0.005} value={f} aria-label={tc(L('time since perihelion, as a part of one orbit', 'waktu sejak perihelion, sebagai bagian dari satu putaran'))} onChange={(ev) => setF(Number(ev.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => (T < 3 ? q * T * 365.25 : q * T)} free value={f} aria-label={tc(L('time since perihelion, as a part of one orbit', 'waktu sejak perihelion, sebagai bagian dari satu putaran'))} onChange={(ev) => setF(Number(ev.target.value))} />
         </label>
       </div>
       <svg

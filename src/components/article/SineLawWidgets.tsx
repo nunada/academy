@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { areaThreeWays, circumradius, place, ratios, solveAAS, solveSSA, ssaKind, ssaPoints, survey, surveyWorstError, type SsaKind } from '../../lib/sinelaw'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {
@@ -131,15 +132,15 @@ export function SineLawRatio() {
       </div>
       <label className="lbl slider">
         A = <b>{A}°</b>
-        <input type="range" min={5} max={170} step={1} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
+        <Range min={5} max={170} step={1} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         B = <b>{B}°</b>
-        <input type="range" min={5} max={170} step={1} value={B} aria-label="B" onChange={(e) => setB(Number(e.target.value))} />
+        <Range min={5} max={170} step={1} value={B} aria-label="B" onChange={(e) => setB(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         a = <b>{short(a, sep, 1)}</b>
-        <input type="range" min={2} max={20} step={0.5} value={a} aria-label="a" onChange={(e) => setA2(Number(e.target.value))} />
+        <Range min={2} max={20} step={0.5} value={a} aria-label="a" onChange={(e) => setA2(Number(e.target.value))} />
       </label>
       {svg}
       <div className="wgtout" aria-live="polite">
@@ -247,15 +248,15 @@ export function SineLawAmbiguous() {
       </div>
       <label className="lbl slider">
         A = <b>{A}°</b>
-        <input type="range" min={10} max={150} step={1} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
+        <Range min={10} max={150} step={1} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         b = <b>{short(b, sep, 1)}</b>
-        <input type="range" min={2} max={8} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+        <Range min={2} max={8} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         a = <b>{short(a, sep, 1)}</b>
-        <input type="range" min={0.5} max={12} step={0.1} value={a} aria-label="a" onChange={(e) => setA2(Number(e.target.value))} />
+        <Range min={0.5} max={12} step={0.1} value={a} aria-label="a" onChange={(e) => setA2(Number(e.target.value))} />
       </label>
       <svg viewBox={`0 0 ${f.W} ${f.H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 440, display: 'block', margin: '6px auto' }}>
         <circle cx={f.X(C[0])} cy={f.Y(C[1])} r={a * f.s} fill="none" stroke="var(--muted)" strokeWidth={1.2} strokeDasharray="5 4" />
@@ -369,15 +370,15 @@ export function SineLawSurvey() {
     <Frame name="lssurvey">
       <label className="lbl slider">
         L = <b>{Lb} m</b>
-        <input type="range" min={20} max={200} step={10} value={Lb} aria-label="L" onChange={(e) => setL(Number(e.target.value))} />
+        <Range min={20} max={200} step={10} value={Lb} aria-label="L" onChange={(e) => setL(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         α = <b>{alpha}°</b>
-        <input type="range" min={10} max={120} step={1} value={alpha} aria-label="alpha" onChange={(e) => setAlpha(Number(e.target.value))} />
+        <Range min={10} max={120} step={1} value={alpha} aria-label="alpha" onChange={(e) => setAlpha(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         β = <b>{beta}°</b>
-        <input type="range" min={10} max={120} step={1} value={beta} aria-label="beta" onChange={(e) => setBeta(Number(e.target.value))} />
+        <Range min={10} max={120} step={1} value={beta} aria-label="beta" onChange={(e) => setBeta(Number(e.target.value))} />
       </label>
       <div className="chips">
         {[0.5, 1, 2].map((q) => (

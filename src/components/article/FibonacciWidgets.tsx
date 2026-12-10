@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n'
 import { binetDouble, correctDecimals, fib, fibDoubling, fibMod, gcdIdentity, identityRows, loopAdds, memoCalls, naiveCalls, pisano, ratioDigits, representations, residues, zeckendorf } from '../../lib/fibonacci'
 import { Frame, L, groupNumber, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A BigInt written in full when it is short and as m × 10^e when it is long. */
 function bigText(v: bigint, lang: 'en' | 'id', sep: string): string {
@@ -28,7 +29,7 @@ export function FibExplore() {
     <Frame name="fibexplore">
       <label className="lbl slider">
         n = <b>{n}</b>
-        <input type="range" min={1} max={120} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={120} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div className="wgtout" aria-live="polite">
         <p className="okline">
@@ -104,7 +105,7 @@ export function FibCompute() {
     <Frame name="fibcompute">
       <label className="lbl slider">
         n = <b>{groupNumber(n, lang)}</b>
-        <input type="range" min={0} max={5} step={0.05} value={t} aria-label="n" onChange={(e) => setT(Number(e.target.value))} />
+        <Range min={0} max={5} step={0.05} at={(q) => Math.max(1, Math.round(10 ** q))} free value={t} aria-label="n" onChange={(e) => setT(Number(e.target.value))} />
       </label>
       <div style={{ overflowX: 'auto' }}>
         <table className="rtable">
@@ -197,7 +198,7 @@ export function FibIdentities() {
     <Frame name="fibidentity">
       <label className="lbl slider">
         n = <b>{n}</b>
-        <input type="range" min={1} max={40} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={40} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div style={{ overflowX: 'auto' }}>
         <table className="rtable">

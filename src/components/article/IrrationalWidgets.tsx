@@ -21,6 +21,7 @@ import {
   type Surd,
 } from '../../lib/irrational'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -297,7 +298,7 @@ export function Convergents() {
       </div>
       <label className="lbl slider">
         {tc(L('terms', 'suku'))} = <b>{terms}</b>
-        <input type="range" min={1} max={12} value={terms} aria-label={tc(L('terms', 'suku'))} onChange={(e) => setTerms(Number(e.target.value))} />
+        <Range min={1} max={12} value={terms} aria-label={tc(L('terms', 'suku'))} onChange={(e) => setTerms(Number(e.target.value))} />
       </label>
       <div className="wgtout" aria-live="polite">
         <p>

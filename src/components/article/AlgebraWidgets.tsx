@@ -20,6 +20,7 @@ import {
 } from '../../lib/algebra'
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -296,7 +297,7 @@ export function AreaModel() {
   const slider = (name: string, v: number, set: (n: number) => void) => (
     <label className="lbl slider">
       {name} = <b>{v}</b>
-      <input type="range" min={1} max={9} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={1} max={9} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
 

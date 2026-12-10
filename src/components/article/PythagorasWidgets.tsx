@@ -5,6 +5,7 @@ import { gcd, parseRational } from '../../lib/realnum'
 import { ratMul } from '../../lib/rationals'
 import { children, euclid, hypotenuse, isPrimitive, oddFirst, otherLeg, parent, triplesUpTo, triplesWithLeg, type Missing, type Rat, type Triple } from '../../lib/pythagoras'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -201,11 +202,11 @@ export function PythagorasProof() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{a}</b>
-          <input type="range" min={1} max={9} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1} max={9} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           b = <b>{b}</b>
-          <input type="range" min={1} max={9} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+          <Range min={1} max={9} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox={`0 0 ${W} ${W}`} className="quadsvg pythsvg" role="img" aria-label={tc(L('A square of side a plus b filled by four equal right triangles and either one tilted square or two squares', 'Persegi bersisi a ditambah b yang diisi empat segitiga siku-siku sama besar dan satu persegi miring atau dua persegi'))}>

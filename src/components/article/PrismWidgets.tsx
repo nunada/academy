@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { criticalAngle, generalPrism, inscribedAreaRatio, minDeviation, prismCounts, prismDeviation, prismInCircle, regularBase, rightPrism, type P2 } from '../../lib/prism'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {
@@ -98,7 +99,7 @@ export function PrismBuild() {
   const slider = (name: string, v: number, set: (x: number) => void, min: number, max: number, step: number) => (
     <label className="lbl slider">
       {name} = <b>{short(v, sep)}</b>
-      <input type="range" min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
   const label = `${tc(NAMES[n])}${lean > 0 ? tc(L(', leaning', ', miring')) : ''}: ${tc(L('volume', 'volume'))} ${fmt(g.volume, sep, 2)}, ${tc(L('surface', 'luas permukaan'))} ${fmt(g.surface, sep, 2)}`
@@ -218,7 +219,7 @@ export function PrismNet() {
   const slider = (name: string, v: number, set: (x: number) => void, min: number, max: number, step: number) => (
     <label className="lbl slider">
       {name} = <b>{short(v, sep)}</b>
-      <input type="range" min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
   return (
@@ -276,7 +277,7 @@ export function PrismCylinder() {
       </div>
       <label className="lbl slider">
         {tc(L('sides of the base n', 'banyak sisi alas n'))} = <b>{n}</b>
-        <input type="range" min={3} max={120} step={1} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={3} max={120} step={1} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <svg viewBox="0 0 220 220" role="img" aria-label={`${n} ${tc(L('sided regular polygon inside a circle', 'sisi, segi banyak beraturan di dalam lingkaran'))}`} style={{ width: '100%', maxWidth: 240, display: 'block', margin: '6px auto' }}>
         <circle cx={110} cy={110} r={90} fill="none" stroke="var(--coral)" strokeWidth={2} />
@@ -420,7 +421,7 @@ export function PrismLight() {
   const slider = (name: string, v: number, set: (x: number) => void, min: number, max: number, step: number, digits = 0) => (
     <label className="lbl slider">
       {name} = <b>{fmt(v, sep, digits)}</b>
-      <input type="range" min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={min} max={max} step={step} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
   const outcome = !red ? null : red.missed ? 'missed' : !red.d2 ? 'trapped' : 'out'

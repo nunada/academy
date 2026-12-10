@@ -8,6 +8,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { num, show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------ differentiating step by step */
 
@@ -180,7 +181,7 @@ export function ExponentialBase() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{show(a, sep)}</b>
-          <input type="range" min={1.2} max={4} step={0.01} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1.2} max={4} step={0.01} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">
@@ -259,7 +260,7 @@ export function ProductBox() {
   const slider = (label: string, val: number, set: (n: number) => void, min: number, max: number, step: number) => (
     <label className="lbl slider">
       {label} = <b>{show(val, sep)}</b>
-      <input type="range" min={min} max={max} step={step} value={val} aria-label={label} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={min} max={max} step={step} value={val} aria-label={label} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
   return (

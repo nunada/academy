@@ -27,6 +27,8 @@ import {
   type TimeKey,
 } from '../../lib/prayer'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
+import { timeHours, timeText } from '../../lib/rangevalue'
 
 /** The five widgets of the "Prayer Times" article. */
 
@@ -44,6 +46,12 @@ function fx(x: number, sep: string, digits = 2): string {
 }
 const tx = (x: number, sep: string, digits = 2): string => fx(x, sep, digits).replace('−', '-')
 const clockOf = (h: number | null) => (h === null ? '—' : hhmm(Math.round(h * 60)))
+const isoDay = (n: number) => new Date(Date.UTC(YEAR, 0, 1 + n)).toISOString().slice(0, 10)
+/** The slider's day number for a date typed as yyyy-mm-dd, or null outside the year. */
+const dayIndex = (s: string): number | null => {
+  const n = Math.round((Date.parse(`${s}T00:00:00Z`) - Date.UTC(YEAR, 0, 1)) / 86400000)
+  return n >= 0 && n <= 364 ? n : null
+}
 const utcLabel = (tz: number) => `UTC${tz < 0 ? '−' : '+'}${Math.abs(tz)}`
 
 const RULES: { key: HighRule; label: Loc }[] = [
@@ -254,7 +262,7 @@ function DaySlider({ value, onChange }: { value: number; onChange: (n: number) =
   return (
     <label className="lbl slider">
       {tc(L('date', 'tanggal'))} <b>{date(d)}</b>
-      <input type="range" min={0} max={364} step={1} value={value} aria-label={tc(L('day of the year', 'hari ke berapa dalam setahun'))} aria-valuetext={date(d)} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range min={0} max={364} step={1} native={{ type: 'date', get: (q) => isoDay(q), set: (s) => dayIndex(s) }} value={value} aria-label={tc(L('day of the year', 'hari ke berapa dalam setahun'))} aria-valuetext={date(d)} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -314,7 +322,7 @@ export function PrayerAltitude() {
         <DaySlider value={n} onChange={setN} />
         <label className="lbl slider">
           {tc(L('clock', 'jam'))} <b>{clockOf(h)}</b>
-          <input type="range" min={0} max={23.75} step={0.25} value={h} aria-label={tc(L('time of day', 'jam dalam sehari'))} aria-valuetext={clockOf(h)} onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0} max={23.75} step={0.25} native={{ type: 'time', get: (q) => timeText(q), set: (s) => timeHours(s) }} value={h} aria-label={tc(L('time of day', 'jam dalam sehari'))} aria-valuetext={clockOf(h)} onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -428,12 +436,12 @@ export function PrayerShadow() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('latitude', 'lintang'))} <b>{Math.abs(lat)}° {lat >= 0 ? tc(L('N', 'LU')) : tc(L('S', 'LS'))}</b>
-          <input type="range" min={-45} max={45} step={1} value={lat} aria-label={tc(L('latitude', 'lintang'))} onChange={(e) => setLat(Number(e.target.value))} />
+          <Range min={-45} max={45} step={1} value={lat} aria-label={tc(L('latitude', 'lintang'))} onChange={(e) => setLat(Number(e.target.value))} />
         </label>
         <DaySlider value={n} onChange={setN} />
         <label className="lbl slider">
           {tc(L('hours after noon', 'lama setelah kulminasi'))} <b>{hm(wait)}</b>
-          <input type="range" min={0} max={6} step={0.05} value={wait} aria-label={tc(L('hours after noon', 'lama setelah kulminasi'))} aria-valuetext={hm(wait)} onChange={(e) => setWait(Number(e.target.value))} />
+          <Range min={0} max={6} step={0.05} native={{ type: 'time', get: (q) => timeText(q), set: (s) => timeHours(s, 0, 6) }} value={wait} aria-label={tc(L('hours after noon', 'lama setelah kulminasi'))} aria-valuetext={hm(wait)} onChange={(e) => setWait(Number(e.target.value))} />
         </label>
       </div>
       <svg

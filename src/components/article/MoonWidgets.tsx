@@ -26,6 +26,7 @@ import {
 } from '../../lib/moon'
 import { Rich } from '../ui'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ number helpers */
 
@@ -125,7 +126,7 @@ export function MoonSync() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('day', 'hari ke'))} <b>{fx(t, sep, 1)}</b>
-          <input type="range" min={0} max={SIDEREAL_MONTH} step={0.05} value={t} aria-label={tc(L('days since the start of the orbit', 'hari sejak awal orbit'))} onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={SIDEREAL_MONTH} step={0.05} value={t} aria-label={tc(L('days since the start of the orbit', 'hari sejak awal orbit'))} onChange={(e) => setT(Number(e.target.value))} />
         </label>
         <button type="button" className="chip" aria-pressed={playing} onClick={() => setPlaying((p) => !p)}>
           {playing ? tc(L('pause', 'jeda')) : tc(L('play', 'putar'))}
@@ -235,7 +236,7 @@ export function MoonMonth() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('days after new moon', 'hari setelah bulan baru'))} <b>{fx(t, sep, 2)}</b>
-          <input type="range" min={0} max={30} step={0.05} value={t} aria-label={tc(L('days after new moon', 'hari setelah bulan baru'))} onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={30} step={0.05} value={t} aria-label={tc(L('days after new moon', 'hari setelah bulan baru'))} onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -311,7 +312,7 @@ export function MoonPhase() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('age of the Moon', 'umur Bulan'))} <b>{fx(age, sep, 1)}</b> {tc(L('days', 'hari'))}
-          <input type="range" min={0} max={29.5} step={0.1} value={age} aria-label={tc(L('days since new moon', 'hari sejak bulan baru'))} onChange={(e) => setAge(Number(e.target.value))} />
+          <Range min={0} max={29.5} step={0.1} value={age} aria-label={tc(L('days since new moon', 'hari sejak bulan baru'))} onChange={(e) => setAge(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips">
@@ -468,7 +469,7 @@ export function MoonLibration() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('day', 'hari ke'))} <b>{fx(t, sep, 1)}</b>
-          <input type="range" min={0} max={110} step={0.25} value={t} aria-label={tc(L('days', 'hari'))} onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={110} step={0.25} value={t} aria-label={tc(L('days', 'hari'))} onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -576,7 +577,7 @@ export function MoonPath() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('Earth–Moon distance', 'jarak Bumi–Bulan'))} <b>×{fx(k, sep, 1)}</b>
-          <input type="range" min={1} max={40} step={0.5} value={k} aria-label={tc(L('the Earth–Moon distance, as a multiple of the real one', 'jarak Bumi–Bulan, sebagai kelipatan jarak sebenarnya'))} onChange={(e) => setK(Number(e.target.value))} />
+          <Range min={1} max={40} step={0.5} value={k} aria-label={tc(L('the Earth–Moon distance, as a multiple of the real one', 'jarak Bumi–Bulan, sebagai kelipatan jarak sebenarnya'))} onChange={(e) => setK(Number(e.target.value))} />
         </label>
       </div>
       <svg

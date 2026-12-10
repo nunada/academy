@@ -6,6 +6,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /** The formula inside a chip label of the power examples, typeset as TeX. */
 const POWER_FORMULAS: Record<string, [string, string]> = {
@@ -152,7 +153,7 @@ export function LinearizeTool() {
         <div className="amctl">
           <label className="lbl slider">
             x = <b>{show(Number(x.toPrecision(5)), sep)}</b> ({tc(L('distance from a', 'jarak dari a'))}: {show(Number(tv.toPrecision(3)), sep)})
-            <input type="range" min={lo - a} max={hi - a} step={(hi - lo) / 400} value={tv} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
+            <Range min={lo - a} max={hi - a} step={(hi - lo) / 400} at={(q) => a + q} free value={tv} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
           </label>
         </div>
         <p className="small muted">{tc(L('The function (dark) and its linearization at a (the straight line)', 'Fungsi (gelap) dan linearisasinya di a (garis lurus)'))}</p>
@@ -241,7 +242,7 @@ export function ZoomIn() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('magnification', 'pembesaran'))}: <b>{show(10 ** z, sep)}×</b> ({tc(L('window width', 'lebar jendela'))} 2h = {show(Number((2 * h).toPrecision(3)), sep)})
-          <input type="range" min={0} max={3.5} step={0.05} value={z} aria-label="zoom" onChange={(e) => setZ(Number(e.target.value))} />
+          <Range min={0} max={3.5} step={0.05} at={(q) => 10 ** q} free suffix="×" value={z} aria-label="zoom" onChange={(e) => setZ(Number(e.target.value))} />
         </label>
       </div>
       <Plot
@@ -313,7 +314,7 @@ export function DifferentialGap() {
       <div className="amctl">
         <label className="lbl slider">
           dx = Δx = <b>{show(Number(dx.toPrecision(3)), sep)}</b>
-          <input type="range" min={-1} max={1} step={0.01} value={d} aria-label="dx" onChange={(e) => setD(Number(e.target.value))} />
+          <Range min={-1} max={1} step={0.01} at={(q) => Math.max(p.xr[0] - p.a + span * 0.02, Math.min(p.xr[1] - p.a - span * 0.02, q * span * 0.4))} free value={d} aria-label="dx" onChange={(e) => setD(Number(e.target.value))} />
         </label>
       </div>
       <Plot
@@ -386,11 +387,11 @@ export function ErrorPercent() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('error in measuring x', 'galat dalam mengukur x'))} = <b>{show(pct, sep)}%</b>
-          <input type="range" min={-20} max={20} step={0.5} value={pct} aria-label="p" onChange={(e) => setPct(Number(e.target.value))} />
+          <Range min={-20} max={20} step={0.5} value={pct} aria-label="p" onChange={(e) => setPct(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('allowed error in y', 'galat yang diizinkan pada y'))} = <b>{show(q, sep)}%</b>
-          <input type="range" min={0.5} max={10} step={0.5} value={q} aria-label="q" onChange={(e) => setQ(Number(e.target.value))} />
+          <Range min={0.5} max={10} step={0.5} value={q} aria-label="q" onChange={(e) => setQ(Number(e.target.value))} />
         </label>
       </div>
       <p className="small muted">{tc(L('The change in y in percent against the error in x in percent: the exact curve (dark) and the estimate (straight line)', 'Perubahan y dalam persen terhadap galat x dalam persen: kurva eksak (gelap) dan perkiraannya (garis lurus)'))}</p>

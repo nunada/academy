@@ -30,6 +30,7 @@ import { evaluateAt } from '../lib/expr'
 import { useI18n } from '../i18n'
 import { texSpeech } from '../lib/texspeech'
 import { Rich } from './ui'
+import { Range } from './RangeInput'
 
 type P = [number, number]
 
@@ -958,12 +959,11 @@ export function FigureView({ figure }: { figure: Figure }) {
               <span>
                 <i>{p.label ?? p.name}</i> = {show(params[p.name] ?? p.value, 2)}
               </span>
-              <input
-                type="range"
+              <Range
                 min={p.min}
                 max={p.max}
                 step={p.step ?? 0.1}
-                value={params[p.name] ?? p.value}
+                aria-label={p.label ?? p.name} value={params[p.name] ?? p.value}
                 onChange={(e) => setParams((prev) => ({ ...prev, [p.name]: Number(e.target.value) }))}
               />
             </label>

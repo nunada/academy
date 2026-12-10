@@ -6,6 +6,7 @@ import { parseInteger } from '../../lib/integers'
 import { ratAdd, ratMul, ratSub } from '../../lib/rationals'
 import { analyse, fromTwoTerms, geometricRatio, linearForm, nthTerm, partialSum, rat, sumFirstLast, terms, type Rat } from '../../lib/sequences'
 import { Frame, L, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -117,7 +118,7 @@ export function SequenceExplorer() {
       </div>
       <label className="lbl slider">
         n = <b>{n}</b>
-        <input type="range" min={1} max={20} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
+        <Range min={1} max={20} value={n} aria-label="n" onChange={(e) => setN(Number(e.target.value))} />
       </label>
       <div className="chips">
         {[['3', '4'], ['10', '-3'], ['1/2', '1/2'], ['7', '0'], ['-5', '2.5']].map(([x, y]) => (

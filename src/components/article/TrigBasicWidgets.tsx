@@ -27,6 +27,7 @@ import {
   type Wave,
 } from '../../lib/trigbasic'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark; `–` where it is undefined. */
 function fmt(x: number, sep: string, digits = 4): string {
@@ -131,11 +132,11 @@ export function TrigRatio() {
     <Frame name="trigratio">
       <label className="lbl slider">
         {tc(L('angle A', 'sudut A'))} = <b>{angle}°</b>
-        <input type="range" min={5} max={85} step={1} value={angle} aria-label={tc(L('angle A in degrees', 'sudut A dalam derajat'))} onChange={(e) => setAngle(Number(e.target.value))} />
+        <Range min={5} max={85} step={1} value={angle} aria-label={tc(L('angle A in degrees', 'sudut A dalam derajat'))} onChange={(e) => setAngle(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         {tc(L('hypotenuse', 'sisi miring'))} = <b>{hyp}</b>
-        <input type="range" min={1} max={12} step={1} value={hyp} aria-label={tc(L('length of the hypotenuse', 'panjang sisi miring'))} onChange={(e) => setHyp(Number(e.target.value))} />
+        <Range min={1} max={12} step={1} value={hyp} aria-label={tc(L('length of the hypotenuse', 'panjang sisi miring'))} onChange={(e) => setHyp(Number(e.target.value))} />
       </label>
       <div className="chips">
         {(['A', 'B'] as const).map((q) => (
@@ -319,7 +320,7 @@ export function TrigCircle() {
     <Frame name="trigcircle">
       <label className="lbl slider">
         {tc(L('angle', 'sudut'))} = <b>{short(deg, sep, 1)}°</b>
-        <input type="range" min={-360} max={720} step={1} value={Math.round(deg)} aria-label={tc(L('angle in degrees', 'sudut dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
+        <Range min={-360} max={720} step={1} box={{ value: deg, min: -360, max: 720, step: 0.1, set: setDeg }} suffix="°" value={Math.round(deg)} aria-label={tc(L('angle in degrees', 'sudut dalam derajat'))} onChange={(e) => setDeg(Number(e.target.value))} />
       </label>
       <div className="chips">
         {CIRCLE_PRESETS.map((p) => (
@@ -565,19 +566,19 @@ export function TrigWave() {
       </div>
       <label className="lbl slider">
         a = <b>{short(w.a, sep, 1)}</b> ({tc(L('stretch and flip', 'regang dan balik'))})
-        <input type="range" min={0} max={VALUES_A.length - 1} step={1} value={ai} aria-label="a" aria-valuetext={String(w.a)} onChange={(e) => setAi(Number(e.target.value))} />
+        <Range min={0} max={VALUES_A.length - 1} step={1} at={(q) => VALUES_A[q]} value={ai} aria-label="a" aria-valuetext={String(w.a)} onChange={(e) => setAi(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         b = <b>{short(w.b, sep, 1)}</b> ({tc(L('squeeze', 'rapatkan'))})
-        <input type="range" min={0} max={VALUES_B.length - 1} step={1} value={bi} aria-label="b" aria-valuetext={String(w.b)} onChange={(e) => setBi(Number(e.target.value))} />
+        <Range min={0} max={VALUES_B.length - 1} step={1} at={(q) => VALUES_B[q]} value={bi} aria-label="b" aria-valuetext={String(w.b)} onChange={(e) => setBi(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         c = <b>{c}°</b> ({tc(L('shift right', 'geser ke kanan'))})
-        <input type="range" min={-180} max={180} step={15} value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
+        <Range min={-180} max={180} step={15} typeStep={1} suffix="°" value={c} aria-label="c" onChange={(e) => setC(Number(e.target.value))} />
       </label>
       <label className="lbl slider">
         d = <b>{short(d, sep, 1)}</b> ({tc(L('shift up', 'geser ke atas'))})
-        <input type="range" min={-3} max={3} step={0.5} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
+        <Range min={-3} max={3} step={0.5} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
       </label>
       <Tex src={formula} display />
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} style={{ width: '100%', maxWidth: 480, display: 'block', margin: '6px auto' }}>
@@ -654,12 +655,12 @@ export function TrigIdentity() {
       </div>
       <label className="lbl slider">
         x = <b>{x}°</b>
-        <input type="range" min={0} max={359} step={1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+        <Range min={0} max={359} step={1} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
       </label>
       {it.uses === 'xy' && (
         <label className="lbl slider">
           y = <b>{y}°</b>
-          <input type="range" min={0} max={359} step={1} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
+          <Range min={0} max={359} step={1} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
         </label>
       )}
       <div style={{ overflowX: 'auto' }}>

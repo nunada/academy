@@ -15,6 +15,7 @@ import { buildProfile, type Solid3D } from '../lib/solid3d'
 import { useI18n } from '../i18n'
 import { useTheme } from '../lib/theme'
 import { Rich } from './ui'
+import { Range } from './RangeInput'
 
 const figColor = (role: Solid3D['color']): THREE.Color => {
   const css = getComputedStyle(document.documentElement).getPropertyValue(`--fig-${role ?? 'result'}`).trim()
@@ -292,7 +293,7 @@ export function Solid3DView({ solid }: { solid: Solid3D }) {
           <span>
             <i>{tc({ en: 'reveal', id: 'bukaan' })}</i> = {Math.round(sweep)}°
           </span>
-          <input type="range" min={20} max={360} step={5} value={sweep} onChange={(e) => setSweep(Number(e.target.value))} />
+          <Range min={20} max={360} step={5} aria-label={tc({ en: 'reveal', id: 'bukaan' })} suffix="°" value={sweep} onChange={(e) => setSweep(Number(e.target.value))} />
         </label>
       </div>
 

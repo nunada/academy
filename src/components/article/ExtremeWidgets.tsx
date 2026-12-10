@@ -6,6 +6,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 const four = (x: number, sep: string): string => show(Number(x.toPrecision(5)), sep)
 
@@ -244,15 +245,15 @@ export function BoxVolume() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('sheet width', 'lebar karton'))} = <b>{show(w, sep)}</b>
-          <input type="range" min={6} max={30} step={1} value={w} aria-label="w" onChange={(e) => setW(Number(e.target.value))} />
+          <Range min={6} max={30} step={1} value={w} aria-label="w" onChange={(e) => setW(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('sheet length', 'panjang karton'))} = <b>{show(l, sep)}</b>
-          <input type="range" min={6} max={40} step={1} value={l} aria-label="l" onChange={(e) => setL(Number(e.target.value))} />
+          <Range min={6} max={40} step={1} value={l} aria-label="l" onChange={(e) => setL(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('side of the cut squares', 'sisi persegi yang dipotong'))} x = <b>{four(x, sep)}</b>
-          <input type="range" min={0} max={1} step={0.005} value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => Math.min(half, Math.max(0, q * half))} free value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 440 210" className="dersvg" role="img" aria-label={tc(L('A rectangular sheet with a square cut from each corner', 'Karton persegi panjang dengan sebuah persegi dipotong dari setiap sudut'))}>

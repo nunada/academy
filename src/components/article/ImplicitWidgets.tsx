@@ -5,6 +5,7 @@ import { contour, curveFn, implicitDerivative, parseEquation, secondDerivative, 
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */
 const tx = (x: number, sep: string): string => show(x, sep).replace('−', '-')
@@ -278,7 +279,7 @@ export function ImplicitSlide() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('position', 'posisi'))} <b>{deg}°</b>
-          <input type="range" min={0} max={359} step={1} value={deg} aria-label="angle" onChange={(e) => setDeg(Number(e.target.value))} />
+          <Range min={0} max={359} step={1} value={deg} aria-label="angle" onChange={(e) => setDeg(Number(e.target.value))} />
         </label>
       </div>
       <ImplicitView H={H} half={6} point={point} label={tc(L('A point moving round the curve, with its tangent line (green) and normal line (orange)', 'Titik yang bergerak mengelilingi kurva, dengan garis singgung (hijau) dan garis normalnya (jingga)'))} />

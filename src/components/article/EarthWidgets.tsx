@@ -22,6 +22,8 @@ import {
 import { clipLine, clipRing, densify, project, vec, view, type Pt } from '../../lib/globe'
 import { LAND } from '../../lib/worldOutline'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
+import { timeHours, timeText } from '../../lib/rangevalue'
 
 /* ------------------------------------------------------------------------ shared */
 
@@ -39,6 +41,12 @@ const MONTHS: Loc[] = [
 const YEAR = 2027
 /** The Julian day of 00:00 UTC on day `n` (0: 1 January) of 2027. */
 const dayStart = (n: number) => jdOfDate(YEAR, 1, 1) + n
+const isoDay = (n: number) => new Date(Date.UTC(YEAR, 0, 1 + n)).toISOString().slice(0, 10)
+/** The slider's day number for a date typed as yyyy-mm-dd, or null outside the year. */
+const dayIndex = (s: string): number | null => {
+  const n = Math.round((Date.parse(`${s}T00:00:00Z`) - Date.UTC(YEAR, 0, 1)) / 86400000)
+  return n >= 0 && n <= 364 ? n : null
+}
 const dayNumber = (m: number, d: number) => Math.round(jdOfDate(YEAR, m, d) - dayStart(0))
 
 function useDate() {
@@ -72,7 +80,7 @@ function DayControl({ value, onChange }: { value: number; onChange: (n: number) 
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('date', 'tanggal'))} <b>{date(value)}</b>
-          <input type="range" min={0} max={364} step={1} value={value} aria-label={tc(L('day of the year', 'hari ke berapa dalam setahun'))} aria-valuetext={date(value)} onChange={(e) => onChange(Number(e.target.value))} />
+          <Range min={0} max={364} step={1} native={{ type: 'date', get: (q) => isoDay(q), set: (s) => dayIndex(s) }} value={value} aria-label={tc(L('day of the year', 'hari ke berapa dalam setahun'))} aria-valuetext={date(value)} onChange={(e) => onChange(Number(e.target.value))} />
         </label>
       </div>
     </>
@@ -127,7 +135,7 @@ export function EarthGlobe() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('time', 'waktu'))} <b>{clock(ut)} UTC · {clock(jktHour)} WIB</b>
-          <input type="range" min={0} max={23.75} step={0.25} value={ut} aria-label={tc(L('time in UTC', 'waktu dalam UTC'))} aria-valuetext={`${clock(ut)} UTC`} onChange={(e) => setUt(Number(e.target.value))} />
+          <Range min={0} max={23.75} step={0.25} native={{ type: 'time', get: (q) => timeText(q), set: (s) => timeHours(s) }} value={ut} aria-label={tc(L('time in UTC', 'waktu dalam UTC'))} aria-valuetext={`${clock(ut)} UTC`} onChange={(e) => setUt(Number(e.target.value))} />
         </label>
       </div>
       <div className="chips" role="group" aria-label={tc(L('view', 'sudut pandang'))}>
@@ -206,11 +214,11 @@ export function EarthDay() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('toy planet: turns against the stars in one orbit', 'planet mainan: putaran terhadap bintang dalam satu orbit'))} <b>{year}</b>
-          <input type="range" min={4} max={36} step={1} value={year} aria-label={tc(L('turns in one orbit', 'putaran dalam satu orbit'))} onChange={(e) => { setYear(Number(e.target.value)); setTurns((t) => Math.min(t, Number(e.target.value))) }} />
+          <Range min={4} max={36} step={1} value={year} aria-label={tc(L('turns in one orbit', 'putaran dalam satu orbit'))} onChange={(e) => { setYear(Number(e.target.value)); setTurns((t) => Math.min(t, Number(e.target.value))) }} />
         </label>
         <label className="lbl slider">
           {tc(L('turns made', 'putaran yang sudah dilakukan'))} <b>{turns}</b>
-          <input type="range" min={0} max={year} step={1} value={turns} aria-label={tc(L('turns made', 'putaran yang sudah dilakukan'))} onChange={(e) => setTurns(Number(e.target.value))} />
+          <Range min={0} max={year} step={1} value={turns} aria-label={tc(L('turns made', 'putaran yang sudah dilakukan'))} onChange={(e) => setTurns(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -315,7 +323,7 @@ export function EarthSeasons() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('latitude', 'lintang'))} <b>{fx(Math.abs(lat), sep, 1)}° {ns(lat)}</b>
-          <input type="range" min={-90} max={90} step={0.1} value={lat} aria-label={tc(L('latitude', 'lintang'))} aria-valuetext={`${Math.abs(lat).toFixed(1)}° ${ns(lat)}`} onChange={(e) => setLat(Number(e.target.value))} />
+          <Range min={-90} max={90} step={0.1} value={lat} aria-label={tc(L('latitude', 'lintang'))} aria-valuetext={`${Math.abs(lat).toFixed(1)}° ${ns(lat)}`} onChange={(e) => setLat(Number(e.target.value))} />
         </label>
       </div>
       <svg
@@ -523,11 +531,11 @@ export function EarthFoucault() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('latitude', 'lintang'))} <b>{fx(Math.abs(lat), sep, 2)}° {ns(lat)}</b>
-          <input type="range" min={-90} max={90} step={0.05} value={lat} aria-label={tc(L('latitude', 'lintang'))} onChange={(e) => setLat(Number(e.target.value))} />
+          <Range min={-90} max={90} step={0.05} value={lat} aria-label={tc(L('latitude', 'lintang'))} onChange={(e) => setLat(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('hours', 'jam'))} <b>{fx(hours, sep, 1)}</b>
-          <input type="range" min={0} max={36} step={0.5} value={hours} aria-label={tc(L('hours since the start', 'jam sejak mulai'))} onChange={(e) => setHours(Number(e.target.value))} />
+          <Range min={0} max={36} step={0.5} value={hours} aria-label={tc(L('hours since the start', 'jam sejak mulai'))} onChange={(e) => setHours(Number(e.target.value))} />
         </label>
       </div>
       <svg

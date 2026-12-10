@@ -37,6 +37,7 @@ import {
   type XYKey,
 } from '../../lib/areabetween'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The four widgets of the "Area Between Curves" article. */
 
@@ -61,12 +62,12 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, onChange, shown }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; shown: string }) {
+function Slider({ label, value, min, max, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; at?: (v: number) => number; shown: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown}</b>
-      <input type="range" min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -218,7 +219,7 @@ export function AbCross() {
         options={CROSS_KEYS.map((q) => ({ key: q, label: <Tex src={CROSS_NAMES[q]} /> }))}
       />
       <div className="amctl">
-        <Slider label={L('right end x', 'ujung kanan x')} value={k} min={0} max={CROSS_STEPS} onChange={setK} shown={num(x, sep, 2)} />
+        <Slider label={L('right end x', 'ujung kanan x')} at={(q) => crossX(c, q)} value={k} min={0} max={CROSS_STEPS} onChange={setK} shown={num(x, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 146"
@@ -316,7 +317,7 @@ export function AbXY() {
         ]}
       />
       <div className="amctl">
-        <Slider label={dir === 'dx' ? L('place x', 'tempat x') : L('place y', 'tempat y')} value={k} min={0} max={XY_STEPS} onChange={setK} shown={num(t, sep, 2)} />
+        <Slider label={dir === 'dx' ? L('place x', 'tempat x') : L('place y', 'tempat y')} at={(q) => stripPos(c, dir, q)} value={k} min={0} max={XY_STEPS} onChange={setK} shown={num(t, sep, 2)} />
       </div>
       <svg
         viewBox="0 0 360 146"
@@ -376,7 +377,7 @@ export function AbSym() {
     <Frame name="absym">
       <Chips label={L('function', 'fungsi')} value={key} onChange={setKey} options={SYM_KEYS.map((q) => ({ key: q, label: <Tex src={SYM_NAMES[q]} /> }))} />
       <div className="amctl">
-        <Slider label={L('half-width a', 'setengah lebar a')} value={Math.min(k, SYM_MAX)} min={1} max={SYM_MAX} onChange={setK} shown={num(a, sep, 1)} />
+        <Slider label={L('half-width a', 'setengah lebar a')} at={symA} value={Math.min(k, SYM_MAX)} min={1} max={SYM_MAX} onChange={setK} shown={num(a, sep, 1)} />
       </div>
       <svg
         viewBox="0 0 360 146"

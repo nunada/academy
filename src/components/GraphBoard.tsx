@@ -17,6 +17,7 @@ import { toLatex } from '../lib/toLatex'
 import { useI18n } from '../i18n'
 import type { Loc } from '../content/types'
 import { Tex } from './ui'
+import { Range } from './RangeInput'
 
 const SIZE = 460
 const PAD = 26
@@ -361,12 +362,11 @@ export function GraphBoard() {
               <span>
                 <i>{name}</i> = {(paramValues[name] ?? PARAM_DEFAULT).toFixed(2).replace(/\.?0+$/, '') || '0'}
               </span>
-              <input
-                type="range"
+              <Range
                 min={PARAM_RANGE[0]}
                 max={PARAM_RANGE[1]}
                 step={0.1}
-                value={paramValues[name] ?? PARAM_DEFAULT}
+                aria-label={name} value={paramValues[name] ?? PARAM_DEFAULT}
                 onChange={(e) => setParamValues((p) => ({ ...p, [name]: Number(e.target.value) }))}
               />
             </label>

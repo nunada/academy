@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import { ARGS, CATEGORY_NAME, SYMBOLS, texDocument, texGen, texLint, type DiagKind, type DocClass, type DocPackage, type GenKind, type GenParams, type SymbolCategory } from '../../lib/latex'
 import { Tex } from '../ui'
 import { Frame, L } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** Copy text to the clipboard, saying so for a moment; the clipboard may be unavailable (an insecure page, a blocked permission). */
 function CopyButton({ text, label }: { text: string; label: { en: string; id: string } }) {
@@ -342,7 +343,7 @@ export function LatexDocument() {
       </div>
       <label className="lbl slider">
         {docClass === 'article' ? tc(L('sections', 'bagian')) : tc(L('chapters', 'bab'))} <b>{units}</b>
-        <input type="range" min={1} max={4} value={units} aria-label={tc(L('units', 'satuan'))} onChange={(e) => setUnits(Number(e.target.value))} />
+        <Range min={1} max={4} value={units} aria-label={tc(L('units', 'satuan'))} onChange={(e) => setUnits(Number(e.target.value))} />
       </label>
       <pre className="code" style={{ overflowX: 'auto', margin: '8px 0', maxHeight: '26em' }}>
         {r.source}

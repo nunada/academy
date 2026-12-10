@@ -33,6 +33,7 @@ import {
   type TermKey,
 } from '../../lib/sigma'
 import { Frame, L, Tex, groupNumber, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The six widgets of the "Sigma Notation and Limits of Finite Sums" article. */
 
@@ -59,12 +60,12 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
   )
 }
 
-function Slider({ label, value, min, max, onChange, shown }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; shown?: string }) {
+function Slider({ label, value, min, max, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; onChange: (v: number) => void; at?: (v: number) => number; shown?: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown ?? value}</b>
-      <input type="range" min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={1} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }
@@ -387,7 +388,7 @@ export function SgLimit() {
       <Chips label={L('function', 'fungsi')} value={key} onChange={setKey} options={LIMIT_KEYS.map((k) => ({ key: k, label: <Tex src={LIMITS[k].tex} /> }))} />
       <Chips label={L('where the height is taken', 'tempat tinggi diambil')} value={rule} onChange={setRule} options={(['left', 'mid', 'right'] as PointRule[]).map((k) => ({ key: k, label: <>{tc(RULE_NAMES[k])}</> }))} />
       <div className="amctl">
-        <Slider label={L('number of pieces n', 'banyak bagian n')} value={i} min={0} max={SIZES.length - 1} onChange={setI} shown={count(n)} />
+        <Slider label={L('number of pieces n', 'banyak bagian n')} at={(q) => SIZES[q]} value={i} min={0} max={SIZES.length - 1} onChange={setI} shown={count(n)} />
       </div>
       <svg
         viewBox="0 0 360 172"

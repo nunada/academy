@@ -4,6 +4,7 @@ import { TRIGS, cosDegMinusOneOverH, cosMinusOneOverH, sinDegOverH, sinOverH, sp
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /* --------------------------------------- a trigonometric graph and its slopes */
 
@@ -33,7 +34,7 @@ export function TrigSlope() {
       <div className="amctl">
         <label className="lbl slider">
           x = <b>{show(xv, sep)}</b> {tc(L('radians', 'radian'))}
-          <input type="range" min={x0} max={x1} step={span / 400} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={x0} max={x1} step={span / 400} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <p className="small muted">{tc(L('Graph of the function, with its tangent line at x', 'Grafik fungsi, dengan garis singgungnya di x'))}</p>
@@ -102,7 +103,7 @@ export function SineLimit() {
       <div className="amctl">
         <label className="lbl slider">
           h = <b>{show(h, sep)}</b> {tc(L('radians', 'radian'))}
-          <input type="range" min={0.05} max={1.5} step={0.01} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={0.05} max={1.5} step={0.01} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 300 200" className="dersvg" role="img" aria-label={tc(L('A unit circle with the angle h, its arc, sin h and tan h', 'Lingkaran satuan dengan sudut h, busurnya, sin h, dan tan h'))}>
@@ -179,11 +180,11 @@ export function SpringMotion() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('amplitude', 'amplitudo'))} A = <b>{show(A, sep)}</b>
-          <input type="range" min={1} max={8} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1} max={8} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           t = <b>{show(t, sep)}</b> s
-          <input type="range" min={0} max={T} step={0.02} value={t} aria-label="t" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={T} step={0.02} value={t} aria-label="t" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <div className="inrow" style={{ alignItems: 'flex-start' }}>

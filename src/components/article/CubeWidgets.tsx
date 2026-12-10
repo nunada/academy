@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n'
 import type { Loc } from '../../content/types'
 import { cellsFromRows, crossSection, cubeNets, flatten, foldNet, measures, polygonKind, scaleFactors, type Cell, type P3, type PolygonKind } from '../../lib/cube'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** A number with `digits` decimals and the reader's decimal mark. */
 function fmt(x: number, sep: string, digits = 2): string {
@@ -189,7 +190,7 @@ export function CubeMeasure() {
     <Frame name="cbmeasure">
       <label className="lbl slider">
         a = <b>{short(a, sep)}</b>
-        <input type="range" min={1} max={12} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+        <Range min={1} max={12} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
       </label>
       <svg viewBox="0 0 240 240" role="img" aria-label={label} style={{ width: '100%', maxWidth: 280, display: 'block', margin: '6px auto' }}>
         <polygon points={`${p([0, 0, 0])} ${p([1, 0, 0])} ${p([1, 0, 1])} ${p([0, 0, 1])}`} fill="var(--brand)" fillOpacity={0.12} />
@@ -326,7 +327,7 @@ export function CubeSlice() {
       </div>
       <label className="lbl slider">
         t = <b>{short(t, sep, 2)}</b>
-        <input type="range" min={0} max={1} step={0.005} value={frac} aria-label="t" onChange={(e) => setFrac(Number(e.target.value))} />
+        <Range min={0} max={1} step={0.005} at={(q) => q * top} free value={frac} aria-label="t" onChange={(e) => setFrac(Number(e.target.value))} />
       </label>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
         <svg viewBox="0 0 240 240" role="img" aria-label={label} style={{ width: '100%', maxWidth: 240 }}>

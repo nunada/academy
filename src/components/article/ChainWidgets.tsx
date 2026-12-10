@@ -7,6 +7,7 @@ import { exprTex } from '../../lib/exprtex'
 import { Frame, L, dec, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { num, show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 /** A number for a formula: the reader's decimal mark and an ASCII minus. */
 const tx = (x: number, sep: string): string => show(x, sep).replace('−', '-')
@@ -246,7 +247,7 @@ export function ChainRates() {
       <div className="amctl">
         <label className="lbl slider">
           x = <b>{show(x, sep)}</b>
-          <input type="range" min={xr[0]} max={xr[1]} step={0.01} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={xr[0]} max={xr[1]} step={0.01} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <Plot
@@ -310,11 +311,11 @@ export function SineScale() {
         <div className="amctl">
           <label className="lbl slider">
             {tc(L('amplitude', 'amplitudo'))} A = <b>{show(A, sep)}</b>
-            <input type="range" min={1} max={5} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
+            <Range min={1} max={5} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
           </label>
           <label className="lbl slider">
             b = <b>{show(b, sep)}</b> {tc(L('cycles per second', 'siklus per detik'))}
-            <input type="range" min={0.5} max={4} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
+            <Range min={0.5} max={4} step={0.5} value={b} aria-label="b" onChange={(e) => setB(Number(e.target.value))} />
           </label>
         </div>
         <Plot
@@ -373,12 +374,12 @@ export function SineScale() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('amplitude', 'amplitudo'))} A = <b>{show(A, sep)}</b>
-          <input type="range" min={1} max={5} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1} max={5} step={0.5} value={A} aria-label="A" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         {!deg && (
           <label className="lbl slider">
             k = <b>{show(k, sep)}</b>
-            <input type="range" min={0.25} max={4} step={0.25} value={k} aria-label="k" onChange={(e) => setK(Number(e.target.value))} />
+            <Range min={0.25} max={4} step={0.25} value={k} aria-label="k" onChange={(e) => setK(Number(e.target.value))} />
           </label>
         )}
       </div>

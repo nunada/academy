@@ -26,6 +26,7 @@ import {
   type Rule,
 } from '../../lib/finitesums'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /** The five widgets of the "Area and Estimating with Finite Sums" article. */
 
@@ -71,12 +72,12 @@ function CurveChips({ value, onChange }: { value: CurveKey; onChange: (k: CurveK
   return <Chips label={L('function', 'fungsi')} value={value} onChange={onChange} options={CURVE_KEYS.map((k) => ({ key: k, label: <Tex src={CURVES[k].tex} /> }))} />
 }
 
-function Slider({ label, value, min, max, step = 1, onChange, shown }: { label: Loc; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; shown?: string }) {
+function Slider({ label, value, min, max, step = 1, onChange, shown, at }: { label: Loc; value: number; min: number; max: number; step?: number; onChange: (v: number) => void; at?: (v: number) => number; shown?: string }) {
   const { tc } = useI18n()
   return (
     <label className="lbl slider">
       {tc(label)} <b>{shown ?? value}</b>
-      <input type="range" min={min} max={max} step={step} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
+      <Range at={at} min={min} max={max} step={step} value={value} aria-label={tc(label)} aria-valuetext={shown ?? String(value)} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }

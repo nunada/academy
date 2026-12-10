@@ -4,6 +4,7 @@ import { RR_PRESETS, fmtRate, quantities, solveRates, type RRError, type RRInput
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 const tx = (x: number, sep: string): string => show(x, sep).replace('−', '-')
 
@@ -215,15 +216,15 @@ export function Ladder() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('ladder length', 'panjang tangga'))} = <b>{show(len, sep)}</b> m
-          <input type="range" min={3} max={8} step={0.5} value={len} aria-label="L" onChange={(e) => setLen(Number(e.target.value))} />
+          <Range min={3} max={8} step={0.5} value={len} aria-label="L" onChange={(e) => setLen(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('foot of the ladder', 'kaki tangga'))} x = <b>{show(xv, sep)}</b> m
-          <input type="range" min={0.2} max={len - 0.05} step={0.05} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={0.2} max={len - 0.05} step={0.05} value={xv} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('foot speed', 'kecepatan kaki'))} dx/dt = <b>{show(v, sep)}</b> {tc(L('m/s', 'm/detik'))}
-          <input type="range" min={0.5} max={4} step={0.5} value={v} aria-label="dx/dt" onChange={(e) => setV(Number(e.target.value))} />
+          <Range min={0.5} max={4} step={0.5} value={v} aria-label="dx/dt" onChange={(e) => setV(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 440 210" className="dersvg" role="img" aria-label={tc(L('A ladder leaning on a wall with its foot being pulled away', 'Tangga bersandar pada dinding dengan kakinya ditarik menjauh'))}>
@@ -306,11 +307,11 @@ export function ConeFill() {
       <div className="amctl">
         <label className="lbl slider">
           dV/dt = <b>{show(q, sep)}</b> {tc(L('m³/min', 'm³/menit'))}
-          <input type="range" min={0.05} max={1} step={0.05} value={q} aria-label="dV/dt" onChange={(e) => setQ(Number(e.target.value))} />
+          <Range min={0.05} max={1} step={0.05} value={q} aria-label="dV/dt" onChange={(e) => setQ(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('depth', 'kedalaman'))} y = <b>{show(y, sep)}</b> m
-          <input type="range" min={0.2} max={TANK_H} step={0.05} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
+          <Range min={0.2} max={TANK_H} step={0.05} value={y} aria-label="y" onChange={(e) => setY(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 440 210" className="dersvg" role="img" aria-label={tc(L('A conical tank, point down, partly filled with water', 'Tangki kerucut dengan ujung di bawah, terisi sebagian air'))}>

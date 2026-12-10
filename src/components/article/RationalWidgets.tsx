@@ -19,6 +19,7 @@ import {
 } from '../../lib/rationals'
 import { exprTex } from '../../lib/exprtex'
 import { Frame, L, useSep, Tex } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -92,7 +93,7 @@ export function FractionBars() {
   const slider = (name: string, v: number, min: number, max: number, set: (x: number) => void) => (
     <label className="lbl slider">
       {name} = <b>{v}</b>
-      <input type="range" min={min} max={max} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
+      <Range min={min} max={max} value={v} aria-label={name} onChange={(e) => set(Number(e.target.value))} />
     </label>
   )
 

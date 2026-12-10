@@ -22,6 +22,7 @@ import { evalFloat } from '../../lib/chain'
 import { Frame, L, useSep, Tex } from './widgetKit'
 import { Plot } from './DerivativeWidgets'
 import { show } from './TangentWidgets'
+import { Range } from '../RangeInput'
 
 const four = (x: number, sep: string): string => show(Number(x.toPrecision(5)), sep)
 
@@ -194,11 +195,11 @@ export function CanDesigner() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('volume', 'volume'))} V = <b>{four(V, sep)}</b> cm³
-          <input type="range" min={250} max={2000} step={50} value={V} aria-label="V" onChange={(e) => setV(Number(e.target.value))} />
+          <Range min={250} max={2000} step={50} value={V} aria-label="V" onChange={(e) => setV(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('radius', 'jari-jari'))} r = <b>{four(r, sep)}</b> cm
-          <input type="range" min={0} max={1} step={0.005} value={t} aria-label="r" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.005} at={(q) => b.r * 3 ** (2 * q - 1)} free value={t} aria-label="r" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 440 220" className="dersvg" role="img" aria-label={tc(L('A cylinder of the chosen radius and the height that holds the volume', 'Sebuah tabung berjari-jari terpilih dan tinggi yang memuat volume itu'))}>
@@ -274,29 +275,29 @@ export function LightPath() {
       <div className="amctl">
         <label className="lbl slider">
           a = <b>{four(a, sep)}</b>
-          <input type="range" min={1} max={8} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
+          <Range min={1} max={8} step={0.5} value={a} aria-label="a" onChange={(e) => setA(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           b = <b>{four(bb, sep)}</b>
-          <input type="range" min={1} max={8} step={0.5} value={bb} aria-label="b" onChange={(e) => setBb(Number(e.target.value))} />
+          <Range min={1} max={8} step={0.5} value={bb} aria-label="b" onChange={(e) => setBb(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           d = <b>{four(d, sep)}</b>
-          <input type="range" min={2} max={12} step={0.5} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
+          <Range min={2} max={12} step={0.5} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           c₁ = <b>{four(c1, sep)}</b>
-          <input type="range" min={0.5} max={3} step={0.1} value={c1} aria-label="c1" onChange={(e) => setC1(Number(e.target.value))} />
+          <Range min={0.5} max={3} step={0.1} value={c1} aria-label="c1" onChange={(e) => setC1(Number(e.target.value))} />
         </label>
         {!mirror && (
           <label className="lbl slider">
             c₂ = <b>{four(c2, sep)}</b>
-            <input type="range" min={0.5} max={3} step={0.1} value={c2} aria-label="c2" onChange={(e) => setC2(Number(e.target.value))} />
+            <Range min={0.5} max={3} step={0.1} value={c2} aria-label="c2" onChange={(e) => setC2(Number(e.target.value))} />
           </label>
         )}
         <label className="lbl slider">
           x = <b>{four(x, sep)}</b>
-          <input type="range" min={0} max={1} step={0.002} value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
+          <Range min={0} max={1} step={0.002} at={(q) => q * d} free value={t} aria-label="x" onChange={(e) => setT(Number(e.target.value))} />
         </label>
       </div>
       <svg viewBox="0 0 440 230" className="dersvg" role="img" aria-label={tc(L('A ray from A to B through a point on the surface, and the quickest ray', 'Sinar dari A ke B melalui sebuah titik di permukaan, dan sinar tercepat'))}>
@@ -368,11 +369,11 @@ export function ProfitTool() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('price (marginal revenue)', 'harga (pendapatan marjinal)'))} = <b>{four(price, sep)}</b>
-          <input type="range" min={2} max={14} step={0.1} value={price} aria-label="price" onChange={(e) => setPrice(Number(e.target.value))} />
+          <Range min={2} max={14} step={0.1} value={price} aria-label="price" onChange={(e) => setPrice(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           x = <b>{four(lvl, sep)}</b> {tc(L('million players', 'juta pemutar'))}
-          <input type="range" min={0} max={5} step={0.01} value={lvl} aria-label="x" onChange={(e) => setLvl(Number(e.target.value))} />
+          <Range min={0} max={5} step={0.01} value={lvl} aria-label="x" onChange={(e) => setLvl(Number(e.target.value))} />
         </label>
       </div>
       <p className="small muted">{tc(L('Revenue (orange) and cost (dark), in millions of dollars', 'Pendapatan (oranye) dan biaya (gelap), dalam miliaran rupiah'))}</p>
@@ -446,19 +447,19 @@ export function DeliveryTool() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('cost of one delivery', 'biaya satu pengiriman'))} = <b>{four(K, sep)}</b>
-          <input type="range" min={1000} max={10000} step={500} value={K} aria-label="K" onChange={(e) => setK(Number(e.target.value))} />
+          <Range min={1000} max={10000} step={500} value={K} aria-label="K" onChange={(e) => setK(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('units used per day', 'satuan terpakai per hari'))} = <b>{four(d, sep)}</b>
-          <input type="range" min={1} max={10} step={1} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
+          <Range min={1} max={10} step={1} value={d} aria-label="d" onChange={(e) => setD(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           {tc(L('storage per unit per day', 'penyimpanan per satuan per hari'))} = <b>{four(h, sep)}</b>
-          <input type="range" min={2} max={30} step={1} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
+          <Range min={2} max={30} step={1} value={h} aria-label="h" onChange={(e) => setH(Number(e.target.value))} />
         </label>
         <label className="lbl slider">
           x = <b>{four(x, sep)}</b> {tc(L('days between deliveries', 'hari antar pengiriman'))}
-          <input type="range" min={1} max={40} step={0.5} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
+          <Range min={1} max={40} step={0.5} value={x} aria-label="x" onChange={(e) => setX(Number(e.target.value))} />
         </label>
       </div>
       <Plot

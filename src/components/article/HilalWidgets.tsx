@@ -23,6 +23,7 @@ import {
   type Place,
 } from '../../lib/hilal'
 import { Frame, L, Tex, useSep } from './widgetKit'
+import { Range } from '../RangeInput'
 
 /* ------------------------------------------------------------------------ shared */
 
@@ -160,7 +161,7 @@ export function HilalSky() {
       <div className="amctl">
         <label className="lbl slider">
           {tc(L('minutes after sunset', 'menit setelah Matahari terbenam'))} <b>{after}</b>
-          <input type="range" min={0} max={60} step={1} value={after} aria-label={tc(L('minutes after sunset', 'menit setelah Matahari terbenam'))} onChange={(x) => setAfter(Number(x.target.value))} />
+          <Range min={0} max={60} step={1} value={after} aria-label={tc(L('minutes after sunset', 'menit setelah Matahari terbenam'))} onChange={(x) => setAfter(Number(x.target.value))} />
         </label>
       </div>
       <svg
