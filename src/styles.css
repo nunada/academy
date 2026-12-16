@@ -1747,7 +1747,7 @@ main:focus, .page:focus { outline: none; }
   min-height: 76px;
   padding: 8px 6px;
   font: inherit;
-  font-size: 1.2rem;
+  font-size: 1.45rem;
   color: var(--text);
   background: var(--surface);
   border: 2px solid var(--border);
@@ -1761,6 +1761,8 @@ main:focus, .page:focus { outline: none; }
 .rmcard:active:not([aria-disabled='true']) { transform: translateY(1px); }
 .rmcard:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .rmcard .tex { max-width: 100%; }
+/* a fraction is set at full size, as on a flash card: in a line of text its two numbers would be shrunk */
+.rmcard math, .rmfound math { math-style: normal; math-depth: 0; }
 .rmcard.sel { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 2px var(--brand); }
 .rmcard.miss { border-color: var(--bad); background: var(--bad-soft); animation: rmshake 0.4s; }
 .rmcard.back { background: var(--surface-2); color: var(--muted); font-size: 1.6rem; font-weight: 700; }
@@ -1792,8 +1794,9 @@ main:focus, .page:focus { outline: none; }
 }
 @media (max-width: 560px) {
   .rmboard { grid-template-columns: repeat(var(--cn, 3), minmax(0, 1fr)); gap: 8px; }
-  .rmcard { min-height: 68px; font-size: 1rem; padding: 6px 3px; }
-  .rmcard.long { font-size: 0.8rem; }
+  .rmcard { min-height: 76px; font-size: 1.3rem; padding: 6px 3px; }
+  .rmcard.wide { font-size: 1.05rem; }
+  .rmcard.long { font-size: 0.95rem; }
 }
 
 /* Number Fish: a pond of 640 × 400 units, scaled to the width of the page. The water and the fish are the same in the light and the dark theme (a pond

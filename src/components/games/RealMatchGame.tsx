@@ -202,8 +202,11 @@ export default function RealMatchGame() {
           const up = game.faceUp.includes(i)
           const pairIdx = found ? game.found.findIndex(([a, b]) => a === i || b === i) : -1
           // a long form (0.142857 with its bar, √7·√7) is set smaller on a phone, where four cards share the row
-          const long = texOf(c.spec, 'en').length >= 17
-          const cls = ['rmcard', found ? 'found' : '', up && !game.miss ? 'sel' : '', up && game.miss ? 'miss' : '', shown ? '' : 'back', long ? 'long' : ''].filter(Boolean).join(' ')
+          // (the commands that only build a fraction or its parentheses take no room of their own)
+          const long = texOf(c.spec, 'en').replace(/\\(left|right|d?frac)/g, '').length >= 17
+          // scientific notation and a cube root are the widest of the short forms
+          const wide = /\\times|\\sqrt\[3\]/.test(texOf(c.spec, 'en'))
+          const cls = ['rmcard', found ? 'found' : '', up && !game.miss ? 'sel' : '', up && game.miss ? 'miss' : '', shown ? '' : 'back', long ? 'long' : wide ? 'wide' : ''].filter(Boolean).join(' ')
           const label = shown ? `${speak(i)}${found ? `, ${tc(L('matched', 'sudah cocok'))}` : ''}` : `${tc(L('Card', 'Kartu'))} ${i + 1}, ${tc(L('face down', 'tertutup'))}`
           return (
             <button
