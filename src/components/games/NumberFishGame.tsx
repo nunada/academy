@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { Bar, Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
 import { sfx } from '../../lib/sound'
+import { isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 import { LIVES, TIERS, WORLD, createWorld, fishTex, isDigits, pondFor, starsOf, step, type Fish, type FishSpec, type GameEvent, type Input, type Level, type World } from '../../lib/fishgame'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -40,6 +41,41 @@ function writeBest(level: Level, b: Best) {
 const COMPACT = '(max-width: 640px), (max-height: 500px)'
 
 const freshSeed = () => Math.floor(Math.random() * 2 ** 31)
+
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+
+/** The pond that was being played when the page went away. The fish and the player are put back as they were (their numbers are found again by name); the dice are new. It comes back paused. */
+function resumePond(): { world: World; slow: boolean } | null {
+  const d = readSave('number-fish')
+  if (!isRecord(d) || !isInt(d.level, 0, 3) || !isNum(d.W) || !isNum(d.H) || d.W < 100 || d.H < 100 || d.W > 5000 || d.H > 5000) return null
+  try {
+    const slow = d.slow === true
+    const w = createWorld(d.level as Level, freshSeed(), slow ? 0.6 : 1, { W: d.W, H: d.H })
+    const find = (key: unknown) => [...w.nums, ...w.tiers].find((n) => n.key === key)
+    const spec = (v: unknown): FishSpec | null => {
+      if (!isRecord(v) || typeof v.k !== 'string') return null
+      fishTex(v as unknown as FishSpec, 'en')
+      return v as unknown as FishSpec
+    }
+    const p = d.player
+    if (!isRecord(p) || !isInt(p.tier, 0, w.tiers.length - 1) || !isNum(p.x) || !isNum(p.y) || !isNum(p.r) || !isNum(p.safe) || (p.face !== 1 && p.face !== -1)) return null
+    const ps = spec(p.spec)
+    if (!ps || !Array.isArray(d.fish) || d.fish.length > 40) return null
+    const fish: Fish[] = []
+    for (const f of d.fish) {
+      const n = isRecord(f) ? find(f.numKey) : undefined
+      const fs = isRecord(f) ? spec(f.spec) : null
+      if (!isRecord(f) || !n || !fs || !isInt(f.id, 0) || !isNum(f.x) || !isNum(f.y) || !isNum(f.vx) || !isNum(f.phase) || !isNum(f.w) || !isNum(f.r) || !['edible', 'danger', 'equal'].includes(String(f.kind))) return null
+      fish.push({ id: f.id, num: n, spec: fs, x: f.x, y: f.y, vx: f.vx, phase: f.phase, w: f.w, r: f.r, kind: f.kind as Fish['kind'], bumped: f.bumped === true })
+    }
+    if (![d.t, d.spawnIn].every(isNum) || !isInt(d.nextId, 1) || !isInt(d.eatenInTier, 0, 10_000) || !isInt(d.need, 1, 10_000) || !isInt(d.eaten, 0, 100_000) || !isInt(d.lives, 1, LIVES) || !isInt(d.lost, 0, 1000) || !isInt(d.score, 0, 10_000_000)) return null
+    Object.assign(w, { t: d.t, nextId: d.nextId, spawnIn: d.spawnIn, eatenInTier: d.eatenInTier, need: d.need, eaten: d.eaten, lives: d.lives, lost: d.lost, score: d.score, status: 'play', fish })
+    w.player = { x: p.x, y: p.y, r: p.r, face: p.face, tier: p.tier, num: w.tiers[p.tier], spec: ps, safe: p.safe }
+    return { world: w, slow }
+  } catch {
+    return null
+  }
+}
 type Phase = 'ready' | 'play' | 'paused' | 'won' | 'lost'
 
 /** A fish: a pastel body, a tail and an eye, with the number on it. The body is drawn facing right and flipped (the number is not) for a fish swimming left. */
@@ -56,19 +92,33 @@ function FishBody({ hue, left }: { hue: number; left: boolean }) {
 
 export default function NumberFishGame() {
   const { lang, tc } = useI18n()
-  const [level, setLevel] = useState<Level>(1)
-  const [slow, setSlow] = useState(false)
-  const [phase, setPhase] = useState<Phase>('ready')
+  const [resume] = useState(resumePond)
+  const [level, setLevel] = useState<Level>(resume?.world.level ?? 1)
+  const [slow, setSlow] = useState(resume?.slow ?? false)
+  const [phase, setPhase] = useState<Phase>(resume ? 'paused' : 'ready')
   const [, setTick] = useState(0)
   const [toast, setToast] = useState<{ a: FishSpec; b: FishSpec; rel: '>' | '<' | '=' } | null>(null)
   const [note, setNote] = useState('')
   const [compact, setCompact] = useState(() => typeof matchMedia === 'function' && matchMedia(COMPACT).matches)
   const compactRef = useRef(compact)
   compactRef.current = compact
-  const [best, setBest] = useState<Best | null>(() => readBest(1))
+  const [best, setBest] = useState<Best | null>(() => readBest(resume?.world.level ?? 1))
   const [newBest, setNewBest] = useState(false)
 
-  const world = useRef<World>(createWorld(1, freshSeed()))
+  const world = useRef<World>(resume?.world ?? createWorld(1, freshSeed()))
+  const phaseNow = useRef(phase)
+  phaseNow.current = phase
+  // the pond is kept while a game is on (the loop moves it without drawing again, so it is read when the page is hidden or goes away)
+  useSnapshotSave('number-fish', () => {
+    const w = world.current
+    if ((phaseNow.current !== 'play' && phaseNow.current !== 'paused') || w.status !== 'play') return null
+    const { W, H, level: lv, speedFactor, t, player: p, fish, nextId, spawnIn, eatenInTier, need, eaten, lives, lost, score } = w
+    return {
+      level: lv, slow: speedFactor < 1, W, H, t, nextId, spawnIn, eatenInTier, need, eaten, lives, lost, score,
+      player: { x: p.x, y: p.y, r: p.r, face: p.face, tier: p.tier, spec: p.spec, safe: p.safe },
+      fish: fish.map((f) => ({ id: f.id, numKey: f.num.key, spec: f.spec, x: f.x, y: f.y, vx: f.vx, phase: f.phase, w: f.w, r: f.r, kind: f.kind, bumped: f.bumped })),
+    }
+  })
   const stage = useRef<HTMLDivElement>(null)
   const playerEl = useRef<HTMLDivElement | null>(null)
   const fishEls = useRef(new Map<number, HTMLElement>())

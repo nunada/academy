@@ -7,6 +7,7 @@ import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NgLevel, type NgTier } from '.
 import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
 import { usePlayClock } from '../../lib/useStopwatch'
+import { clearSave, locatePuzzle, readPuzzleSave, savedPuzzleId, usePuzzleSave } from '../../lib/gamesave'
 import { BLANK, CROSS, FILL, analyze, colLine, deduce, nextMark, parsePuzzle, rowLine, type Mark } from '../../lib/nonogram'
 
 type T = (en: string, id: string) => string
@@ -22,7 +23,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const puzzle = useMemo(() => parsePuzzle(data.id, data.rows), [data])
   const { w, h } = puzzle
-  const marks = useRef<Mark[]>(new Array<Mark>(w * h).fill(BLANK))
+  const saved = useMemo(() => readPuzzleSave('nonogram', data.id, { marks: w * h }), [data.id])  // eslint-disable-line react-hooks/exhaustive-deps
+  const marks = useRef<Mark[]>(saved ? (saved.parts.marks as Mark[]) : new Array<Mark>(w * h).fill(BLANK))
   const history = useRef<Mark[][]>([])
   const [, setVersion] = useState(0)
   const bump = () => setVersion((v) => v + 1)
@@ -42,12 +44,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const said = useRef(0)
   const reported = useRef(false)
   // the time: counted while the puzzle is not solved; a solve with a hint is a solve, but its time is not a record
-  const hinted = useRef(false)
+  const hinted = useRef(saved?.hinted ?? false)
   const [result, setResult] = useState<Result | null>(null)
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
-  const clock = usePlayClock(won)
+  const clock = usePlayClock(won, saved ? { elapsed: saved.elapsed } : undefined)
+  usePuzzleSave('nonogram', data.id, { clock, won, hinted, parts: () => ({ marks: marks.current }) })
   /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
@@ -414,7 +417,10 @@ export default function NonogramGame() {
   const { tc, lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const { records, record, save } = usePuzzleProgress('nonogram', 'nunada.nonogram.v1', PUZZLE_IDS)
-  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
+  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>(() => {
+    const at = locatePuzzle(TIER_LIST, savedPuzzleId('nonogram'))
+    return at ? { k: 'play', ...at } : { k: 'menu' }
+  })
   const topRef = useRef<HTMLElement>(null)
   const wide = useWideScreen()
 
@@ -436,7 +442,10 @@ export default function NonogramGame() {
           tier={tier}
           index={stage.index}
           hasNext={hasNext}
-          onExit={() => setStage({ k: 'menu' })}
+          onExit={() => {
+            clearSave('nonogram')
+            setStage({ k: 'menu' })
+          }}
           onNext={() => setStage({ k: 'play', tier: stage.tier, index: stage.index + 1 })}
           onSolved={(time) => record(data.id, time)}
           best={records[data.id] ?? null}

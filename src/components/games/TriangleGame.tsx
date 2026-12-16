@@ -29,6 +29,7 @@ import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type 
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/trianglegamerealtime'
 import InviteCard from './InviteCard'
 import { sfx, type Sfx } from '../../lib/sound'
+import { clearSave, isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 
 type T = (en: string, id: string) => string
 
@@ -82,6 +83,36 @@ function rememberSeat(code: string, id: string): void {
   }
 }
 const freshSeed = () => Math.floor(Math.random() * 2 ** 31)
+
+interface SavedLocal {
+  cfg: Settings
+  vsComputer: boolean
+  seed: number
+  round: number
+  game: Game
+}
+/** A game on this device that was on when the page went away. The dots are the ones the seed gives, and every line and triangle has to join dots that are there. */
+function resumeLocal(): SavedLocal | null {
+  const d = readSave('triangles')
+  if (!isRecord(d) || !isRecord(d.cfg) || !isInt(d.seed, 0, 2 ** 31) || !isInt(d.round, 0, 10_000) || !isRecord(d.game)) return null
+  const c = d.cfg
+  if (!isSize(c.size) || !isStrength(c.strength) || typeof c.name !== 'string' || !isInt(c.locals, MIN_PLAYERS, MAX_PLAYERS)) return null
+  try {
+    const vs = d.vsComputer === true
+    const players = vs ? 2 : c.locals
+    const board = newBoard(c.size, d.seed)
+    const g = d.game as unknown as Game
+    const n = board.dots.length
+    const dot = (v: unknown) => isInt(v, 0, n - 1)
+    if (JSON.stringify(g.board) !== JSON.stringify(board) || g.players !== players || g.status !== 'play' || !isInt(g.turn, 0, players - 1)) return null
+    if (!Array.isArray(g.lines) || !g.lines.every((l) => dot(l.a) && dot(l.b) && isInt(l.p, 0, players - 1))) return null
+    if (!Array.isArray(g.tris) || !g.tris.every((l) => dot(l.a) && dot(l.b) && dot(l.c) && isInt(l.p, 0, players - 1))) return null
+    if (!Array.isArray(g.scores) || g.scores.length !== players || !g.scores.every((s) => isInt(s, 0, 10_000)) || !Array.isArray(g.gone) || g.gone.length !== players) return null
+    return { cfg: { name: c.name, size: c.size, strength: c.strength, locals: c.locals }, vsComputer: vs, seed: d.seed, round: d.round, game: g }
+  } catch {
+    return null
+  }
+}
 const guestName = (lang: string) => `${lang === 'id' ? 'Pemain' : 'Player'} ${100 + Math.floor(Math.random() * 900)}`
 
 /* ------------------------------------------------------------------------------------------------ words */
@@ -582,15 +613,17 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
 /* ------------------------------------------------------------------------------------------------ against the computer, and on one screen */
 
 /** A game played on this screen: against the computer (player 1) or between 2 to 4 players who share the screen. */
-function Local({ cfg, vsComputer, onExit }: { cfg: Settings; vsComputer: boolean; onExit: () => void }) {
+function Local({ cfg, vsComputer, saved, onExit }: { cfg: Settings; vsComputer: boolean; saved?: SavedLocal; onExit: () => void }) {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const players = vsComputer ? 2 : cfg.locals
-  const [seed, setSeed] = useState(freshSeed)
-  const [round, setRound] = useState(0)
-  const [g, setG] = useState<Game>(() => newGame(newBoard(cfg.size, seed), players, 0))
+  const [seed, setSeed] = useState(() => saved?.seed ?? freshSeed())
+  const [round, setRound] = useState(saved?.round ?? 0)
+  const [g, setG] = useState<Game>(() => saved?.game ?? newGame(newBoard(cfg.size, seed), players, 0))
   const gRef = useRef(g)
   const [ver, setVer] = useState(1)
+  // kept while a game is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave('triangles', () => (g.status !== 'play' || g.lines.length === 0 ? null : { cfg, vsComputer, seed, round, game: g }))
   const [events, setEvents] = useState<GameEvent[]>([])
   const rng = useRef(makeRng(seed ^ 0x9e3779b9))
 
@@ -852,12 +885,15 @@ function Room({ code, session, onExit }: { code: string; session: Session; onExi
 
 /* ------------------------------------------------------------------------------------------------ the menu */
 
-type Stage = { k: 'menu' } | { k: 'local'; cfg: Settings; vsComputer: boolean } | { k: 'room'; code: string; session: Session }
+type Stage = { k: 'menu' } | { k: 'local'; cfg: Settings; vsComputer: boolean; saved?: SavedLocal } | { k: 'room'; code: string; session: Session }
 
 export default function TriangleGame() {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
-  const [stage, setStage] = useState<Stage>({ k: 'menu' })
+  const [stage, setStage] = useState<Stage>(() => {
+    const r = resumeLocal()
+    return r ? { k: 'local', cfg: r.cfg, vsComputer: r.vsComputer, saved: r } : { k: 'menu' }
+  })
   const [cfg, setCfg] = useState<Settings>(readSettings)
   const [code, setCode] = useState(() => {
     try {
@@ -921,7 +957,15 @@ export default function TriangleGame() {
   if (stage.k === 'local')
     return (
       <section className="tggame" aria-label={title}>
-        <Local cfg={stage.cfg} vsComputer={stage.vsComputer} onExit={() => setStage({ k: 'menu' })} />
+        <Local
+          cfg={stage.cfg}
+          vsComputer={stage.vsComputer}
+          saved={stage.saved}
+          onExit={() => {
+            clearSave('triangles')
+            setStage({ k: 'menu' })
+          }}
+        />
       </section>
     )
   if (stage.k === 'room')

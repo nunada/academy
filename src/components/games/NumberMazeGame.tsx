@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
 import { sfx } from '../../lib/sound'
+import { clearSave, isInt, isRecord, locatePuzzle, readSave, savedPuzzleId, useSnapshotSave } from '../../lib/gamesave'
 import { ALL_LEVELS, CHAPTERS, LEVEL_IDS, type MazeChapter, type MazeLevel } from '../../content/numbermaze'
 import {
   KEY_IDS,
@@ -114,6 +115,17 @@ const goalText = (level: Level, lang: string, t: T): string => {
 
 /* ------------------------------------------------------------------------------------------------ one level */
 
+/** the level that was being played when the page went away, with the moves made in it (the undo steps too) */
+function resumeLevel(level: Level, id: string): Game | null {
+  const d = readSave('number-maze')
+  if (!isRecord(d) || d.id !== id) return null
+  const inside = (p: unknown): p is { x: number; y: number } => isRecord(p) && isInt(p.x, 0, level.width - 1) && isInt(p.y, 0, level.height - 1)
+  const snap = (s: unknown): s is { pos: { x: number; y: number }; value: number; used: bigint } => isRecord(s) && inside(s.pos) && typeof s.value === 'number' && Number.isFinite(s.value) && typeof s.used === 'bigint'
+  if (!inside(d.pos) || typeof d.value !== 'number' || !Number.isFinite(d.value) || typeof d.used !== 'bigint' || !isInt(d.moves, 0, 1_000_000)) return null
+  if (!Array.isArray(d.history) || d.history.length > 10_000 || !d.history.every(snap)) return null
+  return { ...createGame(level), pos: d.pos, value: d.value, used: d.used, moves: d.moves, won: false, history: d.history as Game['history'] }
+}
+
 const KEYS: Record<string, Dir> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' }
 const SWIPE = 22
 
@@ -121,7 +133,12 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
   const { lang, tc } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const level = useMemo(() => parseLevel(data), [data])
-  const game = useRef<Game>(createGame(level))
+  const game = useRef<Game>(resumeLevel(level, data.id) ?? createGame(level))
+  // kept while the level is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave('number-maze', () => {
+    const x = game.current
+    return x.won || x.moves === 0 ? null : { id: data.id, pos: x.pos, value: x.value, used: x.used, moves: x.moves, history: x.history }
+  })
   const [, setVersion] = useState(0)
   const bump = () => setVersion((v) => v + 1)
   const [note, setNote] = useState<{ n: number; text: string; info: boolean } | null>(null)
@@ -365,7 +382,10 @@ export default function NumberMazeGame() {
   const { tc, lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const [progress, setProgress] = useState<Progress>(readProgress)
-  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; chapter: number; index: number }>({ k: 'menu' })
+  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; chapter: number; index: number }>(() => {
+    const at = locatePuzzle(CHAPTERS, savedPuzzleId('number-maze'))
+    return at ? { k: 'play', chapter: at.tier, index: at.index } : { k: 'menu' }
+  })
   const topRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -387,7 +407,10 @@ export default function NumberMazeGame() {
           chapter={chapter}
           index={stage.index}
           hasNext={hasNext}
-          onExit={() => setStage({ k: 'menu' })}
+          onExit={() => {
+            clearSave('number-maze')
+            setStage({ k: 'menu' })
+          }}
           onNext={() => setStage({ k: 'play', chapter: stage.chapter, index: stage.index + 1 })}
           onSolved={() =>
             setProgress((p) => {

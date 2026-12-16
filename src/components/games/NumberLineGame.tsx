@@ -5,6 +5,7 @@ import { Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
 import { fishTex } from '../../lib/fishgame'
 import { sfx, useSfxWhen } from '../../lib/sound'
+import { isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 import {
   LEVELS,
   REVEAL_AFTER,
@@ -61,10 +62,27 @@ function writeBest(level: Level, b: Best) {
 
 const freshSeed = () => Math.floor(Math.random() * 2 ** 31)
 
+/** a game that was being played when the page went away: the lines are rebuilt from the seed, and the answers given so far are put back */
+function resumeGame(): Game | null {
+  const d = readSave('number-line')
+  if (!isRecord(d) || !isInt(d.level, 1, 5) || !isInt(d.seed, 0, 2 ** 31)) return null
+  try {
+    const base = newGame(d.level as Level, d.seed)
+    const phases = ['play', 'right', 'wrong', 'shown']
+    if (!isInt(d.index, 0, base.rounds.length - 1) || typeof d.phase !== 'string' || !phases.includes(d.phase)) return null
+    if (!(d.mark === null || (typeof d.mark === 'number' && Number.isFinite(d.mark))) || !isInt(d.tries, 0, 1000) || !isInt(d.mistakes, 0, 1000)) return null
+    if (!Array.isArray(d.results) || d.results.length > base.rounds.length || !d.results.every((r) => r === 'first' || r === 'retry' || r === 'shown')) return null
+    return { ...base, index: d.index, mark: d.mark as number | null, phase: d.phase as Game['phase'], tries: d.tries, mistakes: d.mistakes, results: d.results as Game['results'] }
+  } catch {
+    return null
+  }
+}
+
 export default function NumberLineGame() {
   const { lang, tc } = useI18n()
-  const [game, setGame] = useState<Game>(() => newGame(1, freshSeed()))
-  const [best, setBest] = useState<Best | null>(() => readBest(1))
+  const [resume] = useState(resumeGame)
+  const [game, setGame] = useState<Game>(() => resume ?? newGame(1, freshSeed()))
+  const [best, setBest] = useState<Best | null>(() => readBest(resume?.level ?? 1))
   const [newBest, setNewBest] = useState(false)
   const fieldRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -79,6 +97,12 @@ export default function NumberLineGame() {
   const earned = stars(game.mistakes)
   const speak = (tex: string) => texSpeech(tex, lang)
   useSfxWhen(done, 'win')
+  // kept while a game is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave('number-line', () => {
+    if (done || (game.index === 0 && game.mark === null && game.tries === 0 && game.mistakes === 0 && game.results.length === 0)) return null
+    const { level: lv, seed, index, mark, phase, tries, mistakes, results } = game
+    return { level: lv, seed, index, mark, phase, tries, mistakes, results }
+  })
 
   const start = useCallback((level: Level) => {
     setGame(newGame(level, freshSeed()))

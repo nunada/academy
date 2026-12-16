@@ -36,6 +36,7 @@ import { hostRoom, joinRoom, onlineAvailable } from '../../lib/rumahrealtime'
 import { randomId } from '../../lib/dominorealtime'
 import InviteCard from './InviteCard'
 import { sfx, type Sfx } from '../../lib/sound'
+import { clearSave, isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 
 /* ------------------------------------------------------------------------------------------------ settings */
 
@@ -606,6 +607,32 @@ function Table({ op, game, names, mine, thinking, away, awayLeft, timer, ver, ev
 
 /* ------------------------------------------------------------------------------------------------ one screen: against the computer, or two players */
 
+const saveName = (op: Op) => (op === 'times' ? 'multiplication-house' : 'addition-house')
+
+/** A game on this device that was on when the page went away (not one in its first turn, when the pawns are still being set). The turn clock starts again. */
+function resumeLocal(op: Op): { play: Play; game: Game } | null {
+  const d = readSave(saveName(op))
+  if (!isRecord(d) || !isRecord(d.play) || !isRecord(d.game)) return null
+  const p = d.play
+  if ((p.mode !== 'solo' && p.mode !== 'duo') || !isInt(p.level, 0, MAX_LEVEL) || typeof p.hafalan !== 'boolean' || !(p.timeLimit === null || isInt(p.timeLimit, 1, 3600))) return null
+  if (!isRecord(p.names) || typeof p.names.blue !== 'string' || typeof p.names.gold !== 'string') return null
+  try {
+    const g = d.game as unknown as Game
+    const fresh = newGame(op, 'blue', 0)
+    const colour = (v: unknown) => v === 'blue' || v === 'gold'
+    const spot = (v: unknown) => v === null || isInt(v, 0, fresh.board.length - 1)
+    if (g.op !== op || g.status !== 'play' || g.placing || !colour(g.first) || !colour(g.current) || typeof g.moved !== 'boolean' || !isInt(g.turn, 0, 10_000)) return null
+    if (!Array.isArray(g.board) || g.board.length !== fresh.board.length || !g.board.every((c) => isRecord(c) && isInt(c.value, 1, 81) && (c.owner === null || colour(c.owner)))) return null
+    const sorted = (cells: { value: number }[]) => cells.map((c) => c.value).sort((a, b) => a - b).join()
+    if (sorted(g.board) !== sorted(fresh.board)) return null
+    if (!isRecord(g.pawn) || !spot(g.pawn.blue) || !spot(g.pawn.gold) || !isRecord(g.pending) || !spot(g.pending.blue) || !spot(g.pending.gold)) return null
+    if (!Array.isArray(g.line) || !g.line.every((i) => isInt(i, 0, fresh.board.length - 1))) return null
+    return { play: { mode: p.mode, names: { blue: p.names.blue, gold: p.names.gold }, level: p.level, hafalan: p.hafalan, timeLimit: p.timeLimit }, game: g }
+  } catch {
+    return null
+  }
+}
+
 interface Play {
   mode: 'solo' | 'duo'
   names: Record<Color, string>
@@ -615,18 +642,21 @@ interface Play {
 }
 
 /** A game on this screen: against the computer (blue is the player, yellow the computer) or two players taking turns. */
-function Local({ op, play, onExit, onAgain, onNext }: { op: Op; play: Play; onExit: () => void; onAgain: () => void; onNext: (() => void) | null }) {
+function Local({ op, play, saved, onExit, onAgain, onNext }: { op: Op; play: Play; saved?: Game; onExit: () => void; onAgain: () => void; onNext: (() => void) | null }) {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const solo = play.mode === 'solo'
   const rng = useRef<Rng>(makeRng(freshSeed()))
   const [g, setG] = useState<Game>(() => {
+    if (saved) return saved
     const seed = freshSeed()
     rng.current = makeRng(seed ^ 0x9e3779b9)
     return newGame(op, coin(makeRng(seed)), seed)
   })
   const gRef = useRef(g)
   const [ver, setVer] = useState(1)
+  // kept while a game is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave(saveName(op), () => (g.status !== 'play' || g.placing ? null : { play, game: g }))
   const [events, setEvents] = useState<NetEvent[]>([])
   // the turn clock
   const [timer, setTimer] = useState<TimerInfo>({ limit: play.timeLimit, left: play.timeLimit === null ? null : play.timeLimit * 1000, held: false, at: Date.now() })
@@ -976,13 +1006,16 @@ function Room({ op, code, session, hafalan, onExit }: { op: Op; code: string; se
 
 /* ------------------------------------------------------------------------------------------------ the game */
 
-type Stage = { k: 'menu' } | { k: 'local'; play: Play; n: number } | { k: 'room'; code: string; session: Session }
+type Stage = { k: 'menu' } | { k: 'local'; play: Play; n: number; saved?: Game } | { k: 'room'; code: string; session: Session }
 
 export default function RumahGame({ op }: { op: Op }) {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const [cfg, setCfg] = useState<Settings>(() => readSettings(op))
-  const [stage, setStage] = useState<Stage>({ k: 'menu' })
+  const [stage, setStage] = useState<Stage>(() => {
+    const r = resumeLocal(op)
+    return r ? { k: 'local', play: r.play, n: 1, saved: r.game } : { k: 'menu' }
+  })
   const [unlocked, setUnlocked] = useState(() => readUnlocked(op))
   const [code, setCode] = useState(() => {
     try {
@@ -1067,7 +1100,11 @@ export default function RumahGame({ op }: { op: Op }) {
           key={stage.n}
           op={op}
           play={stage.play}
-          onExit={() => setStage({ k: 'menu' })}
+          saved={stage.saved}
+          onExit={() => {
+            clearSave(saveName(op))
+            setStage({ k: 'menu' })
+          }}
           onAgain={() => startLocal(lv)}
           onNext={lv < MAX_LEVEL ? () => startLocal(lv + 1) : null}
         />

@@ -1,5 +1,5 @@
-import { useMemo, type ReactNode } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import type { Lang } from '../content/types'
 import { GAMES, GAMES_PAGE, type GameId } from '../content/games'
 import { gamePath, gameSeo, gamesPath } from '../lib/gameSeo'
@@ -9,6 +9,7 @@ import { useI18n } from '../i18n'
 import { Rich, RichBlock } from '../components/ui'
 import { PageViews } from '../components/ViewCount'
 import { useSound } from '../lib/sound'
+import { useCompactScreen } from '../lib/useCompactScreen'
 import RealMatchGame from '../components/games/RealMatchGame'
 import NumberFishGame from '../components/games/NumberFishGame'
 import CodeMazeGame from '../components/games/CodeMazeGame'
@@ -45,13 +46,77 @@ const PLAYERS: Record<GameId, () => ReactNode> = {
 }
 
 /** the button that turns the game sounds on and off; the choice holds for every game */
-function SoundToggle({ lang }: { lang: string }) {
+function SoundToggle({ lang, short = false }: { lang: string; short?: boolean }) {
   const { on, setOn } = useSound()
   const id = lang === 'id'
+  const label = on ? (id ? 'Suara nyala' : 'Sound on') : id ? 'Suara mati' : 'Sound off'
   return (
-    <button type="button" className="btn soft sm soundtoggle" aria-pressed={on} onClick={() => setOn(!on)}>
-      <span aria-hidden="true">{on ? '🔊' : '🔇'}</span> {on ? (id ? 'Suara nyala' : 'Sound on') : id ? 'Suara mati' : 'Sound off'}
+    <button type="button" className="btn soft sm soundtoggle" aria-pressed={on} aria-label={short ? label : undefined} onClick={() => setOn(!on)}>
+      <span aria-hidden="true">{on ? '🔊' : '🔇'}</span>
+      {short ? null : ` ${label}`}
     </button>
+  )
+}
+
+/** On a phone the game takes the whole screen, as Number Fish always did once it started: a thin bar (back, name, sound, about) and the game under it.
+ *  "About" folds the screen back into the page, which has the rules, the questions and the site's own header. Parts of the page that are covered cannot take focus. */
+function GameScreen({ game, routeLang, children }: { game: (typeof GAMES)[number]; routeLang: Lang; children: ReactNode }) {
+  const { tc, lang } = useI18n()
+  const compact = useCompactScreen()
+  const navigate = useNavigate()
+  const [folded, setFolded] = useState(false)
+  const full = compact && !folded
+  const bodyRef = useRef<HTMLDivElement>(null)
+  const id = lang === 'id'
+
+  // a new game starts in the full screen again, and so does a phone turned upright
+  useEffect(() => setFolded(false), [game.id])
+
+  useEffect(() => {
+    if (!full) return
+    const root = document.documentElement
+    const was = root.style.overflow
+    root.style.overflow = 'hidden'
+    const covered = [...document.querySelectorAll<HTMLElement>('header.topbar, footer, .skip')]
+    covered.forEach((el) => el.setAttribute('inert', ''))
+    bodyRef.current?.scrollTo(0, 0)
+    return () => {
+      root.style.overflow = was
+      covered.forEach((el) => el.removeAttribute('inert'))
+    }
+  }, [full, game.id])
+
+  if (!compact) return <>{children}</>
+  if (folded) {
+    return (
+      <>
+        <p className="gamefoldbar">
+          <button type="button" className="btn soft sm" onClick={() => setFolded(false)}>
+            {id ? '⛶ Layar penuh' : '⛶ Full screen'}
+          </button>
+        </p>
+        {children}
+      </>
+    )
+  }
+  return (
+    <div className="gamescreen" role="group" aria-label={tc(game.title)}>
+      <div className="gamebar">
+        <button type="button" className="btn ghost sm" onClick={() => navigate(gamesPath(lang))} aria-label={id ? 'Kembali ke daftar permainan' : 'Back to the games'}>
+          ←
+        </button>
+        <strong className="gamebartitle" lang={routeLang}>
+          {tc(game.title).split(':')[0]}
+        </strong>
+        <SoundToggle lang={lang} short />
+        <button type="button" className="btn ghost sm" onClick={() => setFolded(true)} aria-label={id ? 'Tentang permainan ini dan cara bermain' : 'About this game and how to play'}>
+          ⓘ
+        </button>
+      </div>
+      <div className="gamescreenbody" ref={bodyRef}>
+        {children}
+      </div>
+    </div>
   )
 }
 
@@ -94,7 +159,9 @@ export default function GamePage({ routeLang }: { routeLang: Lang }) {
           </p>
         </section>
 
-        {PLAYERS[game.id]()}
+        <GameScreen game={game} routeLang={routeLang}>
+          {PLAYERS[game.id]()}
+        </GameScreen>
 
         {game.sections.map((s) => (
           <section key={s.id} className="artsection" aria-labelledby={s.id}>

@@ -4,6 +4,7 @@ import type { Loc } from '../../content/types'
 import { Tex } from '../ui'
 import { texSpeech } from '../../lib/texspeech'
 import { sfx, useSfxWhen } from '../../lib/sound'
+import { isInt, isIntList, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 import { PAIRS, approx, hueOfPair, evalSpec, isDone, isShown, newGame, pick, settle, stars, texOf, type GameState, type Level, type Mode } from '../../lib/realcards'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -47,15 +48,34 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 
 const hueOf = hueOfPair
 
+/** a game that was being played when the page went away: the deck is rebuilt from its seed, and what was done to it is put back */
+function resumeGame(): { game: GameState; secs: number; running: boolean } | null {
+  const d = readSave('real-number-match')
+  if (!isRecord(d) || (d.level !== 1 && d.level !== 2 && d.level !== 3) || (d.mode !== 'open' && d.mode !== 'memory') || !isInt(d.seed, 0, 2 ** 31) || !isInt(d.secs, 0, 86_400)) return null
+  try {
+    const base = newGame(d.level, d.mode, d.seed)
+    const n = base.cards.length
+    if (!Array.isArray(d.matched) || d.matched.length !== n || !d.matched.every((v) => typeof v === 'boolean')) return null
+    if (!Array.isArray(d.faceUp) || d.faceUp.length > 2 || !d.faceUp.every((i) => isInt(i, 0, n - 1))) return null
+    if (!Array.isArray(d.found) || !d.found.every((f) => isIntList(f, 2, 0, n - 1))) return null
+    if (!isInt(d.moves, 0, 100_000) || !isInt(d.mistakes, 0, 100_000)) return null
+    const game: GameState = { ...base, matched: d.matched as boolean[], faceUp: d.faceUp as number[], miss: d.miss === true && d.faceUp.length === 2, moves: d.moves, mistakes: d.mistakes, found: d.found as [number, number][] }
+    return isDone(game) ? null : { game, secs: d.secs, running: d.running === true }
+  } catch {
+    return null
+  }
+}
+
 export default function RealMatchGame() {
   const { lang, tc } = useI18n()
-  const [level, setLevel] = useState<Level>(1)
-  const [mode, setMode] = useState<Mode>('open')
-  const [game, setGame] = useState<GameState>(() => newGame(1, 'open', freshSeed()))
-  const [secs, setSecs] = useState(0)
-  const [running, setRunning] = useState(false)
+  const [resume] = useState(resumeGame)
+  const [level, setLevel] = useState<Level>(resume?.game.level ?? 1)
+  const [mode, setMode] = useState<Mode>(resume?.game.mode ?? 'open')
+  const [game, setGame] = useState<GameState>(() => resume?.game ?? newGame(1, 'open', freshSeed()))
+  const [secs, setSecs] = useState(resume?.secs ?? 0)
+  const [running, setRunning] = useState(resume?.running ?? false)
   const [note, setNote] = useState('')
-  const [best, setBest] = useState<Best | null>(() => readBest(1, 'open'))
+  const [best, setBest] = useState<Best | null>(() => readBest(resume?.game.level ?? 1, resume?.game.mode ?? 'open'))
   const [newBest, setNewBest] = useState(false)
   const saved = useRef(false)
 
@@ -63,6 +83,12 @@ export default function RealMatchGame() {
   const pairs = PAIRS[game.level]
   const earned = stars(game.mistakes, pairs, game.mode)
   useSfxWhen(done, 'win')
+  // kept while a game is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave('real-number-match', () => {
+    if (done || (game.moves === 0 && game.faceUp.length === 0)) return null
+    const { level: lv, mode: md, seed, matched, faceUp, miss, moves, mistakes, found } = game
+    return { level: lv, mode: md, seed, matched, faceUp, miss, moves, mistakes, found, secs, running }
+  })
 
   const start = useCallback((lv: Level, md: Mode) => {
     setLevel(lv)

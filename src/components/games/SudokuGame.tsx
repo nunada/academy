@@ -7,6 +7,7 @@ import type { SdLevel, SdTier } from '../../content/sudoku'
 import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
 import { usePlayClock } from '../../lib/useStopwatch'
+import { clearSave, locatePuzzle, readPuzzleSave, savedPuzzleId, usePuzzleSave } from '../../lib/gamesave'
 import { analyze, candidatesOf, deduce, digitOfKey, parsePuzzle, startMarks, unitsOf, type ConflictKind, type Digit, type Puzzle, type Why } from '../../lib/sudoku'
 
 /** One component for both games: Sudoku (digits given) and Sum Sudoku (cages with sums). */
@@ -66,8 +67,9 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     return out
   }, [puzzle, n])
 
-  const marks = useRef<Digit[]>(startMarks(puzzle))
-  const notes = useRef<number[]>(new Array(n * n).fill(0))
+  const saved = useMemo(() => readPuzzleSave(STORE[kind].game, data.id, { marks: n * n, notes: n * n }, (p) => startMarks(puzzle).every((m, i) => m === 0 || p.marks[i] === m)), [data.id])  // eslint-disable-line react-hooks/exhaustive-deps
+  const marks = useRef<Digit[]>(saved ? saved.parts.marks : startMarks(puzzle))
+  const notes = useRef<number[]>(saved ? saved.parts.notes : new Array(n * n).fill(0))
   const history = useRef<Snap[]>([])
   const [, setVersion] = useState(0)
   const bump = () => setVersion((v) => v + 1)
@@ -82,12 +84,13 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
   const said = useRef(0)
   const reported = useRef(false)
   // the time: counted while the puzzle is not solved; a solve with a hint is a solve, but its time is not a record
-  const hinted = useRef(false)
+  const hinted = useRef(saved?.hinted ?? false)
   const [result, setResult] = useState<Result | null>(null)
 
   const analysis = analyze(puzzle, marks.current)
   const won = analysis.solved
-  const clock = usePlayClock(won)
+  const clock = usePlayClock(won, saved ? { elapsed: saved.elapsed } : undefined)
+  usePuzzleSave(STORE[kind].game, data.id, { clock, won, hinted, parts: () => ({ marks: marks.current, notes: notes.current }) })
   /** start (the board is shown), pause (it is covered) or resume; afterwards the keys go to the board again */
   const togglePause = () => {
     clock.toggle()
@@ -484,7 +487,10 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
   const t: T = (en, id) => (lang === 'id' ? id : en)
   const book = BOOK[kind]
   const { records, record, save } = usePuzzleProgress(STORE[kind].game, STORE[kind].key, book.PUZZLE_IDS)
-  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>({ k: 'menu' })
+  const [stage, setStage] = useState<{ k: 'menu' } | { k: 'play'; tier: number; index: number }>(() => {
+    const at = locatePuzzle(book.TIER_LIST, savedPuzzleId(STORE[kind].game))
+    return at ? { k: 'play', ...at } : { k: 'menu' }
+  })
   const topRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -506,7 +512,10 @@ export function SudokuGame({ kind = 'sudoku' }: { kind?: Kind }) {
           tier={tier}
           index={stage.index}
           hasNext={hasNext}
-          onExit={() => setStage({ k: 'menu' })}
+          onExit={() => {
+            clearSave(STORE[kind].game)
+            setStage({ k: 'menu' })
+          }}
           onNext={() => setStage({ k: 'play', tier: stage.tier, index: stage.index + 1 })}
           onSolved={(time) => record(data.id, time)}
           best={records[data.id] ?? null}

@@ -1270,6 +1270,24 @@ a.chip.static { cursor: pointer; }
 .artmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
 .artmeta a { color: var(--muted); }
 .gamepage .artmeta { align-items: center; }
+/* On a phone the game fills the screen: a thin bar, then the game, which scrolls inside. */
+.gamescreen {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.gamebar { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.gamebartitle { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.98rem; }
+.gamebar .btn { flex: 0 0 auto; padding-inline: 10px; }
+.gamescreenbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 10px calc(14px + env(safe-area-inset-bottom)); }
+.gamescreenbody > section:first-child, .gamescreenbody > .dmgame:first-child { margin-top: 10px; }
+.gamefoldbar { margin: 0 0 6px; }
 .artsection { margin-top: 38px; }
 .artsection > h2 { scroll-margin-top: 84px; font-size: 1.6rem; display: flex; align-items: baseline; gap: 8px; }
 .artsection .anchor { opacity: 0; font-size: 0.8em; text-decoration: none; color: var(--muted); }

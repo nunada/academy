@@ -6,6 +6,7 @@ import { BlocksBoard, ProgramView } from '../BlocksBoard'
 import { checkLevel, countBlocks, emptyProgram, type LevelReport, type Program } from '../../lib/blocks'
 import { LEVELS, TIERS, levelById, type MazeLevel } from '../../content/codemaze'
 import { sfx } from '../../lib/sound'
+import { isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 import { TIER_NEED, openTiers, parseProgress, parOf, record, starsFor, totalStars, type Progress } from '../../lib/codemaze'
 
 const L = (en: string, id: string): Loc => ({ en, id })
@@ -28,6 +29,31 @@ function save(p: Progress) {
   }
 }
 
+const KINDS = ['move', 'turn', 'collect', 'say', 'repeat', 'if', 'while', 'set', 'change', 'call']
+/** blocks as written by this game: a list of objects, each with a known kind, and lists inside the ones that hold others */
+function sound(blocks: unknown, depth = 0): boolean {
+  if (!Array.isArray(blocks) || depth > 12 || blocks.length > 200) return false
+  return blocks.every((b) => isRecord(b) && typeof b.t === 'string' && KINDS.includes(b.t) && ['body', 'then', 'otherwise'].every((k) => b[k] === undefined || sound(b[k], depth + 1)))
+}
+
+/** the program that was being built when the page went away */
+function resumeMaze(): { levelId: string; program: Program; hints: number; peeked: boolean } | null {
+  const d = readSave('code-maze')
+  if (!isRecord(d) || typeof d.levelId !== 'string' || !isRecord(d.program) || !sound(d.program.main)) return null
+  const defs = d.program.defs
+  if (defs !== undefined && !(isRecord(defs) && Object.values(defs).every((b) => sound(b)))) return null
+  const found = LEVELS.find((l) => l.id === d.levelId)
+  const progress = load()
+  if (!found || !openTiers(TIERS, progress)[found.tier - 1]) return null
+  try {
+    const program = d.program as unknown as Program
+    checkLevel((levelById(found.id) as MazeLevel).level, program)
+    return { levelId: found.id, program, hints: isInt(d.hints, 0, 1000) ? d.hints : 0, peeked: d.peeked === true }
+  } catch {
+    return null
+  }
+}
+
 const starText = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n)
 const fresh = (): Program => emptyProgram()
 
@@ -36,17 +62,19 @@ export default function CodeMazeGame() {
   const [progress, setProgress] = useState<Progress>(load)
   const open = useMemo(() => openTiers(TIERS, progress), [progress])
   // start on the first level that is not solved yet
+  const [resume] = useState(resumeMaze)
   const [levelId, setLevelId] = useState<string>(() => {
+    if (resume) return resume.levelId
     const p = load()
     const o = openTiers(TIERS, p)
     return LEVELS.find((l) => o[l.tier - 1] && !p[l.id])?.id ?? LEVELS[0].id
   })
   const level = levelById(levelId) as MazeLevel
-  const [program, setProgram] = useState<Program>(fresh)
+  const [program, setProgram] = useState<Program>(() => resume?.program ?? fresh())
   const [report, setReport] = useState<LevelReport | null>(null)
-  const [hints, setHints] = useState(0)
+  const [hints, setHints] = useState(resume?.hints ?? 0)
   const [showSolution, setShowSolution] = useState(false)
-  const [peeked, setPeeked] = useState(false)
+  const [peeked, setPeeked] = useState(resume?.peeked ?? false)
   const [result, setResult] = useState<{ stars: number; used: number } | null>(null)
   const drafts = useRef<Record<string, Program>>({})
 
@@ -56,6 +84,9 @@ export default function CodeMazeGame() {
   const index = LEVELS.findIndex((l) => l.id === levelId)
   const next = LEVELS[index + 1]
   const nextOpen = next ? open[next.tier - 1] : false
+
+  // the program that is being built is kept, so that a screen that goes off, or a page that is thrown away, does not lose it
+  useSnapshotSave('code-maze', () => (used === 0 || result ? null : { levelId, program, hints, peeked }))
 
   // a record made elsewhere (another tab) is picked up when this tab is looked at again
   useEffect(() => {

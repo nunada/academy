@@ -9,8 +9,8 @@ export interface Stopwatch {
 
 /** A clock that counts while `running` is true and the page can be seen: it stops while the tab is hidden or the screen is off. It does not redraw anything by itself;
  *  the part that shows it reads `elapsed()` when it likes. */
-export function useStopwatch(running: boolean): Stopwatch {
-  const total = useRef(0)
+export function useStopwatch(running: boolean, startAt = 0): Stopwatch {
+  const total = useRef(startAt)
   const since = useRef<number | null>(null)
 
   useEffect(() => {
@@ -56,11 +56,12 @@ export interface PlayClock {
 
 /** The clock of one attempt at a puzzle. It begins when the player presses Start, which is also when the board is first shown; the player can hold it, which covers the
  *  board again; it also stops while the page cannot be seen, and for good when the puzzle is solved. */
-export function usePlayClock(solved: boolean): PlayClock {
-  const [begun, setBegun] = useState(false)
-  const [held, setHeld] = useState(false)
+export function usePlayClock(solved: boolean, resume?: { elapsed: number }): PlayClock {
+  // a puzzle that is picked up again (after the screen went off, say) comes back held, with the time it had
+  const [begun, setBegun] = useState(!!resume)
+  const [held, setHeld] = useState(!!resume)
   const running = begun && !held && !solved
-  const watch = useStopwatch(running)
+  const watch = useStopwatch(running, resume?.elapsed ?? 0)
   return {
     watch,
     running,

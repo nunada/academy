@@ -32,6 +32,7 @@ import { NAME_MAX, cleanName, parseRoomCode, snapshotOf, type HostSession, type 
 import { hostRoom, joinRoom, onlineAvailable, randomId } from '../../lib/dominorealtime'
 import { showBelowHeader } from '../../lib/intoview'
 import { sfx, type Sfx } from '../../lib/sound'
+import { clearSave, isInt, isRecord, readSave, useSnapshotSave } from '../../lib/gamesave'
 import InviteCard from './InviteCard'
 
 /* ------------------------------------------------------------------------------------------------ settings */
@@ -84,6 +85,32 @@ function rememberSeat(code: string, id: string): void {
   }
 }
 const freshSeed = () => Math.floor(Math.random() * 2 ** 31)
+
+/** A game against the computer that was on when the page went away. The tiles are the ones the seed deals, so every tile in the save has to be one of them, once. */
+function resumeSolo(): { cfg: Settings; seed: number; game: Game } | null {
+  const d = readSave('math-domino')
+  if (!isRecord(d) || !isRecord(d.cfg) || !isInt(d.seed, 0, 2 ** 31) || !isRecord(d.game)) return null
+  const c = d.cfg
+  if (!isModeId(c.mode) || !isLevel(c.level) || !isStrength(c.strength) || typeof c.name !== 'string') return null
+  try {
+    const fresh = newGame(c.mode, c.level, 2, d.seed)
+    const want = new Map<number, string>()
+    for (const tile of [...fresh.hands.flat(), ...fresh.boneyard]) want.set(tile.id, JSON.stringify(tile))
+    const g = d.game as unknown as Game
+    const seen = new Set<number>()
+    const tiles = [...g.hands.flat(), ...g.boneyard, ...g.chain.map((p) => p.tile)]
+    if (g.hands.length !== 2 || tiles.length !== want.size || g.chain.some((p) => typeof p.flip !== 'boolean')) return null
+    for (const tile of tiles) {
+      if (seen.has(tile.id) || want.get(tile.id) !== JSON.stringify(tile)) return null
+      seen.add(tile.id)
+    }
+    if (g.mode !== c.mode || g.level !== c.level || g.seed !== d.seed || g.status !== 'play' || !isInt(g.turn, 0, 1) || !isInt(g.passes, 0, 100) || !isInt(g.turns, 0, 10_000)) return null
+    if (!Array.isArray(g.gone) || g.gone.length !== 2 || !Array.isArray(g.mistakes) || g.mistakes.length !== 2 || !g.mistakes.every((m) => isInt(m, 0, 10_000))) return null
+    return { cfg: { name: c.name, mode: c.mode, level: c.level, strength: c.strength }, seed: d.seed, game: g }
+  } catch {
+    return null
+  }
+}
 const guestName = (lang: string) => `${lang === 'id' ? 'Pemain' : 'Player'} ${100 + Math.floor(Math.random() * 900)}`
 
 /* ------------------------------------------------------------------------------------------------ pieces */
@@ -471,13 +498,15 @@ function Table({ snap, hand, me, waiting, refusal, thinking, onAct: send, after 
 
 /* ------------------------------------------------------------------------------------------------ against the computer */
 
-function Solo({ cfg, onExit }: { cfg: Settings; onExit: () => void }) {
+function Solo({ cfg, saved, onExit }: { cfg: Settings; saved?: { seed: number; game: Game }; onExit: () => void }) {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
-  const [seed, setSeed] = useState(freshSeed)
-  const [g, setG] = useState<Game>(() => newGame(cfg.mode, cfg.level, 2, seed))
+  const [seed, setSeed] = useState(() => saved?.seed ?? freshSeed())
+  const [g, setG] = useState<Game>(() => saved?.game ?? newGame(cfg.mode, cfg.level, 2, seed))
   const gRef = useRef(g)
   const [ver, setVer] = useState(1)
+  // kept while a game is on, so that a screen that goes off, or a page that is thrown away, does not end it
+  useSnapshotSave('math-domino', () => (g.status !== 'play' || g.turns === 0 ? null : { cfg, seed, game: g }))
   const [events, setEvents] = useState<GameEvent[]>([])
   const [refusal, setRefusal] = useState<{ n: number; why: Refusal } | null>(null)
   const rng = useRef(makeRng(seed ^ 0x9e3779b9))
@@ -748,12 +777,15 @@ function Room({ code, session, onExit }: { code: string; session: Session; onExi
 
 /* ------------------------------------------------------------------------------------------------ the menu */
 
-type Stage = { k: 'menu' } | { k: 'solo'; cfg: Settings } | { k: 'room'; code: string; session: Session }
+type Stage = { k: 'menu' } | { k: 'solo'; cfg: Settings; saved?: { seed: number; game: Game } } | { k: 'room'; code: string; session: Session }
 
 export default function DominoGame() {
   const { lang } = useI18n()
   const t: T = (en, id) => (lang === 'id' ? id : en)
-  const [stage, setStage] = useState<Stage>({ k: 'menu' })
+  const [stage, setStage] = useState<Stage>(() => {
+    const r = resumeSolo()
+    return r ? { k: 'solo', cfg: r.cfg, saved: { seed: r.seed, game: r.game } } : { k: 'menu' }
+  })
   const [cfg, setCfg] = useState<Settings>(readSettings)
   const [code, setCode] = useState(() => {
     try {
@@ -812,7 +844,14 @@ export default function DominoGame() {
     }
   }
 
-  if (stage.k === 'solo') return <section className="dmgame" aria-label={t('Math Domino', 'Domino Matematika')}><Solo cfg={stage.cfg} onExit={() => setStage({ k: 'menu' })} /></section>
+  if (stage.k === 'solo') return <section className="dmgame" aria-label={t('Math Domino', 'Domino Matematika')}><Solo
+          cfg={stage.cfg}
+          saved={stage.saved}
+          onExit={() => {
+            clearSave('math-domino')
+            setStage({ k: 'menu' })
+          }}
+        /></section>
   if (stage.k === 'room') return <section className="dmgame" aria-label={t('Math Domino', 'Domino Matematika')}><Room code={stage.code} session={stage.session} onExit={() => setStage({ k: 'menu' })} /></section>
 
   if (invited) {

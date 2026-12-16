@@ -225,7 +225,7 @@ for (const [file, use] of [
 ]) {
   const ui = read(`src/components/games/${file}.tsx`)
   ok(use.test(ui), `${file} keeps its progress through usePuzzleProgress`)
-  ok(/const clock = usePlayClock\(won\)/.test(ui) && /<Clock clock=\{clock\} best=\{best\} onToggle=\{togglePause\} \/>/.test(ui), `${file}: a clock with its button`)
+  ok(/const clock = usePlayClock\(won(?:, saved \? \{ elapsed: saved\.elapsed \} : undefined)?\)/.test(ui) && /<Clock clock=\{clock\} best=\{best\} onToggle=\{togglePause\} \/>/.test(ui), `${file}: a clock with its button`)
   ok(!/clock\.start/.test(ui), `${file}: only the button starts the clock, not opening the puzzle and not a move`)
   ok(/<PauseArea clock=\{clock\} onToggle=\{togglePause\}>\n        <div className="(nk|hs|tt|sd|sp|ng)boardbox"/.test(ui) && /\n      <\/PauseArea>\n    <\/div>\n  \)\n\}/.test(ui), `${file}: the board and its buttons are inside the cover`)
   ok(/\(e\.key === 'p' \|\| e\.key === 'P'\) && !won\) \{\n      e\.preventDefault\(\)\n      togglePause\(\)\n      return\n    \}\n    if \(clock\.covered\) return/.test(ui), `${file}: P pauses, and no other key acts on a covered board`)
@@ -239,7 +239,7 @@ for (const [file, use] of [
 const extras = read('src/components/games/PuzzleExtras.tsx')
 ok(/ready && !user \?/.test(extras) && /authPath\(pathname\)/.test(extras) && /authPath\(pathname, 'signup'\)/.test(extras), 'a visitor who solves a puzzle is offered to sign in or sign up, and comes back')
 const clockSource = read('src/lib/useStopwatch.ts')
-ok(/const running = begun && !held && !solved/.test(clockSource) && /const \[begun, setBegun\] = useState\(false\)/.test(clockSource), 'a clock has not begun until the button, and counts only when begun, not held and not solved')
+ok(/const running = begun && !held && !solved/.test(clockSource) && /const \[begun, setBegun\] = useState\(!!resume\)/.test(clockSource), 'a clock has not begun until the button, and counts only when begun, not held and not solved')
 ok(/covered: !solved && \(!begun \|\| held\),/.test(clockSource) && /reset: \(\) => \{\n      watch\.reset\(\)\n      setBegun\(false\)\n      setHeld\(false\)/.test(clockSource), 'the board is covered before the start and while held, and a new attempt is covered again')
 ok(/\{clock\.covered && <Cover paused=\{clock\.state === 'paused'\} onToggle=\{onToggle\} \/>\}/.test(extras) && /\{clock\.state === 'running' && \(/.test(extras), 'the cover has the button to start or go on, the bar the button to pause')
 ok(/\.pzarea\.covered > \.pzcontent \{ visibility: hidden; \}/.test(read('src/styles.css')) && /button\.current\?\.focus\(\{ preventScroll: true \}\)/.test(extras), 'a covered board cannot be seen or pressed, and the button of the cover has the focus')
