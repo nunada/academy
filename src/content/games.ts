@@ -41,8 +41,8 @@ export const GAMES_PAGE = {
     'permainan matematika, game kartu matematika gratis, game mencocokkan pecahan dan desimal, game garis bilangan, belajar matematika sambil bermain, permainan matematika dua bahasa, game bilangan real',
   ),
   intro: L(
-    'Short games, each built around one idea. They need no account, they save your best score in this browser, and every answer is checked exactly, the way the lessons check it.',
-    'Permainan singkat, masing-masing dibangun di sekitar satu gagasan. Tidak perlu akun, skor terbaikmu disimpan di browser ini, dan setiap jawaban diperiksa secara eksak, seperti yang dilakukan pelajaran.',
+    'Free math and logic games you can play in a few minutes. No account needed, and your best score stays in this browser.',
+    'Game matematika dan logika gratis yang bisa dimainkan dalam beberapa menit. Tidak perlu akun, dan skor terbaikmu tersimpan di browser ini.',
   ),
 }
 

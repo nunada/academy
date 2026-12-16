@@ -80,8 +80,8 @@ export default function Articles({ routeLang }: { routeLang: Lang }) {
       <h1>{lang === 'id' ? 'Artikel' : 'Articles'}</h1>
       <p className="muted" style={{ maxWidth: '62ch' }}>
         {lang === 'id'
-          ? 'Penjelasan lengkap tentang matematika dan coding. Tidak perlu akun dan tidak perlu urut: buka yang kamu butuhkan.'
-          : 'In-depth explanations of mathematics and coding. No account and no order: open what you need.'}
+          ? 'Penjelasan matematika dan coding yang mudah dipahami. Tidak perlu akun dan tidak perlu dibaca berurutan: pilih yang kamu butuhkan.'
+          : 'Clear explanations of math and coding. No account needed, and you can read in any order: pick what you need.'}
       </p>
 
       <div className="searchbar" role="search">
