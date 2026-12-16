@@ -119,7 +119,8 @@ export function usePuzzleSave(game: string, id: string, o: { clock: PlayClock; w
   const write = useCallback(() => {
     const { clock, won, hinted, parts } = latest.current
     if (won) return clearSave(game)
-    if (clock.state === 'ready') return
+    // a puzzle not yet started is not kept, unless it is the saved one begun again: then the old board and time must go
+    if (clock.state === 'ready' && savedPuzzleId(game) !== id) return
     writeSave(game, { id, elapsed: Math.round(clock.watch.elapsed()), hinted: hinted.current, parts: parts() } satisfies PuzzleSave)
   }, [game, id])
   useEffect(write)

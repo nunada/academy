@@ -182,13 +182,14 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     bump()
   }
   const doReset = () => {
+    // a restart is a new attempt: the clock goes back to 0, and there is nothing of the old board to undo back into
+    // (a hint that was taken stays taken until the puzzle is solved)
+    history.current = []
+    clock.reset()
     if (won) {
-      // "play it again" is a new attempt: a new clock, and nothing of the solved board to undo back into
-      history.current = []
-      clock.reset()
       hinted.current = false
       setResult(null)
-    } else if (marks.current.some((m) => m !== BLANK)) remember()
+    }
     marks.current = new Array<Mark>(w * h).fill(BLANK)
     reported.current = false
     setFlash(null)
