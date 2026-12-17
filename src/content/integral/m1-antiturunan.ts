@@ -60,8 +60,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'The whole family, and the notation for it', id: 'Seluruh keluarga, dan notasi untuknya' },
               body: {
-                en: 'Since any two antiderivatives of the same $f$ differ only by a constant, the complete answer is written\n$$F(x) + C$$\nwhere $C$ is an arbitrary real number — the **general antiderivative**, sometimes called the **indefinite integral** and written $\\int f(x)\\,dx$. The $\\int$ and the $dx$ are notation this course introduces properly in Module 2; for now, read $\\int f(x)\\,dx = F(x) + C$ simply as "the family of all antiderivatives of $f$".\n\nEvery member of the family has the exact same slope at each $x$ — the graphs are vertical translates of one another, which is exactly what the figure above shows.',
-                id: 'Karena dua antiturunan mana pun dari $f$ yang sama hanya berbeda oleh sebuah konstanta, jawaban lengkapnya ditulis\n$$F(x) + C$$\ndengan $C$ bilangan real sebarang — **antiturunan umum**, kadang disebut **integral tak tentu** dan ditulis $\\int f(x)\\,dx$. Simbol $\\int$ dan $dx$ adalah notasi yang diperkenalkan secara resmi kursus ini pada Modul 2; untuk saat ini, bacalah $\\int f(x)\\,dx = F(x) + C$ sederhananya sebagai "keluarga semua antiturunan dari $f$".\n\nSetiap anggota keluarga itu punya kemiringan yang persis sama di setiap $x$ — grafiknya adalah translasi vertikal satu sama lain, persis seperti yang ditunjukkan gambar di atas.',
+                en: 'Since any two antiderivatives of the same $f$ differ only by a constant, the complete answer is written\n$$F(x) + C$$\nwhere $C$ is an arbitrary real number — the **general antiderivative**, sometimes called the **indefinite integral** and written $\\int f(x)\\,dx$. The $\\int$ and the $dx$ are notation this course introduces properly in Module 2; for now, read $\\int f(x)\\,dx = F(x) + C$ simply as "the family of all antiderivatives of $f$".\n\nEvery member of the family has the exact same slope at each $x$ — the graphs are vertical translates of one another, which is exactly what the figure in the previous step shows.',
+                id: 'Karena dua antiturunan mana pun dari $f$ yang sama hanya berbeda oleh sebuah konstanta, jawaban lengkapnya ditulis\n$$F(x) + C$$\ndengan $C$ bilangan real sebarang — **antiturunan umum**, kadang disebut **integral tak tentu** dan ditulis $\\int f(x)\\,dx$. Simbol $\\int$ dan $dx$ adalah notasi yang diperkenalkan secara resmi kursus ini pada Modul 2; untuk saat ini, bacalah $\\int f(x)\\,dx = F(x) + C$ sederhananya sebagai "keluarga semua antiturunan dari $f$".\n\nSetiap anggota keluarga itu punya kemiringan yang persis sama di setiap $x$ — grafiknya adalah translasi vertikal satu sama lain, persis seperti yang ditunjukkan gambar pada langkah sebelumnya.',
               },
             },
             {
@@ -307,7 +307,10 @@ export const module1: Module = {
           {
             prompt: { en: 'Find the antiderivative of $f(x) = x^6$ with $C = 0$, then evaluate it at $x = 2$.', id: 'Cari antiturunan dari $f(x) = x^6$ dengan $C = 0$, lalu hitung nilainya di $x = 2$.' },
             blanks: [{ answer: 128 / 7 }],
-            solution: ['F(x) = \\dfrac{x^7}{7}, \\quad F(2) = \\dfrac{128}{7} \\approx 18{,}29'],
+            solution: {
+              en: ['F(x) = \\dfrac{x^7}{7}, \\quad F(2) = \\dfrac{128}{7} \\approx 18.29'],
+              id: ['F(x) = \\dfrac{x^7}{7}, \\quad F(2) = \\dfrac{128}{7} \\approx 18{,}29'],
+            },
           },
           {
             prompt: { en: 'Find the antiderivative of $f(x) = x^{-2/3}$ with $C = 0$, then evaluate it at $x = 8$.', id: 'Cari antiturunan dari $f(x) = x^{-2/3}$ dengan $C = 0$, lalu hitung nilainya di $x = 8$.' },
@@ -460,8 +463,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'One point picks out one member of the family', id: 'Satu titik memilih satu anggota keluarga' },
               body: {
-                en: 'The family $F(x) + C$ has one member through every height — exactly one curve in the family passes through any given point. An **initial value problem** gives that point directly: find $F$ with $F\'(x) = f(x)$ and $F(x_0) = y_0$.\n\nFor $f(x) = 3x^2$ with $F(1) = 5$: first, $\\int 3x^2\\,dx = x^3 + C$. Then substitute the known point: $F(1) = 1^3 + C = 5$, so $C = 4$. The **particular antiderivative** is $F(x) = x^3 + 4$ — one specific curve, singled out of the whole family.',
-                id: 'Keluarga $F(x) + C$ punya satu anggota untuk setiap ketinggian — tepat satu kurva dalam keluarga itu melalui titik tertentu mana pun. **Soal nilai awal** memberikan titik itu secara langsung: cari $F$ dengan $F\'(x) = f(x)$ dan $F(x_0) = y_0$.\n\nUntuk $f(x) = 3x^2$ dengan $F(1) = 5$: pertama, $\\int 3x^2\\,dx = x^3 + C$. Lalu substitusikan titik yang diketahui: $F(1) = 1^3 + C = 5$, sehingga $C = 4$. **Antiturunan khusus**-nya adalah $F(x) = x^3 + 4$ — satu kurva spesifik, dipilih dari seluruh keluarga.',
+                en: 'The curves $F(x) + C$ never cross, and they fill the plane above the interval: exactly one curve in the family passes through any given point. An **initial value problem** gives that point directly: find $F$ with $F\'(x) = f(x)$ and $F(x_0) = y_0$.\n\nFor $f(x) = 3x^2$ with $F(1) = 5$: first, $\\int 3x^2\\,dx = x^3 + C$. Then substitute the known point: $F(1) = 1^3 + C = 5$, so $C = 4$. The **particular antiderivative** is $F(x) = x^3 + 4$ — one specific curve, singled out of the whole family.',
+                id: 'Kurva-kurva $F(x) + C$ tak pernah berpotongan dan memenuhi bidang di atas selang itu: tepat satu kurva dalam keluarga itu melalui titik tertentu mana pun. **Soal nilai awal** memberikan titik itu secara langsung: cari $F$ dengan $F\'(x) = f(x)$ dan $F(x_0) = y_0$.\n\nUntuk $f(x) = 3x^2$ dengan $F(1) = 5$: pertama, $\\int 3x^2\\,dx = x^3 + C$. Lalu substitusikan titik yang diketahui: $F(1) = 1^3 + C = 5$, sehingga $C = 4$. **Antiturunan khusus**-nya adalah $F(x) = x^3 + 4$ — satu kurva spesifik, dipilih dari seluruh keluarga.',
               },
               figure: {
                 dim: 2,

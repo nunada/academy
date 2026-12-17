@@ -36,7 +36,7 @@ export const module2: Module = {
               title: { en: 'Cover the region with rectangles you can measure', id: 'Menutupi daerahnya dengan persegi panjang yang bisa diukur' },
               body: {
                 en: 'The area under a curved boundary has no ready formula — only the area under a **straight** boundary does. The fix is to approximate: slice $[0, 2]$ into $n = 4$ strips of equal width $\\Delta x = 0.5$, and on each strip stand a rectangle whose height is $f$ at the strip\'s **left** endpoint.\n\nFor $f(x) = x^2 + 1$, the left endpoints are $x = 0, 0.5, 1, 1.5$, giving heights $1, 1.25, 2, 3.25$. Each rectangle has a computable area (width times height), and adding the four:\n$$L_4 = 0.5(1 + 1.25 + 2 + 3.25) = 0.5(7.5) = 3.75$$\nThis is the **left Riemann sum** — an approximation, since the rectangles either undershoot or overshoot the true curved region on each strip.',
-                id: 'Luas di bawah batas yang melengkung tak punya rumus siap pakai — hanya luas di bawah batas **lurus** yang punya. Perbaikannya adalah menghampiri: iris $[0, 2]$ menjadi $n = 4$ jalur berlebar sama $\\Delta x = 0.5$, dan pada tiap jalur dirikan persegi panjang yang tingginya adalah $f$ pada ujung **kiri** jalur itu.\n\nUntuk $f(x) = x^2 + 1$, ujung-ujung kirinya adalah $x = 0, 0.5, 1, 1.5$, memberi tinggi $1, 1.25, 2, 3.25$. Tiap persegi panjang punya luas yang bisa dihitung (lebar kali tinggi), dan menjumlahkan keempatnya:\n$$L_4 = 0.5(1 + 1.25 + 2 + 3.25) = 0.5(7.5) = 3.75$$\nIni adalah **jumlah Riemann kiri** — sebuah hampiran, sebab persegi panjangnya bisa kurang atau lebih dari daerah melengkung yang sebenarnya pada tiap jalur.',
+                id: 'Luas di bawah batas yang melengkung tak punya rumus siap pakai — hanya luas di bawah batas **lurus** yang punya. Perbaikannya adalah menghampiri: iris $[0, 2]$ menjadi $n = 4$ jalur berlebar sama $\\Delta x = 0{,}5$, dan pada tiap jalur dirikan persegi panjang yang tingginya adalah $f$ pada ujung **kiri** jalur itu.\n\nUntuk $f(x) = x^2 + 1$, ujung-ujung kirinya adalah $x = 0, 0{,}5, 1, 1{,}5$, memberi tinggi $1, 1{,}25, 2, 3{,}25$. Tiap persegi panjang punya luas yang bisa dihitung (lebar kali tinggi), dan menjumlahkan keempatnya:\n$$L_4 = 0{,}5(1 + 1{,}25 + 2 + 3{,}25) = 0{,}5(7{,}5) = 3{,}75$$\nIni adalah **jumlah Riemann kiri** — sebuah hampiran, sebab persegi panjangnya bisa kurang atau lebih dari daerah melengkung yang sebenarnya pada tiap jalur.',
               },
               figure: {
                 dim: 2,
@@ -62,7 +62,7 @@ export const module2: Module = {
               title: { en: 'Right endpoints, and a better compromise', id: 'Ujung kanan, dan kompromi yang lebih baik' },
               body: {
                 en: 'Using the **right** endpoint of each strip instead — $x = 0.5, 1, 1.5, 2$, heights $1.25, 2, 3.25, 5$ — gives the **right Riemann sum**:\n$$R_4 = 0.5(1.25 + 2 + 3.25 + 5) = 0.5(11.5) = 5.75$$\nSince $f$ is increasing, left rectangles sit entirely under the curve (an underestimate) and right rectangles entirely over it (an overestimate) — the true area is trapped between $3.75$ and $5.75$.\n\nThe **midpoint sum** uses the middle of each strip — $x = 0.25, 0.75, 1.25, 1.75$, heights $1.0625, 1.5625, 2.5625, 4.0625$:\n$$M_4 = 0.5(1.0625 + 1.5625 + 2.5625 + 4.0625) = 0.5(9.25) = 4.625$$\nletting each rectangle overshoot on one side and undershoot on the other, which is why the midpoint sum usually lands closer to the true value than either one-sided sum.',
-                id: 'Memakai ujung **kanan** tiap jalur sebagai gantinya — $x = 0.5, 1, 1.5, 2$, tinggi $1.25, 2, 3.25, 5$ — memberi **jumlah Riemann kanan**:\n$$R_4 = 0.5(1.25 + 2 + 3.25 + 5) = 0.5(11.5) = 5.75$$\nKarena $f$ sedang naik, persegi panjang kiri seluruhnya berada di bawah kurva (sebuah taksiran kurang) dan persegi panjang kanan seluruhnya di atasnya (sebuah taksiran lebih) — luas sebenarnya terjebak di antara $3.75$ dan $5.75$.\n\n**Jumlah titik tengah** memakai tengah tiap jalur — $x = 0.25, 0.75, 1.25, 1.75$, tinggi $1.0625, 1.5625, 2.5625, 4.0625$:\n$$M_4 = 0.5(1.0625 + 1.5625 + 2.5625 + 4.0625) = 0.5(9.25) = 4.625$$\nmembiarkan tiap persegi panjang lebih di satu sisi dan kurang di sisi lain, itulah sebabnya jumlah titik tengah biasanya mendarat lebih dekat ke nilai sebenarnya dibanding jumlah satu sisi mana pun.',
+                id: 'Memakai ujung **kanan** tiap jalur sebagai gantinya — $x = 0{,}5, 1, 1{,}5, 2$, tinggi $1{,}25, 2, 3{,}25, 5$ — memberi **jumlah Riemann kanan**:\n$$R_4 = 0{,}5(1{,}25 + 2 + 3{,}25 + 5) = 0{,}5(11{,}5) = 5{,}75$$\nKarena $f$ sedang naik, persegi panjang kiri seluruhnya berada di bawah kurva (sebuah taksiran kurang) dan persegi panjang kanan seluruhnya di atasnya (sebuah taksiran lebih) — luas sebenarnya terjebak di antara $3{,}75$ dan $5{,}75$.\n\n**Jumlah titik tengah** memakai tengah tiap jalur — $x = 0{,}25, 0{,}75, 1{,}25, 1{,}75$, tinggi $1{,}0625, 1{,}5625, 2{,}5625, 4{,}0625$:\n$$M_4 = 0{,}5(1{,}0625 + 1{,}5625 + 2{,}5625 + 4{,}0625) = 0{,}5(9{,}25) = 4{,}625$$\nmembiarkan tiap persegi panjang lebih di satu sisi dan kurang di sisi lain, itulah sebabnya jumlah titik tengah biasanya mendarat lebih dekat ke nilai sebenarnya dibanding jumlah satu sisi mana pun.',
               },
               figure: {
                 dim: 2,
@@ -78,7 +78,7 @@ export const module2: Module = {
                 ],
                 caption: {
                   en: 'The same curve, now with four right-endpoint rectangles — each sits above the curve across its strip, giving the overestimate $R_4 = 5.75$, in contrast to the left sum\'s underestimate $L_4 = 3.75$.',
-                  id: 'Kurva yang sama, kini dengan empat persegi panjang ujung-kanan — tiap persegi panjang berada di atas kurva sepanjang jalurnya, memberi taksiran lebih $R_4 = 5.75$, berkebalikan dengan taksiran kurang $L_4 = 3.75$ dari jumlah kiri.',
+                  id: 'Kurva yang sama, kini dengan empat persegi panjang ujung-kanan — tiap persegi panjang berada di atas kurva sepanjang jalurnya, memberi taksiran lebih $R_4 = 5{,}75$, berkebalikan dengan taksiran kurang $L_4 = 3{,}75$ dari jumlah kiri.',
                 },
               },
             },
@@ -87,11 +87,11 @@ export const module2: Module = {
               id: 'q1',
               prompt: {
                 en: 'For an increasing function, why does the left Riemann sum always underestimate the true area?',
-                id: 'Untuk fungsi yang sedang naik, mengapa jumlah Riemann kiri selalu meremehkan luas sebenarnya?',
+                id: 'Untuk fungsi yang sedang naik, mengapa jumlah Riemann kiri selalu lebih kecil daripada luas sebenarnya?',
               },
               options: [
                 { en: 'Each rectangle uses the smallest height on its strip, since the function is lowest at the left end', id: 'Tiap persegi panjang memakai tinggi terkecil pada jalurnya, sebab fungsinya paling rendah di ujung kiri' },
-                { en: 'Rectangles always overestimate area regardless of the function', id: 'Persegi panjang selalu meremehkan lebih luas terlepas dari fungsinya' },
+                { en: 'Rectangles always overestimate area regardless of the function', id: 'Persegi panjang selalu melebih-lebihkan luas, apa pun fungsinya' },
                 { en: 'The left sum uses fewer strips than the right sum', id: 'Jumlah kiri memakai jalur lebih sedikit dibanding jumlah kanan' },
                 { en: 'It does not — left and right sums always agree exactly', id: 'Tidak — jumlah kiri dan kanan selalu sama persis' },
               ],
@@ -110,7 +110,7 @@ export const module2: Module = {
               id: 'q2',
               prompt: {
                 en: 'Reading the figure above, on the strip from $x = 1$ to $x = 1.5$, what height does the left-endpoint rectangle use?',
-                id: 'Dengan membaca gambar di atas, pada jalur dari $x = 1$ sampai $x = 1.5$, tinggi berapa yang dipakai persegi panjang ujung-kiri?',
+                id: 'Dengan membaca gambar di atas, pada jalur dari $x = 1$ sampai $x = 1{,}5$, tinggi berapa yang dipakai persegi panjang ujung-kiri?',
               },
               figure: {
                 dim: 2,
@@ -127,8 +127,8 @@ export const module2: Module = {
               },
               options: [
                 { en: '$2$', id: '$2$' },
-                { en: '$3.25$', id: '$3.25$' },
-                { en: '$1.25$', id: '$1.25$' },
+                { en: '$3.25$', id: '$3{,}25$' },
+                { en: '$1.25$', id: '$1{,}25$' },
                 { en: '$1$', id: '$1$' },
               ],
               answer: 0,
@@ -138,7 +138,7 @@ export const module2: Module = {
               },
               hint: {
                 en: 'The left-endpoint rectangle on this strip uses the function\'s height at $x = 1$, not at $x = 1.5$ — evaluate $f(1)$ yourself for $f(x) = x^2+1$ rather than reading a height off the taller side of the strip.',
-                id: 'Persegi panjang ujung-kiri pada jalur ini memakai tinggi fungsi di $x = 1$, bukan di $x = 1.5$ — evaluasi sendiri $f(1)$ untuk $f(x) = x^2+1$ alih-alih membaca tinggi dari sisi jalur yang lebih tinggi.',
+                id: 'Persegi panjang ujung-kiri pada jalur ini memakai tinggi fungsi di $x = 1$, bukan di $x = 1{,}5$ — evaluasi sendiri $f(1)$ untuk $f(x) = x^2+1$ alih-alih membaca tinggi dari sisi jalur yang lebih tinggi.',
               },
             },
             {
@@ -153,7 +153,7 @@ export const module2: Module = {
                 { label: 'R_4 =', answer: 3.75 },
               ],
               hints: [
-                { en: 'Width $= 0.5$. Left heights at $x = 0, 0.5, 1, 1.5$; right heights at $x = 0.5, 1, 1.5, 2$.', id: 'Lebar $= 0.5$. Tinggi kiri di $x = 0, 0.5, 1, 1.5$; tinggi kanan di $x = 0.5, 1, 1.5, 2$.' },
+                { en: 'Width $= 0.5$. Left heights at $x = 0, 0.5, 1, 1.5$; right heights at $x = 0.5, 1, 1.5, 2$.', id: 'Lebar $= 0{,}5$. Tinggi kiri di $x = 0, 0{,}5, 1, 1{,}5$; tinggi kanan di $x = 0{,}5, 1, 1{,}5, 2$.' },
               ],
               explain: {
                 en: '$L_4 = 0.5(0 + 0.25 + 1 + 2.25) = 1.75$. $R_4 = 0.5(0.25 + 1 + 2.25 + 4) = 3.75$.',
@@ -186,7 +186,7 @@ export const module2: Module = {
                 ticks: true,
                 params: [{ name: 'n', min: 2, max: 40, step: 1, value: 4, label: 'n' }],
                 items: [
-                  { t: 'curve', f: '(floor(x*n/2)*(2/n))^2+1', from: 0, to: 1.999, color: 'result', label: 'staircase' },
+                  { t: 'curve', f: '(floor(x*n/2)*(2/n))^2+1', from: 0, to: 1.999, color: 'result' },
                   { t: 'curve', f: 'x^2+1', from: 0, to: 2, color: 'a' },
                 ],
                 caption: {
@@ -214,8 +214,8 @@ export const module2: Module = {
                   { t: 'curve', f: 'x-1', from: 0, to: 3, color: 'a' },
                 ],
                 caption: {
-                  en: 'For $f(x) = x - 1$: the stretch below the axis (shaded muted, $[0,1]$) subtracts from the total, and the stretch above (shaded, $[1,3]$) adds to it — the definite integral is this signed sum, not two separate raw areas.',
-                  id: 'Untuk $f(x) = x - 1$: bagian di bawah sumbu (bayangan muted, $[0,1]$) mengurangi totalnya, dan bagian di atas (bayangan, $[1,3]$) menambahkannya — integral tentu adalah jumlah bertanda ini, bukan dua luas mentah yang terpisah.',
+                  en: 'For $f(x) = x - 1$: the small triangle below the axis, over $[0,1]$, subtracts from the total, and the larger one above it, over $[1,3]$, adds to it — the definite integral is this signed sum, not two separate raw areas.',
+                  id: 'Untuk $f(x) = x - 1$: segitiga kecil di bawah sumbu, pada $[0,1]$, mengurangi totalnya, dan segitiga yang lebih besar di atas sumbu, pada $[1,3]$, menambahkannya — integral tentu adalah jumlah bertanda ini, bukan dua luas mentah yang terpisah.',
                 },
               },
             },
@@ -247,18 +247,18 @@ export const module2: Module = {
               id: 'f1',
               math: true,
               prompt: {
-                en: 'Complete the property used to split an integral at an interior point.',
-                id: 'Lengkapi sifat yang dipakai untuk memecah integral pada titik di dalamnya.',
+                en: 'Put the two pieces back together: which bounds does the single integral have?\n$$\\int_1^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx$$\n$$= \\int_a^b f(x)\\,dx$$',
+                id: 'Gabungkan kembali kedua bagiannya: apa batas integral tunggalnya?\n$$\\int_1^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx$$\n$$= \\int_a^b f(x)\\,dx$$',
               },
-              template: '\\int_1^5 f(x)\\,dx = \\int_1^c f(x)\\,dx + \\int_c^5 f(x)\\,dx, \\quad c = ___',
-              blanks: ['3'],
+              template: 'a = ___, \\quad b = ___',
+              blanks: ['1', '5'],
               explain: {
-                en: 'Any interior point works for the split — $3$ is one choice, and the same $c$ has to appear as the upper bound of the first piece and the lower bound of the second for them to reassemble correctly.',
-                id: 'Titik di dalamnya mana pun berlaku untuk pemecahannya — $3$ adalah salah satu pilihan, dan $c$ yang sama harus muncul sebagai batas atas bagian pertama dan batas bawah bagian kedua agar keduanya tersusun kembali dengan benar.',
+                en: 'The first piece stops at $3$ exactly where the second starts, so together they run from $1$ to $5$. The split works at any point between the two bounds.',
+                id: 'Bagian pertama berhenti di $3$, tepat tempat bagian kedua mulai, sehingga keduanya membentang dari $1$ sampai $5$. Pemecahan ini berlaku di titik mana pun di antara kedua batas.',
               },
               hint: {
-                en: 'Any point strictly between the two original bounds works here, as long as it plays both roles at once: the upper bound of the first piece and the lower bound of the second.',
-                id: 'Titik mana pun yang berada tepat di antara kedua batas aslinya berlaku di sini, asalkan ia berperan ganda sekaligus: batas atas bagian pertama dan batas bawah bagian kedua.',
+                en: 'Follow the two pieces from left to right: where does the first one start, and where does the second one end?',
+                id: 'Ikuti kedua bagian dari kiri ke kanan: di mana yang pertama mulai, dan di mana yang kedua berakhir?',
               },
             },
             {
@@ -339,8 +339,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'A running total, differentiated', id: 'Total yang berjalan, diturunkan' },
               body: {
-                en: 'Let $x$ be the **upper** limit of integration itself, giving an **accumulation function**:\n$$A(x) = \\int_a^x f(t)\\,dt$$\n$A(x)$ is the running total of signed area swept out from $a$ up to $x$ — a genuine function of $x$, since changing $x$ changes how much has accumulated. The **Fundamental Theorem of Calculus, Part 1** says its derivative is remarkably simple:\n$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$$\nDifferentiating an accumulation just gives back the rate that was being accumulated — the same relationship as position and velocity, generalized to any $f$ at all. For $A(x) = \\int_0^x t^2\\,dt$: $A\'(x) = x^2$, with no need to ever compute the integral itself.',
-                id: 'Misalkan $x$ sendiri adalah batas integrasi **atas**, memberi **fungsi akumulasi**:\n$$A(x) = \\int_a^x f(t)\\,dt$$\n$A(x)$ adalah total berjalan dari luas bertanda yang disapu dari $a$ sampai $x$ — fungsi $x$ yang sungguhan, sebab mengubah $x$ mengubah berapa banyak yang sudah terakumulasi. **Teorema Dasar Kalkulus, Bagian 1** menyatakan turunannya sangat sederhana:\n$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$$\nMenurunkan sebuah akumulasi hanya mengembalikan laju yang sedang diakumulasi — hubungan yang sama seperti posisi dan kecepatan, digeneralisasi ke $f$ apa pun. Untuk $A(x) = \\int_0^x t^2\\,dt$: $A\'(x) = x^2$, tanpa perlu pernah menghitung integralnya sendiri.',
+                en: 'Let $x$ be the **upper** limit of integration itself, giving an **accumulation function**:\n$$A(x) = \\int_a^x f(t)\\,dt$$\n$A(x)$ is the running total of signed area swept out from $a$ up to $x$ — a genuine function of $x$, since changing $x$ changes how much has accumulated. The **Fundamental Theorem of Calculus, Part 1** says its derivative is remarkably simple:\n$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$$\nDifferentiating an accumulation just gives back the rate that was being accumulated — the same relationship as position and velocity, generalized to any continuous $f$. For $A(x) = \\int_0^x t^2\\,dt$: $A\'(x) = x^2$, with no need to ever compute the integral itself.',
+                id: 'Misalkan $x$ sendiri adalah batas integrasi **atas**, memberi **fungsi akumulasi**:\n$$A(x) = \\int_a^x f(t)\\,dt$$\n$A(x)$ adalah total berjalan dari luas bertanda yang disapu dari $a$ sampai $x$ — fungsi $x$ yang sungguhan, sebab mengubah $x$ mengubah berapa banyak yang sudah terakumulasi. **Teorema Dasar Kalkulus, Bagian 1** menyatakan turunannya sangat sederhana:\n$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$$\nMenurunkan sebuah akumulasi hanya mengembalikan laju yang sedang diakumulasi — hubungan yang sama seperti posisi dan kecepatan, digeneralisasi ke $f$ kontinu apa pun. Untuk $A(x) = \\int_0^x t^2\\,dt$: $A\'(x) = x^2$, tanpa perlu pernah menghitung integralnya sendiri.',
               },
               figure: {
                 dim: 2,
@@ -351,11 +351,11 @@ export const module2: Module = {
                 items: [
                   { t: 'curve', f: 'x', from: 0, to: 4, color: 'a', label: 'f(t) = t' },
                   { t: 'vline', x: 'x0', color: 'b', dashed: true },
-                  { t: 'dot', x: 'x0', y: 'x0', color: 'result', label: 'A(x)' },
+                  { t: 'dot', x: 'x0', y: 'x0', color: 'result', label: 'f(x)' },
                 ],
                 caption: {
-                  en: 'Drag $x$ right: the triangular area swept out from $0$ to $x$ under $f(t)=t$ keeps growing — that growing area **is** $A(x) = \\int_0^x t\\,dt = x^2/2$, plotted at nothing but the dashed line itself.',
-                  id: 'Geser $x$ ke kanan: luas segitiga yang disapu dari $0$ sampai $x$ di bawah $f(t)=t$ terus bertambah — luas yang bertambah itulah $A(x) = \\int_0^x t\\,dt = x^2/2$, terbaca tepat di garis putus-putusnya sendiri.',
+                  en: 'Drag $x$ right: the triangle under $f(t)=t$ between $0$ and the dashed line keeps growing. Its area **is** $A(x) = \\int_0^x t\\,dt = x^2/2$, and it grows at the rate $f(x)$, the height of the dot.',
+                  id: 'Geser $x$ ke kanan: segitiga di bawah $f(t)=t$ antara $0$ dan garis putus-putus terus membesar. Luasnya **adalah** $A(x) = \\int_0^x t\\,dt = x^2/2$, dan ia bertambah dengan laju $f(x)$, yaitu tinggi titik itu.',
                 },
               },
             },
@@ -375,7 +375,7 @@ export const module2: Module = {
                 params: [{ name: 'x0', min: 0.2, max: 1.7, step: 0.1, value: 1, label: 'x' }],
                 items: [
                   { t: 'curve', f: 'sin(x)', from: 0, to: 3.2, color: 'a', label: 'sin(t)' },
-                  { t: 'vline', x: 'x0^2', color: 'b', dashed: true, label: 'bound = x²' },
+                  { t: 'vline', x: 'x0^2', color: 'b', dashed: true, label: 'x²' },
                   { t: 'dot', x: 'x0^2', y: 'sin(x0^2)', color: 'result' },
                 ],
                 caption: {
@@ -462,8 +462,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'The theorem that makes Module 1 worth having built', id: 'Teorema yang membuat Modul 1 berharga untuk dibangun' },
               body: {
-                en: 'The **Fundamental Theorem of Calculus, Part 2** (the **Evaluation Theorem**) says: if $F$ is **any** antiderivative of $f$,\n$$\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b$$\nThe $+C$ from Module 1 is irrelevant here — it cancels: $\\big(F(b)+C\\big) - \\big(F(a)+C\\big) = F(b) - F(a)$, so the simplest antiderivative (with $C=0$) always suffices. This is the bridge between an infinite limit of rectangles and a two-value subtraction: for $\\int_0^2 (x^2+1)\\,dx$, take $F(x) = \\frac{x^3}{3} + x$:\n$$\\left[\\frac{x^3}{3}+x\\right]_0^2 = \\left(\\frac{8}{3}+2\\right) - (0+0) = \\frac{14}{3} \\approx 4.667$$\nexactly the number the left, right, and midpoint sums from the previous lesson were all closing in on.',
-                id: '**Teorema Dasar Kalkulus, Bagian 2** (**Teorema Evaluasi**) menyatakan: jika $F$ adalah antiturunan **mana pun** dari $f$,\n$$\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b$$\n$+C$ dari Modul 1 tak relevan di sini — ia saling meniadakan: $\\big(F(b)+C\\big) - \\big(F(a)+C\\big) = F(b) - F(a)$, sehingga antiturunan paling sederhana (dengan $C=0$) selalu cukup. Inilah jembatan antara limit jumlah persegi panjang yang tak terhingga dan pengurangan dua nilai: untuk $\\int_0^2 (x^2+1)\\,dx$, ambil $F(x) = \\frac{x^3}{3} + x$:\n$$\\left[\\frac{x^3}{3}+x\\right]_0^2 = \\left(\\frac{8}{3}+2\\right) - (0+0) = \\frac{14}{3} \\approx 4.667$$\npersis bilangan yang didekati jumlah kiri, kanan, dan titik tengah pada pelajaran sebelumnya.',
+                en: 'The **Fundamental Theorem of Calculus, Part 2** (the **Evaluation Theorem**) says: if $f$ is continuous on $[a, b]$ and $F$ is **any** antiderivative of $f$,\n$$\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b$$\nThe $+C$ from Module 1 is irrelevant here — it cancels: $\\big(F(b)+C\\big) - \\big(F(a)+C\\big) = F(b) - F(a)$, so the simplest antiderivative (with $C=0$) always suffices. This is the bridge between an infinite limit of rectangles and a two-value subtraction: for $\\int_0^2 (x^2+1)\\,dx$, take $F(x) = \\frac{x^3}{3} + x$:\n$$\\left[\\frac{x^3}{3}+x\\right]_0^2 = \\left(\\frac{8}{3}+2\\right) - (0+0) = \\frac{14}{3} \\approx 4.667$$\nexactly the number the left, right, and midpoint sums at the start of this module were all closing in on.',
+                id: '**Teorema Dasar Kalkulus, Bagian 2** (**Teorema Evaluasi**) menyatakan: jika $f$ kontinu pada $[a, b]$ dan $F$ adalah antiturunan **mana pun** dari $f$,\n$$\\int_a^b f(x)\\,dx = F(b) - F(a) = \\Big[F(x)\\Big]_a^b$$\n$+C$ dari Modul 1 tak relevan di sini — ia saling meniadakan: $\\big(F(b)+C\\big) - \\big(F(a)+C\\big) = F(b) - F(a)$, sehingga antiturunan paling sederhana (dengan $C=0$) selalu cukup. Inilah jembatan antara limit jumlah persegi panjang yang tak terhingga dan pengurangan dua nilai: untuk $\\int_0^2 (x^2+1)\\,dx$, ambil $F(x) = \\frac{x^3}{3} + x$:\n$$\\left[\\frac{x^3}{3}+x\\right]_0^2 = \\left(\\frac{8}{3}+2\\right) - (0+0) = \\frac{14}{3} \\approx 4{,}667$$\npersis bilangan yang didekati jumlah kiri, kanan, dan titik tengah di awal modul ini.',
               },
               figure: {
                 dim: 2,
@@ -475,8 +475,8 @@ export const module2: Module = {
                   { t: 'curve', f: 'x^2+1', from: 0, to: 2, color: 'a' },
                 ],
                 caption: {
-                  en: 'The exact area of this shaded region — approximated by rectangles last lesson — is exactly $14/3$, computed here in one subtraction.',
-                  id: 'Luas eksak daerah bayangan ini — dihampiri persegi panjang pada pelajaran sebelumnya — persis $14/3$, dihitung di sini dalam satu pengurangan.',
+                  en: 'The exact area of this shaded region — approximated by rectangles earlier in this module — is exactly $14/3$, computed here in one subtraction.',
+                  id: 'Luas eksak daerah bayangan ini — dihampiri persegi panjang di awal modul ini — persis $14/3$, dihitung di sini dalam satu pengurangan.',
                 },
               },
             },
@@ -575,7 +575,10 @@ export const module2: Module = {
           {
             prompt: { en: 'Evaluate $\\int_1^4 \\sqrt{x}\\,dx$. (Round to two decimal places.)', id: 'Hitung $\\int_1^4 \\sqrt{x}\\,dx$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 4.67 }],
-            solution: ['F(x) = \\tfrac23 x^{3/2}, \\quad F(4)-F(1) = \\tfrac23(8) - \\tfrac23(1) = \\tfrac{14}{3} \\approx 4{,}67'],
+            solution: {
+              en: ['F(x) = \\tfrac23 x^{3/2}, \\quad F(4)-F(1) = \\tfrac23(8) - \\tfrac23(1) = \\tfrac{14}{3} \\approx 4.67'],
+              id: ['F(x) = \\tfrac23 x^{3/2}, \\quad F(4)-F(1) = \\tfrac23(8) - \\tfrac23(1) = \\tfrac{14}{3} \\approx 4{,}67'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\int_0^\\pi \\sin(x)\\,dx$.', id: 'Hitung $\\int_0^\\pi \\sin(x)\\,dx$.' },

@@ -568,7 +568,8 @@ function FillStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Props
     const want = blanks[i]
     if (!step.math) return v.trim() === want
     const target = evalAnswer(want)
-    return target === null ? v.trim() === want : isRight(v, target)
+    // the constant of integration may be typed small
+    return target === null ? v.trim() === want || (want === 'C' && v.trim() === 'c') : isRight(v, target)
   })
 
   function check() {
