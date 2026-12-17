@@ -67,8 +67,8 @@ export const module1: Module = {
                 id: 'Bentuk persis itu — fungsi luar dari $g(x)$, dikali $g\'(x)$ — adalah yang dihasilkan aturan rantai maju, sehingga itulah yang bisa dibalikkan substitusi u.',
               },
               hint: {
-                en: 'Look back at the chain-rule shape from the concept above — what relationship does an inner expression\'s own derivative need to have with the rest of the integrand for this technique to apply?',
-                id: 'Lihat kembali bentuk aturan rantai pada konsep di atas — hubungan apa yang perlu dimiliki turunan sebuah ekspresi dalam dengan sisa integrandnya agar teknik ini berlaku?',
+                en: 'Look back at the chain-rule shape from the first concept — what relationship does an inner expression\'s own derivative need to have with the rest of the integrand for this technique to apply?',
+                id: 'Lihat kembali bentuk aturan rantai pada konsep pertama — hubungan apa yang perlu dimiliki turunan sebuah ekspresi dalam dengan sisa integrandnya agar teknik ini berlaku?',
               },
             },
             {
@@ -109,8 +109,8 @@ export const module1: Module = {
                 id: '$du = 3x^2\\,dx$ cocok persis dengan faktor sisanya, sehingga tak perlu penskalaan; aturan pangkat lalu menaikkan pangkatnya menjadi $5$.',
               },
               hint: {
-                en: 'Differentiate the expression you set $u$ equal to, to find what $du$ must be — then apply the power rule to $u^4$ exactly the way Module 1 did.',
-                id: 'Turunkan ekspresi yang kamu tetapkan sebagai $u$, untuk mencari apa yang harus menjadi $du$ — lalu terapkan aturan pangkat pada $u^4$ persis seperti yang dilakukan Modul 1.',
+                en: 'Differentiate the expression you set $u$ equal to, to find what $du$ must be — then apply the power rule to $u^4$ exactly the way the Integrals course did.',
+                id: 'Turunkan ekspresi yang kamu tetapkan sebagai $u$, untuk mencari apa yang harus menjadi $du$ — lalu terapkan aturan pangkat pada $u^4$ persis seperti yang dilakukan pada kursus Integral.',
               },
             },
             {
@@ -152,10 +152,10 @@ export const module1: Module = {
               figure: {
                 dim: 2,
                 xSpan: [-0.3, 1.5],
-                ySpan: [-0.5, 9],
+                ySpan: [-1, 17],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0, 0], [0, 2], [0.25, 2.30], [0.5, 3.13], [0.75, 4.66], [1, 8], [1, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0, 0], [0.125, 0.262], [0.25, 0.6], [0.375, 1.113], [0.5, 1.953], [0.625, 3.362], [0.75, 5.722], [0.875, 9.632], [0.9375, 12.437], [1, 16], [1, 0]], color: 'result' },
                   { t: 'curve', f: '2*x*(x^2+1)^3', from: 0, to: 1, color: 'a' },
                 ],
                 caption: {
@@ -200,16 +200,16 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, the shaded area from $x = 0$ to $x = 1$ was computed as $15/4$ by switching entirely to which variable?',
-                id: 'Dengan membaca gambar di atas, daerah bayangan dari $x = 0$ sampai $x = 1$ dihitung sebagai $15/4$ dengan beralih sepenuhnya ke peubah apa?',
+                en: 'Reading the figure below, the shaded area from $x = 0$ to $x = 1$ was computed as $15/4$ by switching entirely to which variable?',
+                id: 'Dengan membaca gambar di bawah, daerah bayangan dari $x = 0$ sampai $x = 1$ dihitung sebagai $15/4$ dengan beralih sepenuhnya ke peubah apa?',
               },
               figure: {
                 dim: 2,
                 xSpan: [-0.3, 1.5],
-                ySpan: [-0.5, 9],
+                ySpan: [-1, 17],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0, 0], [0, 2], [0.25, 2.30], [0.5, 3.13], [0.75, 4.66], [1, 8], [1, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0, 0], [0.125, 0.262], [0.25, 0.6], [0.375, 1.113], [0.5, 1.953], [0.625, 3.362], [0.75, 5.722], [0.875, 9.632], [0.9375, 12.437], [1, 16], [1, 0]], color: 'result' },
                   { t: 'curve', f: '2*x*(x^2+1)^3', from: 0, to: 1, color: 'a' },
                 ],
               },
@@ -225,8 +225,8 @@ export const module1: Module = {
                 id: 'Contoh yang dikerjakan beralih ke $u = x^2+1$ dan menerjemahkan batasnya menjadi $u = 1$ dan $u = 2$, tak pernah kembali ke $x$ sama sekali.',
               },
               hint: {
-                en: 'Look back at how the bounds $0$ and $1$ were handled in the worked example above — were they kept as $x$-values, or translated to match a different variable?',
-                id: 'Lihat kembali bagaimana batas $0$ dan $1$ ditangani pada contoh yang dikerjakan di atas — apakah dibiarkan sebagai nilai $x$, atau diterjemahkan agar sesuai peubah lain?',
+                en: 'Look back at how the bounds $0$ and $1$ were handled in the earlier worked example — were they kept as $x$-values, or translated to match a different variable?',
+                id: 'Lihat kembali bagaimana batas $0$ dan $1$ ditangani pada contoh yang dikerjakan sebelumnya — apakah dibiarkan sebagai nilai $x$, atau diterjemahkan agar sesuai peubah lain?',
               },
             },
             {
@@ -269,16 +269,22 @@ export const module1: Module = {
           {
             prompt: { en: 'Evaluate $\\int_0^2 x\\cdot e^{x^2}\\,dx$. (Round to two decimal places.)', id: 'Hitung $\\int_0^2 x\\cdot e^{x^2}\\,dx$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 26.8 }],
-            solution: ['u=x^2, \\ du=2x\\,dx, \\quad \\int_0^4 \\tfrac12 e^u\\,du = \\tfrac12(e^4-1) \\approx 26{,}80'],
+            solution: {
+              en: ['u=x^2, \\ du=2x\\,dx, \\quad \\int_0^4 \\tfrac12 e^u\\,du = \\tfrac12(e^4-1) \\approx 26.80'],
+              id: ['u=x^2, \\ du=2x\\,dx, \\quad \\int_0^4 \\tfrac12 e^u\\,du = \\tfrac12(e^4-1) \\approx 26{,}80'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\int_0^1 \\dfrac{3x^2}{x^3+1}\\,dx$. (Round to two decimal places.)', id: 'Hitung $\\int_0^1 \\dfrac{3x^2}{x^3+1}\\,dx$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 0.69 }],
-            solution: ['u=x^3+1, \\ du=3x^2\\,dx, \\quad \\int_1^2 \\tfrac{1}{u}\\,du = \\ln 2 \\approx 0{,}69'],
+            solution: {
+              en: ['u=x^3+1, \\ du=3x^2\\,dx, \\quad \\int_1^2 \\tfrac{1}{u}\\,du = \\ln 2 \\approx 0.69'],
+              id: ['u=x^3+1, \\ du=3x^2\\,dx, \\quad \\int_1^2 \\tfrac{1}{u}\\,du = \\ln 2 \\approx 0{,}69'],
+            },
           },
         ],
         hints: [
-          { en: 'Part 3 needs the $\\ln|u|$ antiderivative from Module 1 — the power rule cannot reach $1/u$.', id: 'Butir 3 memerlukan antiturunan $\\ln|u|$ dari Modul 1 — aturan pangkat tak bisa menjangkau $1/u$.' },
+          { en: 'Part 3 needs the $\\ln|u|$ antiderivative from the Integrals course — the power rule cannot reach $1/u$.', id: 'Butir 3 memerlukan antiturunan $\\ln|u|$ dari kursus Integral — aturan pangkat tak bisa menjangkau $1/u$.' },
         ],
         xp: 50,
       },
@@ -515,12 +521,18 @@ export const module1: Module = {
           {
             prompt: { en: 'Evaluate $\\int_0^1 x^2\\cdot\\sin(x)\\,dx$ using two passes. (Round to two decimal places.)', id: 'Hitung $\\int_0^1 x^2\\cdot\\sin(x)\\,dx$ memakai dua putaran. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 0.22 }],
-            solution: ['F(x) = -x^2\\cos x + 2x\\sin x + 2\\cos x', 'F(1)-F(0) = (\\cos 1+2\\sin 1) - 2 \\approx 2{,}22 - 2 = 0{,}22'],
+            solution: {
+              en: ['F(x) = -x^2\\cos x + 2x\\sin x + 2\\cos x', 'F(1)-F(0) = (\\cos 1+2\\sin 1) - 2 \\approx 2.22 - 2 = 0.22'],
+              id: ['F(x) = -x^2\\cos x + 2x\\sin x + 2\\cos x', 'F(1)-F(0) = (\\cos 1+2\\sin 1) - 2 \\approx 2{,}22 - 2 = 0{,}22'],
+            },
           },
           {
             prompt: { en: 'Find the antiderivative of $e^x\\cos(x)$ with $C = 0$ (the circular case), then evaluate it at $x = 0$.', id: 'Cari antiturunan dari $e^x\\cos(x)$ dengan $C = 0$ (kasus melingkar), lalu hitung nilainya di $x = 0$.' },
             blanks: [{ answer: 0.5 }],
-            solution: ['F(x) = \\dfrac{e^x(\\cos x+\\sin x)}{2}, \\quad F(0) = \\dfrac{1(1+0)}{2} = 0{,}5'],
+            solution: {
+              en: ['F(x) = \\dfrac{e^x(\\cos x+\\sin x)}{2}, \\quad F(0) = \\dfrac{1(1+0)}{2} = 0.5'],
+              id: ['F(x) = \\dfrac{e^x(\\cos x+\\sin x)}{2}, \\quad F(0) = \\dfrac{1(1+0)}{2} = 0{,}5'],
+            },
           },
         ],
         hints: [

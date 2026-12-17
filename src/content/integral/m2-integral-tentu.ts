@@ -109,8 +109,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, on the strip from $x = 1$ to $x = 1.5$, what height does the left-endpoint rectangle use?',
-                id: 'Dengan membaca gambar di atas, pada jalur dari $x = 1$ sampai $x = 1{,}5$, tinggi berapa yang dipakai persegi panjang ujung-kiri?',
+                en: 'Reading the figure below, on the strip from $x = 1$ to $x = 1.5$, what height does the left-endpoint rectangle use?',
+                id: 'Dengan membaca gambar di bawah, pada jalur dari $x = 1$ sampai $x = 1{,}5$, tinggi berapa yang dipakai persegi panjang ujung-kiri?',
               },
               figure: {
                 dim: 2,
@@ -426,8 +426,8 @@ export const module2: Module = {
                 id: 'Batas atasnya $x^3$ adalah fungsi dari $x$, sehingga aturan rantai memasang turunannya sendiri, $3x^2$, sebagai faktor pengali: $\\frac{d}{dx} = \\cos(x^3) \\cdot 3x^2$.',
               },
               hint: {
-                en: 'This bound is $x^3$, a function of $x$ rather than plain $x$ — recall from the concept above which extra derivative the chain rule tacks on whenever that happens.',
-                id: 'Batas ini adalah $x^3$, fungsi dari $x$ bukan $x$ biasa — ingat dari konsep di atas turunan tambahan apa yang dipasang aturan rantai setiap kali itu terjadi.',
+                en: 'This bound is $x^3$, a function of $x$ rather than plain $x$ — recall from the earlier concept which extra derivative the chain rule tacks on whenever that happens.',
+                id: 'Batas ini adalah $x^3$, fungsi dari $x$ bukan $x$ biasa — ingat dari konsep sebelumnya turunan tambahan apa yang dipasang aturan rantai setiap kali itu terjadi.',
               },
             },
             {

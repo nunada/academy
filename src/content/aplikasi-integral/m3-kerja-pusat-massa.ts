@@ -36,17 +36,17 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'Slicing distance into pieces small enough to treat the force as constant', id: 'Mengiris jarak menjadi bagian yang cukup kecil untuk memperlakukan gaya sebagai konstan' },
               body: {
-                en: 'Physics defines work simply as $W=F\\cdot d$ — but only when the force $F$ stays constant over the whole distance $d$. A spring resists more the further it stretches, so its force is a function $F(x)$, not a constant. Slice the stretch $[a,b]$ into tiny pieces $\\Delta x$; across one piece, $F(x)$ barely changes, so the work done there is approximately $F(x)\\,\\Delta x$. Summing every piece and taking the limit turns the sum into an integral:\n$$W = \\int_a^b F(x)\\,dx$$\nWork is a Riemann sum in exactly the same way area was in Module 2 — only the quantity being summed has changed.',
-                id: 'Fisika mendefinisikan usaha sederhananya sebagai $W=F\\cdot d$ — tetapi hanya ketika gaya $F$ tetap konstan sepanjang jarak $d$. Pegas melawan lebih kuat semakin jauh ia meregang, sehingga gayanya adalah fungsi $F(x)$, bukan konstanta. Iris regangan $[a,b]$ menjadi bagian kecil $\\Delta x$; sepanjang satu bagian, $F(x)$ nyaris tak berubah, sehingga usaha yang dilakukan di situ kira-kira $F(x)\\,\\Delta x$. Menjumlahkan setiap bagian dan mengambil limitnya mengubah jumlahnya menjadi integral:\n$$W = \\int_a^b F(x)\\,dx$$\nUsaha adalah jumlah Riemann dengan cara yang persis sama seperti luas pada Modul 2 — hanya besaran yang dijumlahkan yang berubah.',
+                en: 'Physics defines work simply as $W=F\\cdot d$ — but only when the force $F$ stays constant over the whole distance $d$. A spring resists more the further it stretches, so its force is a function $F(x)$, not a constant. Slice the stretch $[a,b]$ into tiny pieces $\\Delta x$; across one piece, $F(x)$ barely changes, so the work done there is approximately $F(x)\\,\\Delta x$. Summing every piece and taking the limit turns the sum into an integral:\n$$W = \\int_a^b F(x)\\,dx$$\nWork is a Riemann sum in exactly the same way area was in the Integrals course — only the quantity being summed has changed.',
+                id: 'Fisika mendefinisikan usaha sederhananya sebagai $W=F\\cdot d$ — tetapi hanya ketika gaya $F$ tetap konstan sepanjang jarak $d$. Pegas melawan lebih kuat semakin jauh ia meregang, sehingga gayanya adalah fungsi $F(x)$, bukan konstanta. Iris regangan $[a,b]$ menjadi bagian kecil $\\Delta x$; sepanjang satu bagian, $F(x)$ nyaris tak berubah, sehingga usaha yang dilakukan di situ kira-kira $F(x)\\,\\Delta x$. Menjumlahkan setiap bagian dan mengambil limitnya mengubah jumlahnya menjadi integral:\n$$W = \\int_a^b F(x)\\,dx$$\nUsaha adalah jumlah Riemann dengan cara yang persis sama seperti luas pada kursus Integral — hanya besaran yang dijumlahkan yang berubah.',
               },
               figure: {
                 dim: 2,
                 xSpan: [-0.3, 3.5],
-                ySpan: [-0.3, 3.3],
+                ySpan: [-0.3, 6],
                 ticks: true,
                 items: [
                   { t: 'curve', f: '0.5*x^2+1', from: 0, to: 3, color: 'a', label: 'F(x)' },
-                  { t: 'poly', pts: [[1.6, 0], [2.1, 0], [2.1, 2.205], [1.6, 2.28]], color: 'result' },
+                  { t: 'poly', pts: [[1.6, 0], [2.1, 0], [2.1, 3.205], [1.6, 2.28]], color: 'result' },
                 ],
                 caption: {
                   en: 'One thin strip of width $\\Delta x$, where the force is nearly constant — its area $F(x)\\,\\Delta x$ approximates the work done crossing that piece; summing every strip and shrinking $\\Delta x$ gives the work integral.',
@@ -59,8 +59,8 @@ export const module3: Module = {
               id: 'c2',
               title: { en: "Hooke's Law, integrated", id: 'Hukum Hooke, diintegralkan' },
               body: {
-                en: "**Hooke's Law** says a spring's resistance is proportional to how far it is stretched from its natural length: $F(x)=kx$, where $k$ is the spring constant. A spring that needs $10$ N of force to hold it stretched $0.1$ m has $k=\\frac{10}{0.1}=100$ N/m. The work to stretch it from its natural length to $0.2$ m:\n$$W = \\int_0^{0.2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0.2} = 50(0.04) = 2 \\text{ J}$$\nStretching it further, from $0.2$ m to $0.3$ m, costs **more** work for the **same** $0.1$ m of additional stretch — $W=\\int_{0.2}^{0.3}100x\\,dx = 50(0.09-0.04) = 2.5$ J — because the spring is already resisting harder by the time that second stretch begins.",
-                id: '**Hukum Hooke** menyatakan perlawanan pegas sebanding dengan seberapa jauh ia diregangkan dari panjang alaminya: $F(x)=kx$, dengan $k$ adalah konstanta pegas. Pegas yang memerlukan gaya $10$ N untuk menahannya teregang $0.1$ m punya $k=\\frac{10}{0.1}=100$ N/m. Usaha untuk meregangkannya dari panjang alaminya sampai $0.2$ m:\n$$W = \\int_0^{0.2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0.2} = 50(0.04) = 2 \\text{ J}$$\nMeregangkannya lebih jauh, dari $0.2$ m sampai $0.3$ m, memerlukan usaha yang **lebih besar** untuk regangan tambahan $0.1$ m yang **sama** — $W=\\int_{0.2}^{0.3}100x\\,dx = 50(0.09-0.04) = 2.5$ J — sebab pegasnya sudah melawan lebih keras pada saat regangan kedua itu dimulai.',
+                en: "**Hooke's Law** says a spring's resistance is proportional to how far it is stretched from its natural length: $F(x)=kx$, where $k$ is the spring constant. A spring that needs $10$ N of force to hold it stretched $0.1$ m has $k=\\frac{10}{0.1}=100$ N/m. The work to stretch it from its natural length to $0.2$ m:\n$$W = \\int_0^{0.2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0.2} = 50(0.04) = 2 \\text{ J}$$\nStretching it further, from $0.2$ m to $0.3$ m, costs **more** work over **half** the distance — $W=\\int_{0.2}^{0.3}100x\\,dx = 50(0.09-0.04) = 2.5$ J — because the spring is already resisting harder by the time that second stretch begins.",
+                id: '**Hukum Hooke** menyatakan perlawanan pegas sebanding dengan seberapa jauh ia diregangkan dari panjang alaminya: $F(x)=kx$, dengan $k$ adalah konstanta pegas. Pegas yang memerlukan gaya $10$ N untuk menahannya teregang $0{,}1$ m punya $k=\\frac{10}{0{,}1}=100$ N/m. Usaha untuk meregangkannya dari panjang alaminya sampai $0{,}2$ m:\n$$W = \\int_0^{0{,}2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0{,}2} = 50(0{,}04) = 2 \\text{ J}$$\nMeregangkannya lebih jauh, dari $0{,}2$ m sampai $0{,}3$ m, memerlukan usaha yang **lebih besar** pada jarak yang hanya **setengahnya** — $W=\\int_{0{,}2}^{0{,}3}100x\\,dx = 50(0{,}09-0{,}04) = 2{,}5$ J — sebab pegasnya sudah melawan lebih keras pada saat regangan kedua itu dimulai.',
               },
               figure: {
                 dim: 2,
@@ -70,11 +70,11 @@ export const module3: Module = {
                 items: [
                   { t: 'curve', f: '100*x', from: 0, to: 0.3, color: 'a', label: 'F(x)=100x' },
                   { t: 'poly', pts: [[0, 0], [0.2, 0], [0.2, 20]], color: 'b', label: '2 J' },
-                  { t: 'poly', pts: [[0.2, 0], [0.3, 0], [0.3, 30], [0.2, 20]], color: 'result', label: '2.5 J' },
+                  { t: 'poly', pts: [[0.2, 0], [0.3, 0], [0.3, 30], [0.2, 20]], color: 'result', label: '5/2 J' },
                 ],
                 caption: {
-                  en: 'Work is the area under $F(x)=100x$ — the first $0.1$ m of stretch is a triangle (area $2$ J), but the next $0.1$ m is a taller trapezoid (area $2.5$ J): same width, more area, because the spring is already resisting harder.',
-                  id: 'Usaha adalah luas di bawah $F(x)=100x$ — regangan $0.1$ m pertama adalah segitiga (luas $2$ J), tetapi $0.1$ m berikutnya adalah trapesium yang lebih tinggi (luas $2.5$ J): lebar sama, luas lebih besar, sebab pegasnya sudah melawan lebih keras.',
+                  en: 'Work is the area under $F(x)=100x$ — the first $0.2$ m of stretch is a triangle (area $2$ J), but the next $0.1$ m is a tall trapezoid (area $2.5$ J): half the width, more area, because the spring is already resisting harder.',
+                  id: 'Usaha adalah luas di bawah $F(x)=100x$ — regangan $0{,}2$ m pertama adalah segitiga (luas $2$ J), tetapi $0{,}1$ m berikutnya adalah trapesium yang tinggi (luas $2{,}5$ J): lebarnya setengah, luasnya lebih besar, sebab pegasnya sudah melawan lebih keras.',
                 },
               },
             },
@@ -83,7 +83,7 @@ export const module3: Module = {
               id: 'q1',
               prompt: {
                 en: 'Why does stretching a spring from 0.2 m to 0.3 m take more work than stretching it from 0 m to 0.1 m, even though both are 0.1 m of stretch?',
-                id: 'Mengapa meregangkan pegas dari 0.2 m ke 0.3 m memerlukan usaha lebih besar daripada meregangkannya dari 0 m ke 0.1 m, meski keduanya regangan 0.1 m?',
+                id: 'Mengapa meregangkan pegas dari 0,2 m ke 0,3 m memerlukan usaha lebih besar daripada meregangkannya dari 0 m ke 0,1 m, meski keduanya regangan 0,1 m?',
               },
               options: [
                 { en: "Hooke's Law makes the force $F(x) = kx$ larger at greater stretch, so the same distance costs more work when the spring is already stretched", id: "Hukum Hooke membuat gaya $F(x) = kx$ lebih besar pada regangan yang lebih jauh, sehingga jarak yang sama memerlukan usaha lebih besar ketika pegasnya sudah teregang" },
@@ -94,11 +94,11 @@ export const module3: Module = {
               answer: 0,
               explain: {
                 en: 'The integral of a larger function over the same width of interval always gives a larger result — and $F(x) = kx$ is genuinely larger throughout $[0.2, 0.3]$ than throughout $[0, 0.1]$.',
-                id: 'Integral dari fungsi yang lebih besar pada lebar interval yang sama selalu memberi hasil yang lebih besar — dan $F(x) = kx$ memang lebih besar sepanjang $[0.2, 0.3]$ dibanding sepanjang $[0, 0.1]$.',
+                id: 'Integral dari fungsi yang lebih besar pada lebar interval yang sama selalu memberi hasil yang lebih besar — dan $F(x) = kx$ memang lebih besar sepanjang $[0{,}2;\\ 0{,}3]$ dibanding sepanjang $[0;\\ 0{,}1]$.',
               },
               hint: {
                 en: 'Compare the value of $F(x) = kx$ across the two intervals directly — is the spring pushing back with the same force throughout $[0.2, 0.3]$ as it does throughout $[0, 0.1]$?',
-                id: 'Bandingkan nilai $F(x) = kx$ pada kedua interval secara langsung — apakah pegasnya melawan dengan gaya yang sama sepanjang $[0.2, 0.3]$ seperti sepanjang $[0, 0.1]$?',
+                id: 'Bandingkan nilai $F(x) = kx$ pada kedua interval secara langsung — apakah pegasnya melawan dengan gaya yang sama sepanjang $[0{,}2;\\ 0{,}3]$ seperti sepanjang $[0;\\ 0{,}1]$?',
               },
             },
             {
@@ -107,17 +107,20 @@ export const module3: Module = {
               math: true,
               prompt: {
                 en: 'Complete the work integral for a spring with $k = 100$ stretched from 0 to 0.2 m.',
-                id: 'Lengkapi integral usaha untuk pegas dengan $k = 100$ diregangkan dari 0 sampai 0.2 m.',
+                id: 'Lengkapi integral usaha untuk pegas dengan $k = 100$ diregangkan dari 0 sampai 0,2 m.',
               },
-              template: 'W = \\int_0^{0.2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0.2} = 50(___) = ___ \\text{ J}',
+              template: {
+                en: 'W = \\int_0^{0.2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0.2} = 50(___) = ___ \\text{ J}',
+                id: 'W = \\int_0^{0{,}2} 100x\\,dx = \\Big[50x^2\\Big]_0^{0{,}2} = 50(___) = ___ \\text{ J}',
+              },
               blanks: ['0.04', '2'],
               explain: {
                 en: '0.2 squared is 0.04, and 50 times 0.04 is 2.',
-                id: '0.2 dikuadratkan adalah 0.04, dan 50 kali 0.04 adalah 2.',
+                id: '0,2 dikuadratkan adalah 0,04, dan 50 kali 0,04 adalah 2.',
               },
               hint: {
                 en: 'Substitute the upper bound $x = 0.2$ into $50x^2$ one operation at a time — square it first for the first blank, then multiply by $50$ for the second.',
-                id: 'Substitusikan batas atas $x = 0.2$ ke $50x^2$ satu operasi setiap kali — kuadratkan lebih dahulu untuk kekosongan pertama, lalu kalikan dengan $50$ untuk kekosongan kedua.',
+                id: 'Substitusikan batas atas $x = 0{,}2$ ke $50x^2$ satu operasi setiap kali — kuadratkan lebih dahulu untuk kekosongan pertama, lalu kalikan dengan $50$ untuk kekosongan kedua.',
               },
             },
             {
@@ -125,15 +128,15 @@ export const module3: Module = {
               id: 'm1',
               prompt: {
                 en: 'A spring has $k = 50$ N/m. Find the work to stretch it from its natural length to 0.4 m.',
-                id: 'Sebuah pegas punya $k = 50$ N/m. Cari usaha untuk meregangkannya dari panjang alaminya sampai 0.4 m.',
+                id: 'Sebuah pegas punya $k = 50$ N/m. Cari usaha untuk meregangkannya dari panjang alaminya sampai 0,4 m.',
               },
               blanks: [{ answer: 4 }],
               hints: [
-                { en: '$W = \\int_0^{0.4} 50x\\,dx = 25x^2$.', id: '$W = \\int_0^{0.4} 50x\\,dx = 25x^2$.' },
+                { en: '$W = \\int_0^{0.4} 50x\\,dx = 25x^2$.', id: '$W = \\int_0^{0{,}4} 50x\\,dx = 25x^2$.' },
               ],
               explain: {
                 en: '$25(0.4)^2 = 25(0.16) = 4$ J.',
-                id: '$25(0.4)^2 = 25(0.16) = 4$ J.',
+                id: '$25(0{,}4)^2 = 25(0{,}16) = 4$ J.',
               },
             },
           ],
@@ -153,15 +156,15 @@ export const module3: Module = {
               title: { en: 'Pressure changes with depth, so force must be integrated too', id: 'Tekanan berubah dengan kedalaman, jadi gaya pun harus diintegralkan' },
               body: {
                 en: 'Fluid pressure at depth $y$ is $\\rho g y$ ($\\rho$ the fluid density, $g$ gravitational acceleration) — deeper water presses harder. On a vertical plate of width $w(y)$ at depth $y$, the force on a thin horizontal strip of height $dy$ is pressure times area, $\\rho g y \\cdot w(y)\\,dy$. Summing over the whole plate:\n$$F = \\int_a^b \\rho g\\, y\\, w(y)\\,dy$$\nFor water, $\\rho g \\approx 9800$ N/m³. A rectangular plate of constant width $3$ m, submerged with its top edge at depth $2$ m and bottom edge at depth $5$ m:\n$$F = \\int_2^5 9800(3)y\\,dy = 29400\\left[\\frac{y^2}{2}\\right]_2^5 = 29400\\left(\\frac{25-4}{2}\\right) = 29400(10.5) = 308{,}700 \\text{ N}$$',
-                id: 'Tekanan fluida di kedalaman $y$ adalah $\\rho g y$ ($\\rho$ kerapatan fluida, $g$ percepatan gravitasi) — air yang lebih dalam menekan lebih kuat. Pada lempeng tegak berlebar $w(y)$ di kedalaman $y$, gaya pada jalur mendatar tipis bertinggi $dy$ adalah tekanan dikali luas, $\\rho g y \\cdot w(y)\\,dy$. Menjumlahkan pada seluruh lempeng:\n$$F = \\int_a^b \\rho g\\, y\\, w(y)\\,dy$$\nUntuk air, $\\rho g \\approx 9800$ N/m³. Lempeng persegi panjang berlebar tetap $3$ m, terendam dengan tepi atasnya di kedalaman $2$ m dan tepi bawahnya di kedalaman $5$ m:\n$$F = \\int_2^5 9800(3)y\\,dy = 29400\\left[\\frac{y^2}{2}\\right]_2^5 = 29400\\left(\\frac{25-4}{2}\\right) = 29400(10.5) = 308{.}700 \\text{ N}$$',
+                id: 'Tekanan fluida di kedalaman $y$ adalah $\\rho g y$ ($\\rho$ kerapatan fluida, $g$ percepatan gravitasi) — air yang lebih dalam menekan lebih kuat. Pada lempeng tegak berlebar $w(y)$ di kedalaman $y$, gaya pada jalur mendatar tipis bertinggi $dy$ adalah tekanan dikali luas, $\\rho g y \\cdot w(y)\\,dy$. Menjumlahkan pada seluruh lempeng:\n$$F = \\int_a^b \\rho g\\, y\\, w(y)\\,dy$$\nUntuk air, $\\rho g \\approx 9800$ N/m³. Lempeng persegi panjang berlebar tetap $3$ m, terendam dengan tepi atasnya di kedalaman $2$ m dan tepi bawahnya di kedalaman $5$ m:\n$$F = \\int_2^5 9800(3)y\\,dy = 29400\\left[\\frac{y^2}{2}\\right]_2^5 = 29400\\left(\\frac{25-4}{2}\\right) = 29400(10{,}5) = 308{.}700 \\text{ N}$$',
               },
               figure: {
                 dim: 2,
                 xSpan: [-0.4, 6],
-                ySpan: [-3000, 55000],
+                ySpan: [-3000, 60000],
                 ticks: true,
                 items: [
-                  { t: 'curve', f: '9800*x', from: 0, to: 6, color: 'a', label: 'pressure = ρgy' },
+                  { t: 'curve', f: '9800*x', from: 0, to: 6, color: 'a', label: 'ρgy' },
                   { t: 'poly', pts: [[2, 0], [5, 0], [5, 49000], [2, 19600]], color: 'result' },
                 ],
                 caption: {
@@ -175,16 +178,16 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'A plate touching the surface, and why the bounds do the real work', id: 'Lempeng yang menyentuh permukaan, dan mengapa batasnyalah yang benar-benar bekerja' },
               body: {
-                en: 'For a plate of width $2$ m with its top edge right at the surface ($a=0$) down to depth $4$ m:\n$$F = \\int_0^4 9800(2)y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^4 = 19600(8) = 156{,}800 \\text{ N}$$\nThe entire problem lives in choosing the right bounds and width function — once those are set up correctly from the physical picture, the integral itself is routine. This is the same lesson optimization problems taught in the Derivatives course: the translation from a physical setup into a function is the genuinely hard step.',
-                id: 'Untuk lempeng berlebar $2$ m dengan tepi atasnya tepat di permukaan ($a=0$) sampai kedalaman $4$ m:\n$$F = \\int_0^4 9800(2)y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^4 = 19600(8) = 156{.}800 \\text{ N}$$\nSeluruh soalnya terletak pada memilih batas dan fungsi lebar yang tepat — begitu itu disusun dengan benar dari gambaran fisiknya, integralnya sendiri rutin. Ini pelajaran yang sama yang diajarkan soal optimisasi di kursus Turunan: penerjemahan dari susunan fisik menjadi fungsi adalah langkah yang sungguh sulit.',
+                en: 'For a plate of width $2$ m with its top edge right at the surface ($a=0$) down to depth $4$ m:\n$$F = \\int_0^4 9800(2)y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^4 = 19600(8) = 156{,}800 \\text{ N}$$\nThe entire problem lives in choosing the right bounds and width function — once those are set up correctly from the physical picture, the integral itself is routine. This is the same lesson optimization problems taught in the Applications of Derivatives course: the translation from a physical setup into a function is the genuinely hard step.',
+                id: 'Untuk lempeng berlebar $2$ m dengan tepi atasnya tepat di permukaan ($a=0$) sampai kedalaman $4$ m:\n$$F = \\int_0^4 9800(2)y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^4 = 19600(8) = 156{.}800 \\text{ N}$$\nSeluruh soalnya terletak pada memilih batas dan fungsi lebar yang tepat — begitu itu disusun dengan benar dari gambaran fisiknya, integralnya sendiri rutin. Ini pelajaran yang sama yang diajarkan soal optimisasi di kursus Aplikasi Turunan: penerjemahan dari susunan fisik menjadi fungsi adalah langkah yang sungguh sulit.',
               },
               figure: {
                 dim: 2,
                 xSpan: [-0.4, 6],
-                ySpan: [-3000, 55000],
+                ySpan: [-3000, 60000],
                 ticks: true,
                 items: [
-                  { t: 'curve', f: '9800*x', from: 0, to: 6, color: 'a', label: 'pressure = ρgy' },
+                  { t: 'curve', f: '9800*x', from: 0, to: 6, color: 'a', label: 'ρgy' },
                   { t: 'poly', pts: [[0, 0], [4, 0], [4, 39200]], color: 'result' },
                 ],
                 caption: {
@@ -228,7 +231,7 @@ export const module3: Module = {
                 'F = \\int_0^4 9800(2)y\\,dy',
                 '= 19600\\left[\\dfrac{y^2}{2}\\right]_0^4',
                 '= 19600(8)',
-                '= 156{.}800 \\text{ N}',
+                '= 156800 \\text{ N}',
               ],
               explain: {
                 en: 'Set up the integral with the width and $\\rho g$ in place, antidifferentiate, substitute the bounds, then multiply out.',
@@ -272,19 +275,28 @@ export const module3: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'A spring needs 5 N to stretch 0.1 m. Find the work to stretch it from its natural length to 0.4 m.', id: 'Sebuah pegas memerlukan 5 N untuk meregang 0.1 m. Cari usaha untuk meregangkannya dari panjang alaminya sampai 0.4 m.' },
+            prompt: { en: 'A spring needs 5 N to stretch 0.1 m. Find the work to stretch it from its natural length to 0.4 m.', id: 'Sebuah pegas memerlukan 5 N untuk meregang 0,1 m. Cari usaha untuk meregangkannya dari panjang alaminya sampai 0,4 m.' },
             blanks: [{ answer: 4 }],
-            solution: ['k=5/0.1=50, \\quad W=\\int_0^{0.4}50x\\,dx = 25(0.16) = 4 \\text{ J}'],
+            solution: {
+              en: ['k=5/0.1=50, \\quad W=\\int_0^{0.4}50x\\,dx = 25(0.16) = 4 \\text{ J}'],
+              id: ['k=5/0{,}1=50, \\quad W=\\int_0^{0{,}4}50x\\,dx = 25(0{,}16) = 4 \\text{ J}'],
+            },
           },
           {
             prompt: { en: 'Find the fluid force on a rectangular plate of width 5 m, submerged from depth 1 to 3 m.', id: 'Cari gaya fluida pada lempeng persegi panjang berlebar 5 m, terendam dari kedalaman 1 sampai 3 m.' },
             blanks: [{ answer: 196000 }],
-            solution: ["F=9800(5)\\int_1^3 y\\,dy = 49000\\left(\\dfrac{9-1}{2}\\right) = 49000(4) = 196{.}000 \\text{ N}"],
+            solution: {
+              en: ["F=9800(5)\\int_1^3 y\\,dy = 49000\\left(\\dfrac{9-1}{2}\\right) = 49000(4) = 196{,}000 \\text{ N}"],
+              id: ["F=9800(5)\\int_1^3 y\\,dy = 49000\\left(\\dfrac{9-1}{2}\\right) = 49000(4) = 196{.}000 \\text{ N}"],
+            },
           },
           {
             prompt: { en: 'Find the fluid force on a rectangular plate of width 4 m, submerged from depth 0 to 2 m.', id: 'Cari gaya fluida pada lempeng persegi panjang berlebar 4 m, terendam dari kedalaman 0 sampai 2 m.' },
             blanks: [{ answer: 78400 }],
-            solution: ["F=9800(4)\\int_0^2 y\\,dy = 39200(2) = 78{.}400 \\text{ N}"],
+            solution: {
+              en: ["F=9800(4)\\int_0^2 y\\,dy = 39200(2) = 78{,}400 \\text{ N}"],
+              id: ["F=9800(4)\\int_0^2 y\\,dy = 39200(2) = 78{.}400 \\text{ N}"],
+            },
           },
         ],
         hints: [
@@ -318,7 +330,7 @@ export const module3: Module = {
               title: { en: 'A weighted average, built from two integrals', id: 'Rata-rata berbobot, dibangun dari dua integral' },
               body: {
                 en: 'For a rod along $[a,b]$ with density $\\delta(x)$ (mass per unit length), the total mass is $M=\\int_a^b \\delta(x)\\,dx$. The **moment** about the origin, $M_0=\\int_a^b x\\,\\delta(x)\\,dx$, weighs each piece\'s position by its mass. The **center of mass** is the balance point:\n$$\\bar{x} = \\frac{M_0}{M} = \\frac{\\int_a^b x\\,\\delta(x)\\,dx}{\\int_a^b \\delta(x)\\,dx}$$\nFor $\\delta(x)=x+1$ on $[0,4]$ (denser toward the right end): $M=\\int_0^4(x+1)\\,dx = 8+4=12$. $M_0=\\int_0^4 x(x+1)\\,dx = \\left[\\frac{x^3}{3}+\\frac{x^2}{2}\\right]_0^4 = \\frac{64}{3}+8=\\frac{88}{3}$. So $\\bar{x}=\\frac{88/3}{12}=\\frac{22}{9}\\approx 2.44$ — right of the geometric midpoint $2$, exactly as expected since the rod is heavier on that side.',
-                id: 'Untuk batang sepanjang $[a,b]$ dengan kerapatan $\\delta(x)$ (massa per satuan panjang), total massanya adalah $M=\\int_a^b \\delta(x)\\,dx$. **Momen** terhadap titik asal, $M_0=\\int_a^b x\\,\\delta(x)\\,dx$, membobot posisi tiap bagian dengan massanya. **Pusat massa** adalah titik keseimbangannya:\n$$\\bar{x} = \\frac{M_0}{M} = \\frac{\\int_a^b x\\,\\delta(x)\\,dx}{\\int_a^b \\delta(x)\\,dx}$$\nUntuk $\\delta(x)=x+1$ pada $[0,4]$ (lebih rapat ke ujung kanan): $M=\\int_0^4(x+1)\\,dx = 8+4=12$. $M_0=\\int_0^4 x(x+1)\\,dx = \\left[\\frac{x^3}{3}+\\frac{x^2}{2}\\right]_0^4 = \\frac{64}{3}+8=\\frac{88}{3}$. Jadi $\\bar{x}=\\frac{88/3}{12}=\\frac{22}{9}\\approx 2.44$ — di kanan titik tengah geometris $2$, persis seperti yang diharapkan sebab batangnya lebih berat di sisi itu.',
+                id: 'Untuk batang sepanjang $[a,b]$ dengan kerapatan $\\delta(x)$ (massa per satuan panjang), total massanya adalah $M=\\int_a^b \\delta(x)\\,dx$. **Momen** terhadap titik asal, $M_0=\\int_a^b x\\,\\delta(x)\\,dx$, membobot posisi tiap bagian dengan massanya. **Pusat massa** adalah titik keseimbangannya:\n$$\\bar{x} = \\frac{M_0}{M} = \\frac{\\int_a^b x\\,\\delta(x)\\,dx}{\\int_a^b \\delta(x)\\,dx}$$\nUntuk $\\delta(x)=x+1$ pada $[0,4]$ (lebih rapat ke ujung kanan): $M=\\int_0^4(x+1)\\,dx = 8+4=12$. $M_0=\\int_0^4 x(x+1)\\,dx = \\left[\\frac{x^3}{3}+\\frac{x^2}{2}\\right]_0^4 = \\frac{64}{3}+8=\\frac{88}{3}$. Jadi $\\bar{x}=\\frac{88/3}{12}=\\frac{22}{9}\\approx 2{,}44$ — di kanan titik tengah geometris $2$, persis seperti yang diharapkan sebab batangnya lebih berat di sisi itu.',
               },
               figure: {
                 dim: 2,
@@ -329,9 +341,9 @@ export const module3: Module = {
                   { t: 'curve', f: 'x+1', from: 0, to: 4, color: 'a', label: 'δ(x)=x+1' },
                   { t: 'seg', from: [0, 0], to: [4, 0], color: 'muted' },
                   { t: 'vline', x: 2, color: 'muted', dashed: true },
-                  { t: 'dot', x: 2, y: 0, color: 'muted', label: 'midpoint = 2', open: true },
+                  { t: 'dot', x: 2, y: 0, color: 'muted', label: '2', open: true },
                   { t: 'vline', x: 2.444, color: 'result', dashed: true },
-                  { t: 'dot', x: 2.444, y: 0, color: 'result', label: 'x̄ ≈ 2.44' },
+                  { t: 'dot', x: 2.444, y: 0, color: 'result', label: 'x̄ = 22/9' },
                 ],
                 caption: {
                   en: 'The rod along $[0,4]$ (heavy line on the axis), with density growing as $\\delta(x)=x+1$ — the mass-weighted balance point $\\bar x \\approx 2.44$ sits right of the plain geometric midpoint $x=2$, pulled by the heavier right end.',
@@ -355,7 +367,7 @@ export const module3: Module = {
                 items: [
                   { t: 'hline', y: 1, color: 'a', dashed: true, label: 'δ(x)=k' },
                   { t: 'seg', from: [0, 0], to: [4, 0], color: 'muted' },
-                  { t: 'dot', x: 2, y: 0, color: 'result', label: 'x̄ = midpoint' },
+                  { t: 'dot', x: 2, y: 0, color: 'result', label: 'x̄ = 2' },
                 ],
                 caption: {
                   en: 'With constant density, every piece of the rod pulls equally in both directions — the weighted balance point lands exactly on the plain geometric midpoint, no lean at all.',
@@ -438,7 +450,7 @@ export const module3: Module = {
               title: { en: 'A vertical strip stands in for a point mass', id: 'Jalur tegak menggantikan sebuah massa titik' },
               body: {
                 en: 'For a flat region of constant density under $y=f(x)$ on $[a,b]$, each thin vertical strip at position $x$ acts like a point mass at height $\\frac{f(x)}{2}$ (its own midpoint) with mass proportional to its area $f(x)\\,dx$. This gives two coordinates for the **centroid** (center of mass of a shape):\n$$\\bar{x} = \\frac{\\int_a^b x\\,f(x)\\,dx}{\\int_a^b f(x)\\,dx}, \\qquad \\bar{y} = \\frac{\\int_a^b \\tfrac12\\big[f(x)\\big]^2\\,dx}{\\int_a^b f(x)\\,dx}$$\nFor $f(x)=x^2$ on $[0,2]$: area $A=\\int_0^2 x^2\\,dx=\\frac83$. $\\bar{x}=\\frac{\\int_0^2 x^3\\,dx}{8/3} = \\frac{4}{8/3}=1.5$. $\\bar{y}=\\frac{\\frac12\\int_0^2 x^4\\,dx}{8/3} = \\frac{16/5}{8/3}=1.2$. The centroid sits at $(1.5,\\,1.2)$ — inside the region, closer to the taller right side, exactly as intuition about a heavier right side would suggest.',
-                id: 'Untuk daerah datar berkerapatan konstan di bawah $y=f(x)$ pada $[a,b]$, tiap jalur tegak tipis di posisi $x$ berperan seperti massa titik pada tinggi $\\frac{f(x)}{2}$ (titik tengahnya sendiri) dengan massa sebanding luasnya $f(x)\\,dx$. Ini memberi dua koordinat untuk **sentroid** (pusat massa sebuah bentuk):\n$$\\bar{x} = \\frac{\\int_a^b x\\,f(x)\\,dx}{\\int_a^b f(x)\\,dx}, \\qquad \\bar{y} = \\frac{\\int_a^b \\tfrac12\\big[f(x)\\big]^2\\,dx}{\\int_a^b f(x)\\,dx}$$\nUntuk $f(x)=x^2$ pada $[0,2]$: luas $A=\\int_0^2 x^2\\,dx=\\frac83$. $\\bar{x}=\\frac{\\int_0^2 x^3\\,dx}{8/3} = \\frac{4}{8/3}=1.5$. $\\bar{y}=\\frac{\\frac12\\int_0^2 x^4\\,dx}{8/3} = \\frac{16/5}{8/3}=1.2$. Sentroidnya duduk di $(1.5,\\,1.2)$ — di dalam daerahnya, lebih dekat ke sisi kanan yang lebih tinggi, persis seperti yang disarankan intuisi tentang sisi kanan yang lebih berat.',
+                id: 'Untuk daerah datar berkerapatan konstan di bawah $y=f(x)$ pada $[a,b]$, tiap jalur tegak tipis di posisi $x$ berperan seperti massa titik pada tinggi $\\frac{f(x)}{2}$ (titik tengahnya sendiri) dengan massa sebanding luasnya $f(x)\\,dx$. Ini memberi dua koordinat untuk **sentroid** (pusat massa sebuah bentuk):\n$$\\bar{x} = \\frac{\\int_a^b x\\,f(x)\\,dx}{\\int_a^b f(x)\\,dx}, \\qquad \\bar{y} = \\frac{\\int_a^b \\tfrac12\\big[f(x)\\big]^2\\,dx}{\\int_a^b f(x)\\,dx}$$\nUntuk $f(x)=x^2$ pada $[0,2]$: luas $A=\\int_0^2 x^2\\,dx=\\frac83$. $\\bar{x}=\\frac{\\int_0^2 x^3\\,dx}{8/3} = \\frac{4}{8/3}=1{,}5$. $\\bar{y}=\\frac{\\frac12\\int_0^2 x^4\\,dx}{8/3} = \\frac{16/5}{8/3}=1{,}2$. Sentroidnya duduk di $(1{,}5;\\,1{,}2)$ — di dalam daerahnya, lebih dekat ke sisi kanan yang lebih tinggi, persis seperti yang disarankan intuisi tentang sisi kanan yang lebih berat.',
               },
               figure: {
                 dim: 2,
@@ -449,11 +461,11 @@ export const module3: Module = {
                 items: [
                   { t: 'curve', f: 'x^2', from: 0, to: 2, color: 'a' },
                   { t: 'vline', x: 'b', color: 'muted', dashed: true, label: 'x=b' },
-                  { t: 'dot', x: '3*b/4', y: '3*b^2/10', color: 'result', label: 'centroid' },
+                  { t: 'dot', x: '3*b/4', y: '3*b^2/10', color: 'result', label: '(x̄, ȳ)' },
                 ],
                 caption: {
                   en: 'Drag $b$: as the right edge of the region under $y=x^2$ on $[0,b]$ slides, the centroid $\\big(\\tfrac{3b}{4}, \\tfrac{3b^2}{10}\\big)$ moves with it — at $b=2$ it lands at exactly $(1.5, 1.2)$, always pulled toward the taller, wider side.',
-                  id: 'Geser $b$: ketika tepi kanan daerah di bawah $y=x^2$ pada $[0,b]$ bergeser, sentroidnya $\\big(\\tfrac{3b}{4}, \\tfrac{3b^2}{10}\\big)$ ikut bergerak — pada $b=2$ ia mendarat tepat di $(1.5, 1.2)$, selalu tertarik ke sisi yang lebih tinggi dan lebar.',
+                  id: 'Geser $b$: ketika tepi kanan daerah di bawah $y=x^2$ pada $[0,b]$ bergeser, sentroidnya $\\big(\\tfrac{3b}{4}, \\tfrac{3b^2}{10}\\big)$ ikut bergerak — pada $b=2$ ia mendarat tepat di $(1{,}5;\\ 1{,}2)$, selalu tertarik ke sisi yang lebih tinggi dan lebar.',
                 },
               },
             },
@@ -472,7 +484,7 @@ export const module3: Module = {
                 ticks: true,
                 items: [
                   { t: 'curve', f: 'sqrt(4-x^2)', from: -2, to: 2, color: 'a' },
-                  { t: 'vline', x: 0, color: 'result', dashed: true, label: 'axis of symmetry' },
+                  { t: 'vline', x: 0, color: 'result', dashed: true, label: 'x=0' },
                   { t: 'dot', x: 0, y: 0.85, color: 'result', label: 'x̄=0, ȳ=?' },
                 ],
                 caption: {
@@ -508,8 +520,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why does the centroid sit above the region\'s geometric midpoint $x = 1$, at $x = 1.5$ instead?',
-                id: 'Dengan membaca gambar di atas, mengapa sentroidnya duduk di atas titik tengah geometris daerahnya $x = 1$, di $x = 1.5$ sebagai gantinya?',
+                en: 'Reading the figure below, why does the centroid sit to the right of the region\'s geometric midpoint $x = 1$, at $x = 1.5$ instead?',
+                id: 'Dengan membaca gambar di bawah, mengapa sentroidnya berada di kanan titik tengah geometris daerahnya $x = 1$, di $x = 1{,}5$ sebagai gantinya?',
               },
               figure: {
                 dim: 2,
@@ -524,7 +536,7 @@ export const module3: Module = {
               },
               options: [
                 { en: 'The region is much taller (and so has more area) on its right side than its left, pulling the balance point rightward', id: 'Daerahnya jauh lebih tinggi (dan karenanya berluas lebih besar) di sisi kanannya dibanding kirinya, menarik titik keseimbangannya ke kanan' },
-                { en: 'x = 1.5 is actually a computational mistake', id: 'x = 1.5 sebenarnya kesalahan penghitungan' },
+                { en: 'x = 1.5 is actually a computational mistake', id: 'x = 1,5 sebenarnya kesalahan penghitungan' },
                 { en: 'The region is symmetric, so this is a coincidence', id: 'Daerahnya simetris, jadi ini kebetulan' },
                 { en: 'Centroids are always at the right edge of a region', id: 'Sentroid selalu di tepi kanan sebuah daerah' },
               ],
@@ -573,17 +585,26 @@ export const module3: Module = {
           {
             prompt: { en: 'Find the center of mass of a rod on $[0, 5]$ with density $\\delta(x) = 2x + 3$. (Round to two decimal places.)', id: 'Cari pusat massa batang pada $[0, 5]$ dengan kerapatan $\\delta(x) = 2x + 3$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 3.02 }],
-            solution: ['M=\\int_0^5(2x+3)dx = 25+15=40', 'M_0=\\int_0^5 x(2x+3)dx = \\tfrac{2(125)}{3}+\\tfrac{3(25)}{2} \\approx 83{,}33+37{,}5=120{,}83', '\\bar x = 120{,}83/40 \\approx 3{,}02'],
+            solution: {
+              en: ['M=\\int_0^5(2x+3)dx = 25+15=40', 'M_0=\\int_0^5 x(2x+3)dx = \\tfrac{2(125)}{3}+\\tfrac{3(25)}{2} \\approx 83.33+37.5=120.83', '\\bar x = 120.83/40 \\approx 3.02'],
+              id: ['M=\\int_0^5(2x+3)dx = 25+15=40', 'M_0=\\int_0^5 x(2x+3)dx = \\tfrac{2(125)}{3}+\\tfrac{3(25)}{2} \\approx 83{,}33+37{,}5=120{,}83', '\\bar x = 120{,}83/40 \\approx 3{,}02'],
+            },
           },
           {
             prompt: { en: 'Find $\\bar x$ for the region under $y = \\sqrt{x}$ on $[0, 4]$.', id: 'Cari $\\bar x$ untuk daerah di bawah $y = \\sqrt{x}$ pada $[0, 4]$.' },
             blanks: [{ answer: 2.4 }],
-            solution: ['A=\\tfrac23(4)^{1.5}=\\tfrac{16}{3}, \\quad \\int_0^4 x\\sqrt x\\,dx = \\tfrac25(4)^{2.5}=\\tfrac{64}{5}', '\\bar x = \\dfrac{64/5}{16/3} = 2{,}4'],
+            solution: {
+              en: ['A=\\tfrac23(4)^{1.5}=\\tfrac{16}{3}, \\quad \\int_0^4 x\\sqrt x\\,dx = \\tfrac25(4)^{2.5}=\\tfrac{64}{5}', '\\bar x = \\dfrac{64/5}{16/3} = 2.4'],
+              id: ['A=\\tfrac23(4)^{1{,}5}=\\tfrac{16}{3}, \\quad \\int_0^4 x\\sqrt x\\,dx = \\tfrac25(4)^{2{,}5}=\\tfrac{64}{5}', '\\bar x = \\dfrac{64/5}{16/3} = 2{,}4'],
+            },
           },
           {
             prompt: { en: 'Find $\\bar y$ for the same region under $y = \\sqrt{x}$ on $[0, 4]$.', id: 'Cari $\\bar y$ untuk daerah yang sama di bawah $y = \\sqrt{x}$ pada $[0, 4]$.' },
             blanks: [{ answer: 0.75 }],
-            solution: ['\\text{numerator} = \\tfrac12\\int_0^4 x\\,dx = \\tfrac12(8)=4', '\\bar y = \\dfrac{4}{16/3} = 0{,}75'],
+            solution: {
+              en: ['\\text{numerator} = \\tfrac12\\int_0^4 x\\,dx = \\tfrac12(8)=4', '\\bar y = \\dfrac{4}{16/3} = 0.75'],
+              id: ['\\text{pembilang} = \\tfrac12\\int_0^4 x\\,dx = \\tfrac12(8)=4', '\\bar y = \\dfrac{4}{16/3} = 0{,}75'],
+            },
           },
         ],
         hints: [

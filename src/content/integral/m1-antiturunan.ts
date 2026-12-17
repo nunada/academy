@@ -91,8 +91,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of three antiderivatives of the same function, what do they have in common at every $x$?',
-                id: 'Dengan membaca grafik di atas dari tiga antiturunan fungsi yang sama, apa kesamaan ketiganya di setiap $x$?',
+                en: 'Reading the graph below of three antiderivatives of the same function, what do they have in common at every $x$?',
+                id: 'Dengan membaca grafik di bawah dari tiga antiturunan fungsi yang sama, apa kesamaan ketiganya di setiap $x$?',
               },
               figure: {
                 dim: 2,
@@ -530,8 +530,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, which dashed curve, if any, passes through $(1, 5)$?',
-                id: 'Dengan membaca gambar di atas, kurva putus-putus manakah, jika ada, yang melalui $(1, 5)$?',
+                en: 'Reading the figure below, which dashed curve, if any, passes through $(1, 5)$?',
+                id: 'Dengan membaca gambar di bawah, kurva putus-putus manakah, jika ada, yang melalui $(1, 5)$?',
               },
               figure: {
                 dim: 2,

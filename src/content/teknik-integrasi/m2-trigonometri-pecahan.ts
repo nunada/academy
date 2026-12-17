@@ -80,16 +80,16 @@ export const module2: Module = {
                 id: 'Melepaskan satu faktor menyisakan pangkat genap, yang diubah identitas Pythagoras sepenuhnya menjadi cosinus — persis yang diperlukan substitusi $u = \\cos x$.',
               },
               hint: {
-                en: 'Think about what made $\\sin^3 x$ work in the concept above — an odd exponent always leaves exactly one factor unaccounted for once the rest is rewritten with the Pythagorean identity. What role does that leftover factor end up playing?',
-                id: 'Pikirkan apa yang membuat $\\sin^3 x$ berhasil pada konsep di atas — pangkat ganjil selalu menyisakan tepat satu faktor yang belum terpakai setelah sisanya ditulis ulang dengan identitas Pythagoras. Peran apa yang akhirnya dimainkan faktor sisa itu?',
+                en: 'Think about what made $\\sin^3 x$ work in the first concept — an odd exponent always leaves exactly one factor unaccounted for once the rest is rewritten with the Pythagorean identity. What role does that leftover factor end up playing?',
+                id: 'Pikirkan apa yang membuat $\\sin^3 x$ berhasil pada konsep pertama — pangkat ganjil selalu menyisakan tepat satu faktor yang belum terpakai setelah sisanya ditulis ulang dengan identitas Pythagoras. Peran apa yang akhirnya dimainkan faktor sisa itu?',
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y = \\sin^3(x)$, why can this be integrated by the peel-off technique?',
-                id: 'Dengan membaca grafik di atas dari $y = \\sin^3(x)$, mengapa ini bisa diintegralkan dengan teknik pelepasan faktor?',
+                en: 'Reading the graph below of $y = \\sin^3(x)$, why can this be integrated by the peel-off technique?',
+                id: 'Dengan membaca grafik di bawah dari $y = \\sin^3(x)$, mengapa ini bisa diintegralkan dengan teknik pelepasan faktor?',
               },
               figure: {
                 dim: 2,
@@ -182,7 +182,7 @@ export const module2: Module = {
                 ],
                 caption: {
                   en: 'The reference triangle behind $x = a\\sin\\theta$: opposite over hypotenuse is $x/a = \\sin\\theta$, and the adjacent leg is exactly the root, $\\sqrt{a^2-x^2} = a\\cos\\theta$.',
-                  id: 'Segitiga referensi di balik $x = a\\sin\\theta$: depan atas miring adalah $x/a = \\sin\\theta$, dan sisi sampingnya persis akarnya, $\\sqrt{a^2-x^2} = a\\cos\\theta$.',
+                  id: 'Segitiga referensi di balik $x = a\\sin\\theta$: sisi depan dibagi sisi miring adalah $x/a = \\sin\\theta$, dan sisi sampingnya persis akarnya, $\\sqrt{a^2-x^2} = a\\cos\\theta$.',
                 },
               },
             },
@@ -200,7 +200,7 @@ export const module2: Module = {
                 ySpan: [-0.5, 3],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0, 0], [0, 2], [0.5, 1.936], [1, 1.732], [1.5, 1.323], [2, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0, 0], [0, 2], [0.5, 1.936], [1, 1.732], [1.5, 1.323], [1.75, 0.968], [1.9, 0.624], [1.95, 0.444], [2, 0]], color: 'result' },
                   { t: 'curve', f: 'sqrt(4-x^2)', from: 0, to: 2, color: 'a' },
                 ],
                 caption: {
@@ -236,8 +236,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why does the quarter-circle area come out to exactly $\\pi$ rather than some other messy number?',
-                id: 'Dengan membaca gambar di atas, mengapa luas seperempat lingkarannya keluar tepat $\\pi$, bukan angka rumit lainnya?',
+                en: 'Reading the figure below, why does the quarter-circle area come out to exactly $\\pi$ rather than some other messy number?',
+                id: 'Dengan membaca gambar di bawah, mengapa luas seperempat lingkarannya keluar tepat $\\pi$, bukan angka rumit lainnya?',
               },
               figure: {
                 dim: 2,
@@ -245,7 +245,7 @@ export const module2: Module = {
                 ySpan: [-0.5, 3],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0, 0], [0, 2], [0.5, 1.936], [1, 1.732], [1.5, 1.323], [2, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0, 0], [0, 2], [0.5, 1.936], [1, 1.732], [1.5, 1.323], [1.75, 0.968], [1.9, 0.624], [1.95, 0.444], [2, 0]], color: 'result' },
                   { t: 'curve', f: 'sqrt(4-x^2)', from: 0, to: 2, color: 'a' },
                 ],
               },
@@ -305,12 +305,18 @@ export const module2: Module = {
           {
             prompt: { en: 'Evaluate $\\int_0^\\pi \\sin^2(x)\\,dx$.', id: 'Hitung $\\int_0^\\pi \\sin^2(x)\\,dx$.' },
             blanks: [{ answer: Math.PI / 2 }],
-            solution: ['F(x) = \\dfrac{x}{2}-\\dfrac{\\sin 2x}{4}, \\quad F(\\pi)-F(0) = \\dfrac{\\pi}{2} - 0 = \\dfrac{\\pi}{2} \\approx 1{,}57'],
+            solution: {
+              en: ['F(x) = \\dfrac{x}{2}-\\dfrac{\\sin 2x}{4}, \\quad F(\\pi)-F(0) = \\dfrac{\\pi}{2} - 0 = \\dfrac{\\pi}{2} \\approx 1.57'],
+              id: ['F(x) = \\dfrac{x}{2}-\\dfrac{\\sin 2x}{4}, \\quad F(\\pi)-F(0) = \\dfrac{\\pi}{2} - 0 = \\dfrac{\\pi}{2} \\approx 1{,}57'],
+            },
           },
           {
             prompt: { en: 'Use trigonometric substitution to evaluate $\\int_0^1 \\sqrt{1 - x^2}\\,dx$.', id: 'Pakai substitusi trigonometri untuk menghitung $\\int_0^1 \\sqrt{1 - x^2}\\,dx$.' },
             blanks: [{ answer: Math.PI / 4 }],
-            solution: ['\\text{Quarter-circle of radius 1: } \\tfrac14\\pi(1)^2 = \\tfrac{\\pi}{4} \\approx 0{,}79'],
+            solution: {
+              en: ['\\text{Quarter-circle of radius 1: } \\tfrac14\\pi(1)^2 = \\tfrac{\\pi}{4} \\approx 0.79'],
+              id: ['\\text{Seperempat lingkaran berjari-jari 1: } \\tfrac14\\pi(1)^2 = \\tfrac{\\pi}{4} \\approx 0{,}79'],
+            },
           },
         ],
         hints: [
@@ -423,18 +429,18 @@ export const module2: Module = {
           id: 'int-m4-s2-l2',
           title: { en: 'Integrating After Decomposition', id: 'Mengintegralkan Setelah Diuraikan' },
           goal: {
-            en: 'Integrate each partial fraction using the ln|x| rule from Module 1, and combine them into one antiderivative.',
-            id: 'Mengintegralkan tiap pecahan parsial memakai aturan ln|x| dari Modul 1, dan menggabungkannya menjadi satu antiturunan.',
+            en: 'Integrate each partial fraction using the ln|x| rule from the Integrals course, and combine them into one antiderivative.',
+            id: 'Mengintegralkan tiap pecahan parsial memakai aturan ln|x| dari kursus Integral, dan menggabungkannya menjadi satu antiturunan.',
           },
           xp: 20,
           steps: [
             {
               kind: 'concept',
               id: 'c1',
-              title: { en: 'Every piece is now Module 1\'s exception case', id: 'Setiap bagian kini kasus pengecualian Modul 1' },
+              title: { en: 'Every piece is now the power rule\'s exception case', id: 'Setiap bagian kini kasus pengecualian aturan pangkat' },
               body: {
-                en: 'Once split, each term has the shape $\\frac{k}{x-r}$ — exactly the $\\int \\frac{1}{x}\\,dx = \\ln|x|+C$ antiderivative from Module 1, shifted horizontally. For $\\frac{5x+1}{(x-1)(x+2)} = \\frac{2}{x-1}+\\frac{3}{x+2}$:\n$$\\int \\frac{5x+1}{(x-1)(x+2)}\\,dx = \\int \\frac{2}{x-1}\\,dx + \\int \\frac{3}{x+2}\\,dx = 2\\ln|x-1| + 3\\ln|x+2| + C$$\nWhat looked like an unreachable rational function at the start of this module is, after decomposition, nothing but two logarithm rules stacked together.',
-                id: 'Setelah dipecah, tiap suku berbentuk $\\frac{k}{x-r}$ — persis antiturunan $\\int \\frac{1}{x}\\,dx = \\ln|x|+C$ dari Modul 1, digeser mendatar. Untuk $\\frac{5x+1}{(x-1)(x+2)} = \\frac{2}{x-1}+\\frac{3}{x+2}$:\n$$\\int \\frac{5x+1}{(x-1)(x+2)}\\,dx = \\int \\frac{2}{x-1}\\,dx + \\int \\frac{3}{x+2}\\,dx = 2\\ln|x-1| + 3\\ln|x+2| + C$$\nYang terlihat sebagai fungsi rasional yang tak terjangkau di awal modul ini, setelah diuraikan, tak lain hanyalah dua aturan logaritma yang ditumpuk bersama.',
+                en: 'Once split, each term has the shape $\\frac{k}{x-r}$ — exactly the $\\int \\frac{1}{x}\\,dx = \\ln|x|+C$ antiderivative from the Integrals course, shifted horizontally. For $\\frac{5x+1}{(x-1)(x+2)} = \\frac{2}{x-1}+\\frac{3}{x+2}$:\n$$\\int \\frac{5x+1}{(x-1)(x+2)}\\,dx = \\int \\frac{2}{x-1}\\,dx + \\int \\frac{3}{x+2}\\,dx = 2\\ln|x-1| + 3\\ln|x+2| + C$$\nWhat looked like an unreachable rational function at the start of this module is, after decomposition, nothing but two logarithm rules stacked together.',
+                id: 'Setelah dipecah, tiap suku berbentuk $\\frac{k}{x-r}$ — persis antiturunan $\\int \\frac{1}{x}\\,dx = \\ln|x|+C$ dari kursus Integral, digeser mendatar. Untuk $\\frac{5x+1}{(x-1)(x+2)} = \\frac{2}{x-1}+\\frac{3}{x+2}$:\n$$\\int \\frac{5x+1}{(x-1)(x+2)}\\,dx = \\int \\frac{2}{x-1}\\,dx + \\int \\frac{3}{x+2}\\,dx = 2\\ln|x-1| + 3\\ln|x+2| + C$$\nYang terlihat sebagai fungsi rasional yang tak terjangkau di awal modul ini, setelah diuraikan, tak lain hanyalah dua aturan logaritma yang ditumpuk bersama.',
               },
             },
             {
@@ -443,7 +449,7 @@ export const module2: Module = {
               title: { en: 'A definite integral, start to finish', id: 'Integral tentu, dari awal sampai akhir' },
               body: {
                 en: 'Evaluate $\\int_2^3 \\frac{5x+1}{(x-1)(x+2)}\\,dx$ using the antiderivative just found:\n$$\\Big[2\\ln|x-1|+3\\ln|x+2|\\Big]_2^3 = \\big(2\\ln 2 + 3\\ln 5\\big) - \\big(2\\ln 1 + 3\\ln 4\\big)$$\nSince $\\ln 1 = 0$, this is $2\\ln 2 + 3\\ln 5 - 3\\ln 4 \\approx 1.386 + 4.828 - 4.159 \\approx 2.06$. Three separate skills — decomposing, antidifferentiating, and evaluating — chain together into one number.',
-                id: 'Hitung $\\int_2^3 \\frac{5x+1}{(x-1)(x+2)}\\,dx$ memakai antiturunan yang baru saja ditemukan:\n$$\\Big[2\\ln|x-1|+3\\ln|x+2|\\Big]_2^3 = \\big(2\\ln 2 + 3\\ln 5\\big) - \\big(2\\ln 1 + 3\\ln 4\\big)$$\nKarena $\\ln 1 = 0$, ini adalah $2\\ln 2 + 3\\ln 5 - 3\\ln 4 \\approx 1.386 + 4.828 - 4.159 \\approx 2.06$. Tiga keterampilan terpisah — menguraikan, mengantiturunkan, dan mengevaluasi — dirangkai menjadi satu bilangan.',
+                id: 'Hitung $\\int_2^3 \\frac{5x+1}{(x-1)(x+2)}\\,dx$ memakai antiturunan yang baru saja ditemukan:\n$$\\Big[2\\ln|x-1|+3\\ln|x+2|\\Big]_2^3 = \\big(2\\ln 2 + 3\\ln 5\\big) - \\big(2\\ln 1 + 3\\ln 4\\big)$$\nKarena $\\ln 1 = 0$, ini adalah $2\\ln 2 + 3\\ln 5 - 3\\ln 4 \\approx 1{,}386 + 4{,}828 - 4{,}159 \\approx 2{,}06$. Tiga keterampilan terpisah — menguraikan, mengantiturunkan, dan mengevaluasi — dirangkai menjadi satu bilangan.',
               },
             },
             {
@@ -461,12 +467,12 @@ export const module2: Module = {
               ],
               answer: 0,
               explain: {
-                en: '$k/(x - r)$ is exactly Module 1\'s exceptional power-rule case, just shifted — its antiderivative is $k \\cdot \\ln|x - r| + C$.',
-                id: '$k/(x - r)$ persis kasus pengecualian aturan pangkat Modul 1, hanya digeser — antiturunannya adalah $k \\cdot \\ln|x - r| + C$.',
+                en: '$k/(x - r)$ is exactly the power rule\'s exceptional case, just shifted — its antiderivative is $k \\cdot \\ln|x - r| + C$.',
+                id: '$k/(x - r)$ persis kasus pengecualian aturan pangkat, hanya digeser — antiturunannya adalah $k \\cdot \\ln|x - r| + C$.',
               },
               hint: {
-                en: 'Look at the general shape each partial fraction takes, $k/(x-r)$ — which antiderivative rule from Module 1 handles exactly that shape, just shifted horizontally?',
-                id: 'Lihat bentuk umum yang diambil tiap pecahan parsial, $k/(x-r)$ — aturan antiturunan mana dari Modul 1 yang menangani persis bentuk itu, hanya digeser mendatar?',
+                en: 'Look at the general shape each partial fraction takes, $k/(x-r)$ — which antiderivative rule from the Integrals course handles exactly that shape, just shifted horizontally?',
+                id: 'Lihat bentuk umum yang diambil tiap pecahan parsial, $k/(x-r)$ — aturan antiturunan mana dari kursus Integral yang menangani persis bentuk itu, hanya digeser mendatar?',
               },
             },
             {
@@ -526,17 +532,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Decompose $\\dfrac{3}{(x-1)(x+2)}$ as $\\dfrac{A}{x-1} + \\dfrac{B}{x+2}$. Find $A$.', id: 'Uraikan $\\dfrac{3}{(x-1)(x+2)}$ sebagai $\\dfrac{A}{x-1} + \\dfrac{B}{x+2}$. Cari $A$.' },
             blanks: [{ answer: 1 }],
-            solution: ['3 = A(x+2)+B(x-1); \\text{ at } x=1: 3=3A \\Rightarrow A=1'],
+            solution: {
+              en: ['3 = A(x+2)+B(x-1); \\text{ at } x=1: 3=3A \\Rightarrow A=1'],
+              id: ['3 = A(x+2)+B(x-1); \\text{ di } x=1: 3=3A \\Rightarrow A=1'],
+            },
           },
           {
             prompt: { en: 'Using $A = 1$ and $B = -1$ for $\\dfrac{3}{(x-1)(x+2)}$, evaluate $\\int_2^4$ of it. (Round to two decimal places.)', id: 'Memakai $A = 1$ dan $B = -1$ untuk $\\dfrac{3}{(x-1)(x+2)}$, hitung $\\int_2^4$ darinya. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 0.69 }],
-            solution: ['F(x)=\\ln|x-1|-\\ln|x+2|', 'F(4)-F(2) = (\\ln3-\\ln6)-(\\ln1-\\ln4) \\approx -0{,}693-(-1{,}386) = 0{,}69'],
+            solution: {
+              en: ['F(x)=\\ln|x-1|-\\ln|x+2|', 'F(4)-F(2) = (\\ln3-\\ln6)-(\\ln1-\\ln4) \\approx -0.693-(-1.386) = 0.69'],
+              id: ['F(x)=\\ln|x-1|-\\ln|x+2|', 'F(4)-F(2) = (\\ln3-\\ln6)-(\\ln1-\\ln4) \\approx -0{,}693-(-1{,}386) = 0{,}69'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\int_5^6 \\dfrac{4}{(x-3)(x+1)}\\,dx$ using $A = 1$, $B = -1$. (Round to two decimal places.)', id: 'Hitung $\\int_5^6 \\dfrac{4}{(x-3)(x+1)}\\,dx$ memakai $A = 1$, $B = -1$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 0.25 }],
-            solution: ['F(x)=\\ln|x-3|-\\ln|x+1|', 'F(6)-F(5) = (\\ln3-\\ln7)-(\\ln2-\\ln6) \\approx -0{,}847-(-1{,}099) = 0{,}25'],
+            solution: {
+              en: ['F(x)=\\ln|x-3|-\\ln|x+1|', 'F(6)-F(5) = (\\ln3-\\ln7)-(\\ln2-\\ln6) \\approx -0.847-(-1.099) = 0.25'],
+              id: ['F(x)=\\ln|x-3|-\\ln|x+1|', 'F(6)-F(5) = (\\ln3-\\ln7)-(\\ln2-\\ln6) \\approx -0{,}847-(-1{,}099) = 0{,}25'],
+            },
           },
         ],
         hints: [

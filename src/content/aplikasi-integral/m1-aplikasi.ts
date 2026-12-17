@@ -36,7 +36,7 @@ export const module1: Module = {
               title: { en: 'Subtracting one region from another', id: 'Mengurangkan satu daerah dari daerah lain' },
               body: {
                 en: 'A single definite integral $\\int_a^b f(x)\\,dx$ measures area against the $x$-axis. To measure the area trapped **between** two curves $f$ and $g$ (with $f(x) \\geq g(x)$ throughout $[a,b]$), take the area under the top curve and subtract the area under the bottom one:\n$$A = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx$$\nFor the region between $y=x$ and $y=x^2$ on $[0,1]$ (they cross at $x=0$ and $x=1$): at $x=0.5$, $x=0.5$ but $x^2=0.25$, so $y=x$ is on top.\n$$A = \\int_0^1 (x-x^2)\\,dx = \\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2}-\\frac{1}{3} = \\frac{1}{6}$$',
-                id: 'Satu integral tentu $\\int_a^b f(x)\\,dx$ mengukur luas terhadap sumbu-$x$. Untuk mengukur luas yang terjebak **di antara** dua kurva $f$ dan $g$ (dengan $f(x) \\geq g(x)$ di seluruh $[a,b]$), ambil luas di bawah kurva atas dan kurangkan luas di bawah kurva bawah:\n$$A = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx$$\nUntuk daerah di antara $y=x$ dan $y=x^2$ pada $[0,1]$ (keduanya berpotongan di $x=0$ dan $x=1$): di $x=0.5$, $x=0.5$ tetapi $x^2=0.25$, sehingga $y=x$ berada di atas.\n$$A = \\int_0^1 (x-x^2)\\,dx = \\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2}-\\frac{1}{3} = \\frac{1}{6}$$',
+                id: 'Satu integral tentu $\\int_a^b f(x)\\,dx$ mengukur luas terhadap sumbu-$x$. Untuk mengukur luas yang terjebak **di antara** dua kurva $f$ dan $g$ (dengan $f(x) \\geq g(x)$ di seluruh $[a,b]$), ambil luas di bawah kurva atas dan kurangkan luas di bawah kurva bawah:\n$$A = \\int_a^b \\big(f(x) - g(x)\\big)\\,dx$$\nUntuk daerah di antara $y=x$ dan $y=x^2$ pada $[0,1]$ (keduanya berpotongan di $x=0$ dan $x=1$): di $x=0{,}5$, $x=0{,}5$ tetapi $x^2=0{,}25$, sehingga $y=x$ berada di atas.\n$$A = \\int_0^1 (x-x^2)\\,dx = \\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2}-\\frac{1}{3} = \\frac{1}{6}$$',
               },
               figure: {
                 dim: 2,
@@ -60,7 +60,7 @@ export const module1: Module = {
               title: { en: 'Finding the bounds by finding where the curves cross', id: 'Mencari batasnya dengan mencari tempat kurvanya berpotongan' },
               body: {
                 en: 'A problem rarely hands over the bounds directly — they come from solving $f(x)=g(x)$. For $f(x)=2x-x^2$ and $g(x)=x^2$: $2x-x^2=x^2 \\Rightarrow 2x=2x^2 \\Rightarrow x=0$ or $x=1$. Checking $x=0.5$: $f(0.5)=0.75$, $g(0.5)=0.25$, so $f$ is on top across $(0,1)$.\n$$A = \\int_0^1 \\big((2x-x^2)-x^2\\big)\\,dx = \\int_0^1 (2x-2x^2)\\,dx = \\left[x^2-\\frac{2x^3}{3}\\right]_0^1 = 1-\\frac{2}{3} = \\frac{1}{3}$$\nEvery area-between-curves problem is really three steps: solve for the intersections, check which function is on top between them, then integrate the difference.',
-                id: 'Sebuah soal jarang menyerahkan batasnya secara langsung — batasnya datang dari menyelesaikan $f(x)=g(x)$. Untuk $f(x)=2x-x^2$ dan $g(x)=x^2$: $2x-x^2=x^2 \\Rightarrow 2x=2x^2 \\Rightarrow x=0$ atau $x=1$. Memeriksa $x=0.5$: $f(0.5)=0.75$, $g(0.5)=0.25$, sehingga $f$ berada di atas sepanjang $(0,1)$.\n$$A = \\int_0^1 \\big((2x-x^2)-x^2\\big)\\,dx = \\int_0^1 (2x-2x^2)\\,dx = \\left[x^2-\\frac{2x^3}{3}\\right]_0^1 = 1-\\frac{2}{3} = \\frac{1}{3}$$\nSetiap soal luas-di-antara-kurva sebenarnya tiga langkah: selesaikan titik potongnya, periksa fungsi mana yang di atas di antaranya, lalu integralkan selisihnya.',
+                id: 'Sebuah soal jarang menyerahkan batasnya secara langsung — batasnya datang dari menyelesaikan $f(x)=g(x)$. Untuk $f(x)=2x-x^2$ dan $g(x)=x^2$: $2x-x^2=x^2 \\Rightarrow 2x=2x^2 \\Rightarrow x=0$ atau $x=1$. Memeriksa $x=0{,}5$: $f(0{,}5)=0{,}75$, $g(0{,}5)=0{,}25$, sehingga $f$ berada di atas sepanjang $(0,1)$.\n$$A = \\int_0^1 \\big((2x-x^2)-x^2\\big)\\,dx = \\int_0^1 (2x-2x^2)\\,dx = \\left[x^2-\\frac{2x^3}{3}\\right]_0^1 = 1-\\frac{2}{3} = \\frac{1}{3}$$\nSetiap soal luas-di-antara-kurva sebenarnya tiga langkah: selesaikan titik potongnya, periksa fungsi mana yang di atas di antaranya, lalu integralkan selisihnya.',
               },
               figure: {
                 dim: 2,
@@ -73,8 +73,8 @@ export const module1: Module = {
                   { t: 'curve', f: 'x^2', from: 0, to: 1, color: 'b' },
                 ],
                 caption: {
-                  en: 'The region trapped between $y = 2x - x^2$ and $y = x^2$ on $[0, 1]$ — area $1/3$, found the same three-step way as the lens shape above.',
-                  id: 'Daerah yang terjebak di antara $y = 2x - x^2$ dan $y = x^2$ pada $[0, 1]$ — luas $1/3$, ditemukan dengan tiga langkah yang sama seperti bentuk lensa di atas.',
+                  en: 'The region trapped between $y = 2x - x^2$ and $y = x^2$ on $[0, 1]$ — area $1/3$, found the same three-step way as the earlier lens shape.',
+                  id: 'Daerah yang terjebak di antara $y = 2x - x^2$ dan $y = x^2$ pada $[0, 1]$ — luas $1/3$, ditemukan dengan tiga langkah yang sama seperti bentuk lensa sebelumnya.',
                 },
               },
             },
@@ -105,8 +105,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, which curve is on top across the shaded region between $y = x$ and $y = x^2$ on $[0, 1]$?',
-                id: 'Dengan membaca gambar di atas, kurva mana yang di atas sepanjang daerah bayangan antara $y = x$ dan $y = x^2$ pada $[0, 1]$?',
+                en: 'Reading the figure below, which curve is on top across the shaded region between $y = x$ and $y = x^2$ on $[0, 1]$?',
+                id: 'Dengan membaca gambar di bawah, kurva mana yang di atas sepanjang daerah bayangan antara $y = x$ dan $y = x^2$ pada $[0, 1]$?',
               },
               figure: {
                 dim: 2,
@@ -132,7 +132,7 @@ export const module1: Module = {
               },
               hint: {
                 en: 'Pick a value strictly between $0$ and $1$, like $x = 0.5$, and evaluate both $x$ and $x^2$ there directly — which output is larger?',
-                id: 'Pilih nilai yang benar-benar di antara $0$ dan $1$, seperti $x = 0.5$, dan evaluasi $x$ dan $x^2$ langsung di situ — hasil mana yang lebih besar?',
+                id: 'Pilih nilai yang benar-benar di antara $0$ dan $1$, seperti $x = 0{,}5$, dan evaluasi $x$ dan $x^2$ langsung di situ — hasil mana yang lebih besar?',
               },
             },
             {
@@ -178,7 +178,7 @@ export const module1: Module = {
               title: { en: 'When the rate changes sign, distance and displacement split apart', id: 'Ketika lajunya berganti tanda, jarak dan perpindahan berpisah' },
               body: {
                 en: 'For velocity $v(t) = t^2-4$ on $[0,3]$: $v(t)=0$ at $t=2$, negative before and positive after — the particle moves backward, then forward. Plain integration gives **displacement**, the net change in position:\n$$\\int_0^3 (t^2-4)\\,dt = \\left[\\frac{t^3}{3}-4t\\right]_0^3 = (9-12)-0 = -3$$\nBut **total distance traveled** must count backward motion as positive distance too, which means integrating $|v(t)|$ — splitting at $t=2$ where the sign changes:\n$$\\int_0^2 \\big(4-t^2\\big)\\,dt + \\int_2^3 \\big(t^2-4\\big)\\,dt = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3} \\approx 7.67$$\nThe particle ends up $3$ units behind where it started, having actually traveled $\\frac{23}{3}$ units to get there.',
-                id: 'Untuk kecepatan $v(t) = t^2-4$ pada $[0,3]$: $v(t)=0$ di $t=2$, negatif sebelumnya dan positif sesudahnya — partikelnya bergerak mundur, lalu maju. Integrasi biasa memberi **perpindahan**, perubahan neto posisi:\n$$\\int_0^3 (t^2-4)\\,dt = \\left[\\frac{t^3}{3}-4t\\right]_0^3 = (9-12)-0 = -3$$\nTetapi **total jarak yang ditempuh** harus menghitung gerak mundur sebagai jarak positif juga, yang berarti mengintegralkan $|v(t)|$ — memecah di $t=2$ tempat tandanya berganti:\n$$\\int_0^2 \\big(4-t^2\\big)\\,dt + \\int_2^3 \\big(t^2-4\\big)\\,dt = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3} \\approx 7.67$$\nPartikelnya berakhir $3$ satuan di belakang tempat ia mulai, meski sebenarnya sudah menempuh $\\frac{23}{3}$ satuan untuk sampai di situ.',
+                id: 'Untuk kecepatan $v(t) = t^2-4$ pada $[0,3]$: $v(t)=0$ di $t=2$, negatif sebelumnya dan positif sesudahnya — partikelnya bergerak mundur, lalu maju. Integrasi biasa memberi **perpindahan**, perubahan neto posisi:\n$$\\int_0^3 (t^2-4)\\,dt = \\left[\\frac{t^3}{3}-4t\\right]_0^3 = (9-12)-0 = -3$$\nTetapi **total jarak yang ditempuh** harus menghitung gerak mundur sebagai jarak positif juga, yang berarti mengintegralkan $|v(t)|$ — memecah di $t=2$ tempat tandanya berganti:\n$$\\int_0^2 \\big(4-t^2\\big)\\,dt + \\int_2^3 \\big(t^2-4\\big)\\,dt = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3} \\approx 7{,}67$$\nPartikelnya berakhir $3$ satuan di belakang tempat ia mulai, meski sebenarnya sudah menempuh $\\frac{23}{3}$ satuan untuk sampai di situ.',
               },
               figure: {
                 dim: 2,
@@ -191,8 +191,8 @@ export const module1: Module = {
                   { t: 'curve', f: 'x^2-4', from: 0, to: 3, color: 'a', label: 'v(t)' },
                 ],
                 caption: {
-                  en: 'Below the axis ($t \\in [0,2]$, shaded muted): the particle moves backward — that lobe subtracts from displacement but still counts as positive distance. Above the axis ($t \\in [2,3]$, shaded): it moves forward.',
-                  id: 'Di bawah sumbu ($t \\in [0,2]$, bayangan muted): partikelnya bergerak mundur — cuping itu mengurangi perpindahan tetapi tetap dihitung sebagai jarak positif. Di atas sumbu ($t \\in [2,3]$, bayangan): ia bergerak maju.',
+                  en: 'Below the axis ($t \\in [0,2]$): the particle moves backward — that lobe subtracts from displacement but still counts as positive distance. Above the axis ($t \\in [2,3]$): it moves forward.',
+                  id: 'Di bawah sumbu ($t \\in [0,2]$): partikelnya bergerak mundur — cuping itu mengurangi perpindahan tetapi tetap dihitung sebagai jarak positif. Di atas sumbu ($t \\in [2,3]$): ia bergerak maju.',
                 },
               },
             },
@@ -227,8 +227,11 @@ export const module1: Module = {
                 en: 'Complete the total-distance setup for $v(t) = t^2 - 4$ on $[0, 3]$.',
                 id: 'Lengkapi penyusunan total-jarak untuk $v(t) = t^2 - 4$ pada $[0, 3]$.',
               },
-              template: '\\text{distance} = \\int_0^2 ___\\,dt + \\int_2^3 (t^2-4)\\,dt',
-              blanks: ['(4-t^2)'],
+              template: {
+                en: '\\text{distance} = \\int_0^2 (___)\\,dt + \\int_2^3 (t^2-4)\\,dt',
+                id: '\\text{jarak} = \\int_0^2 (___)\\,dt + \\int_2^3 (t^2-4)\\,dt',
+              },
+              blanks: ['4-t^2'],
               explain: {
                 en: 'On $[0, 2]$, $v$ is negative, so $|v(t)| = -(t^2-4) = 4-t^2$. On $[2, 3]$, $v$ is already non-negative, so $|v(t)| = v(t)$ unchanged.',
                 id: 'Pada $[0, 2]$, $v$ negatif, sehingga $|v(t)| = -(t^2-4) = 4-t^2$. Pada $[2, 3]$, $v$ sudah tak negatif, sehingga $|v(t)| = v(t)$ tanpa perubahan.',
@@ -273,7 +276,10 @@ export const module1: Module = {
           {
             prompt: { en: 'Find the area between $f(x) = x^2$ and $g(x) = 4$ (they meet at $x = -2$ and $x = 2$).', id: 'Cari luas antara $f(x) = x^2$ dan $g(x) = 4$ (bertemu di $x = -2$ dan $x = 2$).' },
             blanks: [{ answer: 32 / 3 }],
-            solution: ['A = \\int_{-2}^2 (4-x^2)\\,dx = \\left[4x-\\tfrac{x^3}{3}\\right]_{-2}^2 = 2\\left(8-\\tfrac83\\right) = \\tfrac{32}{3} \\approx 10{,}67'],
+            solution: {
+              en: ['A = \\int_{-2}^2 (4-x^2)\\,dx = \\left[4x-\\tfrac{x^3}{3}\\right]_{-2}^2 = 2\\left(8-\\tfrac83\\right) = \\tfrac{32}{3} \\approx 10.67'],
+              id: ['A = \\int_{-2}^2 (4-x^2)\\,dx = \\left[4x-\\tfrac{x^3}{3}\\right]_{-2}^2 = 2\\left(8-\\tfrac83\\right) = \\tfrac{32}{3} \\approx 10{,}67'],
+            },
           },
           {
             prompt: { en: 'For $v(t) = 2t - 6$ on $[0, 5]$ (zero at $t = 3$), find the net displacement.', id: 'Untuk $v(t) = 2t - 6$ pada $[0, 5]$ (nol di $t = 3$), cari perpindahan neto.' },
@@ -333,8 +339,8 @@ export const module1: Module = {
                   { t: 'dot', x: 'x0', y: '-sqrt(x0)', color: 'result' },
                 ],
                 caption: {
-                  en: 'Drag $x$: the dashed vertical segment is one slice\'s diameter, radius $f(x)$ on each side — rotate the whole region about the $x$-axis and every such slice sweeps out one circular disk of the solid.',
-                  id: 'Geser $x$: segmen tegak putus-putus adalah diameter satu irisan, berjari-jari $f(x)$ di tiap sisinya — putar seluruh daerahnya mengelilingi sumbu-$x$ dan tiap irisan seperti itu menyapu satu cakram lingkaran benda putarnya.',
+                  en: 'Drag $x$: the two dots on the dashed line are the ends of one slice\'s diameter, radius $f(x)$ on each side — rotate the whole region about the $x$-axis and every such slice sweeps out one circular disk of the solid.',
+                  id: 'Geser $x$: kedua titik pada garis putus-putus adalah ujung diameter satu irisan, berjari-jari $f(x)$ di tiap sisinya — putar seluruh daerahnya mengelilingi sumbu-$x$ dan tiap irisan seperti itu menyapu satu cakram lingkaran benda putarnya.',
                 },
               },
               solid3d: {
@@ -355,7 +361,7 @@ export const module1: Module = {
               title: { en: 'A hole in the middle: the washer method', id: 'Lubang di tengah: metode cincin' },
               body: {
                 en: 'Rotating the region **between** two curves $f(x) \\geq g(x)$ leaves a hole down the middle — every slice is a **washer**, an annulus with outer radius $f(x)$ and inner radius $g(x)$:\n$$V = \\int_a^b \\pi\\Big(\\big[f(x)\\big]^2 - \\big[g(x)\\big]^2\\Big)\\,dx$$\nFor the region between $y=x$ (outer, on top) and $y=x^2$ (inner) on $[0,1]$, rotated about the $x$-axis:\n$$V = \\pi\\int_0^1 \\big(x^2 - x^4\\big)\\,dx = \\pi\\left[\\frac{x^3}{3}-\\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{3}-\\frac{1}{5}\\right) = \\frac{2\\pi}{15} \\approx 0.42$$\nSquaring both radii before subtracting is essential — subtracting the radii first and squaring the difference is a different (wrong) quantity entirely.',
-                id: 'Memutar daerah **di antara** dua kurva $f(x) \\geq g(x)$ menyisakan lubang di tengahnya — tiap irisan adalah sebuah **cincin**, sebuah anulus dengan jari-jari luar $f(x)$ dan jari-jari dalam $g(x)$:\n$$V = \\int_a^b \\pi\\Big(\\big[f(x)\\big]^2 - \\big[g(x)\\big]^2\\Big)\\,dx$$\nUntuk daerah di antara $y=x$ (luar, di atas) dan $y=x^2$ (dalam) pada $[0,1]$, diputar mengelilingi sumbu-$x$:\n$$V = \\pi\\int_0^1 \\big(x^2 - x^4\\big)\\,dx = \\pi\\left[\\frac{x^3}{3}-\\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{3}-\\frac{1}{5}\\right) = \\frac{2\\pi}{15} \\approx 0.42$$\nMengkuadratkan kedua jari-jari sebelum mengurangkan sangatlah penting — mengurangkan jari-jarinya lebih dahulu lalu mengkuadratkan selisihnya adalah besaran yang sama sekali berbeda (dan salah).',
+                id: 'Memutar daerah **di antara** dua kurva $f(x) \\geq g(x)$ menyisakan lubang di tengahnya — tiap irisan adalah sebuah **cincin**, sebuah anulus dengan jari-jari luar $f(x)$ dan jari-jari dalam $g(x)$:\n$$V = \\int_a^b \\pi\\Big(\\big[f(x)\\big]^2 - \\big[g(x)\\big]^2\\Big)\\,dx$$\nUntuk daerah di antara $y=x$ (luar, di atas) dan $y=x^2$ (dalam) pada $[0,1]$, diputar mengelilingi sumbu-$x$:\n$$V = \\pi\\int_0^1 \\big(x^2 - x^4\\big)\\,dx = \\pi\\left[\\frac{x^3}{3}-\\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{3}-\\frac{1}{5}\\right) = \\frac{2\\pi}{15} \\approx 0{,}42$$\nMengkuadratkan kedua jari-jari sebelum mengurangkan sangatlah penting — mengurangkan jari-jarinya lebih dahulu lalu mengkuadratkan selisihnya adalah besaran yang sama sekali berbeda (dan salah).',
               },
               figure: {
                 dim: 2,
@@ -367,8 +373,8 @@ export const module1: Module = {
                   { t: 'curve', f: 'x', from: 0, to: 1, color: 'a', label: 'f(x)=x' },
                   { t: 'curve', f: 'x^2', from: 0, to: 1, color: 'b', label: 'g(x)=x²' },
                   { t: 'vline', x: 'x0', color: 'muted', dashed: true },
-                  { t: 'dot', x: 'x0', y: 'x0', color: 'result', label: 'outer' },
-                  { t: 'dot', x: 'x0', y: 'x0^2', color: 'result', label: 'inner' },
+                  { t: 'dot', x: 'x0', y: 'x0', color: 'result', label: 'R' },
+                  { t: 'dot', x: 'x0', y: 'x0^2', color: 'result', label: 'r' },
                 ],
                 caption: {
                   en: 'Drag $x$: the washer at that slice has outer radius $f(x)$ (upper dot) and inner radius $g(x)$ (lower dot) — rotate the whole lens region about the $x$-axis and every such vertical gap sweeps out one annulus of the solid.',
@@ -415,8 +421,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, what does the dashed segment at $x = 2$ represent?',
-                id: 'Dengan membaca gambar di atas, apa yang direpresentasikan segmen putus-putus di $x = 2$?',
+                en: 'Reading the figure below, what does the dashed segment at $x = 2$ represent?',
+                id: 'Dengan membaca gambar di bawah, apa yang direpresentasikan segmen putus-putus di $x = 2$?',
               },
               figure: {
                 dim: 2,
@@ -457,7 +463,7 @@ export const module1: Module = {
               ],
               explain: {
                 en: '$V = \\pi\\left[\\tfrac{x^2}{2}\\right]_1^4 = \\pi(8 - 0.5) = 7.5\\pi \\approx 23.56$.',
-                id: '$V = \\pi\\left[\\tfrac{x^2}{2}\\right]_1^4 = \\pi(8 - 0.5) = 7.5\\pi \\approx 23{,}56$.',
+                id: '$V = \\pi\\left[\\tfrac{x^2}{2}\\right]_1^4 = \\pi(8 - 0{,}5) = 7{,}5\\pi \\approx 23{,}56$.',
               },
             },
           ],
@@ -488,8 +494,8 @@ export const module1: Module = {
                 items: [
                   { t: 'curve', f: 'x^2', from: 0, to: 2, color: 'a', label: 'f(x)=x²' },
                   { t: 'vline', x: 'x0', color: 'result', dashed: true },
-                  { t: 'dot', x: 'x0', y: '0', color: 'result', label: 'radius x' },
-                  { t: 'dot', x: 'x0', y: 'x0^2', color: 'result', label: 'height f(x)' },
+                  { t: 'dot', x: 'x0', y: '0', color: 'result', label: 'x' },
+                  { t: 'dot', x: 'x0', y: 'x0^2', color: 'result', label: 'f(x)' },
                 ],
                 caption: {
                   en: 'Drag $x$: the dashed vertical segment is one representative strip, at radius $x$ and reaching height $f(x)$ — spun around the $y$-axis, that strip becomes a thin cylindrical shell of radius $x$ and height $f(x)$.',
@@ -504,8 +510,8 @@ export const module1: Module = {
                 axis: 'y',
                 color: 'a',
                 caption: {
-                  en: 'The solid the shells actually stack into — note it does NOT touch the central axis above $y=0$: every shell only fills from its own radius outward, leaving exactly the hole the washer check on the next step finds directly.',
-                  id: 'Benda yang sesungguhnya ditumpuk oleh kulit-kulitnya — perhatikan ia TIDAK menyentuh sumbu tengah di atas $y=0$: tiap kulit hanya mengisi dari jari-jarinya sendiri ke luar, tepat menyisakan lubang yang ditemukan langsung oleh pemeriksaan cincin di langkah berikutnya.',
+                  en: 'The solid the shells stack into — note the hole down the middle: at height $y$, only the shells of radius at least $\\sqrt{y}$ are tall enough to reach it, exactly the washer the next step computes.',
+                  id: 'Benda yang tersusun dari kulit-kulit itu — perhatikan lubang di tengahnya: pada ketinggian $y$, hanya kulit berjari-jari minimal $\\sqrt{y}$ yang cukup tinggi untuk mencapainya, persis cincin yang dihitung pada langkah berikutnya.',
                 },
               },
             },
@@ -525,10 +531,10 @@ export const module1: Module = {
                 params: [{ name: 'y0', min: 0.2, max: 3.8, step: 0.2, value: 2, label: 'y' }],
                 items: [
                   { t: 'curve', f: 'x^2', from: 0, to: 2, color: 'a', label: 'x=√y' },
-                  { t: 'vline', x: '2', color: 'b', dashed: true, label: 'outer x=2' },
+                  { t: 'vline', x: '2', color: 'b', dashed: true, label: 'x=2' },
                   { t: 'hline', y: 'y0', color: 'muted', dashed: true },
-                  { t: 'dot', x: 'sqrt(y0)', y: 'y0', color: 'result', label: 'inner' },
-                  { t: 'dot', x: '2', y: 'y0', color: 'result', label: 'outer' },
+                  { t: 'dot', x: 'sqrt(y0)', y: 'y0', color: 'result', label: 'r' },
+                  { t: 'dot', x: '2', y: 'y0', color: 'result', label: 'R' },
                 ],
                 caption: {
                   en: 'Drag $y$: the same solid sliced horizontally instead — outer radius always $2$, inner radius $\\sqrt{y}$ from the curve. Spun about the $y$-axis, each such gap sweeps out the identical washer.',
@@ -629,21 +635,30 @@ export const module1: Module = {
           {
             prompt: { en: 'Find the volume from rotating $y = x^2$ on $[0, 2]$ about the x-axis. (Round to two decimal places.)', id: 'Cari volume dari memutar $y = x^2$ pada $[0, 2]$ mengelilingi sumbu-x. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 20.11 }],
-            solution: ['V = \\pi\\int_0^2 x^4\\,dx = \\pi\\left[\\tfrac{x^5}{5}\\right]_0^2 = \\tfrac{32\\pi}{5} \\approx 20{,}11'],
+            solution: {
+              en: ['V = \\pi\\int_0^2 x^4\\,dx = \\pi\\left[\\tfrac{x^5}{5}\\right]_0^2 = \\tfrac{32\\pi}{5} \\approx 20.11'],
+              id: ['V = \\pi\\int_0^2 x^4\\,dx = \\pi\\left[\\tfrac{x^5}{5}\\right]_0^2 = \\tfrac{32\\pi}{5} \\approx 20{,}11'],
+            },
           },
           {
             prompt: { en: 'Find the volume from rotating the region between $y = \\sqrt{x}$ (outer) and $y = x$ (inner) on $[0, 1]$ about the x-axis. (Round to two decimal places.)', id: 'Cari volume dari memutar daerah antara $y = \\sqrt{x}$ (luar) dan $y = x$ (dalam) pada $[0, 1]$ mengelilingi sumbu-x. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 0.52 }],
-            solution: ['V = \\pi\\int_0^1 (x-x^2)\\,dx = \\pi\\left(\\tfrac12-\\tfrac13\\right) = \\tfrac{\\pi}{6} \\approx 0{,}52'],
+            solution: {
+              en: ['V = \\pi\\int_0^1 (x-x^2)\\,dx = \\pi\\left(\\tfrac12-\\tfrac13\\right) = \\tfrac{\\pi}{6} \\approx 0.52'],
+              id: ['V = \\pi\\int_0^1 (x-x^2)\\,dx = \\pi\\left(\\tfrac12-\\tfrac13\\right) = \\tfrac{\\pi}{6} \\approx 0{,}52'],
+            },
           },
           {
             prompt: { en: 'Find the volume from rotating $y = x^2$ on $[0, 1]$ about the y-axis using shells. (Round to two decimal places.)', id: 'Cari volume dari memutar $y = x^2$ pada $[0, 1]$ mengelilingi sumbu-y memakai kulit. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 1.57 }],
-            solution: ['V = 2\\pi\\int_0^1 x^3\\,dx = 2\\pi\\left[\\tfrac{x^4}{4}\\right]_0^1 = \\tfrac{\\pi}{2} \\approx 1{,}57'],
+            solution: {
+              en: ['V = 2\\pi\\int_0^1 x^3\\,dx = 2\\pi\\left[\\tfrac{x^4}{4}\\right]_0^1 = \\tfrac{\\pi}{2} \\approx 1.57'],
+              id: ['V = 2\\pi\\int_0^1 x^3\\,dx = 2\\pi\\left[\\tfrac{x^4}{4}\\right]_0^1 = \\tfrac{\\pi}{2} \\approx 1{,}57'],
+            },
           },
         ],
         hints: [
-          { en: 'Part 2: $\\sqrt{x}$ is the outer radius on $[0, 1]$ since it lies above $y = x$ there — check a middle value like $x = 0.25$ if unsure.', id: 'Butir 2: $\\sqrt{x}$ adalah jari-jari luar pada $[0, 1]$ sebab berada di atas $y = x$ di situ — periksa nilai tengah seperti $x = 0.25$ bila ragu.' },
+          { en: 'Part 2: $\\sqrt{x}$ is the outer radius on $[0, 1]$ since it lies above $y = x$ there — check a middle value like $x = 0.25$ if unsure.', id: 'Butir 2: $\\sqrt{x}$ adalah jari-jari luar pada $[0, 1]$ sebab berada di atas $y = x$ di situ — periksa nilai tengah seperti $x = 0{,}25$ bila ragu.' },
         ],
         xp: 50,
       },

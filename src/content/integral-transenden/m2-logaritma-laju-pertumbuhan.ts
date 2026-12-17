@@ -36,8 +36,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'One definition, stated as an area', id: 'Satu definisi, dinyatakan sebagai luas' },
               body: {
-                en: 'The Functions course introduced $\\ln x$ as the inverse of $e^x$. There is a second, entirely independent way to define it, and a rigorous calculus course usually starts here instead:\n$$L(x) = \\int_1^x \\frac{1}{t}\\,dt, \\qquad x>0$$\n$L(x)$ is the signed area under $y=1/t$ from $1$ to $x$ — positive when $x>1$ (area to the right, accumulating), negative when $0<x<1$ (the bounds run backward, from Module 2\'s own convention $\\int_a^b = -\\int_b^a$), and exactly $0$ at $x=1$, since a region with no width holds no area.',
-                id: 'Kursus Fungsi memperkenalkan $\\ln x$ sebagai invers dari $e^x$. Ada cara kedua yang sama sekali independen untuk mendefinisikannya, dan kursus kalkulus yang ketat biasanya justru dimulai dari sini:\n$$L(x) = \\int_1^x \\frac{1}{t}\\,dt, \\qquad x>0$$\n$L(x)$ adalah luas bertanda di bawah $y=1/t$ dari $1$ sampai $x$ — positif ketika $x>1$ (luas ke kanan, terakumulasi), negatif ketika $0<x<1$ (batasnya berjalan mundur, dari konvensi Modul 2 sendiri $\\int_a^b = -\\int_b^a$), dan tepat $0$ di $x=1$, sebab daerah tanpa lebar tak menyimpan luas.',
+                en: 'The Functions course introduced $\\ln x$ as the inverse of $e^x$. There is a second, entirely independent way to define it, and a rigorous calculus course usually starts here instead:\n$$L(x) = \\int_1^x \\frac{1}{t}\\,dt, \\qquad x>0$$\n$L(x)$ is the signed area under $y=1/t$ from $1$ to $x$ — positive when $x>1$ (area to the right, accumulating), negative when $0<x<1$ (the bounds run backward, by the convention in the Integrals course $\\int_a^b = -\\int_b^a$), and exactly $0$ at $x=1$, since a region with no width holds no area.',
+                id: 'Kursus Fungsi memperkenalkan $\\ln x$ sebagai invers dari $e^x$. Ada cara kedua yang sama sekali independen untuk mendefinisikannya, dan kursus kalkulus yang ketat biasanya justru dimulai dari sini:\n$$L(x) = \\int_1^x \\frac{1}{t}\\,dt, \\qquad x>0$$\n$L(x)$ adalah luas bertanda di bawah $y=1/t$ dari $1$ sampai $x$ — positif ketika $x>1$ (luas ke kanan, terakumulasi), negatif ketika $0<x<1$ (batasnya berjalan mundur, menurut konvensi pada kursus Integral $\\int_a^b = -\\int_b^a$), dan tepat $0$ di $x=1$, sebab daerah tanpa lebar tak menyimpan luas.',
               },
               figure: {
                 dim: 2,
@@ -50,8 +50,8 @@ export const module2: Module = {
                   { t: 'vline', x: 1, color: 'muted', dashed: true },
                 ],
                 caption: {
-                  en: 'The shaded region is $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$ — an ordinary area-under-a-curve problem from Module 2, computed here for a specific curve instead of a general one.',
-                  id: 'Daerah berbayang adalah $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$ — soal luas-di-bawah-kurva biasa dari Modul 2, dihitung di sini untuk kurva tertentu, bukan yang umum.',
+                  en: 'The shaded region is $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$ — an ordinary area-under-a-curve problem from the Integrals course, computed here for a specific curve instead of a general one.',
+                  id: 'Daerah berbayang adalah $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$ — soal luas-di-bawah-kurva biasa dari kursus Integral, dihitung di sini untuk kurva tertentu, bukan yang umum.',
                 },
               },
             },
@@ -60,8 +60,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'FTC Part 1, applied to reveal an old friend', id: 'TDK Bagian 1, diterapkan untuk menyingkap kawan lama' },
               body: {
-                en: 'Module 2\'s FTC Part 1 says the derivative of $\\int_a^x f(t)\\,dt$ is $f(x)$ itself. Applied here, with $f(t)=1/t$:\n$$L\'(x) = \\frac{d}{dx}\\int_1^x \\frac{1}{t}\\,dt = \\frac{1}{x}$$\nThat is exactly the derivative already proved for $\\ln x$ in the Transcendental Functions module of the Derivatives course. Since $L$ and $\\ln$ share the same derivative on $(0,\\infty)$, the corollary of the Mean Value Theorem proved in the Applications of Derivatives course says they differ only by a constant: $L(x)=\\ln x + C$. Setting $x=1$: $L(1)=0$ and $\\ln 1 = 0$, so $C=0$. **The two definitions are the same function.**',
-                id: 'TDK Bagian 1 di Modul 2 mengatakan turunan dari $\\int_a^x f(t)\\,dt$ adalah $f(x)$ itu sendiri. Diterapkan di sini, dengan $f(t)=1/t$:\n$$L\'(x) = \\frac{d}{dx}\\int_1^x \\frac{1}{t}\\,dt = \\frac{1}{x}$$\nItu persis turunan yang sudah dibuktikan untuk $\\ln x$ pada modul Fungsi Transenden kursus Turunan. Karena $L$ dan $\\ln$ berbagi turunan yang sama pada $(0,\\infty)$, akibat Teorema Nilai Rata-rata yang dibuktikan pada kursus Aplikasi Turunan mengatakan keduanya hanya berbeda oleh sebuah konstanta: $L(x)=\\ln x + C$. Menyetel $x=1$: $L(1)=0$ dan $\\ln 1 = 0$, sehingga $C=0$. **Kedua definisi itu fungsi yang sama.**',
+                en: 'FTC Part 1, from the Integrals course, says the derivative of $\\int_a^x f(t)\\,dt$ is $f(x)$ itself. Applied here, with $f(t)=1/t$:\n$$L\'(x) = \\frac{d}{dx}\\int_1^x \\frac{1}{t}\\,dt = \\frac{1}{x}$$\nThat is exactly the derivative already proved for $\\ln x$ in the Transcendental Functions module of the Derivatives course. Since $L$ and $\\ln$ share the same derivative on $(0,\\infty)$, the corollary of the Mean Value Theorem proved in the Applications of Derivatives course says they differ only by a constant: $L(x)=\\ln x + C$. Setting $x=1$: $L(1)=0$ and $\\ln 1 = 0$, so $C=0$. **The two definitions are the same function.**',
+                id: 'TDK Bagian 1 dari kursus Integral mengatakan turunan dari $\\int_a^x f(t)\\,dt$ adalah $f(x)$ itu sendiri. Diterapkan di sini, dengan $f(t)=1/t$:\n$$L\'(x) = \\frac{d}{dx}\\int_1^x \\frac{1}{t}\\,dt = \\frac{1}{x}$$\nItu persis turunan yang sudah dibuktikan untuk $\\ln x$ pada modul Fungsi Transenden kursus Turunan. Karena $L$ dan $\\ln$ berbagi turunan yang sama pada $(0,\\infty)$, akibat Teorema Nilai Rata-rata yang dibuktikan pada kursus Aplikasi Turunan mengatakan keduanya hanya berbeda oleh sebuah konstanta: $L(x)=\\ln x + C$. Menyetel $x=1$: $L(1)=0$ dan $\\ln 1 = 0$, sehingga $C=0$. **Kedua definisi itu fungsi yang sama.**',
               },
               figure: {
                 dim: 2,
@@ -93,8 +93,8 @@ export const module2: Module = {
               ],
               answer: 0,
               explain: {
-                en: '$\\int_a^a f(t)\\,dt=0$ for any $f$ and any $a$ — a defining property of the definite integral from Module 2, not something special about $1/t$.',
-                id: '$\\int_a^a f(t)\\,dt=0$ untuk $f$ apa pun dan $a$ apa pun — sifat pendefinisi integral tentu dari Modul 2, bukan sesuatu yang khusus tentang $1/t$.',
+                en: '$\\int_a^a f(t)\\,dt=0$ for any $f$ and any $a$ — a defining property of the definite integral from the Integrals course, not something special about $1/t$.',
+                id: '$\\int_a^a f(t)\\,dt=0$ untuk $f$ apa pun dan $a$ apa pun — sifat pendefinisi integral tentu dari kursus Integral, bukan sesuatu yang khusus tentang $1/t$.',
               },
               hint: {
                 en: 'Look at the bounds of $\\int_1^1 \\frac{1}{t}\\,dt$ — what does an integral with identical upper and lower bounds always work out to, for any integrand at all?',
@@ -127,13 +127,13 @@ export const module2: Module = {
                 en: 'Using the area interpretation and a left-endpoint estimate with two strips of equal width on $[1,3]$, estimate $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$. (Round to two decimal places.)',
                 id: 'Memakai tafsiran luas dan taksiran ujung-kiri dengan dua jalur berlebar sama pada $[1,3]$, taksirlah $L(3) = \\int_1^3 \\frac{1}{t}\\,dt$. (Bulatkan ke dua desimal.)',
               },
-              blanks: [{ answer: 1 * 1 + 0.5 * (1 / 1.5), tol: 0.02 }],
+              blanks: [{ answer: 1.5, tol: 0.02 }],
               hints: [
                 { en: 'Two strips of width $1$: heights $1/1$ and $1/2$ at the left endpoints $t=1$ and $t=2$.', id: 'Dua jalur berlebar $1$: tinggi $1/1$ dan $1/2$ di ujung kiri $t=1$ dan $t=2$.' },
               ],
               explain: {
-                en: 'Left sum: $1\\cdot\\frac{1}{1} + 1\\cdot\\frac{1}{2} = 1.5$ — an overestimate, since $1/t$ is decreasing (the true value is $\\ln 3 \\approx 1.10$, and finer strips would close the gap, exactly as Module 2 showed).',
-                id: 'Jumlah kiri: $1\\cdot\\frac{1}{1} + 1\\cdot\\frac{1}{2} = 1.5$ — sebuah taksiran lebih, sebab $1/t$ menurun (nilai sebenarnya $\\ln 3 \\approx 1{,}10$, dan jalur yang lebih halus akan menutup celahnya, persis seperti ditunjukkan Modul 2).',
+                en: 'Left sum: $1\\cdot\\frac{1}{1} + 1\\cdot\\frac{1}{2} = 1.5$ — an overestimate, since $1/t$ is decreasing (the true value is $\\ln 3 \\approx 1.10$, and finer strips would close the gap, exactly as the Integrals course showed).',
+                id: 'Jumlah kiri: $1\\cdot\\frac{1}{1} + 1\\cdot\\frac{1}{2} = 1{,}5$ — sebuah taksiran lebih, sebab $1/t$ menurun (nilai sebenarnya $\\ln 3 \\approx 1{,}10$, dan jalur yang lebih halus akan menutup celahnya, persis seperti ditunjukkan pada kursus Integral).',
               },
             },
           ],
@@ -152,8 +152,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'Splitting the interval, then substituting one piece', id: 'Memecah intervalnya, lalu mensubstitusi satu bagian' },
               body: {
-                en: 'The Functions course simply stated $\\ln(ab)=\\ln a+\\ln b$. Here is where it actually comes from. Split the interval $[1,ab]$ at $a$, using additivity of the integral (Module 2):\n$$\\ln(ab) = \\int_1^{ab}\\frac{1}{t}\\,dt = \\int_1^a \\frac{1}{t}\\,dt + \\int_a^{ab}\\frac{1}{t}\\,dt = \\ln a + \\int_a^{ab}\\frac{1}{t}\\,dt$$\nThe second piece is not yet $\\ln b$ — its bounds run from $a$ to $ab$, not from $1$ to $b$. Substitute $t=au$, so $dt=a\\,du$; when $t=a$, $u=1$, and when $t=ab$, $u=b$:\n$$\\int_a^{ab}\\frac{1}{t}\\,dt = \\int_1^{b}\\frac{1}{au}\\cdot a\\,du = \\int_1^b \\frac{1}{u}\\,du = \\ln b$$\nThe factor of $a$ introduced by $dt$ cancels exactly the $a$ in the denominator — the entire reason the substitution was chosen. Putting the two pieces back together: $\\ln(ab)=\\ln a+\\ln b$, proved with nothing but $u$-substitution from the Techniques of Integration course.',
-                id: 'Kursus Fungsi hanya menyatakan $\\ln(ab)=\\ln a+\\ln b$. Di sinilah asalnya sebenarnya. Pecah interval $[1,ab]$ di $a$, memakai aditivitas integral (Modul 2):\n$$\\ln(ab) = \\int_1^{ab}\\frac{1}{t}\\,dt = \\int_1^a \\frac{1}{t}\\,dt + \\int_a^{ab}\\frac{1}{t}\\,dt = \\ln a + \\int_a^{ab}\\frac{1}{t}\\,dt$$\nBagian kedua belum $\\ln b$ — batasnya berjalan dari $a$ sampai $ab$, bukan dari $1$ sampai $b$. Substitusikan $t=au$, sehingga $dt=a\\,du$; ketika $t=a$, $u=1$, dan ketika $t=ab$, $u=b$:\n$$\\int_a^{ab}\\frac{1}{t}\\,dt = \\int_1^{b}\\frac{1}{au}\\cdot a\\,du = \\int_1^b \\frac{1}{u}\\,du = \\ln b$$\nFaktor $a$ yang diperkenalkan $dt$ persis meniadakan $a$ pada penyebutnya — inilah alasan tunggal substitusi ini dipilih. Menyatukan kedua bagian kembali: $\\ln(ab)=\\ln a+\\ln b$, terbukti hanya dengan substitusi-u dari kursus Teknik Pengintegralan.',
+                en: 'The Functions course simply stated $\\ln(ab)=\\ln a+\\ln b$. Here is where it actually comes from. Split the interval $[1,ab]$ at $a$, using additivity of the integral (from the Integrals course):\n$$\\ln(ab) = \\int_1^{ab}\\frac{1}{t}\\,dt = \\int_1^a \\frac{1}{t}\\,dt + \\int_a^{ab}\\frac{1}{t}\\,dt = \\ln a + \\int_a^{ab}\\frac{1}{t}\\,dt$$\nThe second piece is not yet $\\ln b$ — its bounds run from $a$ to $ab$, not from $1$ to $b$. Substitute $t=au$, so $dt=a\\,du$; when $t=a$, $u=1$, and when $t=ab$, $u=b$:\n$$\\int_a^{ab}\\frac{1}{t}\\,dt = \\int_1^{b}\\frac{1}{au}\\cdot a\\,du = \\int_1^b \\frac{1}{u}\\,du = \\ln b$$\nThe factor of $a$ introduced by $dt$ cancels exactly the $a$ in the denominator — the entire reason the substitution was chosen. Putting the two pieces back together: $\\ln(ab)=\\ln a+\\ln b$, proved with nothing but $u$-substitution from the Techniques of Integration course.',
+                id: 'Kursus Fungsi hanya menyatakan $\\ln(ab)=\\ln a+\\ln b$. Di sinilah asalnya sebenarnya. Pecah interval $[1,ab]$ di $a$, memakai aditivitas integral (dari kursus Integral):\n$$\\ln(ab) = \\int_1^{ab}\\frac{1}{t}\\,dt = \\int_1^a \\frac{1}{t}\\,dt + \\int_a^{ab}\\frac{1}{t}\\,dt = \\ln a + \\int_a^{ab}\\frac{1}{t}\\,dt$$\nBagian kedua belum $\\ln b$ — batasnya berjalan dari $a$ sampai $ab$, bukan dari $1$ sampai $b$. Substitusikan $t=au$, sehingga $dt=a\\,du$; ketika $t=a$, $u=1$, dan ketika $t=ab$, $u=b$:\n$$\\int_a^{ab}\\frac{1}{t}\\,dt = \\int_1^{b}\\frac{1}{au}\\cdot a\\,du = \\int_1^b \\frac{1}{u}\\,du = \\ln b$$\nFaktor $a$ yang diperkenalkan $dt$ persis meniadakan $a$ pada penyebutnya — inilah alasan tunggal substitusi ini dipilih. Menyatukan kedua bagian kembali: $\\ln(ab)=\\ln a+\\ln b$, terbukti hanya dengan substitusi-u dari kursus Teknik Pengintegralan.',
               },
               figure: {
                 dim: 2,
@@ -162,8 +162,8 @@ export const module2: Module = {
                 ticks: true,
                 items: [
                   { t: 'curve', f: '1/x', from: 0.25, to: 6.8, color: 'muted', dashed: true },
-                  { t: 'poly', pts: [[1, 0], [2, 0], [2, 0.5], [1, 1]], color: 'a', label: 'ln a' },
-                  { t: 'poly', pts: [[2, 0], [6, 0], [6, 0.167], [2, 0.5]], color: 'b', label: 'ln b (rescaled)' },
+                  { t: 'poly', pts: [[1, 0], [2, 0], [2, 0.5], [1.75, 0.571], [1.5, 0.667], [1.25, 0.8], [1, 1]], color: 'a', label: 'ln a' },
+                  { t: 'poly', pts: [[2, 0], [6, 0], [6, 0.167], [5, 0.2], [4, 0.25], [3, 0.333], [2.5, 0.4], [2, 0.5]], color: 'b', label: 'ln b' },
                 ],
                 caption: {
                   en: 'With $a=2$, $b=3$: the region for $\\ln 2$ (from $1$ to $2$) and the region from $a$ to $ab=6$ — the substitution shows the second region has exactly the same area as $\\ln 3$, just relocated.',
@@ -245,7 +245,7 @@ export const module2: Module = {
               id: 'm1',
               prompt: {
                 en: 'Given $\\ln 2 \\approx 0.6931$ and $\\ln 5 \\approx 1.6094$, use the logarithm laws to find $\\ln 20$. (Round to four decimal places.)',
-                id: 'Diberikan $\\ln 2 \\approx 0.6931$ dan $\\ln 5 \\approx 1.6094$, pakai hukum logaritma untuk mencari $\\ln 20$. (Bulatkan ke empat desimal.)',
+                id: 'Diberikan $\\ln 2 \\approx 0{,}6931$ dan $\\ln 5 \\approx 1{,}6094$, pakai hukum logaritma untuk mencari $\\ln 20$. (Bulatkan ke empat desimal.)',
               },
               blanks: [{ answer: Math.log(20), tol: 0.001 }],
               hints: [
@@ -275,17 +275,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Using a right-endpoint estimate with two strips of equal width on $[1,3]$, estimate $\\int_1^3 \\frac{1}{t}\\,dt$. (Round to two decimal places.)', id: 'Memakai taksiran ujung-kanan dengan dua jalur berlebar sama pada $[1,3]$, taksirlah $\\int_1^3 \\frac{1}{t}\\,dt$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 1 * 0.5 + 1 * (1 / 3), tol: 0.02 }],
-            solution: ['\\text{Strips at } t=2,3: \\ 1\\cdot\\tfrac12+1\\cdot\\tfrac13 = \\tfrac56 \\approx 0{,}83'],
+            solution: {
+              en: ['\\text{Strips at } t=2,3: \\ 1\\cdot\\tfrac12+1\\cdot\\tfrac13 = \\tfrac56 \\approx 0.83'],
+              id: ['\\text{Jalur di } t=2,3: \\ 1\\cdot\\tfrac12+1\\cdot\\tfrac13 = \\tfrac56 \\approx 0{,}83'],
+            },
           },
           {
-            prompt: { en: 'Given $\\ln 3 \\approx 1.0986$, find $\\ln 81$. (Round to four decimal places.)', id: 'Diberikan $\\ln 3 \\approx 1.0986$, cari $\\ln 81$. (Bulatkan ke empat desimal.)' },
+            prompt: { en: 'Given $\\ln 3 \\approx 1.0986$, find $\\ln 81$. (Round to four decimal places.)', id: 'Diberikan $\\ln 3 \\approx 1{,}0986$, cari $\\ln 81$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: Math.log(81), tol: 0.002 }],
-            solution: ['81=3^4, \\quad \\ln 81 = 4\\ln 3 \\approx 4{,}3944'],
+            solution: {
+              en: ['81=3^4, \\quad \\ln 81 = 4\\ln 3 \\approx 4.3944'],
+              id: ['81=3^4, \\quad \\ln 81 = 4\\ln 3 \\approx 4{,}3944'],
+            },
           },
           {
-            prompt: { en: 'Given $\\ln 2 \\approx 0.6931$ and $\\ln 7 \\approx 1.9459$, find $\\ln 28$. (Round to four decimal places.)', id: 'Diberikan $\\ln 2 \\approx 0.6931$ dan $\\ln 7 \\approx 1.9459$, cari $\\ln 28$. (Bulatkan ke empat desimal.)' },
+            prompt: { en: 'Given $\\ln 2 \\approx 0.6931$ and $\\ln 7 \\approx 1.9459$, find $\\ln 28$. (Round to four decimal places.)', id: 'Diberikan $\\ln 2 \\approx 0{,}6931$ dan $\\ln 7 \\approx 1{,}9459$, cari $\\ln 28$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: Math.log(28), tol: 0.002 }],
-            solution: ['28=2^2\\cdot 7, \\quad \\ln 28 = 2\\ln 2+\\ln 7 \\approx 3{,}3321'],
+            solution: {
+              en: ['28=2^2\\cdot 7, \\quad \\ln 28 = 2\\ln 2+\\ln 7 \\approx 3.3321'],
+              id: ['28=2^2\\cdot 7, \\quad \\ln 28 = 2\\ln 2+\\ln 7 \\approx 3{,}3321'],
+            },
           },
         ],
         hints: [
@@ -331,8 +340,8 @@ export const module2: Module = {
                   { t: 'curve', f: 'e^x', from: 0, to: 3.4, color: 'result', label: 'eˣ' },
                 ],
                 caption: {
-                  en: '$e^x$ overtakes $x^2$ for good near $x\\approx 3.7$ and never looks back — the visible signature of $\\lim_{x\\to\\infty} e^x/x^2=\\infty$, computed exactly in the next concept.',
-                  id: '$e^x$ menyalip $x^2$ untuk seterusnya di dekat $x\\approx 3{,}7$ dan tak pernah menoleh lagi — tanda tampak dari $\\lim_{x\\to\\infty} e^x/x^2=\\infty$, dihitung eksak pada konsep berikutnya.',
+                  en: '$e^x$ stays above $x^2$ for every $x \\geq 0$, and the gap keeps widening — the visible signature of $\\lim_{x\\to\\infty} e^x/x^2=\\infty$, computed exactly in the next concept.',
+                  id: '$e^x$ tetap berada di atas $x^2$ untuk setiap $x \\geq 0$, dan jaraknya terus melebar — tanda tampak dari $\\lim_{x\\to\\infty} e^x/x^2=\\infty$, dihitung eksak pada konsep berikutnya.',
                 },
               },
             },
@@ -433,8 +442,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'Logarithms lose to every positive power', id: 'Logaritma kalah dari pangkat positif apa pun' },
               body: {
-                en: 'Even the mild power $x^{0.5}$ beats $\\ln x$ eventually — a fact worth proving once, since it holds no matter how small the positive power is:\n$$\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}} = \\lim_{x\\to\\infty}\\frac{1/x}{\\frac12x^{-1/2}} = \\lim_{x\\to\\infty}\\frac{2}{\\sqrt{x}} = 0$$\nSo $\\ln x$ grows slower than $\\sqrt{x}$ — and by the same computation with any exponent $r>0$ in place of $\\tfrac12$, slower than $x^r$ for **every** positive $r$, however small. A logarithm looks like it grows quickly on a small graph only because it starts so much smaller than everything else; given enough room, any positive power eventually leaves it behind.',
-                id: 'Bahkan pangkat sekecil $x^{0.5}$ akhirnya mengalahkan $\\ln x$ — fakta yang layak dibuktikan sekali, sebab berlaku tak peduli seberapa kecil pangkat positifnya:\n$$\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}} = \\lim_{x\\to\\infty}\\frac{1/x}{\\frac12x^{-1/2}} = \\lim_{x\\to\\infty}\\frac{2}{\\sqrt{x}} = 0$$\nJadi $\\ln x$ bertumbuh lebih lambat dari $\\sqrt{x}$ — dan dengan perhitungan yang sama untuk pangkat $r>0$ mana pun menggantikan $\\tfrac12$, lebih lambat dari $x^r$ untuk **setiap** $r$ positif, sekecil apa pun. Logaritma tampak bertumbuh cepat pada grafik kecil hanya karena ia mulai jauh lebih kecil dari segalanya; diberi ruang yang cukup, pangkat positif mana pun akhirnya meninggalkannya.',
+                en: 'Even the mild power $x^{0.5}$ beats $\\ln x$ eventually — a fact worth proving once, since it holds no matter how small the positive power is:\n$$\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}} = \\lim_{x\\to\\infty}\\frac{1/x}{\\frac12x^{-1/2}} = \\lim_{x\\to\\infty}\\frac{2}{\\sqrt{x}} = 0$$\nSo $\\ln x$ grows slower than $\\sqrt{x}$ — and by the same computation with any exponent $r>0$ in place of $\\tfrac12$, slower than $x^r$ for **every** positive $r$, however small. A very small power can stay below $\\ln x$ for a long time: $x^{0.25}$ is under it from about $x = 4$ to about $x = 5500$. Given enough room, though, any positive power leaves the logarithm behind.',
+                id: 'Bahkan pangkat sekecil $x^{0{,}5}$ akhirnya mengalahkan $\\ln x$ — fakta yang layak dibuktikan sekali, sebab berlaku tak peduli seberapa kecil pangkat positifnya:\n$$\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}} = \\lim_{x\\to\\infty}\\frac{1/x}{\\frac12x^{-1/2}} = \\lim_{x\\to\\infty}\\frac{2}{\\sqrt{x}} = 0$$\nJadi $\\ln x$ bertumbuh lebih lambat dari $\\sqrt{x}$ — dan dengan perhitungan yang sama untuk pangkat $r>0$ mana pun menggantikan $\\tfrac12$, lebih lambat dari $x^r$ untuk **setiap** $r$ positif, sekecil apa pun. Pangkat yang sangat kecil bisa lama berada di bawah $\\ln x$: $x^{0{,}25}$ kalah dari sekitar $x = 4$ sampai sekitar $x = 5500$. Namun jika ruangnya cukup, pangkat positif mana pun akhirnya meninggalkan logaritma.',
               },
               figure: {
                 dim: 2,
@@ -443,11 +452,11 @@ export const module2: Module = {
                 ticks: true,
                 items: [
                   { t: 'curve', f: 'ln(x)', from: 0.2, to: 58, color: 'a', label: 'ln x' },
-                  { t: 'curve', f: 'sqrt(x)', from: 0, to: 58, color: 'result', label: 'sqrt(x)' },
+                  { t: 'curve', f: 'sqrt(x)', from: 0, to: 58, color: 'result', label: '√x' },
                 ],
                 caption: {
-                  en: '$\\sqrt{x}$ overtakes $\\ln x$ near $x\\approx 55$ — later than $e^x$ overtaking $x^2$ from the last lesson, but the outcome is the same, since $\\ln x/\\sqrt{x}\\to 0$.',
-                  id: '$\\sqrt{x}$ menyalip $\\ln x$ di dekat $x\\approx 55$ — lebih lambat dari $e^x$ menyalip $x^2$ pada pelajaran sebelumnya, tetapi hasilnya sama, sebab $\\ln x/\\sqrt{x}\\to 0$.',
+                  en: '$\\sqrt{x}$ stays above $\\ln x$, and the gap keeps widening: at $x = 55$ it is about $7.4$ against $4.0$. That is what $\\ln x/\\sqrt{x}\\to 0$ looks like.',
+                  id: '$\\sqrt{x}$ tetap berada di atas $\\ln x$, dan jaraknya terus melebar: di $x = 55$ nilainya sekitar $7{,}4$ berbanding $4{,}0$. Begitulah wujud $\\ln x/\\sqrt{x}\\to 0$.',
                 },
               },
             },
@@ -457,7 +466,7 @@ export const module2: Module = {
               title: { en: 'The three-tier ladder, in one picture', id: 'Tangga tiga tingkat, dalam satu gambar' },
               body: {
                 en: 'Combining every comparison this module has made places three families of functions on a strict ladder, slowest to fastest:\n$$\\ln x \\ \\to \\ x^r\\ (r>0) \\ \\to \\ e^x$$\nwhere $f \\to g$ means $f$ grows strictly slower than $g$. A product like $x\\ln x$ sits with the power-function tier: $\\lim_{x\\to\\infty}\\frac{x\\ln x}{x^2} = \\lim_{x\\to\\infty}\\frac{\\ln x}{x} = 0$ by the same L\'Hôpital pattern as the previous concept, so $x\\ln x$ grows slower than $x^2$ but — by a similar computation — faster than $x$ alone. The ladder is not just a curiosity: it is exactly what later determines which term in a complicated expression dominates as $x\\to\\infty$, without computing a single extra limit by hand.',
-                id: 'Menggabungkan setiap perbandingan yang dibuat modul ini menempatkan tiga keluarga fungsi pada tangga yang ketat, dari paling lambat ke paling cepat:\n$$\\ln x \\ \\to \\ x^r\\ (r>0) \\ \\to \\ e^x$$\ndengan $f \\to g$ berarti $f$ bertumbuh strict lebih lambat dari $g$. Hasil kali seperti $x\\ln x$ duduk bersama tingkat fungsi-pangkat: $\\lim_{x\\to\\infty}\\frac{x\\ln x}{x^2} = \\lim_{x\\to\\infty}\\frac{\\ln x}{x} = 0$ dengan pola L\'Hôpital yang sama seperti konsep sebelumnya, sehingga $x\\ln x$ bertumbuh lebih lambat dari $x^2$ tetapi — dengan perhitungan serupa — lebih cepat dari $x$ sendirian. Tangga ini bukan sekadar keingintahuan: inilah persis yang nantinya menentukan suku mana dalam sebuah ekspresi rumit yang mendominasi ketika $x\\to\\infty$, tanpa menghitung satu limit tambahan pun dengan tangan.',
+                id: 'Menggabungkan setiap perbandingan yang dibuat modul ini menempatkan tiga keluarga fungsi pada tangga yang ketat, dari paling lambat ke paling cepat:\n$$\\ln x \\ \\to \\ x^r\\ (r>0) \\ \\to \\ e^x$$\ndengan $f \\to g$ berarti $f$ bertumbuh benar-benar lebih lambat dari $g$. Hasil kali seperti $x\\ln x$ duduk bersama tingkat fungsi-pangkat: $\\lim_{x\\to\\infty}\\frac{x\\ln x}{x^2} = \\lim_{x\\to\\infty}\\frac{\\ln x}{x} = 0$ dengan pola L\'Hôpital yang sama seperti konsep sebelumnya, sehingga $x\\ln x$ bertumbuh lebih lambat dari $x^2$ tetapi — dengan perhitungan serupa — lebih cepat dari $x$ sendirian. Tangga ini bukan sekadar keingintahuan: inilah persis yang nantinya menentukan suku mana dalam sebuah ekspresi rumit yang mendominasi ketika $x\\to\\infty$, tanpa menghitung satu limit tambahan pun dengan tangan.',
               },
               figure: {
                 dim: 2,
@@ -467,12 +476,12 @@ export const module2: Module = {
                 items: [
                   { t: 'curve', f: 'ln(x)', from: 0.2, to: 20, color: 'muted', label: 'ln x' },
                   { t: 'curve', f: 'x', from: 0, to: 20, color: 'a', label: 'x' },
-                  { t: 'curve', f: 'x*ln(x)', from: 0.2, to: 8.5, color: 'b', label: 'x ln x' },
-                  { t: 'curve', f: 'x^2/10', from: 0, to: 17.3, color: 'result', label: 'x²/10' },
+                  { t: 'curve', f: 'x*ln(x)', from: 0.2, to: 12.5, color: 'b', label: 'x ln x' },
+                  { t: 'curve', f: 'x^2/2', from: 0, to: 7.7, color: 'result', label: 'x²/2' },
                 ],
                 caption: {
-                  en: 'Slowest to fastest, left to right along the visible order at large $x$: $\\ln x$, then $x$, then $x\\ln x$, then $x^2$ — the growth ladder made visible on one screen.',
-                  id: 'Paling lambat ke paling cepat, kiri ke kanan sepanjang urutan yang tampak di $x$ besar: $\\ln x$, lalu $x$, lalu $x\\ln x$, lalu $x^2$ — tangga pertumbuhan yang tampak dalam satu layar.',
+                  en: 'For large $x$ the curves stack from bottom to top as $\\ln x$, $x$, $x\\ln x$, $x^2/2$ — the growth ladder on one screen.',
+                  id: 'Untuk $x$ besar, kurvanya tersusun dari bawah ke atas: $\\ln x$, $x$, $x\\ln x$, $x^2/2$ — tangga pertumbuhan dalam satu layar.',
                 },
               },
             },
@@ -496,7 +505,7 @@ export const module2: Module = {
               },
               hint: {
                 en: 'The ladder proved in this module places one entire family strictly above every power function, regardless of that power\'s size — which family is it?',
-                id: 'Tangga yang dibuktikan modul ini menempatkan satu keluarga penuh strict di atas fungsi pangkat apa pun, tak peduli besar pangkatnya — keluarga mana itu?',
+                id: 'Tangga yang dibuktikan modul ini menempatkan satu keluarga penuh benar-benar di atas fungsi pangkat apa pun, tak peduli besar pangkatnya — keluarga mana itu?',
               },
             },
             {
@@ -556,17 +565,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Find $L = \\lim_{x\\to\\infty}\\dfrac{5x^2-3}{2x^2+x}$.', id: 'Cari $L = \\lim_{x\\to\\infty}\\dfrac{5x^2-3}{2x^2+x}$.' },
             blanks: [{ answer: 5 / 2 }],
-            solution: ['\\text{Bagi dengan } x^2: \\ \\dfrac{5-3/x^2}{2+1/x}\\to \\dfrac52 = 2{,}5'],
+            solution: {
+              en: ['\\text{Divide by } x^2: \\ \\dfrac{5-3/x^2}{2+1/x}\\to \\dfrac52 = 2.5'],
+              id: ['\\text{Bagi dengan } x^2: \\ \\dfrac{5-3/x^2}{2+1/x}\\to \\dfrac52 = 2{,}5'],
+            },
           },
           {
             prompt: { en: 'Find $L = \\lim_{x\\to\\infty}\\dfrac{\\ln(x^2)}{\\ln(x^3)}$.', id: 'Cari $L = \\lim_{x\\to\\infty}\\dfrac{\\ln(x^2)}{\\ln(x^3)}$.' },
             blanks: [{ answer: 2 / 3 }],
-            solution: ['\\dfrac{2\\ln x}{3\\ln x} = \\dfrac23 \\approx 0{,}67 \\text{ for every } x>1'],
+            solution: {
+              en: ['\\dfrac{2\\ln x}{3\\ln x} = \\dfrac23 \\approx 0.67 \\text{ for every } x>1'],
+              id: ['\\dfrac{2\\ln x}{3\\ln x} = \\dfrac23 \\approx 0{,}67 \\text{ untuk setiap } x>1'],
+            },
           },
           {
             prompt: { en: 'Find $L = \\lim_{x\\to\\infty}\\dfrac{x^3}{e^x}$.', id: 'Cari $L = \\lim_{x\\to\\infty}\\dfrac{x^3}{e^x}$.' },
             blanks: [{ answer: 0 }],
-            solution: ["\\text{L'Hôpital tiga kali: } \\dfrac{3x^2}{e^x}\\to\\dfrac{6x}{e^x}\\to\\dfrac{6}{e^x}\\to 0"],
+            solution: {
+              en: ["\\text{L'Hôpital three times: } \\dfrac{3x^2}{e^x}\\to\\dfrac{6x}{e^x}\\to\\dfrac{6}{e^x}\\to 0"],
+              id: ["\\text{L'Hôpital tiga kali: } \\dfrac{3x^2}{e^x}\\to\\dfrac{6x}{e^x}\\to\\dfrac{6}{e^x}\\to 0"],
+            },
           },
         ],
         hints: [

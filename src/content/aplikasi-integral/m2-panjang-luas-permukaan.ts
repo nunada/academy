@@ -36,19 +36,19 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'Pythagoras on a piece too small to curve', id: 'Pythagoras pada sepotong yang terlalu kecil untuk melengkung' },
               body: {
-                en: 'The same idea that built the definite integral in Module 2 — slice, approximate, sum, take a limit — measures a curve\'s length too. Slice $[a,b]$ into $n$ tiny strips of width $\\Delta x$. Across one strip, the curve rises by roughly $\\Delta y \\approx f\'(x)\\,\\Delta x$, and since the strip is so narrow the curve there looks like a straight secant, its length is given by the Pythagorean theorem:\n$$\\sqrt{(\\Delta x)^2+(\\Delta y)^2} = \\sqrt{1+\\left(\\frac{\\Delta y}{\\Delta x}\\right)^2}\\,\\Delta x \\approx \\sqrt{1+\\big(f\'(x)\\big)^2}\\,\\Delta x$$\nSumming every strip and taking the limit as $n\\to\\infty$ turns the sum into a definite integral — the **arc length formula**:\n$$L = \\int_a^b \\sqrt{1+\\big(f\'(x)\\big)^2}\\,dx$$',
-                id: 'Gagasan yang sama yang membangun integral tentu pada Modul 2 — iris, hampiri, jumlahkan, ambil limit — mengukur panjang kurva juga. Iris $[a,b]$ menjadi $n$ jalur tipis berlebar $\\Delta x$. Sepanjang satu jalur, kurvanya naik kira-kira $\\Delta y \\approx f\'(x)\\,\\Delta x$, dan karena jalurnya sangat sempit kurva di situ terlihat seperti tali busur lurus, panjangnya diberikan oleh teorema Pythagoras:\n$$\\sqrt{(\\Delta x)^2+(\\Delta y)^2} = \\sqrt{1+\\left(\\frac{\\Delta y}{\\Delta x}\\right)^2}\\,\\Delta x \\approx \\sqrt{1+\\big(f\'(x)\\big)^2}\\,\\Delta x$$\nMenjumlahkan setiap jalur dan mengambil limit ketika $n\\to\\infty$ mengubah jumlahnya menjadi integral tentu — **rumus panjang busur**:\n$$L = \\int_a^b \\sqrt{1+\\big(f\'(x)\\big)^2}\\,dx$$',
+                en: 'The same idea that built the definite integral in the Integrals course — slice, approximate, sum, take a limit — measures a curve\'s length too. Slice $[a,b]$ into $n$ tiny strips of width $\\Delta x$. Across one strip, the curve rises by roughly $\\Delta y \\approx f\'(x)\\,\\Delta x$, and since the strip is so narrow the curve there looks like a straight secant, its length is given by the Pythagorean theorem:\n$$\\sqrt{(\\Delta x)^2+(\\Delta y)^2} = \\sqrt{1+\\left(\\frac{\\Delta y}{\\Delta x}\\right)^2}\\,\\Delta x \\approx \\sqrt{1+\\big(f\'(x)\\big)^2}\\,\\Delta x$$\nSumming every strip and taking the limit as $n\\to\\infty$ turns the sum into a definite integral — the **arc length formula**:\n$$L = \\int_a^b \\sqrt{1+\\big(f\'(x)\\big)^2}\\,dx$$',
+                id: 'Gagasan yang sama yang membangun integral tentu pada kursus Integral — iris, hampiri, jumlahkan, ambil limit — mengukur panjang kurva juga. Iris $[a,b]$ menjadi $n$ jalur tipis berlebar $\\Delta x$. Sepanjang satu jalur, kurvanya naik kira-kira $\\Delta y \\approx f\'(x)\\,\\Delta x$, dan karena jalurnya sangat sempit kurva di situ terlihat seperti tali busur lurus, panjangnya diberikan oleh teorema Pythagoras:\n$$\\sqrt{(\\Delta x)^2+(\\Delta y)^2} = \\sqrt{1+\\left(\\frac{\\Delta y}{\\Delta x}\\right)^2}\\,\\Delta x \\approx \\sqrt{1+\\big(f\'(x)\\big)^2}\\,\\Delta x$$\nMenjumlahkan setiap jalur dan mengambil limit ketika $n\\to\\infty$ mengubah jumlahnya menjadi integral tentu — **rumus panjang busur**:\n$$L = \\int_a^b \\sqrt{1+\\big(f\'(x)\\big)^2}\\,dx$$',
               },
               figure: {
                 dim: 2,
                 xSpan: [-0.3, 3.3],
-                ySpan: [-0.3, 2],
+                ySpan: [-0.3, 2.5],
                 ticks: false,
                 items: [
                   { t: 'curve', f: 'x^2/4', from: 0, to: 3, color: 'a' },
                   { t: 'seg', from: [1.4, 0.49], to: [2.3, 0.49], color: 'muted', dashed: true, label: 'Δx' },
                   { t: 'seg', from: [2.3, 0.49], to: [2.3, 1.3225], color: 'muted', dashed: true, label: 'Δy' },
-                  { t: 'seg', from: [1.4, 0.49], to: [2.3, 1.3225], color: 'result', label: 'secant' },
+                  { t: 'seg', from: [1.4, 0.49], to: [2.3, 1.3225], color: 'result' },
                   { t: 'right', at: [2.3, 0.49], from: [1.4, 0.49], to: [2.3, 1.3225] },
                 ],
                 caption: {
@@ -62,8 +62,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'A straight-line check, then a curve built to work out cleanly', id: 'Pemeriksaan garis lurus, lalu kurva yang dirancang agar bersih' },
               body: {
-                en: 'For $f(x)=2x+1$ on $[0,3]$: $f\'(x)=2$, so $L=\\int_0^3\\sqrt{1+4}\\,dx = 3\\sqrt5$ — exactly the straight-line distance $\\sqrt{3^2+6^2}=\\sqrt{45}=3\\sqrt5$ from the Pythagorean theorem directly. The formula reduces to plain geometry when the curve already is a line.\n\nFor a genuinely curved example, $f(x)=\\frac{x^3}{6}+\\frac{1}{2x}$ on $[1,3]$: $f\'(x)=\\frac{x^2}{2}-\\frac{1}{2x^2}$, and squaring plus adding $1$ collapses to a perfect square (the cross terms cancel to $-\\tfrac12$ each time): $1+(f\')^2 = \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)^2$. So:\n$$L = \\int_1^3 \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)dx = \\left[\\frac{x^3}{6}-\\frac{1}{2x}\\right]_1^3 = \\left(4.5-\\frac16\\right)-\\left(\\frac16-0.5\\right) = \\frac{14}{3} \\approx 4.667$$\nMost arc length integrands do not simplify this cleanly — this function was built specifically so the square root would resolve.',
-                id: 'Untuk $f(x)=2x+1$ pada $[0,3]$: $f\'(x)=2$, sehingga $L=\\int_0^3\\sqrt{1+4}\\,dx = 3\\sqrt5$ — persis jarak garis lurus $\\sqrt{3^2+6^2}=\\sqrt{45}=3\\sqrt5$ dari teorema Pythagoras langsung. Rumusnya menyusut menjadi geometri biasa ketika kurvanya memang sebuah garis.\n\nUntuk contoh yang sungguh melengkung, $f(x)=\\frac{x^3}{6}+\\frac{1}{2x}$ pada $[1,3]$: $f\'(x)=\\frac{x^2}{2}-\\frac{1}{2x^2}$, dan mengkuadratkan lalu menambah $1$ menyusut menjadi kuadrat sempurna (suku silangnya saling meniadakan menjadi $-\\tfrac12$ setiap kali): $1+(f\')^2 = \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)^2$. Jadi:\n$$L = \\int_1^3 \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)dx = \\left[\\frac{x^3}{6}-\\frac{1}{2x}\\right]_1^3 = \\left(4.5-\\frac16\\right)-\\left(\\frac16-0.5\\right) = \\frac{14}{3} \\approx 4.667$$\nKebanyakan integrand panjang busur tak menyederhana sebersih ini — fungsi ini dibangun khusus agar akar kuadratnya terselesaikan.',
+                en: 'For $f(x)=2x+1$ on $[0,3]$: $f\'(x)=2$, so $L=\\int_0^3\\sqrt{1+4}\\,dx = 3\\sqrt5$ — exactly the straight-line distance $\\sqrt{3^2+6^2}=\\sqrt{45}=3\\sqrt5$ from the Pythagorean theorem directly. The formula reduces to plain geometry when the curve already is a line.\n\nFor a genuinely curved example, $f(x)=\\frac{x^3}{6}+\\frac{1}{2x}$ on $[1,3]$: $f\'(x)=\\frac{x^2}{2}-\\frac{1}{2x^2}$, and squaring plus adding $1$ collapses to a perfect square (the cross term $-\\tfrac12$ becomes $+\\tfrac12$ once $1$ is added): $1+(f\')^2 = \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)^2$. So:\n$$L = \\int_1^3 \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)dx = \\left[\\frac{x^3}{6}-\\frac{1}{2x}\\right]_1^3 = \\left(4.5-\\frac16\\right)-\\left(\\frac16-0.5\\right) = \\frac{14}{3} \\approx 4.667$$\nMost arc length integrands do not simplify this cleanly — this function was built specifically so the square root would resolve.',
+                id: 'Untuk $f(x)=2x+1$ pada $[0,3]$: $f\'(x)=2$, sehingga $L=\\int_0^3\\sqrt{1+4}\\,dx = 3\\sqrt5$ — persis jarak garis lurus $\\sqrt{3^2+6^2}=\\sqrt{45}=3\\sqrt5$ dari teorema Pythagoras langsung. Rumusnya menyusut menjadi geometri biasa ketika kurvanya memang sebuah garis.\n\nUntuk contoh yang sungguh melengkung, $f(x)=\\frac{x^3}{6}+\\frac{1}{2x}$ pada $[1,3]$: $f\'(x)=\\frac{x^2}{2}-\\frac{1}{2x^2}$, dan mengkuadratkan lalu menambah $1$ menyusut menjadi kuadrat sempurna (suku silang $-\\tfrac12$ menjadi $+\\tfrac12$ setelah ditambah $1$): $1+(f\')^2 = \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)^2$. Jadi:\n$$L = \\int_1^3 \\left(\\frac{x^2}{2}+\\frac{1}{2x^2}\\right)dx = \\left[\\frac{x^3}{6}-\\frac{1}{2x}\\right]_1^3 = \\left(4{,}5-\\frac16\\right)-\\left(\\frac16-0{,}5\\right) = \\frac{14}{3} \\approx 4{,}667$$\nKebanyakan integrand panjang busur tak menyederhana sebersih ini — fungsi ini dibangun khusus agar akar kuadratnya terselesaikan.',
               },
               figure: {
                 dim: 2,
@@ -158,8 +158,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'The semicircle, checked against geometry\'s own formula', id: 'Setengah lingkaran, diperiksa terhadap rumus geometri sendiri' },
               body: {
-                en: 'For $f(x)=\\sqrt{r^2-x^2}$ on $[-r,r]$ — the upper half of a circle of radius $r$ — Module 4\'s trigonometric substitution already simplified $f\'(x)=\\frac{-x}{\\sqrt{r^2-x^2}}$, so:\n$$1+\\big(f\'(x)\\big)^2 = 1+\\frac{x^2}{r^2-x^2} = \\frac{r^2}{r^2-x^2} \\ \\Rightarrow \\ \\sqrt{1+(f\')^2} = \\frac{r}{\\sqrt{r^2-x^2}}$$\nUsing the $\\arcsin$ antiderivative from the Derivatives course:\n$$L = \\int_{-r}^r \\frac{r}{\\sqrt{r^2-x^2}}\\,dx = r\\Big[\\arcsin\\frac{x}{r}\\Big]_{-r}^r = r\\left(\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right) = \\pi r$$\nGeometry\'s own formula for a semicircle\'s arc is half the circumference, $\\frac{1}{2}(2\\pi r)=\\pi r$ — an exact match.',
-                id: 'Untuk $f(x)=\\sqrt{r^2-x^2}$ pada $[-r,r]$ — separuh atas lingkaran berjari-jari $r$ — substitusi trigonometri Modul 4 sudah menyederhanakan $f\'(x)=\\frac{-x}{\\sqrt{r^2-x^2}}$, sehingga:\n$$1+\\big(f\'(x)\\big)^2 = 1+\\frac{x^2}{r^2-x^2} = \\frac{r^2}{r^2-x^2} \\ \\Rightarrow \\ \\sqrt{1+(f\')^2} = \\frac{r}{\\sqrt{r^2-x^2}}$$\nMemakai antiturunan $\\arcsin$ dari kursus Turunan:\n$$L = \\int_{-r}^r \\frac{r}{\\sqrt{r^2-x^2}}\\,dx = r\\Big[\\arcsin\\frac{x}{r}\\Big]_{-r}^r = r\\left(\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right) = \\pi r$$\nRumus geometri sendiri untuk busur setengah lingkaran adalah setengah keliling, $\\frac{1}{2}(2\\pi r)=\\pi r$ — cocok persis.',
+                en: 'For $f(x)=\\sqrt{r^2-x^2}$ on $[-r,r]$ — the upper half of a circle of radius $r$ — the Chain Rule gives $f\'(x)=\\frac{-x}{\\sqrt{r^2-x^2}}$, so:\n$$1+\\big(f\'(x)\\big)^2 = 1+\\frac{x^2}{r^2-x^2} = \\frac{r^2}{r^2-x^2} \\ \\Rightarrow \\ \\sqrt{1+(f\')^2} = \\frac{r}{\\sqrt{r^2-x^2}}$$\nUsing the $\\arcsin$ antiderivative from the Derivatives course:\n$$L = \\int_{-r}^r \\frac{r}{\\sqrt{r^2-x^2}}\\,dx = r\\Big[\\arcsin\\frac{x}{r}\\Big]_{-r}^r = r\\left(\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right) = \\pi r$$\nThe integrand blows up at both ends, so this is an improper integral in the sense of the Techniques of Integration course, and it converges. Geometry\'s own formula for a semicircle\'s arc is half the circumference, $\\frac{1}{2}(2\\pi r)=\\pi r$ — an exact match.',
+                id: 'Untuk $f(x)=\\sqrt{r^2-x^2}$ pada $[-r,r]$ — separuh atas lingkaran berjari-jari $r$ — Aturan Rantai memberi $f\'(x)=\\frac{-x}{\\sqrt{r^2-x^2}}$, sehingga:\n$$1+\\big(f\'(x)\\big)^2 = 1+\\frac{x^2}{r^2-x^2} = \\frac{r^2}{r^2-x^2} \\ \\Rightarrow \\ \\sqrt{1+(f\')^2} = \\frac{r}{\\sqrt{r^2-x^2}}$$\nMemakai antiturunan $\\arcsin$ dari kursus Turunan:\n$$L = \\int_{-r}^r \\frac{r}{\\sqrt{r^2-x^2}}\\,dx = r\\Big[\\arcsin\\frac{x}{r}\\Big]_{-r}^r = r\\left(\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right) = \\pi r$$\nIntegrandnya meledak di kedua ujung, jadi ini integral tak wajar seperti pada kursus Teknik Pengintegralan, dan konvergen. Rumus geometri sendiri untuk busur setengah lingkaran adalah setengah keliling, $\\frac{1}{2}(2\\pi r)=\\pi r$ — cocok persis.',
               },
               figure: {
                 dim: 2,
@@ -183,8 +183,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'When the antiderivative does not exist in closed form', id: 'Ketika antiturunannya tak ada dalam bentuk tertutup' },
               body: {
-                en: 'Not every arc length integral resolves this cleanly. The arc length of an ellipse, or of $f(x)=\\sin x$ over most intervals, produces an integrand with no elementary antiderivative at all — not because of a missing technique, but because none exists, in the same sense Module 5 discussed for $e^{-x^2}$. In exactly those cases, Module 5\'s numerical methods (the Trapezoidal Rule, Simpson\'s Rule) are not a fallback for the lazy — they are the only route to a number at all.',
-                id: 'Tak semua integral panjang busur menyelesaikan sebersih ini. Panjang busur elips, atau dari $f(x)=\\sin x$ pada kebanyakan interval, menghasilkan integrand yang sama sekali tak punya antiturunan elementer — bukan karena teknik yang hilang, melainkan karena memang tak ada, dalam pengertian yang sama seperti yang dibahas Modul 5 untuk $e^{-x^2}$. Justru dalam kasus semacam itu, metode numerik Modul 5 (Aturan Trapesium, Aturan Simpson) bukan jalan pintas bagi yang malas — melainkan satu-satunya jalan menuju sebuah angka sama sekali.',
+                en: 'Not every arc length integral resolves this cleanly. The arc length of an ellipse, or of $f(x)=\\sin x$ over most intervals, produces an integrand with no elementary antiderivative at all — not because of a missing technique, but because none exists, in the same sense the Techniques of Integration course discussed for $e^{-x^2}$. In exactly those cases, that course\'s numerical methods (the Trapezoidal Rule, Simpson\'s Rule) are not a fallback for the lazy — they are the only route to a number at all.',
+                id: 'Tak semua integral panjang busur menyelesaikan sebersih ini. Panjang busur elips, atau dari $f(x)=\\sin x$ pada kebanyakan interval, menghasilkan integrand yang sama sekali tak punya antiturunan elementer — bukan karena teknik yang hilang, melainkan karena memang tak ada, dalam pengertian yang sama seperti yang dibahas kursus Teknik Pengintegralan untuk $e^{-x^2}$. Justru dalam kasus semacam itu, metode numerik kursus itu (Aturan Trapesium, Aturan Simpson) bukan jalan pintas bagi yang malas — melainkan satu-satunya jalan menuju sebuah angka sama sekali.',
               },
               figure: {
                 dim: 2,
@@ -192,12 +192,12 @@ export const module2: Module = {
                 ySpan: [-1, 3.5],
                 ticks: true,
                 items: [
-                  { t: 'curve', f: 'sqrt(9-x^2)', from: -3, to: 3, color: 'muted', dashed: true, label: 'circle' },
-                  { t: 'curve', f: '2*sqrt(1-x^2/9)', from: -3, to: 3, color: 'a', label: 'ellipse' },
+                  { t: 'curve', f: 'sqrt(9-x^2)', from: -3, to: 3, color: 'muted', dashed: true },
+                  { t: 'curve', f: '2*sqrt(1-x^2/9)', from: -3, to: 3, color: 'a' },
                 ],
                 caption: {
-                  en: 'The dashed circle\'s arc length integrates cleanly to $\\pi r$; the solid ellipse arc — only slightly flattened — has no elementary antiderivative at all, and needs Module 5\'s numerical methods instead.',
-                  id: 'Panjang busur lingkaran putus-putus terintegral bersih menjadi $\\pi r$; busur elips yang utuh — hanya sedikit lebih pipih — sama sekali tak punya antiturunan elementer, dan memerlukan metode numerik Modul 5 sebagai gantinya.',
+                  en: 'The dashed circle\'s arc length integrates cleanly to $\\pi r$; the solid ellipse arc — only slightly flattened — has no elementary antiderivative at all, and needs numerical methods instead.',
+                  id: 'Panjang busur lingkaran putus-putus terintegral bersih menjadi $\\pi r$; busur elips yang utuh — hanya sedikit lebih pipih — sama sekali tak punya antiturunan elementer, dan memerlukan metode numerik sebagai gantinya.',
                 },
               },
             },
@@ -220,16 +220,16 @@ export const module2: Module = {
                 id: 'Hasil kalkulusnya, $\\pi r$, persis apa yang diprediksi rumus geometris yang independen (setengah dari $2\\pi r$) — dua metode yang sama sekali berbeda sampai pada angka yang sama adalah konfirmasi yang kuat.',
               },
               hint: {
-                en: 'The concept above computed the arc length integral one way, using calculus — think about what independent formula from plain geometry it was then compared against.',
-                id: 'Konsep di atas menghitung integral panjang busurnya dengan satu cara, memakai kalkulus — pikirkan rumus independen apa dari geometri biasa yang kemudian dibandingkan dengannya.',
+                en: 'The first concept computed the arc length integral one way, using calculus — think about what independent formula from plain geometry it was then compared against.',
+                id: 'Konsep pertama menghitung integral panjang busurnya dengan satu cara, memakai kalkulus — pikirkan rumus independen apa dari geometri biasa yang kemudian dibandingkan dengannya.',
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why must the arc length of this semicircle equal exactly $3\\pi$?',
-                id: 'Dengan membaca gambar di atas, mengapa panjang busur setengah lingkaran ini harus tepat $3\\pi$?',
+                en: 'Reading the figure below, why must the arc length of this semicircle equal exactly $3\\pi$?',
+                id: 'Dengan membaca gambar di bawah, mengapa panjang busur setengah lingkaran ini harus tepat $3\\pi$?',
               },
               figure: {
                 dim: 2,
@@ -289,17 +289,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Find the arc length of $f(x) = 3x - 2$ on $[1, 4]$.', id: 'Cari panjang busur dari $f(x) = 3x - 2$ pada $[1, 4]$.' },
             blanks: [{ answer: 3 * Math.sqrt(10) }],
-            solution: ["L=\\int_1^4\\sqrt{1+9}\\,dx = 3\\sqrt{10} \\approx 9{,}49"],
+            solution: {
+              en: ["L=\\int_1^4\\sqrt{1+9}\\,dx = 3\\sqrt{10} \\approx 9.49"],
+              id: ["L=\\int_1^4\\sqrt{1+9}\\,dx = 3\\sqrt{10} \\approx 9{,}49"],
+            },
           },
           {
             prompt: { en: 'Find the arc length of $f(x) = x^3/6 + 1/(2x)$ on $[1, 2]$, using $F(x) = x^3/6 - 1/(2x)$.', id: 'Cari panjang busur dari $f(x) = x^3/6 + 1/(2x)$ pada $[1, 2]$, memakai $F(x) = x^3/6 - 1/(2x)$.' },
             blanks: [{ answer: 17 / 12 }],
-            solution: ["F(2)=8/6-1/4=4/3-1/4=13/12, \\quad F(1)=1/6-1/2=-1/3", "L=13/12-(-1/3)=13/12+4/12=17/12 \\approx 1{,}42"],
+            solution: {
+              en: ["F(2)=8/6-1/4=4/3-1/4=13/12, \\quad F(1)=1/6-1/2=-1/3", "L=13/12-(-1/3)=13/12+4/12=17/12 \\approx 1.42"],
+              id: ["F(2)=8/6-1/4=4/3-1/4=13/12, \\quad F(1)=1/6-1/2=-1/3", "L=13/12-(-1/3)=13/12+4/12=17/12 \\approx 1{,}42"],
+            },
           },
           {
             prompt: { en: 'Find the arc length of the upper semicircle of radius 2, on $[-2, 2]$.', id: 'Cari panjang busur setengah lingkaran atas berjari-jari 2, pada $[-2, 2]$.' },
             blanks: [{ answer: 2 * Math.PI }],
-            solution: ['L = \\pi(2) = 2\\pi \\approx 6{,}28'],
+            solution: {
+              en: ['L = \\pi(2) = 2\\pi \\approx 6.28'],
+              id: ['L = \\pi(2) = 2\\pi \\approx 6{,}28'],
+            },
           },
         ],
         hints: [
@@ -338,7 +347,7 @@ export const module2: Module = {
               figure: {
                 dim: 2,
                 xSpan: [-0.3, 3.5],
-                ySpan: [-0.3, 2.3],
+                ySpan: [-0.3, 3.5],
                 ticks: false,
                 items: [
                   { t: 'curve', f: '0.3*x^2+0.5', from: 0.5, to: 3, color: 'a' },
@@ -409,8 +418,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, what solid does rotating this semicircle fully around the x-axis produce?',
-                id: 'Dengan membaca gambar di atas, benda apa yang dihasilkan memutar setengah lingkaran ini sepenuhnya mengelilingi sumbu-x?',
+                en: 'Reading the figure below, what solid does rotating this semicircle fully around the x-axis produce?',
+                id: 'Dengan membaca gambar di bawah, benda apa yang dihasilkan memutar setengah lingkaran ini sepenuhnya mengelilingi sumbu-x?',
               },
               figure: {
                 dim: 2,
@@ -504,7 +513,7 @@ export const module2: Module = {
               title: { en: 'Matching the geometry formula, with real numbers', id: 'Cocok dengan rumus geometri, dengan angka sungguhan' },
               body: {
                 en: '$\\pi r l$ is exactly the cone lateral surface area formula from geometry — derived here from an integral instead of assumed. For $r=3$, $h=4$: $l=\\sqrt{16+9}=\\sqrt{25}=5$ (a 3-4-5 right triangle), so $S=\\pi(3)(5)=15\\pi\\approx 47.12$.\n\nThe pattern across this whole module is the same each time: set up the integral honestly from the formula, and it reproduces a fact geometry already knew — proof that the formula itself, not just these particular examples, is trustworthy.',
-                id: '$\\pi r l$ persis rumus luas permukaan selimut kerucut dari geometri — diturunkan di sini dari sebuah integral alih-alih diasumsikan. Untuk $r=3$, $h=4$: $l=\\sqrt{16+9}=\\sqrt{25}=5$ (segitiga siku-siku 3-4-5), sehingga $S=\\pi(3)(5)=15\\pi\\approx 47.12$.\n\nPola di seluruh modul ini sama setiap kali: susun integralnya secara jujur dari rumusnya, dan ia mereproduksi fakta yang sudah diketahui geometri — bukti bahwa rumusnya sendiri, bukan hanya contoh tertentu ini, bisa dipercaya.',
+                id: '$\\pi r l$ persis rumus luas permukaan selimut kerucut dari geometri — diturunkan di sini dari sebuah integral alih-alih diasumsikan. Untuk $r=3$, $h=4$: $l=\\sqrt{16+9}=\\sqrt{25}=5$ (segitiga siku-siku 3-4-5), sehingga $S=\\pi(3)(5)=15\\pi\\approx 47{,}12$.\n\nPola di seluruh modul ini sama setiap kali: susun integralnya secara jujur dari rumusnya, dan ia mereproduksi fakta yang sudah diketahui geometri — bukti bahwa rumusnya sendiri, bukan hanya contoh tertentu ini, bisa dipercaya.',
               },
             },
             {
@@ -526,8 +535,8 @@ export const module2: Module = {
                 id: "Garis pelukis persis apa yang diukur faktor panjang-busur $\\sqrt{1+(f')^2}$ untuk garis lurus — panjang sebenarnya segmen yang disapu, berbeda dari $h$, yang hanya proyeksi mendatarnya.",
               },
               hint: {
-                en: "Trace back to where $l$ came from in the derivation above — it replaced $\\sqrt{1+(f')^2}$ for this particular line. What does that square-root factor measure for a straight segment, as opposed to just its horizontal run $h$?",
-                id: 'Telusuri dari mana $l$ berasal pada penurunan di atas — ia menggantikan $\\sqrt{1+(f\')^2}$ untuk garis khusus ini. Apa yang diukur faktor akar kuadrat itu untuk sebuah segmen lurus, berbeda dari sekadar jalan mendatarnya $h$?',
+                en: "Trace back to where $l$ came from in the earlier derivation — it replaced $\\sqrt{1+(f')^2}$ for this particular line. What does that square-root factor measure for a straight segment, as opposed to just its horizontal run $h$?",
+                id: 'Telusuri dari mana $l$ berasal pada penurunan sebelumnya — ia menggantikan $\\sqrt{1+(f\')^2}$ untuk garis khusus ini. Apa yang diukur faktor akar kuadrat itu untuk sebuah segmen lurus, berbeda dari sekadar jalan mendatarnya $h$?',
               },
             },
             {
@@ -587,17 +596,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Find the surface area of the sphere of radius 6.', id: 'Cari luas permukaan bola berjari-jari 6.' },
             blanks: [{ answer: 144 * Math.PI }],
-            solution: ['S = 4\\pi(36) = 144\\pi \\approx 452{,}39'],
+            solution: {
+              en: ['S = 4\\pi(36) = 144\\pi \\approx 452.39'],
+              id: ['S = 4\\pi(36) = 144\\pi \\approx 452{,}39'],
+            },
           },
           {
             prompt: { en: 'Find the lateral surface area of a cone with $r = 9$, $h = 12$ (a 9-12-15 triangle).', id: 'Cari luas permukaan selimut kerucut dengan $r = 9$, $h = 12$ (segitiga 9-12-15).' },
             blanks: [{ answer: 135 * Math.PI }],
-            solution: ['l=15, \\quad S=\\pi(9)(15)=135\\pi \\approx 424{,}12'],
+            solution: {
+              en: ['l=15, \\quad S=\\pi(9)(15)=135\\pi \\approx 424.12'],
+              id: ['l=15, \\quad S=\\pi(9)(15)=135\\pi \\approx 424{,}12'],
+            },
           },
           {
             prompt: { en: 'Find the surface area from rotating $f(x) = 4x$ on $[0, 2]$ about the x-axis (a cone: find $r$ and $h$ first, then use $S = \\pi r l$).', id: 'Cari luas permukaan dari memutar $f(x) = 4x$ pada $[0, 2]$ mengelilingi sumbu-x (sebuah kerucut: cari $r$ dan $h$ lebih dahulu, baru pakai $S = \\pi r l$).' },
             blanks: [{ answer: 16 * Math.sqrt(17) * Math.PI, tol: 0.5 }],
-            solution: ['h=2, \\ r=f(2)=8, \\quad l=\\sqrt{4+64}=\\sqrt{68}=2\\sqrt{17}', 'S=\\pi(8)(2\\sqrt{17})=16\\sqrt{17}\\pi \\approx 207{,}17'],
+            solution: {
+              en: ['h=2, \\ r=f(2)=8, \\quad l=\\sqrt{4+64}=\\sqrt{68}=2\\sqrt{17}', 'S=\\pi(8)(2\\sqrt{17})=16\\sqrt{17}\\pi \\approx 207.25'],
+              id: ['h=2, \\ r=f(2)=8, \\quad l=\\sqrt{4+64}=\\sqrt{68}=2\\sqrt{17}', 'S=\\pi(8)(2\\sqrt{17})=16\\sqrt{17}\\pi \\approx 207{,}25'],
+            },
           },
         ],
         hints: [

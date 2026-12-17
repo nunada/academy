@@ -45,7 +45,7 @@ export const module3: Module = {
                 ySpan: [-0.2, 2.2],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[1, 0], [1, 1], [2, 0.25], [3, 0.111], [4, 0.0625], [5, 0.04], [6, 0.0278], [6, 0]], color: 'result' },
+                  { t: 'poly', pts: [[1, 0], [1, 1], [1.25, 0.64], [1.5, 0.444], [1.75, 0.327], [2, 0.25], [2.5, 0.16], [3, 0.111], [4, 0.0625], [5, 0.04], [6, 0.0278], [6, 0]], color: 'result' },
                   { t: 'curve', f: '1/x^2', from: 1, to: 6, color: 'a' },
                 ],
                 caption: {
@@ -120,8 +120,8 @@ export const module3: Module = {
                 id: '$1/x^3$ punya $p = 3 > 1$, sehingga konvergen. $1/\\sqrt{x} = x^{-1/2}$ punya $p = 1/2 < 1$ — meski menyusut menuju nol, ia melakukannya terlalu lambat, dan integralnya divergen persis seperti $1/x$.',
               },
               hint: {
-                en: 'Write each integrand as $x^{-p}$ and compare its exponent $p$ to the threshold the concept above established for $\\int_1^\\infty x^{-p}\\,dx$.',
-                id: 'Tulis tiap integrand sebagai $x^{-p}$ dan bandingkan pangkatnya $p$ dengan ambang batas yang ditetapkan konsep di atas untuk $\\int_1^\\infty x^{-p}\\,dx$.',
+                en: 'Write each integrand as $x^{-p}$ and compare its exponent $p$ to the threshold the earlier concept established for $\\int_1^\\infty x^{-p}\\,dx$.',
+                id: 'Tulis tiap integrand sebagai $x^{-p}$ dan bandingkan pangkatnya $p$ dengan ambang batas yang ditetapkan konsep sebelumnya untuk $\\int_1^\\infty x^{-p}\\,dx$.',
               },
             },
             {
@@ -165,7 +165,7 @@ export const module3: Module = {
                 ySpan: [-0.3, 4.5],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0.1, 0], [0.1, 3.162], [0.3, 1.826], [0.5, 1.414], [0.7, 1.195], [1, 1], [1, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0.1, 0], [0.1, 3.162], [0.15, 2.582], [0.2, 2.236], [0.3, 1.826], [0.5, 1.414], [0.7, 1.195], [1, 1], [1, 0]], color: 'result' },
                   { t: 'curve', f: '1/sqrt(x)', from: 0.05, to: 1, color: 'a' },
                 ],
                 caption: {
@@ -208,7 +208,7 @@ export const module3: Module = {
               options: [
                 { en: 'The integrand is undefined at $x = 0$, an endpoint of the interval', id: 'Integrandnya tak terdefinisi di $x = 0$, titik ujung interval' },
                 { en: 'The interval $[0, 1]$ is infinitely long', id: 'Interval $[0, 1]$ panjangnya tak hingga' },
-                { en: 'It is not actually improper — this is an ordinary integral', id: 'Sebenarnya tak tak wajar — ini integral biasa' },
+                { en: 'It is not actually improper — this is an ordinary integral', id: 'Sebenarnya bukan integral tak wajar — ini integral biasa' },
                 { en: '$1/x$ has no antiderivative', id: '$1/x$ tak punya antiturunan' },
               ],
               answer: 0,
@@ -225,8 +225,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above of $y = 1/\\sqrt{x}$, what happens to the curve as $x$ approaches $0$ from the right?',
-                id: 'Dengan membaca gambar di atas dari $y = 1/\\sqrt{x}$, apa yang terjadi pada kurvanya saat $x$ mendekati $0$ dari kanan?',
+                en: 'Reading the figure below of $y = 1/\\sqrt{x}$, what happens to the curve as $x$ approaches $0$ from the right?',
+                id: 'Dengan membaca gambar di bawah dari $y = 1/\\sqrt{x}$, apa yang terjadi pada kurvanya saat $x$ mendekati $0$ dari kanan?',
               },
               figure: {
                 dim: 2,
@@ -234,7 +234,7 @@ export const module3: Module = {
                 ySpan: [-0.3, 4.5],
                 ticks: true,
                 items: [
-                  { t: 'poly', pts: [[0.1, 0], [0.1, 3.162], [0.3, 1.826], [0.5, 1.414], [0.7, 1.195], [1, 1], [1, 0]], color: 'result' },
+                  { t: 'poly', pts: [[0.1, 0], [0.1, 3.162], [0.15, 2.582], [0.2, 2.236], [0.3, 1.826], [0.5, 1.414], [0.7, 1.195], [1, 1], [1, 0]], color: 'result' },
                   { t: 'curve', f: '1/sqrt(x)', from: 0.05, to: 1, color: 'a' },
                 ],
               },
@@ -299,7 +299,10 @@ export const module3: Module = {
           {
             prompt: { en: 'Evaluate $\\int_1^\\infty e^{-x}\\,dx$.', id: 'Hitung $\\int_1^\\infty e^{-x}\\,dx$.' },
             blanks: [{ answer: 1 / Math.E }],
-            solution: ['\\lim_{t\\to\\infty}\\left(-e^{-t}+e^{-1}\\right) = 0+e^{-1} \\approx 0{,}37'],
+            solution: {
+              en: ['\\lim_{t\\to\\infty}\\left(-e^{-t}+e^{-1}\\right) = 0+e^{-1} \\approx 0.37'],
+              id: ['\\lim_{t\\to\\infty}\\left(-e^{-t}+e^{-1}\\right) = 0+e^{-1} \\approx 0{,}37'],
+            },
           },
         ],
         hints: [
@@ -356,10 +359,10 @@ export const module3: Module = {
             {
               kind: 'concept',
               id: 'c2',
-              title: { en: 'The same function this course has used before', id: 'Fungsi yang sama yang sudah dipakai kursus ini sebelumnya' },
+              title: { en: 'The same function the Integrals course used', id: 'Fungsi yang sama yang dipakai kursus Integral' },
               body: {
-                en: 'Apply $T_4$ to $f(x) = x^2+1$ on $[0,2]$ — the exact running example from Module 2, where the true value was found to be $\\frac{14}{3} \\approx 4.667$. With $\\Delta x = 0.5$ and heights $1, 1.25, 2, 3.25, 5$:\n$$T_4 = \\frac{0.5}{2}\\big[1 + 2(1.25) + 2(2) + 2(3.25) + 5\\big] = 0.25\\big[1+2.5+4+6.5+5\\big] = 0.25(19) = 4.75$$\nCloser to $4.667$ than either one-sided Riemann sum from Module 2 ($3.75$ or $5.75$), though not exact — a straight slanted top still cannot trace a genuinely curved parabola perfectly.',
-                id: 'Terapkan $T_4$ pada $f(x) = x^2+1$ pada $[0,2]$ — contoh berjalan yang eksak dari Modul 2, tempat nilai sebenarnya ditemukan sebagai $\\frac{14}{3} \\approx 4.667$. Dengan $\\Delta x = 0.5$ dan tinggi $1, 1.25, 2, 3.25, 5$:\n$$T_4 = \\frac{0.5}{2}\\big[1 + 2(1.25) + 2(2) + 2(3.25) + 5\\big] = 0.25\\big[1+2.5+4+6.5+5\\big] = 0.25(19) = 4.75$$\nLebih dekat ke $4.667$ dibanding jumlah Riemann satu sisi mana pun dari Modul 2 ($3.75$ atau $5.75$), meski belum eksak — puncak lurus yang miring masih tak bisa menjejaki parabola yang sungguh melengkung secara sempurna.',
+                en: 'Apply $T_4$ to $f(x) = x^2+1$ on $[0,2]$ — the exact running example from the Integrals course, where the true value was found to be $\\frac{14}{3} \\approx 4.667$. With $\\Delta x = 0.5$ and heights $1, 1.25, 2, 3.25, 5$:\n$$T_4 = \\frac{0.5}{2}\\big[1 + 2(1.25) + 2(2) + 2(3.25) + 5\\big] = 0.25\\big[1+2.5+4+6.5+5\\big] = 0.25(19) = 4.75$$\nCloser to $4.667$ than either one-sided Riemann sum from that course ($3.75$ or $5.75$), though not exact — a straight slanted top still cannot trace a genuinely curved parabola perfectly.',
+                id: 'Terapkan $T_4$ pada $f(x) = x^2+1$ pada $[0,2]$ — contoh berjalan yang sama dari kursus Integral, tempat nilai sebenarnya ditemukan sebagai $\\frac{14}{3} \\approx 4{,}667$. Dengan $\\Delta x = 0{,}5$ dan tinggi $1;\\ 1{,}25;\\ 2;\\ 3{,}25;\\ 5$:\n$$T_4 = \\frac{0{,}5}{2}\\big[1 + 2(1{,}25) + 2(2) + 2(3{,}25) + 5\\big] = 0{,}25\\big[1+2{,}5+4+6{,}5+5\\big] = 0{,}25(19) = 4{,}75$$\nLebih dekat ke $4{,}667$ dibanding jumlah Riemann satu sisi mana pun dari kursus itu ($3{,}75$ atau $5{,}75$), meski belum eksak — puncak lurus yang miring masih tak bisa menjejaki parabola yang sungguh melengkung secara sempurna.',
               },
             },
             {
@@ -389,8 +392,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why does a trapezoid fit the curve better than a flat-topped rectangle would?',
-                id: 'Dengan membaca gambar di atas, mengapa trapesium lebih pas ke kurva dibanding persegi panjang berpuncak datar?',
+                en: 'Reading the figure below, why does a trapezoid fit the curve better than a flat-topped rectangle would?',
+                id: 'Dengan membaca gambar di bawah, mengapa trapesium lebih pas ke kurva dibanding persegi panjang berpuncak datar?',
               },
               figure: {
                 dim: 2,
@@ -426,7 +429,7 @@ export const module3: Module = {
               id: 'm1',
               prompt: {
                 en: 'Use the trapezoidal rule with $n = 4$ to estimate $\\int_0^4 \\sqrt{x}\\,dx$. Heights at $x = 0, 1, 2, 3, 4$ are $0, 1, 1.4142, 1.7321, 2$.',
-                id: 'Pakai aturan trapesium dengan $n = 4$ untuk menaksir $\\int_0^4 \\sqrt{x}\\,dx$. Tinggi di $x = 0, 1, 2, 3, 4$ adalah $0, 1, 1.4142, 1.7321, 2$.',
+                id: 'Pakai aturan trapesium dengan $n = 4$ untuk menaksir $\\int_0^4 \\sqrt{x}\\,dx$. Tinggi di $x = 0, 1, 2, 3, 4$ adalah $0;\\ 1;\\ 1{,}4142;\\ 1{,}7321;\\ 2$.',
               },
               blanks: [{ label: 'T_4 \\approx', answer: 5.146, tol: 0.02 }],
               hints: [
@@ -453,8 +456,8 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'A parabola instead of a straight line', id: 'Sebuah parabola alih-alih garis lurus' },
               body: {
-                en: 'A trapezoid\'s straight top is still a rough match for a curved function. **Simpson\'s Rule** fits a **parabola** through each group of three consecutive points instead — curved segments approximating a curve, rather than straight ones. For an even $n$:\n$$S_n = \\frac{\\Delta x}{3}\\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)\\Big]$$\nThe coefficient pattern $1,4,2,4,2,\\ldots,4,1$ alternates because odd-indexed points sit at the peak of each fitted parabola (weighted $4$) and even-indexed interior points are shared between two parabolas (weighted $2$), just as trapezoid endpoints were shared before.',
-                id: 'Puncak lurus trapesium masih hanya kecocokan kasar untuk fungsi yang melengkung. **Aturan Simpson** memasangkan sebuah **parabola** melalui tiap kelompok tiga titik berurutan sebagai gantinya — segmen melengkung yang menghampiri kurva, bukan yang lurus. Untuk $n$ genap:\n$$S_n = \\frac{\\Delta x}{3}\\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)\\Big]$$\nPola koefisien $1,4,2,4,2,\\ldots,4,1$ berselang-seling sebab titik berindeks ganjil duduk di puncak tiap parabola yang dipasangkan (berbobot $4$) dan titik di dalamnya berindeks genap dipakai bersama dua parabola (berbobot $2$), persis seperti titik ujung trapesium dipakai bersama sebelumnya.',
+                en: 'A trapezoid\'s straight top is still a rough match for a curved function. **Simpson\'s Rule** fits a **parabola** through each group of three consecutive points instead — curved segments approximating a curve, rather than straight ones. For an even $n$:\n$$S_n = \\frac{\\Delta x}{3}\\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)\\Big]$$\nThe coefficient pattern $1,4,2,4,2,\\ldots,4,1$ alternates because odd-indexed points sit in the middle of each fitted parabola (weighted $4$) and even-indexed interior points are shared between two parabolas (weighted $2$), just as interior points were shared between two trapezoids before.',
+                id: 'Puncak lurus trapesium masih hanya kecocokan kasar untuk fungsi yang melengkung. **Aturan Simpson** memasangkan sebuah **parabola** melalui tiap kelompok tiga titik berurutan sebagai gantinya — segmen melengkung yang menghampiri kurva, bukan yang lurus. Untuk $n$ genap:\n$$S_n = \\frac{\\Delta x}{3}\\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)\\Big]$$\nPola koefisien $1,4,2,4,2,\\ldots,4,1$ berselang-seling sebab titik berindeks ganjil duduk di tengah tiap parabola yang dipasangkan (berbobot $4$) dan titik di dalamnya berindeks genap dipakai bersama dua parabola (berbobot $2$), persis seperti titik di dalam dipakai bersama dua trapesium sebelumnya.',
               },
               figure: {
                 dim: 2,
@@ -480,7 +483,7 @@ export const module3: Module = {
               title: { en: 'Exact, when the curve already is a parabola', id: 'Eksak, ketika kurvanya sendiri sudah sebuah parabola' },
               body: {
                 en: 'Apply $S_4$ to the same running example, $f(x)=x^2+1$ on $[0,2]$, heights $1, 1.25, 2, 3.25, 5$:\n$$S_4 = \\frac{0.5}{3}\\big[1 + 4(1.25) + 2(2) + 4(3.25) + 5\\big] = \\frac{0.5}{3}\\big[1+5+4+13+5\\big] = \\frac{0.5}{3}(28) = \\frac{14}{3}$$\nExactly $\\frac{14}{3}$ — the true value, with no error at all. This is not a coincidence: fitting a parabola through points of a function that already **is** a parabola reproduces it perfectly, which is why Simpson\'s Rule is exact for every polynomial of degree $3$ or less, and startlingly accurate for smooth functions in general.',
-                id: 'Terapkan $S_4$ pada contoh berjalan yang sama, $f(x)=x^2+1$ pada $[0,2]$, tinggi $1, 1.25, 2, 3.25, 5$:\n$$S_4 = \\frac{0.5}{3}\\big[1 + 4(1.25) + 2(2) + 4(3.25) + 5\\big] = \\frac{0.5}{3}\\big[1+5+4+13+5\\big] = \\frac{0.5}{3}(28) = \\frac{14}{3}$$\nTepat $\\frac{14}{3}$ — nilai sebenarnya, tanpa galat sama sekali. Ini bukan kebetulan: memasangkan parabola melalui titik-titik fungsi yang sendiri sudah **sebuah** parabola mereproduksinya dengan sempurna, itulah sebabnya Aturan Simpson eksak untuk setiap polinom berderajat $3$ atau kurang, dan sangat akurat untuk fungsi mulus pada umumnya.',
+                id: 'Terapkan $S_4$ pada contoh berjalan yang sama, $f(x)=x^2+1$ pada $[0,2]$, tinggi $1;\\ 1{,}25;\\ 2;\\ 3{,}25;\\ 5$:\n$$S_4 = \\frac{0{,}5}{3}\\big[1 + 4(1{,}25) + 2(2) + 4(3{,}25) + 5\\big] = \\frac{0{,}5}{3}\\big[1+5+4+13+5\\big] = \\frac{0{,}5}{3}(28) = \\frac{14}{3}$$\nTepat $\\frac{14}{3}$ — nilai sebenarnya, tanpa galat sama sekali. Ini bukan kebetulan: memasangkan parabola melalui titik-titik fungsi yang sendiri sudah **sebuah** parabola mereproduksinya dengan sempurna, itulah sebabnya Aturan Simpson eksak untuk setiap polinom berderajat $3$ atau kurang, dan sangat akurat untuk fungsi mulus pada umumnya.',
               },
               figure: {
                 dim: 2,
@@ -539,8 +542,8 @@ export const module3: Module = {
                 id: 'Polanya selalu berselang-seling $4, 2, 4, 2, \\ldots, 4$ di antara kedua titik ujungnya, tak peduli berapa banyak jalurnya (selama $n$ genap).',
               },
               hint: {
-                en: 'The concept above states the alternating pattern explicitly for any even $n$ — line up the seven points here against that same repeating sequence, position by position.',
-                id: 'Konsep di atas menyatakan pola berselang-selingnya secara eksplisit untuk $n$ genap mana pun — sejajarkan ketujuh titik di sini dengan urutan berulang yang sama itu, posisi demi posisi.',
+                en: 'The first concept states the alternating pattern explicitly for any even $n$ — line up the seven points here against that same repeating sequence, position by position.',
+                id: 'Konsep pertama menyatakan pola berselang-selingnya secara eksplisit untuk $n$ genap mana pun — sejajarkan ketujuh titik di sini dengan urutan berulang yang sama itu, posisi demi posisi.',
               },
             },
             {
@@ -548,7 +551,7 @@ export const module3: Module = {
               id: 'm1',
               prompt: {
                 en: 'Use Simpson\'s Rule with $n = 4$ to estimate $\\int_0^4 \\sqrt{x}\\,dx$. Heights at $x = 0, 1, 2, 3, 4$ are $0, 1, 1.4142, 1.7321, 2$.',
-                id: 'Pakai Aturan Simpson dengan $n = 4$ untuk menaksir $\\int_0^4 \\sqrt{x}\\,dx$. Tinggi di $x = 0, 1, 2, 3, 4$ adalah $0, 1, 1.4142, 1.7321, 2$.',
+                id: 'Pakai Aturan Simpson dengan $n = 4$ untuk menaksir $\\int_0^4 \\sqrt{x}\\,dx$. Tinggi di $x = 0, 1, 2, 3, 4$ adalah $0;\\ 1;\\ 1{,}4142;\\ 1{,}7321;\\ 2$.',
               },
               blanks: [{ label: 'S_4 \\approx', answer: 5.25, tol: 0.02 }],
               hints: [
@@ -576,19 +579,28 @@ export const module3: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'For $f(x) = \\frac{1}{1+x^2}$ on $[0, 2]$ with $n = 4$, heights at $x = 0, 0.5, 1, 1.5, 2$ are $1, 0.8, 0.5, 0.3077, 0.2$. Estimate with the trapezoidal rule.', id: 'Untuk $f(x) = \\frac{1}{1+x^2}$ pada $[0, 2]$ dengan $n = 4$, tinggi di $x = 0, 0.5, 1, 1.5, 2$ adalah $1, 0.8, 0.5, 0.3077, 0.2$. Taksir dengan aturan trapesium.' },
-            blanks: [{ answer: 1.1038, tol: 0.01 }],
-            solution: ['T_4 = \\tfrac{0.5}{2}[1+2(0.8)+2(0.5)+2(0.3077)+0.2] \\approx 1{,}1038'],
+            prompt: { en: 'For $f(x) = \\frac{1}{1+x^2}$ on $[0, 2]$ with $n = 4$, heights at $x = 0, 0.5, 1, 1.5, 2$ are $1, 0.8, 0.5, 0.3077, 0.2$. Estimate with the trapezoidal rule. (Round to three decimal places.)', id: 'Untuk $f(x) = \\frac{1}{1+x^2}$ pada $[0, 2]$ dengan $n = 4$, tinggi di $x = 0;\\ 0{,}5;\\ 1;\\ 1{,}5;\\ 2$ adalah $1;\\ 0{,}8;\\ 0{,}5;\\ 0{,}3077;\\ 0{,}2$. Taksir dengan aturan trapesium. (Bulatkan ke tiga desimal.)' },
+            blanks: [{ answer: 1.1038, tol: 0.0006 }],
+            solution: {
+              en: ['T_4 = \\tfrac{0.5}{2}[1+2(0.8)+2(0.5)+2(0.3077)+0.2] \\approx 1.1038'],
+              id: ['T_4 = \\tfrac{0{,}5}{2}[1+2(0{,}8)+2(0{,}5)+2(0{,}3077)+0{,}2] \\approx 1{,}1038'],
+            },
           },
           {
-            prompt: { en: 'Using the same data, estimate with Simpson\'s Rule.', id: 'Memakai data yang sama, taksir dengan Aturan Simpson.' },
-            blanks: [{ answer: 1.1051, tol: 0.01 }],
-            solution: ['S_4 = \\tfrac{0.5}{3}[1+4(0.8)+2(0.5)+4(0.3077)+0.2] \\approx 1{,}1051'],
+            prompt: { en: 'Using the same data, estimate with Simpson\'s Rule. (Round to three decimal places.)', id: 'Memakai data yang sama, taksir dengan Aturan Simpson. (Bulatkan ke tiga desimal.)' },
+            blanks: [{ answer: 1.1051, tol: 0.0006 }],
+            solution: {
+              en: ['S_4 = \\tfrac{0.5}{3}[1+4(0.8)+2(0.5)+4(0.3077)+0.2] \\approx 1.1051'],
+              id: ['S_4 = \\tfrac{0{,}5}{3}[1+4(0{,}8)+2(0{,}5)+4(0{,}3077)+0{,}2] \\approx 1{,}1051'],
+            },
           },
           {
-            prompt: { en: 'The true value of this integral is $\\arctan(2) \\approx 1.1071$. Which estimate is closer: type $1$ for trapezoidal, $2$ for Simpson.', id: 'Nilai sebenarnya integral ini adalah $\\arctan(2) \\approx 1.1071$. Taksiran mana yang lebih dekat: ketik $1$ untuk trapesium, $2$ untuk Simpson.' },
+            prompt: { en: 'The true value of this integral is $\\arctan(2) \\approx 1.1071$. Which estimate is closer: type $1$ for trapezoidal, $2$ for Simpson.', id: 'Nilai sebenarnya integral ini adalah $\\arctan(2) \\approx 1{,}1071$. Taksiran mana yang lebih dekat: ketik $1$ untuk trapesium, $2$ untuk Simpson.' },
             blanks: [{ answer: 2 }],
-            solution: ['|1{,}1038-1{,}1071| \\approx 0{,}0033, \\quad |1{,}1051-1{,}1071| \\approx 0{,}0020', '\\text{Simpson lebih dekat, seperti biasanya — memasangkan parabola mengikuti lengkungan fungsi ini lebih baik daripada garis lurus}'],
+            solution: {
+              en: ['|1.1038-1.1071| \\approx 0.0033, \\quad |1.1051-1.1071| \\approx 0.0020', '\\text{Simpson is closer, as usual: a fitted parabola follows the curve better than a straight line}'],
+              id: ['|1{,}1038-1{,}1071| \\approx 0{,}0033, \\quad |1{,}1051-1{,}1071| \\approx 0{,}0020', '\\text{Simpson lebih dekat, seperti biasanya — memasangkan parabola mengikuti lengkungan fungsi ini lebih baik daripada garis lurus}'],
+            },
           },
         ],
         hints: [

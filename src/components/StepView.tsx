@@ -542,6 +542,11 @@ function JudgeStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Prop
 
 /* ------------------------------------------------------------------ fill */
 
+/** `4 - t^2`, `4-t²` and `4−t^2` are one expression typed three ways. */
+const plainExpression = (s: string) =>
+  s.replace(/\s+|\*(?!\*)/g, '').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3')
+const sameExpression = (typed: string, want: string) => plainExpression(typed) === plainExpression(want)
+
 function FillStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Props & { step: Extract<Step, { kind: 'fill' }> }) {
   const { t, tc, lang } = useI18n()
   const template = resolveBi(step.template, lang)
@@ -568,8 +573,9 @@ function FillStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Props
     const want = blanks[i]
     if (!step.math) return v.trim() === want
     const target = evalAnswer(want)
+    if (target !== null) return isRight(v, target)
     // the constant of integration may be typed small
-    return target === null ? v.trim() === want || (want === 'C' && v.trim() === 'c') : isRight(v, target)
+    return sameExpression(v, want) || (want === 'C' && v.trim() === 'c')
   })
 
   function check() {

@@ -35,8 +35,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'An equation about a rate, not a value', id: 'Persamaan tentang laju, bukan nilai' },
               body: {
-                en: 'Every equation solved so far named a value: solve for $x$. A **differential equation** names a **derivative** instead: $\\frac{dy}{dx}=xy$ describes a whole family of functions whose rate of change is tied to both $x$ and the function\'s own current value $y$. When the equation can be arranged so all the $y$\'s (with $dy$) sit on one side and all the $x$\'s (with $dx$) sit on the other, it is **separable**:\n$$\\frac{dy}{dx}=xy \\ \\Rightarrow \\ \\frac{dy}{y} = x\\,dx$$\nIntegrating both sides independently — each is now an ordinary antiderivative problem from Module 1:\n$$\\int \\frac{dy}{y} = \\int x\\,dx \\ \\Rightarrow \\ \\ln|y| = \\frac{x^2}{2}+C$$',
-                id: 'Setiap persamaan yang diselesaikan sejauh ini menamai sebuah nilai: selesaikan untuk $x$. **Persamaan diferensial** sebagai gantinya menamai sebuah **turunan**: $\\frac{dy}{dx}=xy$ mendeskripsikan seluruh keluarga fungsi yang laju perubahannya terkait dengan $x$ maupun nilai fungsinya sendiri saat ini, $y$. Ketika persamaannya bisa disusun sehingga semua $y$ (dengan $dy$) duduk di satu ruas dan semua $x$ (dengan $dx$) duduk di ruas lain, ia **terpisah**:\n$$\\frac{dy}{dx}=xy \\ \\Rightarrow \\ \\frac{dy}{y} = x\\,dx$$\nMengintegralkan kedua ruas secara bebas — masing-masing kini soal antiturunan biasa dari Modul 1:\n$$\\int \\frac{dy}{y} = \\int x\\,dx \\ \\Rightarrow \\ \\ln|y| = \\frac{x^2}{2}+C$$',
+                en: 'Every equation solved so far named a value: solve for $x$. A **differential equation** names a **derivative** instead: $\\frac{dy}{dx}=xy$ describes a whole family of functions whose rate of change is tied to both $x$ and the function\'s own current value $y$. When the equation can be arranged so all the $y$\'s (with $dy$) sit on one side and all the $x$\'s (with $dx$) sit on the other, it is **separable**:\n$$\\frac{dy}{dx}=xy \\ \\Rightarrow \\ \\frac{dy}{y} = x\\,dx$$\nIntegrating both sides independently — each is now an ordinary antiderivative problem from the Integrals course:\n$$\\int \\frac{dy}{y} = \\int x\\,dx \\ \\Rightarrow \\ \\ln|y| = \\frac{x^2}{2}+C$$',
+                id: 'Setiap persamaan yang diselesaikan sejauh ini menamai sebuah nilai: selesaikan untuk $x$. **Persamaan diferensial** sebagai gantinya menamai sebuah **turunan**: $\\frac{dy}{dx}=xy$ mendeskripsikan seluruh keluarga fungsi yang laju perubahannya terkait dengan $x$ maupun nilai fungsinya sendiri saat ini, $y$. Ketika persamaannya bisa disusun sehingga semua $y$ (dengan $dy$) duduk di satu ruas dan semua $x$ (dengan $dx$) duduk di ruas lain, ia **terpisah**:\n$$\\frac{dy}{dx}=xy \\ \\Rightarrow \\ \\frac{dy}{y} = x\\,dx$$\nMengintegralkan kedua ruas secara bebas — masing-masing kini soal antiturunan biasa dari kursus Integral:\n$$\\int \\frac{dy}{y} = \\int x\\,dx \\ \\Rightarrow \\ \\ln|y| = \\frac{x^2}{2}+C$$',
               },
               figure: {
                 dim: 2,
@@ -59,8 +59,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'Solving for y, and using an initial condition', id: 'Menyelesaikan untuk y, dan memakai syarat awal' },
               body: {
-                en: 'Exponentiating both sides undoes the logarithm: $|y|=e^{x^2/2+C} = e^C e^{x^2/2}$. Since $e^C$ is just some positive constant, rename it $A$: $y=Ae^{x^2/2}$ (allowing $A$ to be any real number absorbs the sign that $|y|$ left ambiguous). This is the **general solution** — a whole family, just like Module 1\'s antiderivatives.\n\nAn initial condition $y(0)=2$ pins down $A$ exactly like it pinned down $C$ back then: $2 = Ae^0 = A$, so $y=2e^{x^2/2}$. At $x=2$: $y=2e^2\\approx 14.78$.',
-                id: 'Mengeksponenkan kedua ruas membalik logaritmanya: $|y|=e^{x^2/2+C} = e^C e^{x^2/2}$. Karena $e^C$ hanyalah suatu konstanta positif, namai ulang $A$: $y=Ae^{x^2/2}$ (mengizinkan $A$ bilangan real apa pun menyerap tanda yang ditinggalkan $|y|$ secara ambigu). Ini adalah **solusi umum** — seluruh keluarga, persis seperti antiturunan Modul 1.\n\nSyarat awal $y(0)=2$ menentukan $A$ persis seperti menentukan $C$ dahulu: $2 = Ae^0 = A$, sehingga $y=2e^{x^2/2}$. Di $x=2$: $y=2e^2\\approx 14{,}78$.',
+                en: 'Exponentiating both sides undoes the logarithm: $|y|=e^{x^2/2+C} = e^C e^{x^2/2}$. Since $e^C$ is just some positive constant, rename it $A$: $y=Ae^{x^2/2}$ (allowing $A$ to be any real number absorbs the sign that $|y|$ left ambiguous). This is the **general solution** — a whole family, just like the antiderivatives in the Integrals course.\n\nAn initial condition $y(0)=2$ pins down $A$ exactly like it pinned down $C$ back then: $2 = Ae^0 = A$, so $y=2e^{x^2/2}$. At $x=2$: $y=2e^2\\approx 14.78$.',
+                id: 'Mengeksponenkan kedua ruas membalik logaritmanya: $|y|=e^{x^2/2+C} = e^C e^{x^2/2}$. Karena $e^C$ hanyalah suatu konstanta positif, namai ulang $A$: $y=Ae^{x^2/2}$ (mengizinkan $A$ bilangan real apa pun menyerap tanda yang ditinggalkan $|y|$ secara ambigu). Ini adalah **solusi umum** — seluruh keluarga, persis seperti antiturunan pada kursus Integral.\n\nSyarat awal $y(0)=2$ menentukan $A$ persis seperti menentukan $C$ dahulu: $2 = Ae^0 = A$, sehingga $y=2e^{x^2/2}$. Di $x=2$: $y=2e^2\\approx 14{,}78$.',
               },
               figure: {
                 dim: 2,
@@ -71,11 +71,11 @@ export const module1: Module = {
                   { t: 'curve', f: '2*e^(x^2/2)', from: 0, to: 2, color: 'a' },
                   { t: 'vline', x: 2, color: 'muted', dashed: true },
                   { t: 'dot', x: 0, y: 2, color: 'result', label: 'y(0)=2' },
-                  { t: 'dot', x: 2, y: 14.78, color: 'result', label: 'y(2)≈14.78' },
+                  { t: 'dot', x: 2, y: 14.78, color: 'result', label: 'y(2)=2e²' },
                 ],
                 caption: {
-                  en: 'The one member of the family picked out by $y(0)=2$ — plugging in the initial condition selects this single curve out of the whole family $y=Ae^{x^2/2}$ from the concept above.',
-                  id: 'Satu-satunya anggota keluarga yang dipilih oleh $y(0)=2$ — memasukkan syarat awal memilih kurva tunggal ini dari seluruh keluarga $y=Ae^{x^2/2}$ pada konsep di atas.',
+                  en: 'The one member of the family picked out by $y(0)=2$ — plugging in the initial condition selects this single curve out of the whole family $y=Ae^{x^2/2}$ from the previous step.',
+                  id: 'Satu-satunya anggota keluarga yang dipilih oleh $y(0)=2$ — memasukkan syarat awal memilih kurva tunggal ini dari seluruh keluarga $y=Ae^{x^2/2}$ pada langkah sebelumnya.',
                 },
               },
             },
@@ -178,7 +178,7 @@ export const module1: Module = {
               title: { en: 'A population, growing continuously', id: 'Sebuah populasi, bertumbuh sinambung' },
               body: {
                 en: 'A population grows according to $\\frac{dP}{dt}=0.05P$ with $P(0)=1000$. From the formula just derived, $P(t)=1000e^{0.05t}$. At $t=10$:\n$$P(10) = 1000e^{0.5} \\approx 1648.7$$\nThe constant $k=0.05$ is the **continuous growth rate** — not quite the same as a 5% rate compounded once a year (the Functions course\'s compound interest), but its continuous-time limit, exactly the connection that section made when $e$ itself first appeared as the limit of ever-more-frequent compounding.',
-                id: 'Sebuah populasi bertumbuh menurut $\\frac{dP}{dt}=0.05P$ dengan $P(0)=1000$. Dari rumus yang baru diturunkan, $P(t)=1000e^{0.05t}$. Di $t=10$:\n$$P(10) = 1000e^{0.5} \\approx 1648{,}7$$\nKonstanta $k=0.05$ adalah **laju pertumbuhan sinambung** — bukan persis sama dengan laju 5% yang dimajemukkan sekali setahun (bunga majemuk kursus Fungsi), tetapi limit waktu-sinambungnya, persis kaitan yang dibuat bagian itu ketika $e$ sendiri pertama kali muncul sebagai limit dari pemajemukan yang kian sering.',
+                id: 'Sebuah populasi bertumbuh menurut $\\frac{dP}{dt}=0{,}05P$ dengan $P(0)=1000$. Dari rumus yang baru diturunkan, $P(t)=1000e^{0{,}05t}$. Di $t=10$:\n$$P(10) = 1000e^{0{,}5} \\approx 1648{,}7$$\nKonstanta $k=0{,}05$ adalah **laju pertumbuhan sinambung** — bukan persis sama dengan laju 5% yang dimajemukkan sekali setahun (bunga majemuk kursus Fungsi), tetapi limit waktu-sinambungnya, persis kaitan yang dibuat bagian itu ketika $e$ sendiri pertama kali muncul sebagai limit dari pemajemukan yang kian sering.',
               },
               figure: {
                 dim: 2,
@@ -188,7 +188,7 @@ export const module1: Module = {
                 items: [{ t: 'curve', f: '1000*e^(0.05*x)', from: 0, to: 11, color: 'a' }],
                 caption: {
                   en: '$P(t) = 1000e^{0.05t}$ — the solution to $\\dfrac{dP}{dt} = 0.05P$, reaching about $1648.7$ at $t = 10$.',
-                  id: '$P(t) = 1000e^{0.05t}$ — solusi dari $\\dfrac{dP}{dt} = 0.05P$, mencapai sekitar $1648{,}7$ di $t = 10$.',
+                  id: '$P(t) = 1000e^{0{,}05t}$ — solusi dari $\\dfrac{dP}{dt} = 0{,}05P$, mencapai sekitar $1648{,}7$ di $t = 10$.',
                 },
               },
             },
@@ -219,8 +219,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $P(t) = 1000e^{0.05t}$, what is the value being approached at $t = 10$?',
-                id: 'Dengan membaca grafik $P(t) = 1000e^{0.05t}$ di atas, nilai apa yang didekati di $t = 10$?',
+                en: 'Reading the graph below of $P(t) = 1000e^{0.05t}$, what value does it reach at $t = 10$?',
+                id: 'Dengan membaca grafik $P(t) = 1000e^{0{,}05t}$ di bawah, nilai apa yang dicapai di $t = 10$?',
               },
               figure: {
                 dim: 2,
@@ -241,8 +241,8 @@ export const module1: Module = {
                 id: 'Kurvanya tampak mencapai sedikit di atas 1600 pada $t = 10$, cocok dengan nilai terhitung sekitar $1648{,}7$.',
               },
               hint: {
-                en: 'This is the exact same $P(t)$ example already worked out numerically in the concept above — look back at what $P(10)$ came out to be there.',
-                id: 'Ini persis contoh $P(t)$ yang sama yang sudah dikerjakan secara numerik pada konsep di atas — lihat kembali apa yang dihasilkan $P(10)$ di situ.',
+                en: 'This is the exact same $P(t)$ example already worked out numerically in an earlier concept — look back at what $P(10)$ came out to be there.',
+                id: 'Ini persis contoh $P(t)$ yang sama yang sudah dikerjakan secara numerik pada konsep sebelumnya — lihat kembali apa yang dihasilkan $P(10)$ di situ.',
               },
             },
             {
@@ -250,15 +250,15 @@ export const module1: Module = {
               id: 'm1',
               prompt: {
                 en: 'A population follows $\\dfrac{dP}{dt} = 0.03P$ with $P(0) = 500$. Find $P(20)$.',
-                id: 'Sebuah populasi mengikuti $\\dfrac{dP}{dt} = 0.03P$ dengan $P(0) = 500$. Cari $P(20)$.',
+                id: 'Sebuah populasi mengikuti $\\dfrac{dP}{dt} = 0{,}03P$ dengan $P(0) = 500$. Cari $P(20)$.',
               },
               blanks: [{ answer: 500 * Math.exp(0.6) }],
               hints: [
-                { en: '$P(t) = 500e^{0.03t}$.', id: '$P(t) = 500e^{0.03t}$.' },
+                { en: '$P(t) = 500e^{0.03t}$.', id: '$P(t) = 500e^{0{,}03t}$.' },
               ],
               explain: {
                 en: '$P(20) = 500e^{0.6} \\approx 911.06$.',
-                id: '$P(20) = 500e^{0.6} \\approx 911{,}06$.',
+                id: '$P(20) = 500e^{0{,}6} \\approx 911{,}06$.',
               },
             },
           ],
@@ -280,17 +280,26 @@ export const module1: Module = {
           {
             prompt: { en: 'Solve $\\dfrac{dy}{dx} = 4x^3 y$ with $y(0) = 1$, then evaluate $y$ at $x = 1$.', id: 'Selesaikan $\\dfrac{dy}{dx} = 4x^3 y$ dengan $y(0) = 1$, lalu hitung $y$ di $x = 1$.' },
             blanks: [{ answer: Math.E, tol: 0.01 }],
-            solution: ['\\dfrac{dy}{y}=4x^3\\,dx \\Rightarrow \\ln|y|=x^4+C', 'y(0)=1 \\Rightarrow C=0, \\quad y=e^{x^4}, \\quad y(1)=e \\approx 2{,}72'],
+            solution: {
+              en: ['\\dfrac{dy}{y}=4x^3\\,dx \\Rightarrow \\ln|y|=x^4+C', 'y(0)=1 \\Rightarrow C=0, \\quad y=e^{x^4}, \\quad y(1)=e \\approx 2.72'],
+              id: ['\\dfrac{dy}{y}=4x^3\\,dx \\Rightarrow \\ln|y|=x^4+C', 'y(0)=1 \\Rightarrow C=0, \\quad y=e^{x^4}, \\quad y(1)=e \\approx 2{,}72'],
+            },
           },
           {
-            prompt: { en: 'A radioactive sample follows $\\dfrac{dA}{dt} = -0.02A$ with $A(0) = 200$. Find $A(30)$. (Round to two decimal places.)', id: 'Sampel radioaktif mengikuti $\\dfrac{dA}{dt} = -0.02A$ dengan $A(0) = 200$. Cari $A(30)$. (Bulatkan ke dua desimal.)' },
+            prompt: { en: 'A radioactive sample follows $\\dfrac{dA}{dt} = -0.02A$ with $A(0) = 200$. Find $A(30)$. (Round to two decimal places.)', id: 'Sampel radioaktif mengikuti $\\dfrac{dA}{dt} = -0{,}02A$ dengan $A(0) = 200$. Cari $A(30)$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 200 * Math.exp(-0.6), tol: 0.5 }],
-            solution: ['A(t)=200e^{-0.02t}, \\quad A(30)=200e^{-0.6} \\approx 109{,}76'],
+            solution: {
+              en: ['A(t)=200e^{-0.02t}, \\quad A(30)=200e^{-0.6} \\approx 109.76'],
+              id: ['A(t)=200e^{-0{,}02t}, \\quad A(30)=200e^{-0{,}6} \\approx 109{,}76'],
+            },
           },
           {
-            prompt: { en: 'A population follows $\\dfrac{dP}{dt} = 0.04P$ with $P(0) = 800$. Find $P(15)$. (Round to two decimal places.)', id: 'Sebuah populasi mengikuti $\\dfrac{dP}{dt} = 0.04P$ dengan $P(0) = 800$. Cari $P(15)$. (Bulatkan ke dua desimal.)' },
+            prompt: { en: 'A population follows $\\dfrac{dP}{dt} = 0.04P$ with $P(0) = 800$. Find $P(15)$. (Round to two decimal places.)', id: 'Sebuah populasi mengikuti $\\dfrac{dP}{dt} = 0{,}04P$ dengan $P(0) = 800$. Cari $P(15)$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 800 * Math.exp(0.6), tol: 0.5 }],
-            solution: ['P(t)=800e^{0.04t}, \\quad P(15)=800e^{0.6} \\approx 1457{,}70'],
+            solution: {
+              en: ['P(t)=800e^{0.04t}, \\quad P(15)=800e^{0.6} \\approx 1457.70'],
+              id: ['P(t)=800e^{0{,}04t}, \\quad P(15)=800e^{0{,}6} \\approx 1457{,}70'],
+            },
           },
         ],
         hints: [
@@ -338,7 +347,7 @@ export const module1: Module = {
                 ],
                 caption: {
                   en: '$\\cosh x$ (solid) is the average of $e^x$ and $e^{-x}$ (dashed) at every point — the even half of $e^x$, sitting exactly halfway between the two dashed curves.',
-                  id: '$\\cosh x$ (solid) adalah rata-rata $e^x$ dan $e^{-x}$ (putus-putus) di tiap titik — separuh genap dari $e^x$, duduk persis di tengah-tengah kedua kurva putus-putus itu.',
+                  id: '$\\cosh x$ (garis utuh) adalah rata-rata $e^x$ dan $e^{-x}$ (putus-putus) di tiap titik — separuh genap dari $e^x$, duduk persis di tengah-tengah kedua kurva putus-putus itu.',
                 },
               },
             },
@@ -392,8 +401,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, why is $\\cosh x$ never less than $1$?',
-                id: 'Dengan membaca grafik di atas, mengapa $\\cosh x$ tak pernah kurang dari $1$?',
+                en: 'Reading the graph below, why is $\\cosh x$ never less than $1$?',
+                id: 'Dengan membaca grafik di bawah, mengapa $\\cosh x$ tak pernah kurang dari $1$?',
               },
               figure: {
                 dim: 2,
@@ -466,7 +475,7 @@ export const module1: Module = {
                 ticks: true,
                 items: [
                   { t: 'curve', f: '(e^x-e^(-x))/2', from: 0, to: 2, color: 'b', label: 'sinh x' },
-                  { t: 'seg', from: [0.5, 0.4036], to: [1.5, 1.9468], color: 'result', label: 'slope=cosh(1)' },
+                  { t: 'seg', from: [0.5, 0.4036], to: [1.5, 1.9468], color: 'result', label: 'm=cosh(1)' },
                   { t: 'dot', x: 1, y: 1.1752, color: 'result' },
                 ],
                 caption: {
@@ -481,7 +490,7 @@ export const module1: Module = {
               title: { en: 'Reading the derivatives backward, as integrals', id: 'Membaca turunannya terbalik, sebagai integral' },
               body: {
                 en: 'Read backward, exactly as every derivative rule in this course eventually was:\n$$\\int \\cosh x\\,dx = \\sinh x + C, \\qquad \\int \\sinh x\\,dx = \\cosh x + C$$\nFor $\\int_0^1 \\cosh x\\,dx$: antiderivative $\\sinh x$, so the integral is $\\sinh(1)-\\sinh(0) = 1.1752-0=1.1752$. For $\\int_0^{\\ln 2}\\sinh x\\,dx$: antiderivative $\\cosh x$, so it is $\\cosh(\\ln 2)-\\cosh(0)$. Since $\\cosh(\\ln 2)=\\frac{e^{\\ln2}+e^{-\\ln2}}{2}=\\frac{2+0.5}{2}=1.25$, the integral equals $1.25-1=0.25$ — an exact, clean value, because $\\ln 2$ was chosen precisely to make $e^{\\ln 2}=2$ come out simply.',
-                id: 'Dibaca terbalik, persis seperti setiap aturan turunan dalam kursus ini akhirnya diperlakukan:\n$$\\int \\cosh x\\,dx = \\sinh x + C, \\qquad \\int \\sinh x\\,dx = \\cosh x + C$$\nUntuk $\\int_0^1 \\cosh x\\,dx$: antiturunannya $\\sinh x$, sehingga integralnya $\\sinh(1)-\\sinh(0) = 1.1752-0=1.1752$. Untuk $\\int_0^{\\ln 2}\\sinh x\\,dx$: antiturunannya $\\cosh x$, sehingga hasilnya $\\cosh(\\ln 2)-\\cosh(0)$. Karena $\\cosh(\\ln 2)=\\frac{e^{\\ln2}+e^{-\\ln2}}{2}=\\frac{2+0.5}{2}=1.25$, integralnya sama dengan $1.25-1=0.25$ — nilai yang eksak dan bersih, sebab $\\ln 2$ dipilih persis agar $e^{\\ln 2}=2$ keluar sederhana.',
+                id: 'Dibaca terbalik, persis seperti setiap aturan turunan dalam kursus ini akhirnya diperlakukan:\n$$\\int \\cosh x\\,dx = \\sinh x + C, \\qquad \\int \\sinh x\\,dx = \\cosh x + C$$\nUntuk $\\int_0^1 \\cosh x\\,dx$: antiturunannya $\\sinh x$, sehingga integralnya $\\sinh(1)-\\sinh(0) = 1{,}1752-0=1{,}1752$. Untuk $\\int_0^{\\ln 2}\\sinh x\\,dx$: antiturunannya $\\cosh x$, sehingga hasilnya $\\cosh(\\ln 2)-\\cosh(0)$. Karena $\\cosh(\\ln 2)=\\frac{e^{\\ln2}+e^{-\\ln2}}{2}=\\frac{2+0{,}5}{2}=1{,}25$, integralnya sama dengan $1{,}25-1=0{,}25$ — nilai yang eksak dan bersih, sebab $\\ln 2$ dipilih persis agar $e^{\\ln 2}=2$ keluar sederhana.',
               },
               figure: {
                 dim: 2,
@@ -493,8 +502,8 @@ export const module1: Module = {
                   { t: 'poly', pts: [[0, 0], [1, 0], [1, 1.5431], [0.75, 1.2947], [0.5, 1.1276], [0.25, 1.0314], [0, 1]], color: 'result' },
                 ],
                 caption: {
-                  en: 'The shaded area under $\\cosh x$ from $0$ to $1$ equals the antiderivative\'s change, $\\sinh(1)-\\sinh(0) = 1.1752$ — reading the integral as the same area-under-a-curve idea from Module 2.',
-                  id: 'Daerah berbayang di bawah $\\cosh x$ dari $0$ sampai $1$ sama dengan perubahan antiturunannya, $\\sinh(1)-\\sinh(0) = 1{,}1752$ — membaca integral sebagai gagasan luas-di-bawah-kurva yang sama dari Modul 2.',
+                  en: 'The shaded area under $\\cosh x$ from $0$ to $1$ equals the antiderivative\'s change, $\\sinh(1)-\\sinh(0) = 1.1752$ — reading the integral as the same area-under-a-curve idea from the Integrals course.',
+                  id: 'Daerah berbayang di bawah $\\cosh x$ dari $0$ sampai $1$ sama dengan perubahan antiturunannya, $\\sinh(1)-\\sinh(0) = 1{,}1752$ — membaca integral sebagai gagasan luas-di-bawah-kurva yang sama dari kursus Integral.',
                 },
               },
             },
@@ -552,7 +561,7 @@ export const module1: Module = {
               },
               blanks: [{ answer: 0.25 }],
               hints: [
-                { en: 'Antiderivative is $\\cosh x$. $\\cosh(\\ln 2) = (2 + 0.5)/2$.', id: 'Antiturunannya $\\cosh x$. $\\cosh(\\ln 2) = (2 + 0.5)/2$.' },
+                { en: 'Antiderivative is $\\cosh x$. $\\cosh(\\ln 2) = (2 + 0.5)/2$.', id: 'Antiturunannya $\\cosh x$. $\\cosh(\\ln 2) = (2 + 0{,}5)/2$.' },
               ],
               explain: {
                 en: '$\\cosh(\\ln 2) - \\cosh(0) = 1.25 - 1 = 0.25$.',
@@ -576,19 +585,28 @@ export const module1: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'Given $\\sinh(x) = 0.75$, use the identity to find $\\cosh(x)$. (Round to two decimal places.)', id: 'Diberikan $\\sinh(x) = 0.75$, pakai identitas untuk mencari $\\cosh(x)$. (Bulatkan ke dua desimal.)' },
+            prompt: { en: 'Given $\\sinh(x) = 0.75$, use the identity to find $\\cosh(x)$. (Round to two decimal places.)', id: 'Diberikan $\\sinh(x) = 0{,}75$, pakai identitas untuk mencari $\\cosh(x)$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 1.25 }],
-            solution: ['\\cosh^2 x = 1+0.75^2 = 1.5625, \\quad \\cosh x = \\sqrt{1.5625} = 1{,}25'],
+            solution: {
+              en: ['\\cosh^2 x = 1+0.75^2 = 1.5625, \\quad \\cosh x = \\sqrt{1.5625} = 1.25'],
+              id: ['\\cosh^2 x = 1+0{,}75^2 = 1{,}5625, \\quad \\cosh x = \\sqrt{1{,}5625} = 1{,}25'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\int_0^2 \\cosh(x)\\,dx$. (Round to two decimal places.)', id: 'Hitung $\\int_0^2 \\cosh(x)\\,dx$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 3.63, tol: 0.02 }],
-            solution: ['\\Big[\\sinh x\\Big]_0^2 = \\sinh(2)-\\sinh(0) \\approx 3{,}6269-0 = 3{,}63'],
+            solution: {
+              en: ['\\Big[\\sinh x\\Big]_0^2 = \\sinh(2)-\\sinh(0) \\approx 3.6269-0 = 3.63'],
+              id: ['\\Big[\\sinh x\\Big]_0^2 = \\sinh(2)-\\sinh(0) \\approx 3{,}6269-0 = 3{,}63'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\int_0^{\\ln 3} \\sinh(x)\\,dx$.', id: 'Hitung $\\int_0^{\\ln 3} \\sinh(x)\\,dx$.' },
             blanks: [{ answer: 2 / 3 }],
-            solution: ['\\Big[\\cosh x\\Big]_0^{\\ln 3} = \\cosh(\\ln3)-1 = \\tfrac53-1=\\tfrac23 \\approx 0{,}67'],
+            solution: {
+              en: ['\\Big[\\cosh x\\Big]_0^{\\ln 3} = \\cosh(\\ln3)-1 = \\tfrac53-1=\\tfrac23 \\approx 0.67'],
+              id: ['\\Big[\\cosh x\\Big]_0^{\\ln 3} = \\cosh(\\ln3)-1 = \\tfrac53-1=\\tfrac23 \\approx 0{,}67'],
+            },
           },
         ],
         hints: [
