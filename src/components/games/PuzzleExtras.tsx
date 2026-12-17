@@ -179,3 +179,31 @@ export const levelSpoken = (records: Records, id: string, lang: string): string 
   const solved = lang === 'id' ? ', selesai' : ', solved'
   return typeof time === 'number' ? `${solved}, ${lang === 'id' ? 'tercepat' : 'fastest'} ${formatTime(time, lang)}` : solved
 }
+
+/** asks before a Restart throws the attempt away (not after a solve, when there is nothing to lose) */
+export function RestartConfirm({ onYes, onNo }: { onYes: () => void; onNo: () => void }) {
+  const { t } = useT()
+  const box = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (box.current && !box.current.open) box.current.showModal()
+  }, [])
+  // closed first, so that the page can take the focus again
+  const answer = (then: () => void) => () => {
+    box.current?.close()
+    then()
+  }
+  return (
+    <dialog ref={box} className="pzconfirm" aria-labelledby="pzconfirm-title" onCancel={onNo} onKeyDown={(e) => e.stopPropagation()}>
+      <strong id="pzconfirm-title">{t('Start over from the beginning?', 'Ulangi dari awal?')}</strong>
+      <p className="small muted">{t('The board is cleared and the time goes back to 0.', 'Papan dikosongkan dan waktu kembali ke 0.')}</p>
+      <div className="row">
+        <button type="button" className="btn ghost" autoFocus onClick={answer(onNo)}>
+          {t('Cancel', 'Batal')}
+        </button>
+        <button type="button" className="btn" onClick={answer(onYes)}>
+          {t('Start over', 'Ulangi')}
+        </button>
+      </div>
+    </dialog>
+  )
+}

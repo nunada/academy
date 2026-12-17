@@ -2499,6 +2499,11 @@ main:focus, .page:focus { outline: none; }
 .pzlogin .chips { margin: 0; justify-content: center; }
 .pzsaved { margin: 0; }
 .pzlevel { min-height: 1.2em; font-size: 0.74rem; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* the question before a Restart throws the attempt away */
+.pzconfirm { width: min(360px, calc(100vw - 32px)); padding: 18px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.pzconfirm::backdrop { background: rgb(0 0 0 / 0.55); }
+.pzconfirm p { margin: 8px 0 16px; }
+.pzconfirm .row { display: flex; gap: 8px; justify-content: flex-end; }
 
 /* ---- Triangles. The players are told apart by color AND shape AND number (blue ●1, gold ■2, green ▲3, purple ◆4; the number is also written in the triangles a player closed),
    never by red: red in the games is a mistake (a line that crosses another blinks red, and so does the band to a dot that cannot be reached). ---- */

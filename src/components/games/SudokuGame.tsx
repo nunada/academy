@@ -4,7 +4,7 @@ import { sfx } from '../../lib/sound'
 import * as plain from '../../content/sudoku'
 import * as sums from '../../content/sumsudoku'
 import type { SdLevel, SdTier } from '../../content/sudoku'
-import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, RestartConfirm, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
 import { usePlayClock } from '../../lib/useStopwatch'
 import { clearSave, locatePuzzle, readPuzzleSave, savedPuzzleId, usePuzzleSave } from '../../lib/gamesave'
@@ -205,6 +205,11 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     reported.current = false
     after()
   }
+  const [asking, setAsking] = useState(false)
+  const askReset = () => {
+    if (won) doReset()
+    else setAsking(true)
+  }
   const doReset = () => {
     // a restart is a new attempt: the clock goes back to 0, and there is nothing of the old board to undo back into
     // (a hint that was taken stays taken until the puzzle is solved)
@@ -295,7 +300,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
     } else if (e.key === 'z' || e.key === 'Z') {
       e.preventDefault()
       doUndo()
-    } else if (e.key === 'r' || e.key === 'R') doReset()
+    } else if (e.key === 'r' || e.key === 'R') askReset()
     else if (e.key === 'h' || e.key === 'H') doHint()
     else if (e.key === 'c' || e.key === 'C') doCheck()
     else if (e.key === 'f' || e.key === 'F') doFill()
@@ -368,6 +373,15 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
           : t(`Fill every cell with a digit from 1 to ${n}: no digit twice in a row, a column or a ${bc}×${br} box.`, `Isi setiap petak dengan angka 1 sampai ${n}: tidak ada angka kembar dalam satu baris, kolom, atau kotak ${bc}×${br}.`)}
       </p>
 
+      {asking && !won && (
+        <RestartConfirm
+          onNo={() => setAsking(false)}
+          onYes={() => {
+            setAsking(false)
+            doReset()
+          }}
+        />
+      )}
       <PauseArea clock={clock} onToggle={togglePause}>
         <div className="sdboardbox" ref={boxRef}>
           <div
@@ -458,7 +472,7 @@ function Board({ kind, data, tier, index, hasNext, onExit, onNext, onSolved, bes
             <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
               {t('Undo', 'Undo')} <span className="small muted">Z</span>
             </button>
-            <button type="button" className="btn soft sm" onClick={doReset}>
+            <button type="button" className="btn soft sm" onClick={askReset}>
               {t('Restart', 'Ulang')} <span className="small muted">R</span>
             </button>
             <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>

@@ -232,6 +232,7 @@ for (const [file, use] of [
   ok(/resultOf\(clock\.watch\.elapsed\(\), hinted\.current, best\)/.test(ui) && /onSolved\(r\.counted\)/.test(ui) && /onSolved=\{\(time\) => record\(data\.id, time\)\}/.test(ui), `${file}: a solve is recorded with its time`)
   ok(/const doHint = \(\) => \{\n    if \(won\) return\n    hinted\.current = true\n/.test(ui), `${file}: a hint takes the time out of the records`)
   ok(/const doReset = \(\) => \{\n(    \/\/[^\n]*\n)*    history\.current = \[\]\n    clock\.reset\(\)\n    if \(won\) \{\n      hinted\.current = false\n      setResult\(null\)\n    \}\n/.test(ui), `${file}: a restart sets the clock back and cannot be undone into the old board, and a hint stays taken until the solve`)
+  ok(/const askReset = \(\) => \{\n    if \(won\) doReset\(\)\n    else setAsking\(true\)\n  \}/.test(ui) && /e\.key === 'R'\) askReset\(\)/.test(ui) && /className="btn soft sm" onClick=\{askReset\}/.test(ui) && /<RestartConfirm\n/.test(ui), `${file}: Restart asks first, from the button and from the key`)
   ok((ui.match(/clock\.reset\(\)/g) ?? []).length === 1 && (ui.match(/hinted\.current = false/g) ?? []).length === 1, `${file}: nothing else sets the clock or the hint back`)
   ok(/<Solved result=\{result\} save=\{save\} \/>/.test(ui) && /<SaveNote save=\{save\} \/>/.test(ui) && /<LevelTime records=\{records\} id=\{l\.id\} \/>/.test(ui) && /levelSpoken\(records, l\.id, lang\)/.test(ui), `${file}: the panel of a solve, the note and the times on the buttons`)
   ok(!/localStorage/.test(ui), `${file}: no storage of its own`)

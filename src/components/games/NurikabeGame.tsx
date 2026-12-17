@@ -4,7 +4,7 @@ import { sfx } from '../../lib/sound'
 import { gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NkLevel, type NkTier } from '../../content/nurikabe'
-import { Clock, LevelTime, SaveNote, PauseArea, Solved, levelSpoken, resultOf, type Result } from './PuzzleExtras'
+import { Clock, LevelTime, SaveNote, PauseArea, Solved, RestartConfirm, levelSpoken, resultOf, type Result } from './PuzzleExtras'
 import { usePuzzleProgress, type SaveState } from '../../lib/usePuzzleProgress'
 import { usePlayClock } from '../../lib/useStopwatch'
 import { clearSave, locatePuzzle, readPuzzleSave, savedPuzzleId, usePuzzleSave } from '../../lib/gamesave'
@@ -179,6 +179,11 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     setNote(null)
     bump()
   }
+  const [asking, setAsking] = useState(false)
+  const askReset = () => {
+    if (won) doReset()
+    else setAsking(true)
+  }
   const doReset = () => {
     // a restart is a new attempt: the clock goes back to 0, and there is nothing of the old board to undo back into
     // (a hint that was taken stays taken until the puzzle is solved)
@@ -269,7 +274,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     } else if (e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') {
       e.preventDefault()
       doUndo()
-    } else if (e.key === 'r' || e.key === 'R') doReset()
+    } else if (e.key === 'r' || e.key === 'R') askReset()
     else if (e.key === 'h' || e.key === 'H') doHint()
   }
 
@@ -323,6 +328,15 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         {t('Shade the sea so that every island has one number and that many cells, the sea is one piece, and no 2×2 block is all sea.', 'Warnai laut sehingga tiap pulau punya satu angka dan sebanyak itu petaknya, laut satu bagian, dan tidak ada blok 2×2 yang semuanya laut.')}
       </p>
 
+      {asking && !won && (
+        <RestartConfirm
+          onNo={() => setAsking(false)}
+          onYes={() => {
+            setAsking(false)
+            doReset()
+          }}
+        />
+      )}
       <PauseArea clock={clock} onToggle={togglePause}>
         <div className="nkboardbox" ref={boxRef}>
           <div
@@ -366,7 +380,7 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
             <button type="button" className="btn soft sm" onClick={doUndo} disabled={history.current.length === 0}>
               {t('Undo', 'Undo')} <span className="small muted">Z</span>
             </button>
-            <button type="button" className="btn soft sm" onClick={doReset}>
+            <button type="button" className="btn soft sm" onClick={askReset}>
               {t('Restart', 'Ulang')} <span className="small muted">R</span>
             </button>
             <button type="button" className="btn soft sm" onClick={doCheck} disabled={won}>
