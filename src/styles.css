@@ -199,6 +199,7 @@ code.inline {
 }
 .nav a:hover { background: var(--surface-2); color: var(--text); }
 .nav a.active { background: var(--brand-soft); color: var(--brand-dark); }
+.burger, .navsignout { display: none; }
 
 .spacer { flex: 1; }
 
@@ -1614,6 +1615,33 @@ a.chip.static { cursor: pointer; }
   .nav { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 0.82rem; }
+}
+
+/* A phone: the menu is behind a burger button and opens as a panel under the top bar. */
+@media (max-width: 759px) {
+  .burger {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    flex: none; width: 34px; height: 34px; padding: 0; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+  }
+  .burger span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.18s, opacity 0.18s; }
+  .burger.on span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .burger.on span:nth-child(2) { opacity: 0; }
+  .burger.on span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .topbar .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; order: 0;
+    flex-direction: column; gap: 2px; padding: 8px 10px 12px; overflow: visible;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto;
+  }
+  .topbar .nav.open { display: flex; }
+  .topbar .nav a, .navsignout { padding: 11px 14px; border-radius: 10px; font-size: 1rem; }
+  .navsignout {
+    display: block; margin-top: 6px; text-align: left; font: inherit; font-weight: 600; font-size: 1rem;
+    color: var(--muted); background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; cursor: pointer;
+  }
+  .navsignout:hover { background: var(--surface-2); color: var(--text); }
+  .topbar .signout { display: none; }
 }
 
 /* A signed-out visitor's header is one row at every width. On a phone held sideways or a small tablet the guide (it is in the footer) leaves it and the

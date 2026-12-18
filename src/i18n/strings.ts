@@ -13,6 +13,8 @@ export const ui = {
   // accessibility
   skipToContent: { en: 'Skip to the main content', id: 'Lompat ke konten utama' },
   mainNavLabel: { en: 'Main menu', id: 'Menu utama' },
+  menuOpen: { en: 'Open the menu', id: 'Buka menu' },
+  menuClose: { en: 'Close the menu', id: 'Tutup menu' },
 
   // nav
   navLearn: { en: 'Learn', id: 'Belajar' },

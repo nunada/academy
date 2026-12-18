@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import { useStore } from '../app/store'
 import { useI18n } from '../i18n'
@@ -120,9 +120,49 @@ export function TopBar({ signedIn, profile, xp, hearts, nextHeartIn, localMode, 
   // The article list has one address per language.
   const articlesPath = lang === 'id' ? '/artikel' : '/articles'
 
+  // On a phone the menu is behind a burger button. It closes on a page change, on Escape, and on a tap outside it.
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  const burger = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLElement>(null)
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      burger.current?.focus()
+    }
+    const onTap = (e: PointerEvent) => {
+      const n = e.target as Node
+      if (!menu.current?.contains(n) && !burger.current?.contains(n)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onTap)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onTap)
+    }
+  }, [open])
+
   return (
     // `guest`: a signed-out visitor has more words in this row (the links and the log-in button), which have their own narrow-screen rules
     <header className={signedIn ? 'topbar' : 'topbar guest'}>
+      {signedIn && (
+        <button
+          ref={burger}
+          type="button"
+          className={open ? 'burger on' : 'burger'}
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mainnav"
+          aria-label={open ? t('menuClose') : t('menuOpen')}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+      )}
       {/* the name is given here too: on a narrow screen only the logo is drawn, and the logo is hidden from a screen reader */}
       <Link className="brand" to="/" aria-label="Nunada Academy">
         <span className="mark">
@@ -135,7 +175,7 @@ export function TopBar({ signedIn, profile, xp, hearts, nextHeartIn, localMode, 
       </Link>
 
       {signedIn && (
-        <nav className="nav" aria-label={t('mainNavLabel')}>
+        <nav id="mainnav" ref={menu} className={open ? 'nav open' : 'nav'} aria-label={t('mainNavLabel')}>
           <NavLink to="/learn">{t('navLearn')}</NavLink>
           <NavLink to="/catalog">{t('navCatalog')}</NavLink>
           <NavLink to="/playground">{t('navPlayground')}</NavLink>
@@ -145,6 +185,10 @@ export function TopBar({ signedIn, profile, xp, hearts, nextHeartIn, localMode, 
           <NavLink to={gamesPath(lang)}>{t('navGames')}</NavLink>
           <NavLink to="/help">{t('navHelp')}</NavLink>
           {classPage && <NavLink to="/teacher">{isAdmin(profile) ? t('navAdmin') : t('navTeacher')}</NavLink>}
+          {/* the sign-out button leaves the top bar on a phone, to make room for the burger: it is the last item of the menu instead */}
+          <button type="button" className="navsignout" onClick={onSignOut}>
+            {t('signOut')}
+          </button>
         </nav>
       )}
 
