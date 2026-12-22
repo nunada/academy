@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
 import { sfx } from '../../lib/sound'
-import { fitNonoBoard, gridView, tierName } from '../../lib/gridview'
+import { NONO_SEP, fitNonoBoard, gridView, nonoGroup, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NgLevel, type NgTier } from '../../content/nonogram'
 import { Clock, LevelTime, SaveNote, PauseArea, Solved, RestartConfirm, levelSpoken, resultOf, type Result } from './PuzzleExtras'
@@ -66,6 +66,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const clueOfLine = (li: number): number[] => (li < h ? puzzle.rowClues[li] : puzzle.colClues[li - h])
   const rowEm = Math.max(...sideClues.map((li) => clueEm(clueOfLine(li))))
   const colCount = Math.max(...topClues.map((li) => clueOfLine(li).length))
+  // the cells come in equal groups, with a thicker line between two groups (8 is 4+4, 10 is 5+5, 12 is 4+4+4; see nonoGroup). Each thicker line has a narrow track of its own in the grid,
+  // so it never lies on a cell's border; the tracks are counted from 1, the numbers take the first one
+  const gx = nonoGroup(cols)
+  const gy = nonoGroup(rows)
+  const colTrack = (c: number): number => 2 + c + (gx ? Math.floor(c / gx) : 0)
+  const rowTrack = (r: number): number => 2 + r + (gy ? Math.floor(r / gy) : 0)
+  const tracks = (n: number, g: number): string => Array.from({ length: n }, (_, i) => `${fit.cell}px${g && (i + 1) % g === 0 && i + 1 < n ? ` ${NONO_SEP}px` : ''}`).join(' ')
 
   // a note that is not info is a problem; 'good' is info that the board is right so far
   const say = (text: string, kind: boolean | 'good' = false) => {
@@ -287,12 +294,12 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const announcement = `${t('Row', 'Baris')} ${curRow + 1}, ${t('column', 'kolom')} ${curCol + 1}: ${markName(cur)}. ${t('Row numbers', 'Angka baris')}: ${spoken(sideClues[curRow])}. ${t('Column numbers', 'Angka kolom')}: ${spoken(topClues[curCol])}.`
   /** the numbers of a line: dimmed when the line shows them, a ring when it can not (a mistake) */
   // (the class names start with ng: `row` is a class of the whole site, and would lay the numbers out in its own way)
-  const clueBox = (li: number, where: 'ngcol' | 'ngrow', key: string) => {
+  const clueBox = (li: number, where: 'ngcol' | 'ngrow', key: string, place: CSSProperties) => {
     const l = analysis.lines[li]
     const state = l.status === 'bad' ? ' ngbad' : l.status === 'ok' ? ' ngok' : ''
     const clue = clueOfLine(li)
     return (
-      <div key={key} className={`ngclue ${where}${state}`} aria-hidden="true">
+      <div key={key} className={`ngclue ${where}${state}`} style={place} aria-hidden="true">
         {(clue.length ? clue : [0]).map((n, k) => (
           <b key={k}>{n}</b>
         ))}
@@ -301,16 +308,21 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   }
   const cellBox = (i: number, k: number, r: number) => {
     const m = marks.current[i]
-    // a thicker line after every fifth row and column, to count by
-    const g = [(k + 1) % 5 === 0 && k + 1 < cols ? 'g5r' : '', (r + 1) % 5 === 0 && r + 1 < rows ? 'g5b' : ''].filter(Boolean).join(' ')
-    const cls = ['ngc', m === FILL ? 'fill' : m === CROSS ? 'cross' : '', g, i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
+    const cls = ['ngc', m === FILL ? 'fill' : m === CROSS ? 'cross' : '', i === cur ? 'cur' : '', flash === i ? 'flash' : '', won ? 'won' : ''].filter(Boolean).join(' ')
     return (
-      <div key={i} data-i={i} className={cls} aria-hidden="true">
+      <div key={i} data-i={i} className={cls} style={{ gridColumn: colTrack(k), gridRow: rowTrack(r) }} aria-hidden="true">
         {m === CROSS ? '×' : ''}
       </div>
     )
   }
-  const style = { '--cols': cols, '--cell': `${fit.cell}px`, '--gap': `${fit.gap}px`, '--edge': `${fit.edge}px`, '--side': `${fit.side}px`, '--head': `${fit.head}px`, '--nf': `${fit.font}px` } as CSSProperties
+  const style = {
+    gridTemplateColumns: `${fit.side}px ${tracks(cols, gx)}`,
+    gridTemplateRows: `${fit.head}px ${tracks(rows, gy)}`,
+    '--cell': `${fit.cell}px`,
+    '--gap': `${fit.gap}px`,
+    '--edge': `${fit.edge}px`,
+    '--nf': `${fit.font}px`,
+  } as CSSProperties
   const todo = analysis.lines.filter((l) => l.status !== 'ok').length
 
   return (
@@ -319,8 +331,13 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         <button type="button" className="btn ghost sm" onClick={onExit}>
           {t('All puzzles', 'Semua teka-teki')}
         </button>
-        <span className="pill brand">
-          {tc(tierName(tier, wide))} · {index + 1}
+        <span className="pill brand ngpill" title={`${tc(tierName(tier, wide))} · ${index + 1}`}>
+          {/* a phone has no room for the name of the size beside the clock: it shows the size alone */}
+          <span className="nglong">{tc(tierName(tier, wide))}</span>
+          <span className="ngshort">
+            {cols}×{rows}
+          </span>{' '}
+          · {index + 1}
         </span>
         <Clock clock={clock} best={best} onToggle={togglePause} />
       </div>
@@ -381,13 +398,20 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
             onPointerUp={up}
             onPointerCancel={up}
           >
-            <div className="ngcorner" aria-hidden="true" />
-            {topClues.map((li, c) => clueBox(li, 'ngcol', `c${c}`))}
+            <div className="ngcorner" style={{ gridColumn: 1, gridRow: 1 }} aria-hidden="true" />
+            {topClues.map((li, c) => clueBox(li, 'ngcol', `c${c}`, { gridColumn: colTrack(c), gridRow: 1 }))}
             {Array.from({ length: rows }, (_, r) => (
               <Fragment key={r}>
-                {clueBox(sideClues[r], 'ngrow', `r${r}`)}
+                {clueBox(sideClues[r], 'ngrow', `r${r}`, { gridColumn: 1, gridRow: rowTrack(r) })}
                 {acrossLine(r).map((i, k) => cellBox(i, k, r))}
               </Fragment>
+            ))}
+            {/* the thicker lines between the groups of cells, each in its own track: across the rows of cells, and along the columns of cells */}
+            {Array.from({ length: gx ? cols / gx - 1 : 0 }, (_, k) => (
+              <div key={`sx${k}`} className="ngsep" style={{ gridColumn: colTrack((k + 1) * gx) - 1, gridRow: '2 / -1' }} aria-hidden="true" />
+            ))}
+            {Array.from({ length: gy ? rows / gy - 1 : 0 }, (_, k) => (
+              <div key={`sy${k}`} className="ngsep" style={{ gridRow: rowTrack((k + 1) * gy) - 1, gridColumn: '2 / -1' }} aria-hidden="true" />
             ))}
           </div>
         </div>
@@ -417,8 +441,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         </div>
         <p className="small muted nghelp">
           {t(
-            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed. A thicker line is drawn after every fifth cell, to count by.',
-            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi. Garis yang lebih tebal ada setiap lima petak, untuk membantu menghitung.',
+            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed. A thicker line splits a large board into equal groups of 3, 4 or 5 cells, to count by.',
+            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi. Garis yang lebih tebal membagi papan besar menjadi kelompok 3, 4, atau 5 petak yang sama besar, untuk membantu menghitung.',
           )}
         </p>
       </PauseArea>
