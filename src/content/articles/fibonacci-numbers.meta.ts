@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'bilangan fibonacci, barisan fibonacci, rumus fibonacci, rumus binet, suku ke-n fibonacci, fibonacci di python, penggandaan cepat fibonacci, perpangkatan matriks fibonacci, identitas cassini, teorema zeckendorf, periode pisano, menaiki tangga fibonacci, fibonacci di alam, spiral fibonacci, fibonacci dan algoritma euclid, bilangan lucas, rumus bilangan fibonacci ke-n, cara menghitung bilangan fibonacci dengan cepat, perbandingan bilangan fibonacci dan rasio emas, cara menaiki n anak tangga dengan satu atau dua langkah',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 20,
   about: [
     { name: { en: 'Fibonacci sequence', id: 'Bilangan Fibonacci' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Fibonacci_sequence', id: 'https://id.wikipedia.org/wiki/Bilangan_Fibonacci' } },

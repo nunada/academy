@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static graph on a plain canvas with axes and numbers on them: the figure items are the only things in it, with no sliders and nothing to drag. The
@@ -342,7 +342,7 @@ Multiply the second by $2$ to get $2x+4y=70$, subtract the first: $y=10$. Then $
 
 *A boat on a river.* A boat goes $18$ km/h with the current and $12$ km/h against it. If $x$ is the speed of the boat in still water and $y$ the speed of the current, then $x+y=18$ and $x-y=12$. Adding gives $2x=30$, so the boat does $15$ km/h and the current is $3$ km/h.
 
-The most common slip is writing both equations about the same fact. Each equation should use a *different* piece of information; if the second could be got from the first, you will meet $0=0$. And always check against the story: an age of $-3$ or a price of $0.5$ people may be a clue that an equation was set up wrongly.`,
+The most common slip is writing both equations about the same fact. Each equation should use a *different* piece of information; if the second could be got from the first, you will meet $0=0$. And always check against the story: an age of $-3$ or half a person may be a clue that an equation was set up wrongly.`,
             T`**Selesaikan soal cerita dengan dua bilangan tak diketahui dalam lima langkah: namai kedua bilangan tak diketahui beserta satuannya, tulis satu persamaan untuk tiap fakta, selesaikan sistemnya, periksa jawaban terhadap kata-kata soal, dan jawab dengan satu kalimat.** Persamaannya bagian yang sulit; menyelesaikannya sama seperti di atas.
 
 *Tiket.* Dua tiket dewasa dan tiga tiket anak harganya Rp60.000 seluruhnya, dan satu tiket dewasa dan dua tiket anak Rp35.000. Misalkan $x$ harga tiket dewasa dan $y$ harga tiket anak, dalam ribu rupiah:
@@ -353,7 +353,7 @@ Kalikan yang kedua dengan $2$ untuk mendapat $2x+4y=70$, kurangkan yang pertama:
 
 *Perahu di sungai.* Sebuah perahu melaju $18$ km/jam searah arus dan $12$ km/jam melawan arus. Bila $x$ kecepatan perahu di air tenang dan $y$ kecepatan arus, maka $x+y=18$ dan $x-y=12$. Menjumlahkan memberi $2x=30$, sehingga perahu melaju $15$ km/jam dan arusnya $3$ km/jam.
 
-Kekeliruan paling umum adalah menulis kedua persamaan tentang fakta yang sama. Tiap persamaan harus memakai informasi yang *berbeda*; bila yang kedua dapat diperoleh dari yang pertama, kamu akan bertemu $0=0$. Dan selalu periksa terhadap ceritanya: umur $-3$ atau harga $0{,}5$ orang bisa menjadi petunjuk bahwa sebuah persamaan disusun salah.`,
+Kekeliruan paling umum adalah menulis kedua persamaan tentang fakta yang sama. Tiap persamaan harus memakai informasi yang *berbeda*; bila yang kedua dapat diperoleh dari yang pertama, kamu akan bertemu $0=0$. Dan selalu periksa terhadap ceritanya: umur $-3$ atau setengah orang bisa menjadi petunjuk bahwa sebuah persamaan disusun salah.`,
           ),
         },
       ],
@@ -810,7 +810,7 @@ infinitely many solutions
             prompt: L('Elimination of x from two equations leaves 0 = 5. What does that tell you?', 'Eliminasi x dari dua persamaan menyisakan 0 = 5. Apa artinya?'),
             options: [L('the lines are parallel: no solution', 'garisnya sejajar: tidak ada penyelesaian'), L('the lines are the same: infinitely many solutions', 'garisnya sama: tak terhingga penyelesaian'), L('x = 5', 'x = 5'), L('the lines cross at the origin', 'garis berpotongan di titik asal')],
             answer: 0,
-            explain: L('$0=5$ is false for every $x$ and $y$, so no pair satisfies both equations. The lines have the same direction (the unknowns cancelled) but are not the same line.', '$0=5$ salah untuk setiap $x$ dan $y$, jadi tak ada pasangan yang memenuhi kedua persamaan. Garisnya berarah sama (bilangan tak diketahui habis) tetapi bukan garis yang sama.'),
+            explain: L('$0=5$ is false for every $x$ and $y$, so no pair satisfies both equations. The lines have the same direction (the unknowns canceled) but are not the same line.', '$0=5$ salah untuk setiap $x$ dan $y$, jadi tak ada pasangan yang memenuhi kedua persamaan. Garisnya berarah sama (bilangan tak diketahui habis) tetapi bukan garis yang sama.'),
             hint: L('Is 0 = 5 a true statement? What does it say about any x and y?', 'Apakah 0 = 5 pernyataan benar? Apa katanya tentang x dan y mana pun?'),
           },
         },

@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -136,7 +136,7 @@ Syaratnya memberi $F(1)=1+C=-1$, sehingga $C=-2$ dan $F(x)=x^3-2$. Dari semua ku
 - $\int\frac{dx}{1+k^2x^2}=\frac1k\arctan kx+C$
 - $\int\frac{dx}{x\sqrt{k^2x^2-1}}=\arcsec kx+C$, for $kx>1$
 
-Every line is proved by differentiating its right side. For instance the derivative of $\frac1k\tan kx$ is $\frac1k\cdot k\sec^2kx=\sec^2kx$: the factor $k$ that the chain rule brings out is cancelled by the $\frac1k$ in front. That $\frac1k$ is why the formulas hold with $kx$ inside, and also with $kx+b$, but not with a curved inside such as $x^2$.
+Every line is proved by differentiating its right side. For instance the derivative of $\frac1k\tan kx$ is $\frac1k\cdot k\sec^2kx=\sec^2kx$: the factor $k$ that the chain rule brings out is canceled by the $\frac1k$ in front. That $\frac1k$ is why the formulas hold with $kx$ inside, and also with $kx+b$, but not with a curved inside such as $x^2$.
 
 **Example 3.** Each line uses one formula.
 - $\int x^5\,dx=\frac{x^6}{6}+C$, the power rule with $n=5$.
@@ -195,7 +195,7 @@ $$F(x)=6\sqrt x-\frac12\cos2x+C.$$
 $$\int(x^2-2x+5)\,dx=\frac{x^3}{3}-x^2+5x+C,$$
 with a single $C$ written once.
 
-**No product rule backward.** The derivative of a product is not the product of the derivatives, and the antiderivative of a product is not the product of the antiderivatives: $\int x\cos x\,dx$ is not $\frac{x^2}{2}\sin x+C$. It is $x\sin x+\cos x+C$, as differentiating shows, and finding it needs integration by parts, a method of a later chapter. A product of powers of $x$, though, can be multiplied out first: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, which is $\frac25x^{5/2}+\frac23x^{3/2}+C$. In the same way a quotient by a single power of $x$ is split term by term: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, which is $\frac{x^2}{2}+\ln|x|+C$.
+**No product rule backward.** The derivative of a product is not the product of the derivatives, and the antiderivative of a product is not the product of the antiderivatives: $\int x\cos x\,dx$ is not $\frac{x^2}{2}\sin x+C$. It is $x\sin x+\cos x+C$, as differentiating shows, and finding it needs integration by parts, a method beyond this article. A product of powers of $x$, though, can be multiplied out first: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, which is $\frac25x^{5/2}+\frac23x^{3/2}+C$. In the same way a quotient by a single power of $x$ is split term by term: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, which is $\frac{x^2}{2}+\ln|x|+C$.
 
 Type a function below. The widget splits it into terms, names the formula of each, and checks the result by differentiating it back; products and functions of functions that the table does not cover are refused with the reason.`,
             T`**Antiturunan $kf(x)$ adalah $kF(x)$, dan antiturunan $f(x)\pm g(x)$ adalah $F(x)\pm G(x)$: konstanta keluar, dan jumlah serta selisih dikerjakan suku demi suku.** Kedua aturan ini adalah [aturan turunan](article:differentiation-rules) untuk kelipatan konstanta dan jumlah yang dibaca terbalik, dan keduanya dibuktikan dengan menurunkan.
@@ -207,7 +207,7 @@ $$F(x)=6\sqrt x-\frac12\cos2x+C.$$
 $$\int(x^2-2x+5)\,dx=\frac{x^3}{3}-x^2+5x+C,$$
 dengan satu $C$ yang ditulis sekali.
 
-**Tidak ada aturan perkalian terbalik.** Turunan hasil kali bukan hasil kali turunan, dan antiturunan hasil kali bukan hasil kali antiturunan: $\int x\cos x\,dx$ bukan $\frac{x^2}{2}\sin x+C$. Hasilnya $x\sin x+\cos x+C$, seperti ditunjukkan dengan menurunkan, dan mencarinya memerlukan integral parsial, metode dari bab selanjutnya. Namun hasil kali pangkat-pangkat $x$ dapat dijabarkan dulu: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, yaitu $\frac25x^{5/2}+\frac23x^{3/2}+C$. Dengan cara yang sama hasil bagi oleh satu pangkat $x$ dipecah suku demi suku: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, yaitu $\frac{x^2}{2}+\ln|x|+C$.
+**Tidak ada aturan perkalian terbalik.** Turunan hasil kali bukan hasil kali turunan, dan antiturunan hasil kali bukan hasil kali antiturunan: $\int x\cos x\,dx$ bukan $\frac{x^2}{2}\sin x+C$. Hasilnya $x\sin x+\cos x+C$, seperti ditunjukkan dengan menurunkan, dan mencarinya memerlukan integral parsial, metode di luar artikel ini. Namun hasil kali pangkat-pangkat $x$ dapat dijabarkan dulu: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, yaitu $\frac25x^{5/2}+\frac23x^{3/2}+C$. Dengan cara yang sama hasil bagi oleh satu pangkat $x$ dipecah suku demi suku: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, yaitu $\frac{x^2}{2}+\ln|x|+C$.
 
 Ketik sebuah fungsi di bawah. Widget memecahnya menjadi suku, menyebut rumus masing-masing, dan memeriksa hasilnya dengan menurunkannya kembali; hasil kali dan fungsi dari fungsi yang tidak dicakup tabel ditolak beserta alasannya.`,
           ),

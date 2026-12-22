@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -65,7 +65,7 @@ The tangent line at $x=a$ passes through $(a,f(a))$ with slope $f'(a)$, so its p
 $$L(x)=f(a)+f'(a)(x-a)$$
 is the *linearization* of $f$ at $a$. The approximation $f(x)\approx L(x)$ is the *standard linear approximation* of $f$ at $a$, and the point $x=a$ is the *center* of the approximation.
 
-**Why it works.** The definition of the derivative says that the quotient $\frac{f(x)-f(a)}{x-a}$ is close to $f'(a)$ when $x$ is close to $a$, that is, $f(x)-f(a)\approx f'(a)(x-a)$. Both $f(x)-f(a)$ and $f'(a)(x-a)$ shrink to $0$ as $x\to a$, but the first agrees with the second to better than a multiple of $x-a$, and this is what "close" means here. A function with a corner or a vertical tangent at $a$ has no derivative there, so it has no linearization at $a$.
+**Why it works.** The definition of the derivative says that the quotient $\frac{f(x)-f(a)}{x-a}$ is close to $f'(a)$ when $x$ is close to $a$, that is, $f(x)-f(a)\approx f'(a)(x-a)$. Both $f(x)-f(a)$ and $f'(a)(x-a)$ shrink to $0$ as $x\to a$, but their difference shrinks faster than $x-a$ itself, and this is what "close" means here. A function with a corner or a vertical tangent at $a$ has no derivative there, so it has no linearization at $a$.
 
 **What it is for.** Nobody would use a linearization to find one particular square root, because a calculator is better. Its use is to replace a complicated formula by a simple one over a whole interval of values, when the small error is tolerable, and to understand how an output reacts to a small change of the input. Zoom in below and read the table: each tenfold magnification makes the gap between the curve and the line about a hundred times smaller.`,
             T`**Linearisasi $f$ di $a$ adalah fungsi linear $L(x)=f(a)+f'(a)(x-a)$, yang grafiknya adalah garis singgung $y=f(x)$ di $(a,f(a))$.** Alasan ia berguna adalah bahwa kurva terdiferensialkan berperilaku secara lokal seperti garis singgungnya: perbesar grafik di sekitar titik itu dan ia mendatar, sampai kurva dan garis tidak dapat dibedakan. Untuk $y=x^2$ di $(1,1)$ garis singgungnya $y=2x-1$, dan pada jendela selebar sekitar $0{,}006$ kedua grafik tampak sama.
@@ -76,7 +76,7 @@ Garis singgung di $x=a$ melalui $(a,f(a))$ dengan gradien $f'(a)$, sehingga pers
 $$L(x)=f(a)+f'(a)(x-a)$$
 adalah *linearisasi* $f$ di $a$. Hampiran $f(x)\approx L(x)$ adalah *hampiran linear baku* $f$ di $a$, dan titik $x=a$ adalah *pusat* hampiran.
 
-**Mengapa berhasil.** Definisi turunan mengatakan bahwa hasil bagi $\frac{f(x)-f(a)}{x-a}$ dekat dengan $f'(a)$ ketika $x$ dekat dengan $a$, yaitu $f(x)-f(a)\approx f'(a)(x-a)$. Baik $f(x)-f(a)$ maupun $f'(a)(x-a)$ menyusut ke $0$ saat $x\to a$, tetapi yang pertama sesuai dengan yang kedua dengan ketelitian lebih baik daripada suatu kelipatan $x-a$, dan inilah arti "dekat" di sini. Fungsi dengan sudut atau garis singgung tegak di $a$ tidak memiliki turunan di sana, sehingga tidak memiliki linearisasi di $a$.
+**Mengapa berhasil.** Definisi turunan mengatakan bahwa hasil bagi $\frac{f(x)-f(a)}{x-a}$ dekat dengan $f'(a)$ ketika $x$ dekat dengan $a$, yaitu $f(x)-f(a)\approx f'(a)(x-a)$. Baik $f(x)-f(a)$ maupun $f'(a)(x-a)$ menyusut ke $0$ saat $x\to a$, tetapi selisih keduanya menyusut lebih cepat daripada $x-a$ sendiri, dan inilah arti "dekat" di sini. Fungsi dengan sudut atau garis singgung tegak di $a$ tidak memiliki turunan di sana, sehingga tidak memiliki linearisasi di $a$.
 
 **Untuk apa.** Tidak ada yang memakai linearisasi untuk mencari satu akar kuadrat tertentu, karena kalkulator lebih baik. Gunanya adalah mengganti rumus rumit dengan yang sederhana pada seluruh selang nilai, ketika galat kecilnya dapat diterima, dan memahami bagaimana output bereaksi terhadap perubahan kecil pada input. Perbesar di bawah dan baca tabelnya: setiap pembesaran sepuluh kali membuat selisih antara kurva dan garis sekitar seratus kali lebih kecil.`,
           ),
@@ -129,7 +129,7 @@ The last row is the most useful: it is the linearization of $f(x)=(1+x)^k$, wher
 $$\sqrt{1+x}\approx1+\frac x2$$
 $$\frac{1}{1-x}\approx1+x$$
 $$\frac{1}{\sqrt{1-x^2}}\approx1+\frac{x^2}{2}$$
-and, with $k$ a power, $\sqrt[3]{1+5x^4}\approx1+\frac{5x^4}{3}$. It also estimates powers of numbers close to $1$: $1.0002^{50}\approx1+50\cdot0.0002=1.01$ (the true value is $1.010049$) and $\sqrt[3]{1.009}\approx1+\frac{0.009}{3}=1.003$. Try your own function, center and $x$ below.`,
+and, with $k=\frac13$, $\sqrt[3]{1+5x^4}\approx1+\frac{5x^4}{3}$. It also estimates powers of numbers close to $1$: $1.0002^{50}\approx1+50\cdot0.0002=1.01$ (the true value is $1.010049$) and $\sqrt[3]{1.009}\approx1+\frac{0.009}{3}=1.003$. Try your own function, center and $x$ below.`,
             T`**Untuk mencari linearisasi, hitung $f(a)$ dan $f'(a)$ di pusat dan masukkan ke $L(x)=f(a)+f'(a)(x-a)$; ia teliti untuk $x$ dekat $a$ dan makin kurang teliti saat $x$ menjauh.**
 
 **Contoh 1.** Tentukan linearisasi $f(x)=\sqrt{1+x}$ di $a=0$. Karena $f'(x)=\frac{1}{2\sqrt{1+x}}$, kita punya $f(0)=1$ dan $f'(0)=\frac12$, sehingga
@@ -166,7 +166,7 @@ Baris terakhir yang paling berguna: ia linearisasi $f(x)=(1+x)^k$, dengan $f(0)=
 $$\sqrt{1+x}\approx1+\frac x2$$
 $$\frac{1}{1-x}\approx1+x$$
 $$\frac{1}{\sqrt{1-x^2}}\approx1+\frac{x^2}{2}$$
-dan, dengan $k$ sebuah pangkat, $\sqrt[3]{1+5x^4}\approx1+\frac{5x^4}{3}$. Ia juga memperkirakan pangkat bilangan yang dekat dengan $1$: $1{,}0002^{50}\approx1+50\cdot0{,}0002=1{,}01$ (nilai sebenarnya $1{,}010049$) dan $\sqrt[3]{1{,}009}\approx1+\frac{0{,}009}{3}=1{,}003$. Cobalah fungsi, pusat, dan $x$ buatanmu sendiri di bawah.`,
+dan, dengan $k=\frac13$, $\sqrt[3]{1+5x^4}\approx1+\frac{5x^4}{3}$. Ia juga memperkirakan pangkat bilangan yang dekat dengan $1$: $1{,}0002^{50}\approx1+50\cdot0{,}0002=1{,}01$ (nilai sebenarnya $1{,}010049$) dan $\sqrt[3]{1{,}009}\approx1+\frac{0{,}009}{3}=1{,}003$. Cobalah fungsi, pusat, dan $x$ buatanmu sendiri di bawah.`,
           ),
         },
         { kind: 'widget', name: 'linearize' },
@@ -189,7 +189,7 @@ Unlike $dx$, the variable $dy$ is always dependent: it depends on both $x$ and $
 
 **The geometric meaning.** Set $x=a$ and $dx=\Delta x$. The true change of $y=f(x)$ is $\Delta y=f(a+dx)-f(a)$. The corresponding change of the tangent line $L$ is
 $$\Delta L=L(a+dx)-L(a)=f'(a)\,dx=dy.$$
-So $dy$ is the change of the *linearization*, the rise of the tangent line over the run $dx$, whereas $\Delta y$ is the rise of the *curve*. They are close when $dx$ is small, and the move of the slider below shows the difference.
+So $dy$ is the change of the *linearization*, the rise of the tangent line over the run $dx$, whereas $\Delta y$ is the rise of the *curve*. They are close when $dx$ is small, and moving the slider below shows the difference.
 
 **Differential forms.** We sometimes write $df=f'(x)\,dx$ and call $df$ the differential of $f$; for $f(x)=3x^2-6$ it is $df=d\left(3x^2-6\right)=6x\,dx$. Every differentiation rule has a differential form: $\frac{d(u+v)}{dx}=\frac{du}{dx}+\frac{dv}{dx}$ becomes $d(u+v)=du+dv$, and $d(\sin u)=\cos u\,du$.
 
@@ -645,7 +645,7 @@ int main() {
             explain: L('$\\sqrt{1.08}\\approx1+\\frac{0.08}{2}=1.04$ (the true value is $1.03923$).', '$\\sqrt{1{,}08}\\approx1+\\frac{0{,}08}{2}=1{,}04$ (nilai sebenarnya $1{,}03923$).'),
             prompt: L('Estimate $\\sqrt{1.08}$ with the linearization of $\\sqrt{1+x}$ at $0$.', 'Perkirakan $\\sqrt{1{,}08}$ dengan linearisasi $\\sqrt{1+x}$ di $0$.'),
             given: String.raw`\sqrt{1.08}\approx v`,
-            blanks: [{ label: 'estimate =', answer: 1.04 }],
+            blanks: [{ label: { en: '\\text{estimate} =', id: '\\text{perkiraan} =' }, answer: 1.04 }],
           },
         },
         {
@@ -697,7 +697,7 @@ int main() {
             explain: L('$\\sqrt[3]{27.27}\\approx3+\\frac{1}{27}(0.27)=3.01$.', '$\\sqrt[3]{27{,}27}\\approx3+\\frac{1}{27}(0{,}27)=3{,}01$.'),
             prompt: L('Use the center $a=27$ to estimate $\\sqrt[3]{27.27}$.', 'Pakai pusat $a=27$ untuk memperkirakan $\\sqrt[3]{27{,}27}$.'),
             given: String.raw`\sqrt[3]{27.27}\approx v`,
-            blanks: [{ label: 'estimate =', answer: 3.01 }],
+            blanks: [{ label: { en: '\\text{estimate} =', id: '\\text{perkiraan} =' }, answer: 3.01 }],
           },
         },
         {
@@ -710,7 +710,7 @@ int main() {
             explain: L('The relative error is multiplied by $n=3$: $3\\cdot0.5\\%=1.5\\%$.', 'Galat relatif dikalikan $n=3$: $3\\cdot0{,}5\\%=1{,}5\\%$.'),
             prompt: L('The edge of a cube is measured with an error of at most $0.5\\%$. What is the maximum percentage error in the volume?', 'Rusuk sebuah kubus diukur dengan galat paling besar $0{,}5\\%$. Berapa galat persen terbesar pada volumenya?'),
             given: String.raw`\text{error}=v\%`,
-            blanks: [{ label: 'error (%) =', answer: 1.5 }],
+            blanks: [{ label: { en: '\\text{error } (\\%) =', id: '\\text{galat } (\\%) =' }, answer: 1.5 }],
           },
         },
         {

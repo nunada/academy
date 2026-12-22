@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'konstruksi geometri, melukis dengan jangka dan penggaris, melukis ruas garis, menyalin ruas garis, melukis garis sumbu, mencari titik tengah ruas garis dengan jangka, melukis garis bagi sudut, menyalin sudut, melukis sudut 60 derajat, melukis sudut 90 derajat, melukis sudut 45 derajat, melukis sudut 30 derajat, melukis garis tegak lurus melalui sebuah titik, melukis garis sejajar melalui sebuah titik, membagi ruas garis menjadi bagian sama, membagi tiga sudut mustahil, sudut yang dapat dilukis, segi banyak yang dapat dilukis, segi tujuh belas Gauss, elemen Euklides, cara melukis dengan jangka',
   },
   published: '2026-10-24',
-  updated: '2026-10-24',
+  updated: '2026-12-22',
   readingMinutes: 24,
   about: [
     { name: { en: 'Straightedge and compass construction', id: 'Konstruksi dengan penggaris dan jangka' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Straightedge_and_compass_construction', id: 'https://en.wikipedia.org/wiki/Straightedge_and_compass_construction' } },

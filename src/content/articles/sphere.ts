@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -138,14 +138,14 @@ At height $z$ above the flat face, the slice of the half ball is a disc of radiu
 
 **Example 5.** With $r=5$ and $z=3$: the disc has radius $\sqrt{25-9}=4$ and area $16\pi$; the ring has area $25\pi-9\pi=16\pi$.
 
-The cylinder holds $\pi r^3$, the [cone](article:cone#volume) a third of it, so the half ball holds $\frac23\pi r^3$. Archimedes found this through the balance of a lever, and in China Zu Chongzhi and his son Zu Gengzhi, about 500 CE, used the same slices. It is also the ratio $1:2:3$ of the cone, the ball and the cylinder ([cone, sphere and cylinder](article:cylinder#sphere-and-cone)).`,
+The cylinder holds $\pi r^3$, the [cone](article:cone#volume) a third of it, so the half ball holds $\frac23\pi r^3$. Archimedes found this through the balance of a lever, and in China Zu Chongzhi and his son Zu Gengzhi, about 500 CE, used the same idea of comparing slices. It is also the ratio $1:2:3$ of the cone, the ball and the cylinder ([cone, sphere and cylinder](article:cylinder#sphere-and-cone)).`,
             T`**Iris setengah bola dan tabung dengan jari-jari dan tinggi $r$ yang di dalamnya diambil sebuah kerucut: pada setiap ketinggian kedua irisan memiliki luas yang sama, sehingga menurut prinsip Cavalieri kedua bangun memiliki volume yang sama, $\pi r^3-\frac13\pi r^3=\frac23\pi r^3$, dan bola utuh dua kalinya.**
 
 Pada ketinggian $z$ di atas sisi datarnya, irisan setengah bola berupa cakram berjari-jari $\sqrt{r^2-z^2}$, dengan luas $\pi(r^2-z^2)$. Tabungnya berjari-jari $r$, dan kerucut berdiri terbalik di dalamnya dengan titik puncak di pusat alas, sehingga pada ketinggian $z$ jari-jarinya $z$; irisan sisanya berupa cincin di antara $z$ dan $r$, dengan luas $\pi r^2-\pi z^2$. Kedua luas sama pada setiap ketinggian.
 
 **Contoh 5.** Dengan $r=5$ dan $z=3$: cakramnya berjari-jari $\sqrt{25-9}=4$ dan berluas $16\pi$; cincinnya berluas $25\pi-9\pi=16\pi$.
 
-Tabung memuat $\pi r^3$, [kerucut](article:cone#volume) sepertiganya, sehingga setengah bola memuat $\frac23\pi r^3$. Archimedes menemukannya dengan keseimbangan tuas, dan di Tiongkok Zu Chongzhi dan putranya Zu Gengzhi, sekitar tahun 500, memakai irisan yang sama. Ini juga perbandingan $1:2:3$ antara kerucut, bola, dan tabung ([kerucut, bola, dan tabung](article:cylinder#sphere-and-cone)).`,
+Tabung memuat $\pi r^3$, [kerucut](article:cone#volume) sepertiganya, sehingga setengah bola memuat $\frac23\pi r^3$. Archimedes menemukannya dengan keseimbangan tuas, dan di Tiongkok Zu Chongzhi dan putranya Zu Gengzhi, sekitar tahun 500, memakai gagasan yang sama, membandingkan irisan. Ini juga perbandingan $1:2:3$ antara kerucut, bola, dan tabung ([kerucut, bola, dan tabung](article:cylinder#sphere-and-cone)).`,
           ),
         },
         { kind: 'widget', name: 'sbslice' },

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'turunan sebagai laju perubahan, kecepatan dan laju, percepatan, sentakan, rumus jatuh bebas, benda dilempar ke atas, perpindahan dan jarak total, gerak sepanjang garis lurus, biaya marjinal, pendapatan marjinal, laba marjinal, tarif pajak marjinal, kepekaan terhadap perubahan, laju perubahan luas, laju perubahan volume, kecepatan dari data posisi, np gradient, satuan turunan, laju perubahan sesaat, makin cepat dan makin lambat',
   },
   published: '2026-10-14',
-  updated: '2026-10-14',
+  updated: '2026-12-22',
   readingMinutes: 18,
   about: [
     { name: { en: 'Velocity', id: 'Kecepatan' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Velocity', id: 'https://id.wikipedia.org/wiki/Kecepatan' } },

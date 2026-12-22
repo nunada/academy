@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -804,7 +804,7 @@ int main() {
             explain: L('The acceleration has the factor $(2\\pi b)^2$, so doubling $b$ multiplies it by $4$.', 'Percepatan memuat faktor $(2\\pi b)^2$, sehingga menggandakan $b$ mengalikannya dengan $4$.'),
             prompt: L('A piston moves as $s=A\\cos(2\\pi bt)$. By what factor does its greatest acceleration grow when the frequency $b$ is doubled?', 'Sebuah piston bergerak sebagai $s=A\\cos(2\\pi bt)$. Berapa kali lipat percepatan terbesarnya bertambah bila frekuensi $b$ digandakan?'),
             given: String.raw`\text{factor}=v`,
-            blanks: [{ label: 'factor =', answer: 4 }],
+            blanks: [{ label: { en: '\\text{factor} =', id: '\\text{faktor} =' }, answer: 4 }],
           },
         },
         {
@@ -817,7 +817,7 @@ int main() {
             explain: L('The cosine of the derivative is greatest, equal to $1$, when $x-101=0$.', 'Kosinus pada turunan terbesar, sama dengan $1$, bila $x-101=0$.'),
             prompt: L('The temperature is $y=20\\sin\\left(\\frac{2\\pi}{365}(x-101)\\right)-4$ on day $x$. On which day is it rising fastest?', 'Suhu adalah $y=20\\sin\\left(\\frac{2\\pi}{365}(x-101)\\right)-4$ pada hari ke-$x$. Pada hari ke berapa ia naik paling cepat?'),
             given: String.raw`x=v`,
-            blanks: [{ label: 'day =', answer: 101 }],
+            blanks: [{ label: { en: '\\text{day} =', id: '\\text{hari} =' }, answer: 101 }],
           },
         },
         {

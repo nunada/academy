@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -201,7 +201,7 @@ For $a=e$ that limit is $1$: $e$ is the base for which the curve $a^x$ leaves th
 $$\lim_{h\to0}(1+h)^{1/h}=e^1=e.$$
 This is the limit behind compound interest. With $h=\frac1n$ it reads $\left(1+\frac1n\right)^n\to e$: money that earns interest $12$ times a year grows by a factor $\left(1+\frac{1}{12}\right)^{12}\approx2.613$ over a year at a nominal rate of $100\%$, $365$ times a year by $2.7146$, and continuously by $e\approx2.71828$.
 
-**An honest remark.** The derivations above assume that the limits $\frac{a^h-1}{h}$ exist. They do, and a later chapter of the book defines $\ln$ and $e^x$ in a way that proves it; here they are taken as known.
+**An honest remark.** The derivations above assume that the limits $\frac{a^h-1}{h}$ exist. They do, and defining $\ln x$ as an area under $\frac1t$, with $e^x$ as its inverse, proves it; here they are taken as known.
 
 Shrink $h$ below and watch the three limits settle.`,
             T`**Untuk $a>0$, $\frac{d}{dx}a^x=a^x\ln a$, dan untuk $a>0$ dengan $a\ne1$, $\frac{d}{dx}\log_ax=\frac{1}{x\ln a}$.** Keduanya mengikuti dari logaritma natural. Menurut definisi $a^x=e^{x\ln a}$, sehingga dengan [aturan rantai](article:the-chain-rule#outside-inside) turunan eksponensial $e^{u}$ dengan $u=x\ln a$ adalah $e^{x\ln a}\cdot\ln a=a^x\ln a$. Dengan fungsi $u(x)$ di pangkat,
@@ -226,7 +226,7 @@ Untuk $a=e$ limit itu $1$: $e$ adalah basis yang kurva $a^x$-nya meninggalkan su
 $$\lim_{h\to0}(1+h)^{1/h}=e^1=e.$$
 Inilah limit di balik bunga majemuk. Dengan $h=\frac1n$ ia berbunyi $\left(1+\frac1n\right)^n\to e$: uang yang berbunga $12$ kali setahun tumbuh dengan faktor $\left(1+\frac{1}{12}\right)^{12}\approx2{,}613$ dalam setahun pada suku bunga nominal $100\%$, $365$ kali setahun dengan $2{,}7146$, dan terus-menerus dengan $e\approx2{,}71828$.
 
-**Catatan yang jujur.** Penurunan di atas mengasumsikan bahwa limit $\frac{a^h-1}{h}$ ada. Memang ada, dan bab kemudian dalam buku mendefinisikan $\ln$ dan $e^x$ dengan cara yang membuktikannya; di sini ia diterima sebagai diketahui.
+**Catatan yang jujur.** Penurunan di atas mengasumsikan bahwa limit $\frac{a^h-1}{h}$ ada. Memang ada, dan mendefinisikan $\ln x$ sebagai luas di bawah $\frac1t$, dengan $e^x$ sebagai inversnya, membuktikannya; di sini ia diterima sebagai diketahui.
 
 Kecilkan $h$ di bawah dan lihat ketiga limit itu menetap.`,
           ),

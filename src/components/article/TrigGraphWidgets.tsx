@@ -370,7 +370,7 @@ export function TrigGraphTransform() {
                 </td>
               </tr>
               <tr>
-                <th scope="row">{tc(wave ? L('midline, amplitude', 'garis tengah, amplitudo') : L('centre line', 'garis tengah'))}</th>
+                <th scope="row">{tc(wave ? L('midline, amplitude', 'garis tengah, amplitudo') : L('center line', 'garis tengah'))}</th>
                 <td>
                   y = {short(d, sep, 2)}
                   {wave ? `, ${tc(L('amplitude', 'amplitudo'))} ${short(Math.abs(g.a), sep, 2)}` : fn === 'tan' || fn === 'cot' ? `, ${tc(L('no amplitude: a stretches the graph', 'tanpa amplitudo: a meregangkan grafik'))}` : `, ${tc(L('tips at', 'ujung di'))} y = ${short(d - Math.abs(g.a), sep, 2)} ${tc(L('and', 'dan'))} ${short(d + Math.abs(g.a), sep, 2)}`}
@@ -421,7 +421,7 @@ interface ReadPreset {
   mode: 'angle' | 'time'
 }
 const READ_PRESETS: ReadPreset[] = [
-  { id: 'tide', name: L('a tide (hours, metres)', 'pasang surut (jam, meter)'), max: '2.9', min: '0.7', xMax: '3', xNext: '15.4', next: 'max', mode: 'time' },
+  { id: 'tide', name: L('a tide (hours, meters)', 'pasang surut (jam, meter)'), max: '2.9', min: '0.7', xMax: '3', xNext: '15.4', next: 'max', mode: 'time' },
   { id: 'mains', name: L('PLN mains voltage (ms, volts)', 'tegangan listrik PLN (ms, volt)'), max: '311.1', min: '-311.1', xMax: '5', xNext: '15', next: 'min', mode: 'time' },
   { id: 'wave', name: L('a wave drawn on degrees', 'gelombang pada sumbu derajat'), max: '3', min: '-1', xMax: '30', xNext: '150', next: 'max', mode: 'angle' },
 ]

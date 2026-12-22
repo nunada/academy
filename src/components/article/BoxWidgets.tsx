@@ -298,7 +298,7 @@ export function BoxFit() {
             </p>
             <p className="small muted" style={{ overflowWrap: 'anywhere' }}>
               {tc(L('Space diagonal', 'Diagonal ruang'))} <Tex src="\sqrt{l^2+w^2+h^2}" /> = {fmt(m.spaceDiagonal, sep, 3)}.{' '}
-              {r > longestFace && fits ? tc(L('It is longer than every face diagonal, so the rod has to lean across the inside of the box, from one corner towards the opposite one.', 'Ia lebih panjang daripada setiap diagonal sisi, sehingga batang harus miring melintasi bagian dalam balok, dari satu sudut ke arah sudut yang berhadapan.')) : ''}
+              {r > longestFace && fits ? tc(L('It is longer than every face diagonal, so the rod has to lean across the inside of the box, from one corner toward the opposite one.', 'Ia lebih panjang daripada setiap diagonal sisi, sehingga batang harus miring melintasi bagian dalam balok, dari satu sudut ke arah sudut yang berhadapan.')) : ''}
             </p>
             {whole && (
               <p className="small" style={{ overflowWrap: 'anywhere' }}>

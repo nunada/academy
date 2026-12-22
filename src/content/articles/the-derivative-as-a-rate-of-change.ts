@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -31,7 +31,7 @@ export const body: ArticleBody = {
       T`Kecepatan adalah $v=\frac{ds}{dt}$ dan tandanya adalah arah; laju adalah $|v|$; percepatan adalah $a=\frac{dv}{dt}=\frac{d^2s}{dt^2}$; sentakan adalah $\frac{da}{dt}$. Benda makin cepat bila $v$ dan $a$ bertanda sama dan makin lambat bila berbeda.`,
     ),
     L(
-      T`In free fall $s=4.9t^2$ metres gives $v=9.8t$ and the constant acceleration $9.8\ \text{m/s}^2$; a rock thrown up at $49$ m/s peaks after $5$ s at $122.5$ m and lands after $10$ s.`,
+      T`In free fall $s=4.9t^2$ meters gives $v=9.8t$ and the constant acceleration $9.8\ \text{m/s}^2$; a rock thrown up at $49$ m/s peaks after $5$ s at $122.5$ m and lands after $10$ s.`,
       T`Pada jatuh bebas $s=4{,}9t^2$ meter memberi $v=9{,}8t$ dan percepatan tetap $9{,}8\ \text{m/s}^2$; batu yang dilempar ke atas dengan $49$ m/s mencapai puncak setelah $5$ detik pada $122{,}5$ m dan mendarat setelah $10$ detik.`,
     ),
     L(
@@ -430,7 +430,7 @@ int main() {
 | ❌ When the velocity is zero the acceleration is zero | A rock at the top of its flight has $v=0$ but still $a=-9.8\ \text{m/s}^2$. |
 | ❌ The graph of $s$ against $t$ is the path of the body | The path is the line the body moves on; the graph shows position against time, and its slope is the velocity. |
 | ❌ Total distance equals displacement | Displacement is $s(t_1)-s(t_0)$; distance adds up the sizes of the changes of $s$ between the turns, so it can be larger (12 m against 4 m in the example). |
-| ❌ The average velocity is always $\frac{v_0+v_1}{2}$ | That holds only when the acceleration is constant. The average velocity is displacement over time. |
+| ❌ The average velocity is always $\frac{v_0+v_1}{2}$ | That holds for constant acceleration, but not in general. The average velocity is displacement over time. |
 | ❌ Marginal cost is the total cost divided by the number of units | That is the *average* cost. Marginal cost is the derivative $c'(x)$, the cost of one more unit. |
 | ❌ With a 28% marginal tax rate you pay 28% of your whole income in tax | You pay 28% of each *extra* unit of income; the marginal rate is $\frac{dT}{dI}$. |
 | ❌ The rate $\frac{dA}{dr}$ and the rate $\frac{dA}{dD}$ of a circle are the same | They differ because the variables differ: $\frac{dA}{dr}=2\pi r$ but $\frac{dA}{dD}=\frac{\pi D}{2}=\pi r$, half as large. |`,
@@ -443,7 +443,7 @@ int main() {
 | ❌ Saat kecepatan nol, percepatan juga nol | Batu di puncak lintasannya memiliki $v=0$ tetapi tetap $a=-9{,}8\ \text{m/s}^2$. |
 | ❌ Grafik $s$ terhadap $t$ adalah lintasan benda | Lintasannya adalah garis tempat benda bergerak; grafik memperlihatkan posisi terhadap waktu, dan gradiennya adalah kecepatan. |
 | ❌ Jarak total sama dengan perpindahan | Perpindahan adalah $s(t_1)-s(t_0)$; jarak menjumlahkan besar perubahan $s$ di antara putaran balik, sehingga dapat lebih besar (12 m terhadap 4 m pada contoh). |
-| ❌ Kecepatan rata-rata selalu $\frac{v_0+v_1}{2}$ | Itu hanya berlaku bila percepatannya tetap. Kecepatan rata-rata adalah perpindahan per waktu. |
+| ❌ Kecepatan rata-rata selalu $\frac{v_0+v_1}{2}$ | Itu berlaku untuk percepatan tetap, tetapi tidak secara umum. Kecepatan rata-rata adalah perpindahan per waktu. |
 | ❌ Biaya marjinal adalah biaya total dibagi banyak satuan | Itu biaya *rata-rata*. Biaya marjinal adalah turunan $c'(x)$, biaya satu satuan lagi. |
 | ❌ Dengan tarif pajak marjinal 28% kamu membayar 28% dari seluruh penghasilan | Kamu membayar 28% dari setiap satuan penghasilan *tambahan*; tarif marjinal adalah $\frac{dT}{dI}$. |
 | ❌ Laju $\frac{dA}{dr}$ dan laju $\frac{dA}{dD}$ pada lingkaran sama | Keduanya berbeda karena peubahnya berbeda: $\frac{dA}{dr}=2\pi r$ tetapi $\frac{dA}{dD}=\frac{\pi D}{2}=\pi r$, separuhnya. |`,
@@ -481,8 +481,8 @@ int main() {
             ],
             answer: [true, false, true, false, true, false],
             explain: L(
-              'Velocity has a sign and speed does not. At the top of a throw $v=0$ but $a=-9.8$. The average velocity is displacement over time, which equals $\\frac{v_0+v_1}{2}$ only for constant acceleration.',
-              'Kecepatan memiliki tanda dan laju tidak. Di puncak lemparan $v=0$ tetapi $a=-9{,}8$. Kecepatan rata-rata adalah perpindahan per waktu, yang sama dengan $\\frac{v_0+v_1}{2}$ hanya untuk percepatan tetap.',
+              'Velocity has a sign and speed does not. At the top of a throw $v=0$ but $a=-9.8$. The average velocity is displacement over time, which matches $\\frac{v_0+v_1}{2}$ for constant acceleration, but not in general.',
+              'Kecepatan memiliki tanda dan laju tidak. Di puncak lemparan $v=0$ tetapi $a=-9{,}8$. Kecepatan rata-rata adalah perpindahan per waktu, yang cocok dengan $\\frac{v_0+v_1}{2}$ untuk percepatan tetap, tetapi tidak secara umum.',
             ),
             hint: L('Think of a ball thrown straight up.', 'Bayangkan bola yang dilempar lurus ke atas.'),
           },
@@ -529,7 +529,7 @@ int main() {
             explain: L('$v=9.8t$, so $v(3)=29.4$ m/s.', '$v=9{,}8t$, sehingga $v(3)=29{,}4$ m/s.'),
             prompt: L('A ball falls $s=4.9t^2$ meters in $t$ seconds. What is its speed at $t=3$, in m/s?', 'Sebuah bola jatuh $s=4{,}9t^2$ meter dalam $t$ detik. Berapa lajunya di $t=3$, dalam m/s?'),
             given: String.raw`|v(3)|=v`,
-            blanks: [{ label: 'speed =', answer: 29.4 }],
+            blanks: [{ label: { en: '\\text{speed} =', id: '\\text{laju} =' }, answer: 29.4 }],
           },
         },
         {
@@ -670,7 +670,7 @@ int main() {
     { term: L('Speed', 'Laju'), definition: L('The absolute value of velocity, the rate of progress regardless of direction, which is never negative.', 'Nilai mutlak kecepatan, kemajuan tanpa memandang arah, yang tidak pernah negatif.') },
     { term: L('Acceleration', 'Percepatan'), definition: L('The derivative of velocity with respect to time, which is also the second derivative of position; it measures how fast a body gains or loses velocity.', 'Turunan kecepatan terhadap waktu, yang juga turunan kedua posisi; ia mengukur seberapa cepat benda menambah atau kehilangan kecepatan.') },
     { term: L('Jerk', 'Sentakan'), definition: L('The derivative of acceleration with respect to time, which is the third derivative of position; a ride is jerky when the acceleration changes abruptly.', 'Turunan percepatan terhadap waktu, yaitu turunan ketiga posisi; perjalanan tersentak-sentak bila percepatan berubah mendadak.') },
-    { term: L('Displacement', 'Perpindahan'), definition: L('The change in position from the start to the end of a time interval, found by subtracting the starting position from the final one; it can be smaller than the distance travelled.', 'Perubahan posisi dari awal sampai akhir selang waktu, diperoleh dengan mengurangkan posisi awal dari posisi akhir; ia dapat lebih kecil daripada jarak yang ditempuh.') },
+    { term: L('Displacement', 'Perpindahan'), definition: L('The change in position from the start to the end of a time interval, found by subtracting the starting position from the final one; it can be smaller than the distance traveled.', 'Perubahan posisi dari awal sampai akhir selang waktu, diperoleh dengan mengurangkan posisi awal dari posisi akhir; ia dapat lebih kecil daripada jarak yang ditempuh.') },
     { term: L('Marginal cost', 'Biaya marjinal'), definition: L('The derivative of the cost of production with respect to the number of units produced, which approximates the cost of making one more unit.', 'Turunan biaya produksi terhadap banyak satuan yang diproduksi, yang menghampiri biaya membuat satu satuan lagi.') },
     { term: L('Marginal revenue', 'Pendapatan marjinal'), definition: L('The derivative of revenue with respect to the number of units sold, which approximates the extra revenue from selling one more unit.', 'Turunan pendapatan terhadap banyak satuan yang terjual, yang menghampiri pendapatan tambahan dari menjual satu satuan lagi.') },
     { term: L('Sensitivity to change', 'Kepekaan terhadap perubahan'), definition: L('How strongly a function responds to a small change in its input, measured by the size of its derivative: the steeper the graph, the more sensitive the function.', 'Seberapa kuat suatu fungsi menanggapi perubahan kecil pada input-nya, diukur dengan besar turunannya: makin curam grafik, makin peka fungsi itu.') },

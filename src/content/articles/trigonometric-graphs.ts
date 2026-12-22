@@ -15,7 +15,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a
@@ -299,7 +299,7 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**On the unit circle all six functions of an angle $\theta$ are lengths you can see: sine and cosine are the height and the width of the point, the tangent is the height at which the ray through the point meets the line $x=1$, and the cotangent is the distance at which it meets the line $y=1$.** Put the point $P$ at the angle $\theta$ on the circle of radius $1$ (see [the unit circle](article:basic-trigonometry#unit-circle)). Extend the ray from the centre through $P$ until it meets the vertical line $x=1$. By similar triangles the height of the meeting point is $\frac{\sin\theta}{\cos\theta}=\tan\theta$, and the length of the ray up to it is $\frac{1}{\cos\theta}=\sec\theta$. Do the same with the horizontal line $y=1$: the meeting point is at $x=\cot\theta$ and the ray has length $\csc\theta$.
+            T`**On the unit circle all six functions of an angle $\theta$ are lengths you can see: sine and cosine are the height and the width of the point, the tangent is the height at which the ray through the point meets the line $x=1$, and the cotangent is the distance at which it meets the line $y=1$.** Put the point $P$ at the angle $\theta$ on the circle of radius $1$ (see [the unit circle](article:basic-trigonometry#unit-circle)). Extend the ray from the center through $P$ until it meets the vertical line $x=1$. By similar triangles the height of the meeting point is $\frac{\sin\theta}{\cos\theta}=\tan\theta$, and the length of the ray up to it is $\frac{1}{\cos\theta}=\sec\theta$. Do the same with the horizontal line $y=1$: the meeting point is at $x=\cot\theta$ and the ray has length $\csc\theta$.
 
 A graph is what you get by letting $\theta$ turn and plotting one of these lengths against the angle. Because all six come from one picture, their features can be read from it. The ray is parallel to the line $x=1$ when $\theta=90^\circ$, so it never meets it, and $\tan\theta$ and $\sec\theta$ do not exist there. The ray is parallel to the line $y=1$ when $\theta=0^\circ$ and $180^\circ$, and $\cot\theta$ and $\csc\theta$ do not exist. Those gaps are the **vertical asymptotes**. The sine and the cosine are shadows of a segment of length $1$, so they never exceed $1$, but the lines $x=1$ and $y=1$ are infinitely long, so the tangent and the cotangent can be any number.`,
             T`**Pada lingkaran satuan keenam fungsi sebuah sudut $\theta$ adalah panjang yang dapat dilihat: sinus dan kosinus adalah tinggi dan lebar titik, tangen adalah tinggi tempat sinar melalui titik itu memotong garis $x=1$, dan kotangen adalah jarak tempat ia memotong garis $y=1$.** Letakkan titik $P$ pada sudut $\theta$ di lingkaran berjari-jari $1$ (lihat [lingkaran satuan](article:basic-trigonometry#unit-circle)). Perpanjang sinar dari pusat melalui $P$ sampai memotong garis tegak $x=1$. Dengan segitiga sebangun tinggi titik potongnya $\frac{\sin\theta}{\cos\theta}=\tan\theta$, dan panjang sinar sampai ke sana $\frac{1}{\cos\theta}=\sec\theta$. Lakukan hal yang sama dengan garis mendatar $y=1$: titik potongnya di $x=\cot\theta$ dan sinar itu panjangnya $\csc\theta$.
@@ -319,7 +319,7 @@ Grafik adalah apa yang diperoleh dengan memutar $\theta$ dan menggambar salah sa
         {
           kind: 'text',
           text: L(
-            T`**The graph of $y=\tan x$ has a vertical asymptote at every $x=90^\circ+180^\circ n$, because $\tan x=\frac{\sin x}{\cos x}$ and the cosine is zero there; between two asymptotes it rises from far below to far above, and the whole picture repeats every $180^\circ$.** Follow one branch, from $-90^\circ$ to $90^\circ$. At $0^\circ$ the sine is $0$, so $\tan0^\circ=0$. As $x$ grows towards $90^\circ$ the sine approaches $1$ and the cosine approaches $0$ from the positive side, so the quotient grows without limit: the graph shoots up along the asymptote. Just after $90^\circ$ the cosine is a small negative number while the sine is still near $1$, so the tangent comes in from far below, passes through $0$ at $180^\circ$, and the next branch begins.
+            T`**The graph of $y=\tan x$ has a vertical asymptote at every $x=90^\circ+180^\circ n$, because $\tan x=\frac{\sin x}{\cos x}$ and the cosine is zero there; between two asymptotes it rises from far below to far above, and the whole picture repeats every $180^\circ$.** Follow one branch, from $-90^\circ$ to $90^\circ$. At $0^\circ$ the sine is $0$, so $\tan0^\circ=0$. As $x$ grows toward $90^\circ$ the sine approaches $1$ and the cosine approaches $0$ from the positive side, so the quotient grows without limit: the graph shoots up along the asymptote. Just after $90^\circ$ the cosine is a small negative number while the sine is still near $1$, so the tangent comes in from far below, passes through $0$ at $180^\circ$, and the next branch begins.
 
 The period is $180^\circ$ and not $360^\circ$ because half a turn sends the point $(\cos x,\sin x)$ to $(-\cos x,-\sin x)$: both signs change and the quotient does not notice, $\tan(x+180^\circ)=\tan x$. The other facts follow from the quotient. $\tan45^\circ=1$, since the sine and cosine are equal. $\tan(-x)=-\tan x$, so the graph is unchanged by a half turn about the origin. The tangent never has a highest or lowest point and rises on every branch, so its range is all real numbers and it has no amplitude. Its slope at $0$ is $1$ when $x$ is in radians, which is why $\tan x\approx x$ for small angles (the derivative is $\sec^2x$, see [the derivatives of the other four functions](article:derivatives-of-trigonometric-functions#other-four)). In radians the asymptotes are at $\frac{\pi}{2}+\pi n$ and the period is $\pi$.`,
             T`**Grafik $y=\tan x$ memiliki asimtot tegak di setiap $x=90^\circ+180^\circ n$, karena $\tan x=\frac{\sin x}{\cos x}$ dan kosinus bernilai nol di sana; di antara dua asimtot ia naik dari jauh di bawah ke jauh di atas, dan seluruh gambarnya berulang setiap $180^\circ$.** Ikuti satu cabang, dari $-90^\circ$ sampai $90^\circ$. Pada $0^\circ$ sinusnya $0$, sehingga $\tan0^\circ=0$. Ketika $x$ membesar menuju $90^\circ$ sinus mendekati $1$ dan kosinus mendekati $0$ dari sisi positif, sehingga hasil bagi membesar tanpa batas: grafik melesat naik sepanjang asimtot. Tepat setelah $90^\circ$ kosinus adalah bilangan negatif kecil sementara sinus masih dekat $1$, sehingga tangen datang dari jauh di bawah, melewati $0$ pada $180^\circ$, dan cabang berikutnya dimulai.
@@ -344,7 +344,7 @@ Periodenya $180^\circ$ dan bukan $360^\circ$ karena setengah putaran mengirim ti
 1. Sketch $y=\cos x$ lightly.
 2. Draw a dashed vertical asymptote at every zero of the cosine: $90^\circ$, $270^\circ$, and so on.
 3. Mark the points where the cosine is $1$ or $-1$ (its peaks and troughs). The secant has the same value there: $(0^\circ,1)$, $(180^\circ,-1)$, $(360^\circ,1)$.
-4. From each of these points draw a U-shaped branch that runs away from the axis towards the two nearest asymptotes: opening upwards where the cosine is positive and downwards where it is negative.
+4. From each of these points draw a U-shaped branch that runs away from the axis toward the two nearest asymptotes: opening upward where the cosine is positive and downward where it is negative.
 5. Check: the secant has the same sign as the cosine, and it never takes a value between $-1$ and $1$.
 
 The cosecant is the same with the sine: asymptotes at $0^\circ$, $180^\circ$, $360^\circ$, tips at $(90^\circ,1)$ and $(270^\circ,-1)$. The cotangent is $\frac{1}{\tan x}=\frac{\cos x}{\sin x}$: asymptotes where the tangent is $0$ (at $180^\circ n$), zeros where the tangent is undefined ($90^\circ+180^\circ n$), and it falls from far above to far below on every branch. It is the tangent reflected and shifted: $\cot x=-\tan(x-90^\circ)$.`,
@@ -371,12 +371,12 @@ Kosekan sama dengan memakai sinus: asimtot di $0^\circ$, $180^\circ$, $360^\circ
         {
           kind: 'text',
           text: L(
-            T`**The six graphs differ in four things you can read from the table: the period ($360^\circ$ for sine, cosine, secant and cosecant and $180^\circ$ for tangent and cotangent), the places where the function does not exist, the range, and where it is zero.** In the table $n$ is any whole number; the radian values of the periods are in brackets. Printed from the same data the checker compared with a scan of the graphs.
+            T`**The six graphs differ in four things you can read from the table: the period ($360^\circ$ for sine, cosine, secant and cosecant and $180^\circ$ for tangent and cotangent), the places where the function does not exist, the range, and where it is zero.** In the table $n$ is any integer; the radian values of the periods are in parentheses.
 
 ${factsTable('en')}
 
 **Symmetry.** Cosine and secant are *even*: $\cos(-x)=\cos x$, so the graph is its own mirror image in the $y$-axis. Sine, tangent, cosecant and cotangent are *odd*: $f(-x)=-f(x)$, so a half turn about the origin leaves the graph unchanged. Pick a function below, move the point along its graph, and read all of this in degrees or in radians.`,
-            T`**Keenam grafik berbeda dalam empat hal yang dapat dibaca dari tabel: periode ($360^\circ$ untuk sinus, kosinus, sekan, dan kosekan dan $180^\circ$ untuk tangen dan kotangen), tempat fungsi tidak ada, daerah hasil, dan tempat fungsi bernilai nol.** Dalam tabel $n$ adalah bilangan bulat apa saja; nilai radian periode ada di dalam tanda kurung. Dicetak dari data yang sama yang dibandingkan pengecek dengan pemindaian grafik.
+            T`**Keenam grafik berbeda dalam empat hal yang dapat dibaca dari tabel: periode ($360^\circ$ untuk sinus, kosinus, sekan, dan kosekan dan $180^\circ$ untuk tangen dan kotangen), tempat fungsi tidak ada, daerah hasil, dan tempat fungsi bernilai nol.** Dalam tabel $n$ adalah bilangan bulat apa saja; nilai radian periode ada di dalam tanda kurung.
 
 ${factsTable('id')}
 
@@ -449,7 +449,7 @@ ${factsTable('id')}
         {
           kind: 'text',
           text: L(
-            T`**A tangent is sketched from its asymptotes and three points.** For $y=a\tan(b(x-c))+d$ the period is $\frac{180^\circ}{|b|}$; put two neighbouring asymptotes at $x=c\pm\frac{90^\circ}{b}$, the graph crosses the line $y=d$ halfway between them at $x=c$, and a quarter of the way in from each asymptote, at $x=c\pm\frac{45^\circ}{b}$, it is at $y=d\pm a$ (because $\tan45^\circ=1$). Then draw the branch through these three points rising towards both asymptotes, and repeat it. For $y=2\tan\frac{x}{2}$: the period is $360^\circ$, the asymptotes are at $\pm180^\circ$, the crossing is at the origin and the points $(\pm90^\circ,\pm2)$ guide the curve.`,
+            T`**A tangent is sketched from its asymptotes and three points.** For $y=a\tan(b(x-c))+d$ the period is $\frac{180^\circ}{|b|}$; put two neighboring asymptotes at $x=c\pm\frac{90^\circ}{b}$, the graph crosses the line $y=d$ halfway between them at $x=c$, and a quarter of the way in from each asymptote, at $x=c\pm\frac{45^\circ}{b}$, it is at $y=d\pm a$ (because $\tan45^\circ=1$). Then draw the branch through these three points rising toward both asymptotes, and repeat it. For $y=2\tan\frac{x}{2}$: the period is $360^\circ$, the asymptotes are at $\pm180^\circ$, the crossing is at the origin and the points $(\pm90^\circ,\pm2)$ guide the curve.`,
             T`**Tangen dibuat sketsanya dari asimtot dan tiga titik.** Untuk $y=a\tan(b(x-c))+d$ periodenya $\frac{180^\circ}{|b|}$; letakkan dua asimtot bersebelahan di $x=c\pm\frac{90^\circ}{b}$, grafik memotong garis $y=d$ di tengah-tengah keduanya pada $x=c$, dan pada seperempat jalan dari tiap asimtot, di $x=c\pm\frac{45^\circ}{b}$, ia berada di $y=d\pm a$ (karena $\tan45^\circ=1$). Lalu gambar cabang melalui ketiga titik itu yang naik menuju kedua asimtot, dan ulangi. Untuk $y=2\tan\frac{x}{2}$: periodenya $360^\circ$, asimtotnya di $\pm180^\circ$, perpotongannya di titik asal dan titik $(\pm90^\circ,\pm2)$ memandu kurvanya.`,
           ),
         },
@@ -889,9 +889,9 @@ int main() {
           step: {
             kind: 'math',
             id: 'p4',
-            hints: [L(T`A tangent $\tan bx$ has period $\frac{180^\circ}{b}$.`, T`Tangen $\tan bx$ berperiode $\frac{180^\circ}{b}$.`), L(T`Neighbouring asymptotes are one period apart.`, T`Asimtot yang bersebelahan berjarak satu periode.`)],
+            hints: [L(T`A tangent $\tan bx$ has period $\frac{180^\circ}{b}$.`, T`Tangen $\tan bx$ berperiode $\frac{180^\circ}{b}$.`), L(T`Neighboring asymptotes are one period apart.`, T`Asimtot yang bersebelahan berjarak satu periode.`)],
             explain: L(T`The period of $\tan3x$ is $\frac{180^\circ}{3}=60^\circ$, and the asymptotes are one period apart.`, T`Periode $\tan3x$ adalah $\frac{180^\circ}{3}=60^\circ$, dan asimtotnya berjarak satu periode.`),
-            prompt: L(T`How far apart, in degrees, are two neighbouring asymptotes of $y=\tan3x$?`, T`Berapa jarak, dalam derajat, dua asimtot bersebelahan $y=\tan3x$?`),
+            prompt: L(T`How far apart, in degrees, are two neighboring asymptotes of $y=\tan3x$?`, T`Berapa jarak, dalam derajat, dua asimtot bersebelahan $y=\tan3x$?`),
             given: String.raw`d=v`,
             blanks: [{ label: 'd =', answer: 60 }],
           },
@@ -1068,7 +1068,7 @@ int main() {
         { name: L('Draw the base lightly', 'Gambar dasarnya dengan samar'), text: L('Sketch the cosine for the secant, or the sine for the cosecant.', 'Sketsa kosinus untuk sekan, atau sinus untuk kosekan.') },
         { name: L('Draw the asymptotes', 'Gambar asimtotnya'), text: L('Draw a dashed vertical line at every zero of the base function.', 'Gambar garis tegak putus-putus di setiap nol fungsi dasar.') },
         { name: L('Mark the tips', 'Tandai ujungnya'), text: L('At each peak and trough of the base, where it is 1 or minus 1, mark the point at the same height.', 'Pada tiap puncak dan lembah dasar, tempat ia 1 atau minus 1, tandai titik pada tinggi yang sama.') },
-        { name: L('Draw the U-shaped branches', 'Gambar cabang berbentuk U'), text: L('From each tip draw a branch that runs away from the axis towards the two nearest asymptotes.', 'Dari tiap ujung gambar cabang yang menjauh dari sumbu menuju dua asimtot terdekat.') },
+        { name: L('Draw the U-shaped branches', 'Gambar cabang berbentuk U'), text: L('From each tip draw a branch that runs away from the axis toward the two nearest asymptotes.', 'Dari tiap ujung gambar cabang yang menjauh dari sumbu menuju dua asimtot terdekat.') },
       ],
     },
     {

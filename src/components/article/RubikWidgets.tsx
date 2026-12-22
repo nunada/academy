@@ -340,7 +340,7 @@ export function RubikPlay() {
             enqueue(back)
           }}
           disabled={solved}
-          title={tc(L('Apply the way back: the same moves backwards, each undone', 'Terapkan jalan kembali: gerakan yang sama mundur, masing-masing dibalik'))}
+          title={tc(L('Apply the way back: the same moves backward, each undone', 'Terapkan jalan kembali: gerakan yang sama mundur, masing-masing dibalik'))}
         >
           {tc(L('Apply the way back', 'Terapkan jalan kembali'))}
         </button>

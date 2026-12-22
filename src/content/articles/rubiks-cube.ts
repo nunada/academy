@@ -13,7 +13,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -84,7 +84,7 @@ Sebuah keping tak pernah berganti jenis: keping sudut selalu di tempat sudut dan
           text: L(
             T`**Every face has a letter, U for up, D for down, L for left, R for right, F for front and B for back; a letter alone is a clockwise quarter turn of that face seen from outside it, a prime as in ´R'´ is a counter-clockwise quarter turn, and a 2 as in ´R2´ is a half turn.** A sequence is read from left to right, so ´R U R' U'´ is four moves: turn the right face clockwise, the top face clockwise, the right face back, the top face back. Each of the $6$ faces can be turned in $3$ ways, so there are $6\cdot3=18$ moves, or $12$ if half turns are written as two quarter turns.
 
-The **inverse** of a sequence undoes it: write the moves backwards and invert each one. The inverse of ´R U2 F'´ is ´F U2 R'´. The notation was introduced by David Singmaster around 1980 and is now used all over the world. Try it below: scramble the cube, then turn it back with the way back shown under it.`,
+The **inverse** of a sequence undoes it: write the moves backward and invert each one. The inverse of ´R U2 F'´ is ´F U2 R'´. The notation was introduced by David Singmaster around 1980 and is now used all over the world. Try it below: scramble the cube, then turn it back with the way back shown under it.`,
             T`**Setiap sisi memiliki huruf, U untuk atas, D untuk bawah, L untuk kiri, R untuk kanan, F untuk depan, dan B untuk belakang; huruf saja adalah putaran seperempat searah jarum jam sisi itu dilihat dari luar, tanda petik seperti ´R'´ adalah putaran seperempat berlawanan arah jarum jam, dan angka 2 seperti ´R2´ adalah setengah putaran.** Sebuah urutan dibaca dari kiri ke kanan, jadi ´R U R' U'´ adalah empat gerakan: putar sisi kanan searah jarum jam, sisi atas searah jarum jam, sisi kanan kembali, sisi atas kembali. Setiap dari $6$ sisi dapat diputar dalam $3$ cara, jadi ada $6\cdot3=18$ gerakan, atau $12$ bila setengah putaran ditulis sebagai dua putaran seperempat.
 
 **Kebalikan** sebuah urutan membatalkannya: tulis gerakannya mundur dan balik setiap gerakan. Kebalikan ´R U2 F'´ adalah ´F U2 R'´. Notasi ini diperkenalkan David Singmaster sekitar tahun 1980 dan kini dipakai di seluruh dunia. Cobalah di bawah: acak kubus, lalu putar kembali dengan jalan kembali yang ditunjukkan di bawahnya.`,
@@ -694,7 +694,7 @@ R U R' U': 6
             prompt: L(`What is the inverse of the sequence R U2 F' ?`, `Apa kebalikan urutan R U2 F' ?`),
             options: [L(`F U2 R'`, `F U2 R'`), L(`F' U2 R'`, `F' U2 R'`), L(`R' U2 F`, `R' U2 F`), L(`F U2 R`, `F U2 R`)],
             answer: 0,
-            explain: L(T`Write the moves backwards, $F'\,U2\,R$, and invert each one: $F$, $U2$, $R'$. A half turn is its own inverse.`, T`Tulis gerakannya mundur, $F'\,U2\,R$, dan balik masing-masing: $F$, $U2$, $R'$. Setengah putaran adalah kebalikannya sendiri.`),
+            explain: L(T`Write the moves backward, $F'\,U2\,R$, and invert each one: $F$, $U2$, $R'$. A half turn is its own inverse.`, T`Tulis gerakannya mundur, $F'\,U2\,R$, dan balik masing-masing: $F$, $U2$, $R'$. Setengah putaran adalah kebalikannya sendiri.`),
             hint: L('Reverse the order, then invert every move.', 'Balik urutannya, lalu balik setiap gerakan.'),
           },
         },
@@ -767,7 +767,7 @@ R U R' U': 6
             kind: 'math',
             id: 'p8',
             hints: [L(T`Nothing is twisted or flipped, so each cycle needs as many repeats as its length.`, T`Tak ada yang terputar atau terbalik, jadi setiap siklus memerlukan pengulangan sebanyak panjangnya.`), L(T`$\operatorname{lcm}(3,5,4,2)$.`, T`$\operatorname{lcm}(3,5,4,2)$.`)],
-            explain: L(T`$\operatorname{lcm}(3,5,4,2)=60$. (Such a sequence exists: the corner permutation is even and the edge permutation is even, since a $4$-cycle and a $2$-cycle are odd together.)`, T`$\operatorname{lcm}(3,5,4,2)=60$. (Urutan seperti itu ada: permutasi sudut genap dan permutasi rusuk genap, karena siklus-$4$ dan siklus-$2$ bersama-sama ganjil.)`),
+            explain: L(T`$\operatorname{lcm}(3,5,4,2)=60$. (Such a sequence exists: the corner permutation is even and the edge permutation is even, since a $4$-cycle and a $2$-cycle are both odd, and two odd permutations make an even one.)`, T`$\operatorname{lcm}(3,5,4,2)=60$. (Urutan seperti itu ada: permutasi sudut genap dan permutasi rusuk genap, karena siklus-$4$ dan siklus-$2$ sama-sama ganjil, dan dua permutasi ganjil menghasilkan permutasi genap.)`),
             prompt: L(T`A sequence cycles the corners in a $3$-cycle and a $5$-cycle and the edges in a $4$-cycle and a $2$-cycle, with nothing twisted or flipped. What is its order?`, T`Sebuah urutan menyiklus sudut dalam siklus-$3$ dan siklus-$5$ dan rusuk dalam siklus-$4$ dan siklus-$2$, tanpa ada yang terputar atau terbalik. Berapa ordenya?`),
             given: String.raw`n=v`,
             blanks: [{ label: 'n =', answer: 60 }],

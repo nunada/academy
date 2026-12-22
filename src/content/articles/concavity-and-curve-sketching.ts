@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -241,7 +241,7 @@ Uji ini memerlukan $f''$ hanya di $c$ sendiri, yang membuatnya mudah diterapkan:
 
 **Example 8.** Sketch $f(x)=x^4-4x^3+10$. It is continuous with domain the whole line. The derivative $f'(x)=4x^3-12x^2=4x^2(x-3)$ is zero at $x=0$ and $x=3$, with signs $-,-,+$: so $f$ decreases on $(-\infty,3]$ and increases on $[3,\infty)$, there is no extreme value at $0$ and a local minimum $f(3)=-17$ at $3$. The second derivative $f''(x)=12x^2-24x=12x(x-2)$ is zero at $0$ and $2$, with signs $+,-,+$: the graph is concave up on $(-\infty,0)$, concave down on $(0,2)$ and concave up on $(2,\infty)$, with inflection points $(0,10)$ and $(2,-6)$. The curve cuts the $y$-axis at $10$. Notice that $x=0$ is a critical point *and* an inflection point, where the curve flattens out while still falling.
 
-Now try the procedure on any function below, or on the textbook's five graphed examples. The tool follows the seven steps and draws the result: dark where $f$ rises, orange where it falls, orange dots at local extremes, black dots at inflection points and dashed lines for asymptotes.`,
+Now try the procedure on any function below, or on the five graphed examples. The tool follows the seven steps and draws the result: dark where $f$ rises, orange where it falls, orange dots at local extremes, black dots at inflection points and dashed lines for asymptotes.`,
             T`**Untuk menggambar $y=f(x)$, kumpulkan apa yang dikatakan $f$, $f'$, dan $f''$ dan gabungkan: di mana grafik naik dan turun, bagaimana ia melengkung, di mana ia berbalik, dan apa yang didekatinya.**
 
 **Prosedur menggambar $y=f(x)$.**
@@ -257,7 +257,7 @@ Now try the procedure on any function below, or on the textbook's five graphed e
 
 **Contoh 8.** Gambarlah $f(x)=x^4-4x^3+10$. Fungsi ini kontinu dengan domain seluruh garis. Turunan $f'(x)=4x^3-12x^2=4x^2(x-3)$ nol di $x=0$ dan $x=3$, dengan tanda $-,-,+$: jadi $f$ turun pada $(-\infty,3]$ dan naik pada $[3,\infty)$, tidak ada nilai ekstrem di $0$ dan ada minimum lokal $f(3)=-17$ di $3$. Turunan kedua $f''(x)=12x^2-24x=12x(x-2)$ nol di $0$ dan $2$, dengan tanda $+,-,+$: grafik cekung ke atas pada $(-\infty,0)$, cekung ke bawah pada $(0,2)$, dan cekung ke atas pada $(2,\infty)$, dengan titik belok $(0,10)$ dan $(2,-6)$. Kurva memotong sumbu $y$ di $10$. Perhatikan bahwa $x=0$ adalah titik kritis *dan* titik belok, tempat kurva mendatar sambil tetap turun.
 
-Sekarang coba prosedur ini pada fungsi apa pun di bawah, atau pada lima contoh grafik di buku. Alatnya mengikuti tujuh langkah dan menggambar hasilnya: gelap saat $f$ naik, oranye saat turun, titik oranye di ekstrem lokal, titik hitam di titik belok, dan garis putus-putus untuk asimtot.`,
+Sekarang coba prosedur ini pada fungsi apa pun di bawah, atau pada lima contoh grafik. Alatnya mengikuti tujuh langkah dan menggambar hasilnya: gelap saat $f$ naik, oranye saat turun, titik oranye di ekstrem lokal, titik hitam di titik belok, dan garis putus-putus untuk asimtot.`,
           ),
         },
         { kind: 'widget', name: 'sketchtool' },
@@ -488,7 +488,7 @@ x=3.0; f''=36.00; local minimum
 
 - **Leibniz, 1684.** In his first paper on the differential calculus, Gottfried Wilhelm Leibniz used the second differential to tell a maximum from a minimum, and noted that the second differential vanishes at an inflection point.
 - **l'Hôpital, 1696.** Guillaume de l'Hôpital's textbook *Analyse des infiniment petits*, the first on the differential calculus, applies the method to find points of inflection and cusps of curves given by equations.
-- **Maclaurin, 1742.** Colin Maclaurin's *Treatise of Fluxions* organised the tests for maxima, minima and inflection from the signs of the first and second fluxions, in the form still taught.
+- **Maclaurin, 1742.** Colin Maclaurin's *Treatise of Fluxions* organized the tests for maxima, minima and inflection from the signs of the first and second fluxions, in the form still taught.
 - **Euler, 1748.** Leonhard Euler's *Introductio in analysin infinitorum* studies curves by their asymptotes and branches, the part of the procedure that comes from algebra rather than from derivatives.
 - **Today.** Graphing software draws the curve point by point; the sketching steps are still how one checks that a plot shows every extreme, every inflection and every asymptote.`,
             T`**Mempelajari bentuk kurva dengan turunan dimulai bersama aturan pertama kalkulus dan menjadi prosedur rutin pada abad ke-18.**

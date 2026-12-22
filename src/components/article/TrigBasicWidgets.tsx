@@ -621,7 +621,7 @@ export function TrigWave() {
         </table>
       </div>
       <p className="small">
-        {tc(L('Red dots: where the wave crosses y = 0 between 0° and 720°', 'Titik merah: tempat gelombang memotong y = 0 antara 0° dan 720°'))}: {zeros.length ? zeros.slice(0, 12).map((z) => `${short(z, sep, 2)}°`).join(', ') + (zeros.length > 12 ? ' …' : '') : tc(L('none (the wave never reaches 0)', 'tidak ada (gelombang tidak pernah mencapai 0)'))}. {tc(L('The grey dashed curve is the plain graph for comparison.', 'Kurva abu-abu putus-putus adalah grafik dasar sebagai pembanding.'))}
+        {tc(L('Red dots: where the wave crosses y = 0 between 0° and 720°', 'Titik merah: tempat gelombang memotong y = 0 antara 0° dan 720°'))}: {zeros.length ? zeros.slice(0, 12).map((z) => `${short(z, sep, 2)}°`).join(', ') + (zeros.length > 12 ? ' …' : '') : tc(L('none (the wave never reaches 0)', 'tidak ada (gelombang tidak pernah mencapai 0)'))}. {tc(L('The gray dashed curve is the plain graph for comparison.', 'Kurva abu-abu putus-putus adalah grafik dasar sebagai pembanding.'))}
       </p>
     </Frame>
   )

@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -702,7 +702,7 @@ Halley's period: 75.1 years
             explain: L(T`$b=\sqrt{42.25-36}=\sqrt{6.25}=2.5$, so the bed is $2b=5$ m wide.`, T`$b=\sqrt{42{,}25-36}=\sqrt{6{,}25}=2{,}5$, sehingga petaknya selebar $2b=5$ m.`),
             prompt: L(T`A gardener ties a rope of $13$ m to two stakes $12$ m apart and marks out an oval bed. How wide is the bed?`, T`Seorang tukang kebun mengikatkan tambang $13$ m pada dua pasak yang berjarak $12$ m lalu menandai petak lonjong. Berapa lebar petak itu?`),
             given: String.raw`2a=13,\ 2c=12`,
-            blanks: [{ label: { en: 'width =', id: 'lebar =' }, answer: 5 }],
+            blanks: [{ label: { en: '\\text{width} =', id: '\\text{lebar} =' }, answer: 5 }],
           },
         },
         {

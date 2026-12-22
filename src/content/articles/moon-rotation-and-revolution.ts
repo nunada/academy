@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -605,7 +605,7 @@ Saros: 6585.32 6585.36 6585.54 days
             explain: L(T`$k=\frac{1+0.53}{2}\approx0.76$: about $76\%$ of the disk is lit, a waxing gibbous Moon.`, T`$k=\frac{1+0{,}53}{2}\approx0{,}76$: sekitar $76\%$ piringan terang, Bulan cembung awal.`),
             prompt: L(T`What percentage of the Moon's disk is lit $10$ days after new moon, to the nearest whole percent?`, T`Berapa persen piringan Bulan yang terang $10$ hari setelah bulan baru, dibulatkan ke persen terdekat?`),
             given: String.raw`k=\frac{1-\cos\psi}{2}`,
-            blanks: [{ label: 'k ≈ (%)', answer: 76, tol: 1 }],
+            blanks: [{ label: 'k \\approx (\\%)', answer: 76, tol: 1 }],
           },
         },
         {
@@ -618,7 +618,7 @@ Saros: 6585.32 6585.36 6585.54 days
             explain: L(T`$365.24-354.36=10.88$ days: Ramadan starts about eleven days earlier each year.`, T`$365{,}24-354{,}36=10{,}88$ hari: Ramadan dimulai sekitar sebelas hari lebih awal setiap tahun.`),
             prompt: L(T`With a month of $29.53$ days and a year of $365.24$ days, by how many days does a Hijri year of twelve months fall short of the solar year, to two decimal places?`, T`Dengan bulan $29{,}53$ hari dan tahun $365{,}24$ hari, berapa hari tahun Hijriah yang terdiri atas dua belas bulan lebih pendek daripada tahun Matahari, sampai dua angka di belakang koma?`),
             given: String.raw`12\times29.53`,
-            blanks: [{ label: { en: 'days ≈', id: 'hari ≈' }, answer: 10.88, tol: 0.02 }],
+            blanks: [{ label: { en: '\\text{days} \\approx', id: '\\text{hari} \\approx' }, answer: 10.88, tol: 0.02 }],
           },
         },
         {
@@ -660,7 +660,7 @@ Saros: 6585.32 6585.36 6585.54 days
             explain: L(T`$223\times29.530589\approx6\,585.32$ days, and $\frac{6\,585.32}{365.25}\approx18.03$ years: $18$ years and about $11$ days.`, T`$223\times29{,}530589\approx6\,585{,}32$ hari, dan $\frac{6\,585{,}32}{365{,}25}\approx18{,}03$ tahun: $18$ tahun dan sekitar $11$ hari.`),
             prompt: L(T`The Saros is $223$ synodic months of $29.530589$ days. How many years of $365.25$ days is that, to two decimal places?`, T`Saros terdiri atas $223$ bulan sinodis yang masing-masing $29{,}530589$ hari. Berapa tahun, dengan satu tahun $365{,}25$ hari, sampai dua angka di belakang koma?`),
             given: String.raw`223\times29.530589`,
-            blanks: [{ label: { en: 'years ≈', id: 'tahun ≈' }, answer: (223 * 29.530589) / 365.25, tol: 0.01 }],
+            blanks: [{ label: { en: '\\text{years} \\approx', id: '\\text{tahun} \\approx' }, answer: (223 * 29.530589) / 365.25, tol: 0.01 }],
           },
         },
       ],

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'nilai ekstrem, maksimum dan minimum mutlak, maksimum global, maksimum dan minimum lokal, teorema nilai ekstrem, titik kritis, bilangan kritis, metode selang tertutup, mencari ekstrem mutlak, teorema turunan pertama untuk ekstrem lokal, teorema Fermat titik stasioner, volume kotak maksimum, arus bolak-balik puncak, tinggi maksimum bola yang dilempar, ekstrem pada sudut dan titik puncak, sympy maksimum minimum selang',
   },
   published: '2026-10-21',
-  updated: '2026-10-21',
+  updated: '2026-12-22',
   readingMinutes: 15,
   about: [
     { name: { en: 'Extreme value theorem', id: 'Teorema nilai ekstrem' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Extreme_value_theorem', id: 'https://id.wikipedia.org/wiki/Teorema_nilai_ekstrem' } },

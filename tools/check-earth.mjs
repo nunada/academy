@@ -326,8 +326,8 @@ states('The year 2027 has $365$ days; the next leap year is 2028', 'Tahun 2027 b
 ok(!E.isLeapGregorian(2027) && E.isLeapGregorian(2028), '2027 and 2028')
 // the examples are of 2027: no other year of this decade is left behind
 ok(!/\b2026\b/.test(text.replace(/year: 2026/g, '')), 'no example of 2026 is left in the article')
-ok(Math.round(365.24219 / (365.25636 - 365.24219)) === 25776, 'the typed precession sum')
-states('\\approx25\\,776$ years', '\\approx25\\,776$ tahun')
+ok(Math.round(365.24219 / (365.256363 - 365.24219)) === 25770, 'the typed precession sum')
+states('\\approx25\\,770$ years', '\\approx25\\,770$ tahun')
 states('$25\\,770$ years', '$25\\,770$ tahun')
 {
   const s = (E.SIDEREAL_YEAR - E.TROPICAL_YEAR) * 86400

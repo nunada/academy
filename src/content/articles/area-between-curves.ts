@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -509,7 +509,7 @@ Archimedes: 4.50000
             prompt: L(T`Find the area between $y=\sin x$ and $y=\cos x$ from $x=0$ to $x=\pi$. Give the first stretch and the total.`, T`Carilah luas di antara $y=\sin x$ dan $y=\cos x$ dari $x=0$ sampai $x=\pi$. Berikan bagian pertama dan totalnya.`),
             given: String.raw`y=\sin x,\quad y=\cos x,\quad 0\le x\le\pi`,
             blanks: [
-              { label: 'first stretch =', answer: 0.4142, tol: 0.001 },
+              { label: { en: '\\text{first stretch} =', id: '\\text{bagian pertama} =' }, answer: 0.4142, tol: 0.001 },
               { label: 'A =', answer: 2.8284, tol: 0.001 },
             ],
           },
@@ -525,7 +525,7 @@ Archimedes: 4.50000
             prompt: L(T`Integrate with respect to $y$ to find the area between $x=y^2$ and $x=3-2y$. Give the lower limit and the area.`, T`Integralkan terhadap $y$ untuk mencari luas di antara $x=y^2$ dan $x=3-2y$. Berikan batas bawah dan luasnya.`),
             given: String.raw`x=y^2,\quad x=3-2y`,
             blanks: [
-              { label: 'y low =', answer: -3, tol: 0.001 },
+              { label: { en: 'y_{\\text{low}} =', id: 'y_{\\text{bawah}} =' }, answer: -3, tol: 0.001 },
               { label: 'A =', answer: 10.6667, tol: 0.001 },
             ],
           },
@@ -655,7 +655,7 @@ Luas di bawah kurva juga mengisi langkah berikutnya dalam kalkulus integral: iri
     {
       q: L('Can an area between curves be negative?', 'Dapatkah luas di antara kurva bernilai negatif?'),
       a: L(
-        'No. A negative result means the curves were subtracted in the wrong order, or that they cross and the stretches cancelled. Subtract the lower curve from the upper one on each stretch, or integrate the absolute value of the difference.',
+        'No. A negative result means the curves were subtracted in the wrong order, or that they cross and the stretches canceled. Subtract the lower curve from the upper one on each stretch, or integrate the absolute value of the difference.',
         'Tidak. Hasil negatif berarti kedua kurva dikurangkan dalam urutan yang salah, atau berpotongan dan bagian-bagiannya saling meniadakan. Kurangkan kurva bawah dari kurva atas pada tiap bagian, atau integralkan nilai mutlak selisihnya.',
       ),
     },

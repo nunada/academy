@@ -599,8 +599,10 @@ for (const name of ['Jakarta', 'Tokyo', 'New York', 'Los Angeles', 'Anchorage'])
   ok(Math.round(Q.missDistance(g.distance, 1)) === 105 && near(Q.missDistance(g.distance, 0.1), 10.5, 1), 'Jakarta: 1° misses by 105 km, 0.1° by 10.5 km')
   has('$105$ km')
   has('$10.5$ km')
-  ok(Math.abs(Q.missDistance(g.distance, 25) - 2630) < 5, 'Jakarta: due west passes about 2630 km away')
-  has('$2630$ km')
+  // the closest approach of the great circle that starts due west: sin(cross track) = sin(distance) sin(error)
+  const passes = 6371 * Math.asin(Math.sin(g.distance / 6371) * Math.sin((g.azimuth - 270) * D))
+  ok(Math.abs(passes - 2640) < 5, `Jakarta: due west passes about 2640 km away, got ${passes}`)
+  has('$2640$ km')
   const north = Q.qibla(p.lat + 1 / 111.195, p.lon).azimuth - g.azimuth
   const east = Q.qibla(p.lat, p.lon + 1 / (111.195 * Math.cos(p.lat * D))).azimuth - g.azimuth
   ok(Math.max(Math.abs(north), Math.abs(east)) < 0.0035 && Math.max(Math.abs(north), Math.abs(east)) > 0.0025, `1 km moves the qibla by ${north}, ${east}`)

@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -188,7 +188,7 @@ Aturan kosinus memberi $c=71{,}23^\circ$, dan $c$ dalam radian dikali $6371$ km 
 
 The direction hardly changes across the country, from $290^\circ$ to $295^\circ$, even though Indonesia spans more than $45^\circ$ of longitude: moving east makes the Kaaba farther away, but not much more to the north.
 
-**Facing due west is $25^\circ$ off from Jakarta.** Followed all the way, a line due west from Jakarta passes about $2630$ km from the Kaaba. Many older mosques in Indonesia were built facing due west, and their prayer rows were later turned to the calculated direction with lines on the floor. In 2010 the Indonesian Ulema Council (MUI) first issued a fatwa saying that the qibla of Indonesia is west, and a few months later revised it: northwest, with the exact azimuth depending on the place.`,
+**Facing due west is $25^\circ$ off from Jakarta.** Followed all the way, a line due west from Jakarta passes about $2640$ km from the Kaaba. Many older mosques in Indonesia were built facing due west, and their prayer rows were later turned to the calculated direction with lines on the floor. In 2010 the Indonesian Ulema Council (MUI) first issued a fatwa saying that the qibla of Indonesia is west, and a few months later revised it: northwest, with the exact azimuth depending on the place.`,
             T`**Mekah terletak di $21{,}4^\circ$ lintang utara, sedangkan sebagian besar Indonesia terletak sedikit di selatan atau sedikit di utara khatulistiwa, sehingga Ka’bah berada di barat laut setiap kota di Indonesia. Kiblat dari Indonesia sekitar $290^\circ$ sampai $295^\circ$: $20^\circ$ sampai $25^\circ$ dari barat ke arah utara.**
 
 | Kota | Azimut kiblat | Dari barat ke utara | Jarak |
@@ -205,7 +205,7 @@ The direction hardly changes across the country, from $290^\circ$ to $295^\circ$
 
 Arahnya hampir tidak berubah di seluruh negeri, dari $290^\circ$ sampai $295^\circ$, padahal Indonesia membentang lebih dari $45^\circ$ bujur: makin ke timur Ka’bah makin jauh, tetapi tidak banyak makin ke utara.
 
-**Menghadap tepat ke barat meleset $25^\circ$ dari Jakarta.** Bila diikuti terus, garis tepat ke barat dari Jakarta lewat sekitar $2630$ km dari Ka’bah. Banyak masjid lama di Indonesia dibangun menghadap tepat ke barat, dan saf salatnya kemudian diputar ke arah hasil hitungan dengan garis di lantai. Pada 2010 Majelis Ulama Indonesia (MUI) mula-mula mengeluarkan fatwa bahwa kiblat Indonesia adalah barat, lalu beberapa bulan kemudian merevisinya: barat laut, dengan azimut tepatnya bergantung pada tempat.`,
+**Menghadap tepat ke barat meleset $25^\circ$ dari Jakarta.** Bila diikuti terus, garis tepat ke barat dari Jakarta lewat sekitar $2640$ km dari Ka’bah. Banyak masjid lama di Indonesia dibangun menghadap tepat ke barat, dan saf salatnya kemudian diputar ke arah hasil hitungan dengan garis di lantai. Pada 2010 Majelis Ulama Indonesia (MUI) mula-mula mengeluarkan fatwa bahwa kiblat Indonesia adalah barat, lalu beberapa bulan kemudian merevisinya: barat laut, dengan azimut tepatnya bergantung pada tempat.`,
           ),
         },
       ],
@@ -708,7 +708,7 @@ distance 7920 km and a 1 degree error misses by 105.3 km
             explain: L(T`$294^\circ-1.5^\circ=292.5^\circ$.`, T`$294^\circ-1{,}5^\circ=292{,}5^\circ$.`),
             prompt: L(T`The qibla is $294^\circ$ and the magnetic declination is $1.5^\circ$ east. What should the compass read?`, T`Kiblatnya $294^\circ$ dan deklinasi magnetiknya $1{,}5^\circ$ timur. Berapa bacaan kompasnya?`),
             given: String.raw`Q-D`,
-            blanks: [{ label: 'deg =', answer: 292.5, tol: 0.01 }],
+            blanks: [{ label: { en: '\\text{deg} =', id: '\\text{derajat} =' }, answer: 292.5, tol: 0.01 }],
           },
         },
         {

@@ -128,7 +128,7 @@ export function MotionAlongLine() {
           </table>
         </div>
         <p>
-          {tc(L('Displacement', 'Perpindahan'))}: <b>{show(toNumber(rep.displacement), sep)}</b>; {tc(L('average velocity', 'kecepatan rata-rata'))}: <b>{show(toNumber(rep.averageVelocity), sep)}</b>; {tc(L('total distance travelled', 'jarak total yang ditempuh'))}: <b>{show(rep.distance, sep)}</b>.
+          {tc(L('Displacement', 'Perpindahan'))}: <b>{show(toNumber(rep.displacement), sep)}</b>; {tc(L('average velocity', 'kecepatan rata-rata'))}: <b>{show(toNumber(rep.averageVelocity), sep)}</b>; {tc(L('total distance traveled', 'jarak total yang ditempuh'))}: <b>{show(rep.distance, sep)}</b>.
         </p>
         <p className={rep.turns.length ? 'okline' : ''} aria-live="polite">
           {rep.turns.length === 0

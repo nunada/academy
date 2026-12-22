@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'sistem persamaan linear dua variabel, SPLDV, cara menyelesaikan SPLDV, cara menyelesaikan sistem persamaan linear, metode substitusi, metode eliminasi, metode grafik, metode eliminasi dengan kelipatan persamaan, banyak penyelesaian sistem persamaan linear, kapan SPLDV tidak punya penyelesaian, tak terhingga penyelesaian, garis sejajar tidak punya penyelesaian, aturan Cramer untuk dua persamaan, determinan sistem 2 kali 2, soal cerita dua bilangan tak diketahui, soal cerita umur dengan dua persamaan, soal cerita harga tiket SPLDV, sistem linear berkondisi buruk, galat numerik garis hampir sejajar, menyelesaikan sistem linear di python, pecahan eksak pada penyelesai sistem linear',
   },
   published: '2026-10-30',
-  updated: '2026-10-30',
+  updated: '2026-12-22',
   readingMinutes: 17,
   about: [
     { name: { en: 'System of linear equations', id: 'Sistem persamaan linear' }, sameAs: { en: 'https://en.wikipedia.org/wiki/System_of_linear_equations', id: 'https://en.wikipedia.org/wiki/System_of_linear_equations' } },

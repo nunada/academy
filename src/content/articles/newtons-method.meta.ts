@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'metode newton, metode newton raphson, cara menyelesaikan f(x)=0 secara numerik, rumus iterasi newton, contoh metode newton, konvergensi kuadrat, metode newton gagal, metode newton siklus, metode newton akar ganda, daerah tarikan akar, metode newton akar kuadrat, metode babilonia, kebalikan tanpa pembagian, metode newton di python, bisection dan newton, pencarian akar persamaan',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 15,
   about: [
     { name: { en: 'Root-finding algorithm', id: 'Akar fungsi' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Root-finding_algorithm', id: 'https://id.wikipedia.org/wiki/Akar_fungsi' } },

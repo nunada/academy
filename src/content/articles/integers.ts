@@ -11,7 +11,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -62,7 +62,7 @@ Negative numbers exist because people need to describe things that go below a st
 
 | Situation | Positive | Zero | Negative |
 |---|---|---|---|
-| Temperature (°C) | 25 above freezing | freezing point | −5 below freezing |
+| Temperature (°C) | 25, above freezing | freezing point | −5, below freezing |
 | Height | 8 m above sea level | sea level | −12 m, a diver |
 | Lift buttons | floor 3 | ground floor | −1, a basement |
 | Money | 50 dollars in the account | nothing | −30, an overdraft |
@@ -79,7 +79,7 @@ Bilangan negatif ada karena orang perlu menyatakan hal yang turun di bawah titik
 
 | Situasi | Positif | Nol | Negatif |
 |---|---|---|---|
-| Suhu (°C) | 25 di atas titik beku | titik beku | −5 di bawah titik beku |
+| Suhu (°C) | 25, di atas titik beku | titik beku | −5, di bawah titik beku |
 | Ketinggian | 8 m di atas permukaan laut | permukaan laut | −12 m, seorang penyelam |
 | Tombol lift | lantai 3 | lantai dasar | −1, ruang bawah tanah |
 | Uang | saldo Rp50.000 | tidak ada | −Rp30.000, utang |

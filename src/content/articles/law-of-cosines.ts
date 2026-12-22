@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a
@@ -395,12 +395,12 @@ Untuk $a=13$, $b=15$, $c=14$: $m_c=\frac12\sqrt{338+450-196}=\frac12\sqrt{592}=1
           text: L(
             T`**For a very thin triangle the arccosine form $\arccos\frac{a^2+b^2-c^2}{2ab}$ throws away the angle, because the cosine of a tiny angle is a number that rounds to $1$; the half-angle form keeps it.** Take the sides $10^8$, $10^8$ and $1$. The true angle opposite the side $1$ is $2\arcsin\frac{1}{2\cdot10^8}=5.73\times10^{-7}$ degrees. But $a^2+b^2=2\times10^{16}$ and subtracting $c^2=1$ changes nothing a double-precision number can show (the spacing of doubles near $2\times10^{16}$ is $4$), so the ratio is exactly $1$ and the arccosine is exactly $0$: the angle has vanished. Before that point, the angle is correct but carries fewer and fewer digits: the cosine of an angle near $0$ is flat, so an error of $10^{-16}$ in it is an error of $10^{-8}$ radians in the angle.
 
-Two ways out. For a thin triangle with a small angle $C$, find *that* angle with the law of sines, which does not square anything. Or use the half-angle form, in terms of the half-perimeter $s=\frac{a+b+c}{2}$:
+Two ways out. When you already know another side together with its opposite angle, find the small angle $C$ with the law of sines, which does not square anything. Otherwise use the half-angle form, in terms of the half-perimeter $s=\frac{a+b+c}{2}$:
 $$\tan\frac C2=\sqrt{\frac{(s-a)(s-b)}{s(s-c)}}.$$
 It needs care in one place: $s-a=\frac{b+c-a}{2}$ is a small difference of big numbers if $c$ is tiny, so write it as $s-a=\frac{c+(b-a)}{2}$ and $s-b=\frac{c-(b-a)}{2}$, where the subtraction $b-a$ of two long, close sides is exact. The widget below shows both forms for any three sides; try "very thin".`,
             T`**Untuk segitiga yang sangat tipis, bentuk arkus kosinus $\arccos\frac{a^2+b^2-c^2}{2ab}$ membuang sudutnya, karena kosinus sudut yang sangat kecil adalah bilangan yang dibulatkan menjadi $1$; bentuk setengah sudut menjaganya.** Ambil sisi $10^8$, $10^8$, dan $1$. Sudut sebenarnya di depan sisi $1$ adalah $2\arcsin\frac{1}{2\cdot10^8}=5{,}73\times10^{-7}$ derajat. Tetapi $a^2+b^2=2\times10^{16}$ dan mengurangkan $c^2=1$ tidak mengubah apa pun yang dapat ditunjukkan bilangan presisi ganda (jarak antar-bilangan ganda di dekat $2\times10^{16}$ adalah $4$), sehingga rasionya tepat $1$ dan arkus kosinusnya tepat $0$: sudutnya lenyap. Sebelum titik itu, sudutnya benar tetapi membawa makin sedikit digit: kosinus sudut dekat $0$ itu landai, sehingga galat $10^{-16}$ padanya adalah galat $10^{-8}$ radian pada sudutnya.
 
-Dua jalan keluar. Untuk segitiga tipis dengan sudut kecil $C$, cari sudut *itu* dengan aturan sinus, yang tidak mengkuadratkan apa pun. Atau pakai bentuk setengah sudut, dalam setengah keliling $s=\frac{a+b+c}{2}$:
+Dua jalan keluar. Bila sudah diketahui sisi lain beserta sudut di depannya, cari sudut kecil $C$ dengan aturan sinus, yang tidak mengkuadratkan apa pun. Jika tidak, pakai bentuk setengah sudut, dalam setengah keliling $s=\frac{a+b+c}{2}$:
 $$\tan\frac C2=\sqrt{\frac{(s-a)(s-b)}{s(s-c)}}.$$
 Ia memerlukan kehati-hatian di satu tempat: $s-a=\frac{b+c-a}{2}$ adalah selisih kecil bilangan besar bila $c$ sangat kecil, jadi tulis $s-a=\frac{c+(b-a)}{2}$ dan $s-b=\frac{c-(b-a)}{2}$, tempat pengurangan $b-a$ dua sisi panjang yang berdekatan itu eksak. Widget di bawah memperlihatkan kedua bentuk untuk tiga sisi mana pun; coba "sangat tipis".`,
           ),
@@ -598,7 +598,7 @@ int main() {
 | ❌ Calculator in radian mode with degree data | Set degrees, or convert, or every cosine is wrong. |
 | ❌ $R^2=F_1^2+F_2^2-2F_1F_2\cos\theta$ for forces at the angle $\theta$ | The triangle's angle is $180^\circ-\theta$: $R^2=F_1^2+F_2^2+2F_1F_2\cos\theta$. |
 | ❌ Find a small angle first by the arccosine and subtract to get the largest | Find the largest angle first (opposite the longest side); only it can be obtuse. |
-| ❌ Trust $\arccos$ for a very thin triangle | The cosine rounds to $1$: use the half-angle form or the law of sines. |
+| ❌ Trust $\arccos$ for a very thin triangle | The cosine rounds to $1$: use the half-angle form, or the law of sines when a side and its opposite angle are known. |
 | ❌ A bearing is measured from the east axis | A bearing is measured clockwise from north, with three digits ($060^\circ$). |`,
             T`**Kesalahan paling umum pada aturan kosinus adalah sembilan hal berikut, masing-masing dengan pernyataan yang benar.**
 
@@ -611,7 +611,7 @@ int main() {
 | ❌ Kalkulator mode radian dengan data derajat | Atur ke derajat, atau ubah, kalau tidak setiap kosinus salah. |
 | ❌ $R^2=F_1^2+F_2^2-2F_1F_2\cos\theta$ untuk gaya pada sudut $\theta$ | Sudut segitiganya $180^\circ-\theta$: $R^2=F_1^2+F_2^2+2F_1F_2\cos\theta$. |
 | ❌ Mencari sudut kecil dulu dengan arkus kosinus lalu mengurangi untuk mendapat yang terbesar | Cari sudut terbesar dulu (di depan sisi terpanjang); hanya ia yang dapat tumpul. |
-| ❌ Mempercayai $\arccos$ untuk segitiga yang sangat tipis | Kosinus dibulatkan menjadi $1$: pakai bentuk setengah sudut atau aturan sinus. |
+| ❌ Mempercayai $\arccos$ untuk segitiga yang sangat tipis | Kosinus dibulatkan menjadi $1$: pakai bentuk setengah sudut, atau aturan sinus bila sebuah sisi dan sudut di depannya diketahui. |
 | ❌ Arah mata angin diukur dari sumbu timur | Arah diukur searah jarum jam dari utara, dengan tiga angka ($060^\circ$). |`,
           ),
         },
@@ -676,7 +676,7 @@ int main() {
             explain: L(T`$\cos A=\frac{14^2+15^2-13^2}{2\cdot14\cdot15}=\frac{252}{420}=0.6$.`, T`$\cos A=\frac{14^2+15^2-13^2}{2\cdot14\cdot15}=\frac{252}{420}=0{,}6$.`),
             prompt: L(T`A triangle has sides $13$, $14$ and $15$. What is the cosine of the angle opposite the side $13$?`, T`Sebuah segitiga bersisi $13$, $14$, dan $15$. Berapa kosinus sudut di depan sisi $13$?`),
             given: String.raw`k=v`,
-            blanks: [{ label: 'cos A =', answer: 0.6 }],
+            blanks: [{ label: '\\cos A =', answer: 0.6 }],
           },
         },
         {
@@ -689,7 +689,7 @@ int main() {
             explain: L(T`$\cos C=\frac{25+36-49}{60}=\frac{12}{60}=0.2$.`, T`$\cos C=\frac{25+36-49}{60}=\frac{12}{60}=0{,}2$.`),
             prompt: L(T`A triangle has sides $5$, $6$ and $7$. What is the cosine of the angle opposite the side $7$?`, T`Sebuah segitiga bersisi $5$, $6$, dan $7$. Berapa kosinus sudut di depan sisi $7$?`),
             given: String.raw`k=v`,
-            blanks: [{ label: 'cos C =', answer: 0.2 }],
+            blanks: [{ label: '\\cos C =', answer: 0.2 }],
           },
         },
         {
@@ -930,8 +930,8 @@ int main() {
     {
       q: L('Why does the law of cosines give a wrong angle for a very thin triangle?', 'Mengapa aturan kosinus memberi sudut yang salah untuk segitiga yang sangat tipis?'),
       a: L(
-        'The cosine of a tiny angle is a number extremely close to 1, which a computer rounds to exactly 1, so the arccosine returns 0. Use the half-angle formula for tan of C over 2, or the law of sines, which keep the digits.',
-        'Kosinus sudut yang sangat kecil adalah bilangan yang sangat dekat dengan 1, yang dibulatkan komputer menjadi tepat 1, sehingga arkus kosinus mengembalikan 0. Pakai rumus setengah sudut untuk tan C per 2, atau aturan sinus, yang menjaga digitnya.',
+        'The cosine of a tiny angle is a number extremely close to 1, which a computer rounds to exactly 1, so the arccosine returns 0. Use the half-angle formula for tan of C over 2, or the law of sines when a side and its opposite angle are known; both keep the digits.',
+        'Kosinus sudut yang sangat kecil adalah bilangan yang sangat dekat dengan 1, yang dibulatkan komputer menjadi tepat 1, sehingga arkus kosinus mengembalikan 0. Pakai rumus setengah sudut untuk tan C per 2, atau aturan sinus bila sebuah sisi dan sudut di depannya diketahui; keduanya menjaga digitnya.',
       ),
     },
     {

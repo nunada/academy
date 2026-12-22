@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a drawing are
@@ -152,7 +152,7 @@ Banyaknya itu memenuhi rumus Euler, $V-E+F=8-12+6=2$, tepat seperti pada kubus. 
 
 The surface formula comes from the net, the six rectangles laid flat. They come in three equal pairs, $lw$, $lh$ and $wh$, so the surface is twice their sum; for $4\times3\times2$ the pairs are $12$, $8$ and $6$, and $2(12+8+6)=52$. The *lateral area* leaves out the top and the bottom and keeps the four walls: they make one long rectangle as wide as the perimeter of the base, $2(l+w)$, and $h$ high, so the area is $2h(l+w)$. For a box $5\times3\times2$ that is $2\cdot2\cdot8=32$, and the surface is the walls plus top and bottom: $32+2\cdot15=62$.
 
-*Everyday uses.* To paint the walls of a room $6$ m long, $4$ m wide and $3$ m high you need the lateral area $2\cdot3\cdot(6+4)=60$ m² (minus doors and windows); with the ceiling and the floor the whole surface is $108$ m². An aquarium $80$ cm by $35$ cm by $40$ cm holds $80\cdot35\cdot40=112\,000$ cm³ $=112$ litres, since $1000$ cm³ is one litre. *Scaling:* multiplying every edge by $k$ multiplies the surface by $k^2$ and the volume by $k^3$; multiplying only one edge by $k$ multiplies the volume by $k$. Slide the three edges below to see every measure at once.`,
+*Everyday uses.* To paint the walls of a room $6$ m long, $4$ m wide and $3$ m high you need the lateral area $2\cdot3\cdot(6+4)=60$ m² (minus doors and windows); with the ceiling and the floor the whole surface is $108$ m². An aquarium $80$ cm by $35$ cm by $40$ cm holds $80\cdot35\cdot40=112\,000$ cm³ $=112$ liters, since $1000$ cm³ is one liter. *Scaling:* multiplying every edge by $k$ multiplies the surface by $k^2$ and the volume by $k^3$; multiplying only one edge by $k$ multiplies the volume by $k$. Slide the three edges below to see every measure at once.`,
             T`**Volume balok adalah $V=p\times l\times t$, luas permukaannya $L=2(pl+pt+lt)$, dan luas selimutnya $2t(p+l)$.** Volume menghitung kubus satuan: lantai $p\times l$ kubus, ditumpuk $t$ lapis, jadi $V$ adalah *luas alas kali tinggi*. Untuk balok $5\times3\times2$: $V=30$, dan $L=2(15+10+6)=62$.
 
 Rumus luas permukaan berasal dari jaring-jaring, keenam persegi panjang yang dibentangkan. Mereka ada dalam tiga pasang yang sama, $pl$, $pt$, dan $lt$, jadi luas permukaannya dua kali jumlahnya; untuk $4\times3\times2$ pasangannya $12$, $8$, dan $6$, dan $2(12+8+6)=52$. *Luas selimut* meniadakan atas dan bawah dan menyisakan keempat dinding: mereka membentuk satu persegi panjang panjang selebar keliling alas, $2(p+l)$, dan setinggi $t$, sehingga luasnya $2t(p+l)$. Untuk balok $5\times3\times2$ itu $2\cdot2\cdot8=32$, dan luas permukaannya adalah dinding ditambah atas dan bawah: $32+2\cdot15=62$.
@@ -213,7 +213,7 @@ Rumus luas permukaan berasal dari jaring-jaring, keenam persegi panjang yang dib
 
 Multiplying a quadruple by a whole number gives another, such as $2\times4\times4$ with $d=6$. There is a formula that makes them from any four whole numbers $m,n,p,q$: take $a=m^2+n^2-p^2-q^2$, $b=2(mq+np)$, $c=2(nq-mp)$ and $d=m^2+n^2+p^2+q^2$, and $a^2+b^2+c^2=d^2$. With $(m,n,p,q)=(2,1,1,1)$ it gives $(3,6,-2)$ and $d=7$, the box $2\times3\times6$.
 
-A harder wish is that the *three face diagonals* should be whole numbers. Such a box is an **Euler brick**, and the smallest is $44\times117\times240$, whose face diagonals are $\sqrt{44^2+117^2}=125$, $\sqrt{44^2+240^2}=244$ and $\sqrt{117^2+240^2}=267$. Its space diagonal, though, is $\sqrt{73\,225}\approx270.6$, not whole. A **perfect cuboid** would have all three face diagonals *and* the space diagonal whole. Nobody has found one, nobody has proved that none exists, and computer searches through very large boxes have found none: a search through all edges up to $1500$ finds eight Euler bricks and no perfect cuboid. Type edges in the widget to see which diagonals are whole.`,
+A harder wish is that the *three face diagonals* should be whole numbers. Such a box is an **Euler brick**, and the smallest is $44\times117\times240$, whose face diagonals are $\sqrt{44^2+117^2}=125$, $\sqrt{44^2+240^2}=244$ and $\sqrt{117^2+240^2}=267$. Its space diagonal, though, is $\sqrt{73\,225}\approx270.6$, not whole. A **perfect cuboid** would have all three face diagonals *and* the space diagonal whole. Nobody has found one, nobody has proved that none exists, and computer searches through very large boxes have found none: a search through all edges up to $1500$ finds seventeen Euler bricks (six of them primitive) and no perfect cuboid. Type edges in the widget to see which diagonals are whole.`,
             T`**Balok dengan rusuk bilangan bulat memiliki diagonal ruang bilangan bulat bila $a^2+b^2+c^2=d^2$, sebuah kuadrupel Pythagoras, seperti $2\times3\times6$ dengan $d=7$ atau $3\times4\times12$ dengan $d=13$.** Kebanyakan balok tidak: balok $5\times3\times2$ memiliki $d=\sqrt{38}$. Kuadrupel dengan $d\le15$ yang tak dapat diperkecil menjadi yang lebih kecil adalah:
 
 | $a$ | $b$ | $c$ | $d$ | Pemeriksaan |
@@ -230,7 +230,7 @@ A harder wish is that the *three face diagonals* should be whole numbers. Such a
 
 Mengalikan sebuah kuadrupel dengan bilangan bulat memberi yang lain, seperti $2\times4\times4$ dengan $d=6$. Ada rumus yang membuatnya dari empat bilangan bulat mana pun $m,n,p,q$: ambil $a=m^2+n^2-p^2-q^2$, $b=2(mq+np)$, $c=2(nq-mp)$, dan $d=m^2+n^2+p^2+q^2$, maka $a^2+b^2+c^2=d^2$. Dengan $(m,n,p,q)=(2,1,1,1)$ ia memberi $(3,6,-2)$ dan $d=7$, balok $2\times3\times6$.
 
-Keinginan yang lebih sulit adalah agar *ketiga diagonal sisi* bilangan bulat. Balok seperti itu adalah **bata Euler**, dan yang terkecil $44\times117\times240$, yang diagonal sisinya $\sqrt{44^2+117^2}=125$, $\sqrt{44^2+240^2}=244$, dan $\sqrt{117^2+240^2}=267$. Diagonal ruangnya, meski begitu, $\sqrt{73.225}\approx270{,}6$, tidak bulat. **Balok sempurna** akan memiliki ketiga diagonal sisi *dan* diagonal ruang bulat. Belum ada yang menemukannya, belum ada yang membuktikan bahwa ia tak ada, dan pencarian komputer pada balok yang sangat besar tidak menemukan satu pun: pencarian pada semua rusuk sampai $1500$ menemukan delapan bata Euler dan tak ada balok sempurna. Ketik rusuk di widget untuk melihat diagonal mana yang bulat.`,
+Keinginan yang lebih sulit adalah agar *ketiga diagonal sisi* bilangan bulat. Balok seperti itu adalah **bata Euler**, dan yang terkecil $44\times117\times240$, yang diagonal sisinya $\sqrt{44^2+117^2}=125$, $\sqrt{44^2+240^2}=244$, dan $\sqrt{117^2+240^2}=267$. Diagonal ruangnya, meski begitu, $\sqrt{73.225}\approx270{,}6$, tidak bulat. **Balok sempurna** akan memiliki ketiga diagonal sisi *dan* diagonal ruang bulat. Belum ada yang menemukannya, belum ada yang membuktikan bahwa ia tak ada, dan pencarian komputer pada balok yang sangat besar tidak menemukan satu pun: pencarian pada semua rusuk sampai $1500$ menemukan tujuh belas bata Euler (enam di antaranya primitif) dan tak ada balok sempurna. Ketik rusuk di widget untuk melihat diagonal mana yang bulat.`,
           ),
         },
         { kind: 'widget', name: 'bxfit' },
@@ -285,14 +285,14 @@ Fakta yang sama dari arah sebaliknya: untuk volume tertentu kubus memiliki luas 
         {
           kind: 'text',
           text: L(
-            T`**A thin straight rod fits inside a box exactly when its length is at most the space diagonal $d=\sqrt{l^2+w^2+h^2}$, the longest straight segment the box contains; it just fits, corner to corner, when it is equal to $d$.** A $1$ m pole against a box $60\times40\times40$ cm: $d=\sqrt{3600+1600+1600}=\sqrt{6800}\approx82.5$ cm, so it does not fit, however it is tilted. In a box $80\times50\times40$ cm, $d=\sqrt{10\,500}\approx102.5$ cm, so it does, leaning from a bottom corner towards the opposite top corner. A rod longer than every face diagonal must lie across the inside, never along a face.
+            T`**A thin straight rod fits inside a box exactly when its length is at most the space diagonal $d=\sqrt{l^2+w^2+h^2}$, the longest straight segment the box contains; it just fits, corner to corner, when it is equal to $d$.** A $1$ m pole against a box $60\times40\times40$ cm: $d=\sqrt{3600+1600+1600}=\sqrt{6800}\approx82.5$ cm, so it does not fit, however it is tilted. In a box $80\times50\times40$ cm, $d=\sqrt{10\,500}\approx102.5$ cm, so it does, leaning from a bottom corner toward the opposite top corner. A rod longer than every face diagonal must lie across the inside, never along a face.
 
-*A flat sheet* is different: a rectangle fits in a box if it fits through some cross-section of it, and the largest is the diagonal rectangle through two opposite edges, $l\times\sqrt{w^2+h^2}$, of area $l\sqrt{w^2+h^2}$; for the box $6\times3\times2$ that is $6\times\sqrt{13}$.
+*A flat sheet* is different: a rectangle fits in a box if it fits through some cross-section of it, and when $l$ is the longest edge the largest such rectangle is the diagonal one through two opposite edges, $l\times\sqrt{w^2+h^2}$, of area $l\sqrt{w^2+h^2}$; for the box $6\times3\times2$ that is $6\times\sqrt{13}$.
 
 *Smaller boxes.* To know how many boxes $a\times b\times c$ fit in a big box $L\times W\times H$ when they are all laid the same way, count how many fit along each side: $\left\lfloor\frac{L}{a}\right\rfloor\cdot\left\lfloor\frac{W}{b}\right\rfloor\cdot\left\lfloor\frac{H}{c}\right\rfloor$, and try the six ways to turn the small box, taking the best. Bricks $3\times2\times1$ in a box $10\times6\times4$ fit $5\cdot2\cdot4=40$ times, using each of the $240$ units of volume ($40\cdot6=240$); cartons $30\times20\times10$ cm fill a space $120\times80\times60$ cm with $4\cdot4\cdot6=96$ cartons. The volume bound is always an upper limit: $\frac{V_{\text{big}}}{V_{\text{small}}}$, and when the edges do not divide evenly, the leftover space is wasted. Turning some of the boxes the other way can sometimes fit more than any single arrangement, which is why packing is a hard problem.`,
             T`**Batang lurus yang tipis muat di dalam balok tepat bila panjangnya paling besar sama dengan diagonal ruang $d=\sqrt{p^2+l^2+t^2}$, ruas lurus terpanjang yang termuat dalam balok; ia tepat muat, dari sudut ke sudut, bila sama dengan $d$.** Tiang $1$ m pada kotak $60\times40\times40$ cm: $d=\sqrt{3600+1600+1600}=\sqrt{6800}\approx82{,}5$ cm, sehingga ia tidak muat, semiring apa pun. Pada kotak $80\times50\times40$ cm, $d=\sqrt{10.500}\approx102{,}5$ cm, sehingga ia muat, bersandar dari sudut bawah ke sudut atas yang berhadapan. Batang yang lebih panjang daripada setiap diagonal sisi harus terletak melintasi bagian dalam, tak pernah menurut sebuah sisi.
 
-*Lembaran datar* berbeda: sebuah persegi panjang muat dalam balok bila muat melalui suatu irisannya, dan yang terbesar adalah persegi panjang diagonal melalui dua rusuk yang berhadapan, $p\times\sqrt{l^2+t^2}$, dengan luas $p\sqrt{l^2+t^2}$; untuk balok $6\times3\times2$ itu $6\times\sqrt{13}$.
+*Lembaran datar* berbeda: sebuah persegi panjang muat dalam balok bila muat melalui suatu irisannya, dan bila $p$ rusuk terpanjang, yang terbesar adalah persegi panjang diagonal melalui dua rusuk yang berhadapan, $p\times\sqrt{l^2+t^2}$, dengan luas $p\sqrt{l^2+t^2}$; untuk balok $6\times3\times2$ itu $6\times\sqrt{13}$.
 
 *Balok yang lebih kecil.* Untuk mengetahui berapa balok $a\times b\times c$ yang muat dalam balok besar $P\times L\times T$ bila semuanya diletakkan dengan cara yang sama, hitung berapa yang muat sepanjang tiap sisi: $\left\lfloor\frac{P}{a}\right\rfloor\cdot\left\lfloor\frac{L}{b}\right\rfloor\cdot\left\lfloor\frac{T}{c}\right\rfloor$, dan coba keenam cara memutar balok kecil itu, ambil yang terbaik. Batu bata $3\times2\times1$ dalam kotak $10\times6\times4$ muat $5\cdot2\cdot4=40$, memakai setiap dari $240$ satuan volume ($40\cdot6=240$); karton $30\times20\times10$ cm memenuhi ruang $120\times80\times60$ cm dengan $4\cdot4\cdot6=96$ karton. Batas volume selalu batas atas: $\frac{V_{\text{besar}}}{V_{\text{kecil}}}$, dan bila rusuknya tak habis dibagi, ruang yang tersisa terbuang. Memutar sebagian balok ke arah lain terkadang dapat memuat lebih banyak daripada satu susunan tunggal mana pun, itulah sebabnya pengepakan adalah masalah yang sulit.`,
           ),
@@ -482,7 +482,7 @@ space diagonal 6.164
 | ❌ Surface area $=lw+lh+wh$ | Each kind of face appears twice: $2(lw+lh+wh)$. |
 | ❌ Lateral area includes the top and the bottom | The lateral area is the four walls only: $2h(l+w)$. |
 | ❌ The space diagonal is $\sqrt{l^2+w^2}$ or $l+w+h$ | $\sqrt{l^2+w^2}$ is a face diagonal; the space diagonal is $\sqrt{l^2+w^2+h^2}$. |
-| ❌ Edges in cm, volume in litres, no conversion | $1000$ cm³ is one litre: convert units before multiplying. |
+| ❌ Edges in cm, volume in liters, no conversion | $1000$ cm³ is one liter: convert units before multiplying. |
 | ❌ Doubling every edge doubles the volume | The volume is $8$ times as large, the surface $4$ times. |
 | ❌ A rod longer than every face diagonal cannot fit | It fits if it is at most the space diagonal, leaning across the box. |
 | ❌ A cube and a box of the same volume have the same surface | The cube has the least: for $V=64$, $96$ against $112$ for $8\times4\times2$. |
@@ -788,7 +788,7 @@ space diagonal 6.164
     {
       q: L('How do you find the lateral surface area of a cuboid?', 'Bagaimana mencari luas selimut balok?'),
       a: L(
-        'Add the four walls and leave out the top and bottom: 2 times h times l plus w. It is the perimeter of the base times the height. For a room 6 m by 4 m and 3 m high it is 60 square metres.',
+        'Add the four walls and leave out the top and bottom: 2 times h times l plus w. It is the perimeter of the base times the height. For a room 6 m by 4 m and 3 m high it is 60 square meters.',
         'Jumlahkan keempat dinding dan abaikan atas dan bawah: 2 kali t kali p ditambah l. Itu adalah keliling alas kali tinggi. Untuk ruangan 6 m kali 4 m dengan tinggi 3 m, luasnya 60 meter persegi.',
       ),
     },
@@ -816,7 +816,7 @@ space diagonal 6.164
     {
       q: L('How do you know whether a rod fits inside a box?', 'Bagaimana mengetahui apakah batang muat di dalam kotak?'),
       a: L(
-        'Compute the space diagonal, the square root of l squared plus w squared plus h squared, and compare. The rod fits if it is not longer than that, tilted from one corner towards the opposite one. A 1 m pole does not fit in a box 60 by 40 by 40 cm, whose diagonal is 82.5 cm.',
+        'Compute the space diagonal, the square root of l squared plus w squared plus h squared, and compare. The rod fits if it is not longer than that, tilted from one corner toward the opposite one. A 1 m pole does not fit in a box 60 by 40 by 40 cm, whose diagonal is 82.5 cm.',
         'Hitung diagonal ruang, akar dari p kuadrat ditambah l kuadrat ditambah t kuadrat, dan bandingkan. Batang muat bila tidak lebih panjang daripada itu, dimiringkan dari satu sudut ke arah sudut yang berhadapan. Tiang 1 m tidak muat dalam kotak 60 kali 40 kali 40 cm, yang diagonalnya 82,5 cm.',
       ),
     },

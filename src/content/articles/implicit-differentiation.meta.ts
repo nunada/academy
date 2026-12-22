@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'diferensiasi implisit, fungsi implisit, dy dx tanpa menyelesaikan y, turunkan kedua ruas, y aksen, turunan lingkaran, gradien lingkaran, folium Descartes, garis singgung kurva implisit, garis normal, turunan kedua implisit, aturan pangkat untuk pangkat rasional, garis singgung tegak, garis singgung mendatar, kurva implisit, sympy idiff, turunan x kuadrat tambah y kuadrat sama dengan 25',
   },
   published: '2026-10-16',
-  updated: '2026-10-16',
+  updated: '2026-12-22',
   readingMinutes: 15,
   about: [
     { name: { en: 'Implicit function', id: 'Fungsi implisit' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Implicit_function', id: 'https://id.wikipedia.org/wiki/Fungsi_implisit' } },

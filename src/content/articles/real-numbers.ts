@@ -14,7 +14,7 @@ const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
     // The lesson formatter has no italics; `*word*` becomes plain `word`.
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -410,7 +410,7 @@ Pengandaian tadi menimbulkan kontradiksi, jadi pecahan seperti itu tidak ada: $\
           text: L(
             T`The same idea of proof does not work for $\pi$ and $e$, which are much harder. Euler showed in 1737 that $e$ is irrational, and Lambert showed in 1761 that $\pi$ is (his paper appeared in 1768). Later Hermite (1873) and Lindemann (1882) proved something stronger: $e$ and $\pi$ are not even roots of any polynomial with integer coefficients, which is called being **transcendental**. This is what finally ended the ancient problem of squaring the circle.
 
-Now try the decimal digits yourself. The widget below finds $\sqrt{2}$ one digit at a time: at each step, choose the largest digit whose square stays at or below 2. You can do this for ever, and the digits never settle into a pattern.`,
+Now try the decimal digits yourself. The widget below finds $\sqrt{2}$ one digit at a time: at each step, choose the largest digit whose square stays at or below 2. You can do this forever, and the digits never settle into a pattern.`,
             T`Gagasan bukti yang sama tidak berlaku untuk $\pi$ dan $e$, yang jauh lebih sulit. Euler menunjukkan pada 1737 bahwa $e$ irasional, dan Lambert menunjukkan pada 1761 bahwa $\pi$ irasional (makalahnya terbit pada 1768). Kemudian Hermite (1873) dan Lindemann (1882) membuktikan sesuatu yang lebih kuat: $e$ dan $\pi$ bahkan bukan akar polinomial mana pun dengan koefisien bulat, yang disebut **transendental**. Inilah yang akhirnya mengakhiri masalah kuno menguadratkan lingkaran.
 
 Sekarang coba sendiri angka-angka desimalnya. Widget di bawah ini menemukan $\sqrt{2}$ satu angka demi satu angka: pada tiap langkah, pilih angka terbesar yang kuadratnya masih tidak lebih dari 2. Kamu bisa melakukannya tanpa akhir, dan angka-angkanya tidak pernah jatuh ke sebuah pola.`,

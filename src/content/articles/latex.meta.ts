@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'latex, tutorial latex, latex untuk pemula, apa itu latex, matematika di latex, daftar simbol latex, pecahan latex, matriks latex, align latex, penomoran persamaan latex, struktur dokumen latex, paket amsmath, daftar pustaka latex bibtex, error latex, undefined control sequence, overleaf, mathjax dan katex, latex di python sympy, latex di markdown, apa beda tex dan latex, cara menulis pecahan di latex, cara mengompilasi dokumen latex',
   },
   published: '2026-10-23',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   readingMinutes: 20,
   about: [
     { name: { en: 'LaTeX', id: 'LaTeX' }, sameAs: { en: 'https://en.wikipedia.org/wiki/LaTeX', id: 'https://id.wikipedia.org/wiki/LaTeX' } },

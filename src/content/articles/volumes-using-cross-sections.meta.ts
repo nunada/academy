@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'volume dengan irisan penampang, metode irisan, metode cakram, metode cincin, volume benda putar, cara mencari volume dengan irisan penampang, penampang persegi tegak lurus sumbu x, volume penampang setengah lingkaran, metode cakram mengelilingi sumbu y, metode cincin mengelilingi garis mendatar, volume torus dengan integral, volume benda Steinmetz',
   },
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-22',
   readingMinutes: 14,
   about: [
     { name: { en: 'Solid of revolution', id: 'Benda putar' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Solid_of_revolution', id: 'https://id.wikipedia.org/wiki/Benda_putar' } },

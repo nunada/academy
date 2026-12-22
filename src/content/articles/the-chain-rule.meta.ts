@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'aturan rantai, fungsi komposit, fungsi dalam, fungsi luar, aturan luar dalam, turunan sin 2x, turunan e pangkat x kuadrat, aturan rantai pangkat, aturan pangkat umum, fungsi bersarang, aturan rantai dua kali, turunan kedua fungsi komposit, turunan akar kuadrat, turunan nilai mutlak, frekuensi dan turunan, turunan sinus dalam derajat, dy dx sama dengan dy du kali du dx, diferensiasi otomatis mode maju, propagasi balik',
   },
   published: '2026-10-15',
-  updated: '2026-10-15',
+  updated: '2026-12-22',
   readingMinutes: 19,
   about: [
     { name: { en: 'Chain rule', id: 'Aturan rantai' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Chain_rule', id: 'https://id.wikipedia.org/wiki/Aturan_rantai' } },

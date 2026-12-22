@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -648,7 +648,7 @@ int main() {
             explain: L('$\\sec^2\\frac{\\pi}{4}=\\frac{1}{1/2}=2$.', '$\\sec^2\\frac{\\pi}{4}=\\frac{1}{1/2}=2$.'),
             prompt: L('Find the slope of $y=\\tan x$ at $x=\\frac{\\pi}{4}$.', 'Tentukan gradien $y=\\tan x$ di $x=\\frac{\\pi}{4}$.'),
             given: String.raw`\left.\frac{d}{dx}\tan x\right|_{\pi/4}=v`,
-            blanks: [{ label: 'slope =', answer: 2 }],
+            blanks: [{ label: { en: '\\text{slope} =', id: '\\text{gradien} =' }, answer: 2 }],
           },
         },
         {
@@ -661,7 +661,7 @@ int main() {
             explain: L('$-\\csc^2\\frac{\\pi}{4}=-\\frac{1}{1/2}=-2$.', '$-\\csc^2\\frac{\\pi}{4}=-\\frac{1}{1/2}=-2$.'),
             prompt: L('Find the slope of $y=\\cot x$ at $x=\\frac{\\pi}{4}$.', 'Tentukan gradien $y=\\cot x$ di $x=\\frac{\\pi}{4}$.'),
             given: String.raw`\left.\frac{d}{dx}\cot x\right|_{\pi/4}=v`,
-            blanks: [{ label: 'slope =', answer: -2 }],
+            blanks: [{ label: { en: '\\text{slope} =', id: '\\text{gradien} =' }, answer: -2 }],
           },
         },
         {
@@ -687,7 +687,7 @@ int main() {
             explain: L('The $101$st derivative of $\\sin x$ is $\\cos x$, and $\\cos0=1$.', 'Turunan ke-$101$ dari $\\sin x$ adalah $\\cos x$, dan $\\cos0=1$.'),
             prompt: L('Find the value at $x=0$ of the $101$st derivative of $\\sin x$.', 'Tentukan nilai di $x=0$ dari turunan ke-$101$ dari $\\sin x$.'),
             given: String.raw`\left.\frac{d^{101}}{dx^{101}}\sin x\right|_{x=0}=v`,
-            blanks: [{ label: 'value =', answer: 1 }],
+            blanks: [{ label: { en: '\\text{value} =', id: '\\text{nilai} =' }, answer: 1 }],
           },
         },
         {
@@ -739,7 +739,7 @@ int main() {
             explain: L('$\\lim_{x\\to0}\\frac{\\sin3x}{x}=3\\cdot1=3$.', '$\\lim_{x\\to0}\\frac{\\sin3x}{x}=3\\cdot1=3$.'),
             prompt: L('Find $\\lim_{x\\to0}\\frac{\\sin3x}{x}$.', 'Tentukan $\\lim_{x\\to0}\\frac{\\sin3x}{x}$.'),
             given: String.raw`\lim_{x\to0}\frac{\sin3x}{x}=v`,
-            blanks: [{ label: 'limit =', answer: 3 }],
+            blanks: [{ label: { en: '\\text{limit} =', id: '\\text{limit} =' }, answer: 3 }],
           },
         },
         {

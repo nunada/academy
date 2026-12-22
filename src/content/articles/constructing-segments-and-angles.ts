@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -125,10 +125,10 @@ Setiap lukisan dalam artikel ini adalah daftar ketiga langkah itu dan tidak ada 
 With this one move you can do arithmetic on lengths:
 
 - **Add** two segments: copy the first onto a ray from $C$, ending at $D$; then put the compass point on $D$ and copy the second one further along the same ray, ending at $E$. Then $CE$ is the sum.
-- **Subtract**: copy the longer segment onto a ray, then copy the shorter one from its end *back* towards $C$. What is left is the difference.
+- **Subtract**: copy the longer segment onto a ray, then copy the shorter one from its end *back* toward $C$. What is left is the difference.
 - **Multiply by a whole number**: copy the same segment end to end, $2$, $3$, $4$ times.
 
-Lengths here are copied, never read: you may not know in centimetres how long $AB$ is, and you do not need to. If you choose one segment as the unit, the same moves give lengths such as $2$, $3$ or $\frac{3}{2}$ times it.`,
+Lengths here are copied, never read: you may not know in centimeters how long $AB$ is, and you do not need to. If you choose one segment as the unit, the same moves give lengths such as $2$, $3$ or $\frac{3}{2}$ times it.`,
             T`**Untuk menyalin ruas garis $AB$ pada sinar yang berawal di $C$, bukalah jangka sampai kakinya di $A$ dan pensilnya di $B$, lalu letakkan kaki jangka di $C$ dan ayunkan busur memotong sinar: titik potong $D$ memberi $CD=AB$.** Penggaris hanya dipakai untuk menarik sinar. Jangka mengukur tanpa angka, karena ia mempertahankan bukaannya, sehingga setiap titik pada busur berjarak tepat $AB$ dari $C$.
 
 1. Tarik sinar dari $C$ (atau pakai yang sudah ada).
@@ -249,7 +249,7 @@ Lukisan ini sangat berguna. Mencari titik tengah sisi adalah langkah pertama men
 
 1. Put the compass point on $C$ and draw a circle that crosses the line at two points, $A$ on one side and $X$ on the other. They are the same distance from $C$.
 2. Construct the perpendicular bisector of $AX$ (two circles of the same radius around $A$ and $X$).
-3. That bisector goes through the midpoint of $AX$, which is $C$, and is perpendicular to the line. To make a right angle of $90^\circ$ at the end of a ray, extend the ray backwards and take $C$ to be the end.
+3. That bisector goes through the midpoint of $AX$, which is $C$, and is perpendicular to the line. To make a right angle of $90^\circ$ at the end of a ray, extend the ray backward and take $C$ to be the end.
 
 **A perpendicular from a point $C$ that is not on the line.**
 
@@ -416,7 +416,7 @@ Gambar di bawah memutar seluruh lukisan untuk $2$ sampai $10$ bagian; tabel di a
 - **Doubling the cube:** a cube of twice the volume needs an edge of $\sqrt[3]{2}$ times the old one, a number of degree $3$.
 - **Squaring the circle:** a square of the same area as a circle of radius $1$ needs a side $\sqrt\pi$. Lindemann proved in 1882 that $\pi$ is transcendental, which means it is not a root of any whole-number polynomial, so $\sqrt\pi$ is out of reach too (see [π and the transcendental numbers](article:irrational-numbers#pi-e-transcendental)).
 
-**Other tools can do it.** Archimedes trisected any angle with a ruler that has two marks one unit apart (a *marked ruler*, called *neusis* in Greek). Put the ruler through $B$ so that one mark is on the circle at $C$ and the other is on the line $AO$ extended, at $D$; the angle at $D$ is exactly one third of the angle at $O$. Paper folding (origami) and some other curves can also trisect an angle. The impossibility is about the *ruler and compass alone*.
+**Other tools can do it.** Archimedes trisected any angle with a ruler that has two marks one unit apart (a *marked ruler*, called *neusis* in Greek). Let $AOB$ be the angle, and draw the circle with center $O$ and radius $1$ through $A$ and $B$. Put the ruler through $B$ so that one mark is on the circle at $C$ and the other is on the line $AO$ extended, at $D$; the angle at $D$ is exactly one third of the angle at $O$. Paper folding (origami) and some other curves can also trisect an angle. The impossibility is about the *ruler and compass alone*.
 
 The drawing below shows Archimedes' trisection for any angle, and tells you whether a ruler and compass alone could have done it.`,
             T`**Sudut sembarang tidak dapat dibagi tiga sama besar, kubus tidak dapat digandakan, dan lingkaran tidak dapat dikuadratkan dengan penggaris dan jangka; ketiganya terbukti mustahil pada abad kesembilan belas.** Ketiga masalah itu terbuka selama lebih dari dua ribu tahun. Jawabannya bukan bahwa tak seorang pun cukup cerdas, melainkan bahwa alat-alat itu hanya mencapai bilangan tertentu.
@@ -431,7 +431,7 @@ The drawing below shows Archimedes' trisection for any angle, and tells you whet
 - **Menggandakan kubus:** kubus bervolume dua kali lipat memerlukan rusuk $\sqrt[3]{2}$ kali rusuk lama, bilangan berderajat $3$.
 - **Mengkuadratkan lingkaran:** persegi yang luasnya sama dengan lingkaran berjari-jari $1$ memerlukan sisi $\sqrt\pi$. Lindemann membuktikan pada 1882 bahwa $\pi$ transenden, artinya bukan akar polinomial berkoefisien bulat mana pun, sehingga $\sqrt\pi$ juga tak terjangkau (lihat [π dan bilangan transenden](article:irrational-numbers#pi-e-transcendental)).
 
-**Alat lain dapat melakukannya.** Archimedes membagi tiga sudut mana pun dengan penggaris yang memiliki dua tanda berjarak satu satuan (*penggaris bertanda*, disebut *neusis* dalam bahasa Yunani). Letakkan penggaris melalui $B$ sehingga satu tanda berada di lingkaran di $C$ dan tanda lainnya di garis $AO$ yang diperpanjang, di $D$; sudut di $D$ tepat sepertiga sudut di $O$. Lipat kertas (origami) dan beberapa kurva lain juga dapat membagi tiga sebuah sudut. Kemustahilan itu hanya berlaku untuk *penggaris dan jangka saja*.
+**Alat lain dapat melakukannya.** Archimedes membagi tiga sudut mana pun dengan penggaris yang memiliki dua tanda berjarak satu satuan (*penggaris bertanda*, disebut *neusis* dalam bahasa Yunani). Misalkan $AOB$ sudut itu, lalu gambar lingkaran berpusat di $O$ dengan jari-jari $1$ melalui $A$ dan $B$. Letakkan penggaris melalui $B$ sehingga satu tanda berada di lingkaran di $C$ dan tanda lainnya di garis $AO$ yang diperpanjang, di $D$; sudut di $D$ tepat sepertiga sudut di $O$. Lipat kertas (origami) dan beberapa kurva lain juga dapat membagi tiga sebuah sudut. Kemustahilan itu hanya berlaku untuk *penggaris dan jangka saja*.
 
 Gambar di bawah memperlihatkan pembagian tiga Archimedes untuk sudut mana pun, dan menyatakan apakah penggaris dan jangka saja dapat melakukannya.`,
           ),

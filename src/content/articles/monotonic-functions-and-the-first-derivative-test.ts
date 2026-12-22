@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -103,7 +103,7 @@ which is zero at $x=-2$ and $x=2$. The intervals $(-\infty,-2)$, $(-2,2)$ and $(
 | Sign of $f'$ | $+$ | $-$ | $+$ |
 | Behavior of $f$ | increasing | decreasing | increasing |
 
-Since the corollary also allows $\le$, $f$ is increasing on $(-\infty,-2]$, decreasing on $[-2,2]$ and increasing on $[2,\infty)$. Type any function below, or choose an example: the graph is dark where it rises and orange where it falls, and the graph of $f'$ shows why, above the axis or below.`,
+Since the corollary includes the end points, $f$ is increasing on $(-\infty,-2]$, decreasing on $[-2,2]$ and increasing on $[2,\infty)$. Type any function below, or choose an example: the graph is dark where it rises and orange where it falls, and the graph of $f'$ shows why, above the axis or below.`,
             T`**Akibat 3 Teorema Nilai Rata-rata: misalkan $f$ kontinu pada $[a,b]$ dan terdiferensialkan pada $(a,b)$. Jika $f'(x)>0$ di setiap titik $(a,b)$, maka $f$ naik pada $[a,b]$; jika $f'(x)<0$ di setiap titik, maka $f$ turun pada $[a,b]$.**
 
 *Bukti.* Misalkan $x_1<x_2$ dua titik mana pun pada $[a,b]$. [Teorema Nilai Rata-rata](article:the-mean-value-theorem#mean-value-theorem) yang diterapkan pada $f$ di $[x_1,x_2]$ memberi titik $c$ di antaranya dengan
@@ -127,7 +127,7 @@ yang nol di $x=-2$ dan $x=2$. Selang $(-\infty,-2)$, $(-2,2)$, dan $(2,\infty)$ 
 | Tanda $f'$ | $+$ | $-$ | $+$ |
 | Perilaku $f$ | naik | turun | naik |
 
-Karena akibatnya juga membolehkan $\le$, $f$ naik pada $(-\infty,-2]$, turun pada $[-2,2]$, dan naik pada $[2,\infty)$. Ketik fungsi apa pun di bawah, atau pilih contoh: grafiknya gelap saat naik dan oranye saat turun, dan grafik $f'$ menunjukkan sebabnya, di atas sumbu atau di bawahnya.`,
+Karena akibatnya mencakup titik ujung, $f$ naik pada $(-\infty,-2]$, turun pada $[-2,2]$, dan naik pada $[2,\infty)$. Ketik fungsi apa pun di bawah, atau pilih contoh: grafiknya gelap saat naik dan oranye saat turun, dan grafik $f'$ menunjukkan sebabnya, di atas sumbu atau di bawahnya.`,
           ),
         },
         { kind: 'widget', name: 'monotool' },
@@ -245,7 +245,7 @@ A factored derivative makes the chart easy. Each factor $(x-r)^m$ changes sign a
 
 For $f'(x)=(x-1)^2(x+2)^2$ the derivative is never negative, so $f$ rises on the whole line and has no extreme value at all, though it has two critical points. A point where $f'$ does not exist counts as critical only if $f$ is defined there; for $f'(x)=1-\frac{4}{x^2}$ the point $x=0$ is not in the domain of $f(x)=x+\frac4x$, so it is a break, not an extreme value, even though $f'$ has the same sign on both sides of it.
 
-Try the derivatives of the textbook's exercises below and see which critical points are extremes. The graph of $f'$ is dark where $f'>0$ (so $f$ rises) and orange where $f'<0$.`,
+Try the ready-made derivatives below and see which critical points are extremes. The graph of $f'$ is dark where $f'>0$ (so $f$ rises) and orange where $f'<0$.`,
             T`**Ketika hanya $f'$ yang diberikan, bagan tanda $f'$ adalah satu-satunya yang diperlukan: di mana $f'$ di atas sumbu $f$ naik, di mana di bawah sumbu $f$ turun, dan titik kritis tempat ia memotong sumbu adalah ekstrem lokal.** Rumus $f$ tidak penting, begitu pula nilai sebenarnya $f'$; hanya tandanya yang penting.
 
 Turunan yang difaktorkan membuat bagannya mudah. Setiap faktor $(x-r)^m$ berganti tanda di $r$ ketika pangkat $m$ ganjil, dan mempertahankan tandanya ketika $m$ genap. Untuk $f'(x)=(x-1)^2(x+2)$:
@@ -254,7 +254,7 @@ Turunan yang difaktorkan membuat bagannya mudah. Setiap faktor $(x-r)^m$ bergant
 
 Untuk $f'(x)=(x-1)^2(x+2)^2$ turunan tidak pernah negatif, sehingga $f$ naik pada seluruh garis dan sama sekali tidak memiliki nilai ekstrem, walaupun memiliki dua titik kritis. Titik tempat $f'$ tidak ada dihitung kritis hanya jika $f$ terdefinisi di sana; untuk $f'(x)=1-\frac{4}{x^2}$ titik $x=0$ tidak berada di domain $f(x)=x+\frac4x$, sehingga ia adalah putus, bukan nilai ekstrem, walaupun $f'$ bertanda sama di kedua sisinya.
 
-Cobalah turunan dari latihan buku di bawah dan lihat titik kritis mana yang ekstrem. Grafik $f'$ gelap di tempat $f'>0$ (sehingga $f$ naik) dan oranye di tempat $f'<0$.`,
+Cobalah turunan yang sudah tersedia di bawah dan lihat titik kritis mana yang ekstrem. Grafik $f'$ gelap di tempat $f'>0$ (sehingga $f$ naik) dan oranye di tempat $f'<0$.`,
           ),
         },
         { kind: 'widget', name: 'signchart' },
@@ -328,7 +328,7 @@ yang nol di $t=1$ dan $t=\frac{11}{3}$. Tanda $v$ adalah $+$ untuk $0\le t<1$, $
         {
           kind: 'text',
           text: L(
-            T`**In code the method is the same three steps: find the critical points, read the sign of $f'$ at one point of each interval between them, and compare neighbouring signs.** SymPy gives the intervals exactly: ´sp.solve_univariate_inequality(df > 0, x, relational=False)´ returns the set where $f$ rises, and the same with ´< 0´ where it falls. Without a CAS, take the midpoint of each interval, which is what the JavaScript and C++ programs do; a sign read at one point is enough because $f'$ cannot change sign inside an interval that has no critical point.`,
+            T`**In code the method is the same three steps: find the critical points, read the sign of $f'$ at one point of each interval between them, and compare neighboring signs.** SymPy gives the intervals exactly: ´sp.solve_univariate_inequality(df > 0, x, relational=False)´ returns the set where $f$ rises, and the same with ´< 0´ where it falls. Without a CAS, take the midpoint of each interval, which is what the JavaScript and C++ programs do; a sign read at one point is enough because $f'$ cannot change sign inside an interval that has no critical point.`,
             T`**Dalam kode metodenya tetap tiga langkah: cari titik kritis, baca tanda $f'$ di satu titik pada setiap selang di antaranya, dan bandingkan tanda yang bertetangga.** SymPy memberi selangnya secara eksak: ´sp.solve_univariate_inequality(df > 0, x, relational=False)´ mengembalikan himpunan tempat $f$ naik, dan yang sama dengan ´< 0´ tempat ia turun. Tanpa CAS, ambil titik tengah setiap selang, yang dilakukan program JavaScript dan C++; tanda yang dibaca di satu titik sudah cukup karena $f'$ tidak dapat berganti tanda di dalam selang yang tidak memiliki titik kritis.`,
           ),
         },
@@ -443,7 +443,7 @@ f(-2)=11 f(2)=-21
 - **Fermat, about 1629.** Pierre de Fermat located maxima and minima by comparing $f(x)$ with $f(x+e)$. What he found is the condition $f'=0$; telling a maximum from a minimum was done by looking at the values on both sides.
 - **Leibniz, 1684.** Gottfried Wilhelm Leibniz published the first rules of the differential calculus in his *Nova methodus pro maximis et minimis*, in the title of which the search for maxima and minima comes first.
 - **Cauchy, 1823.** Augustin-Louis Cauchy, with the derivative defined as a limit, showed through the mean value theorem that a positive derivative on an interval forces a function to increase. Before that, "the derivative is positive, so the function rises" was taken as obvious from the picture.
-- **Today.** The sign chart is the first tool for graph sketching and optimisation, and a numerical method that stops when the slope changes sign is applying the same test.`,
+- **Today.** The sign chart is the first tool for graph sketching and optimization, and a numerical method that stops when the slope changes sign is applying the same test.`,
             T`**Membedakan naik dari turun lewat tanda suatu laju sama tuanya dengan turunan, tetapi membuktikan bahwa tanda itu berlaku sebagaimana mestinya baru terjadi pada abad ke-19.**
 
 - **Fermat, sekitar 1629.** Pierre de Fermat menentukan letak maksimum dan minimum dengan membandingkan $f(x)$ dengan $f(x+e)$. Yang ia temukan adalah syarat $f'=0$; membedakan maksimum dari minimum dilakukan dengan melihat nilai di kedua sisi.
@@ -713,7 +713,7 @@ f(-2)=11 f(2)=-21
 - **Signs, not sizes:** a double factor such as $(x-1)^2$ does not change the sign, and a point where $f'$ does not exist can still be an extreme value.
 - **Inequalities:** $f\ge g$ from $h=f-g$ with $h(a)\ge0$ and $h'\ge0$.
 - **Uses:** the direction of a particle, the vertex of a parabola, and inverses of strictly monotonic functions.
-- **Next:** the second derivative says how the graph bends, the subject of the next article.
+- **Next:** the second derivative says how the graph bends, the subject of [the next article](article:concavity-and-curve-sketching).
 - **Code:** ´sp.solve_univariate_inequality(df > 0, x, relational=False)´, or the sign of ´df´ at the midpoint of each interval.`,
             T`- **Definisi:** naik berarti $f(x_1)<f(x_2)$ untuk $x_1<x_2$ dalam suatu selang; monoton berarti naik atau turun; tidak pernah "di satu titik".
 - **Akibat 3:** $f'>0$ pada suatu selang memberi naik, $f'<0$ memberi turun; ujung dan nol terpencil $f'$ diperbolehkan.
@@ -722,7 +722,7 @@ f(-2)=11 f(2)=-21
 - **Tanda, bukan besar:** faktor ganda seperti $(x-1)^2$ tidak mengubah tanda, dan titik tempat $f'$ tidak ada tetap bisa menjadi nilai ekstrem.
 - **Pertidaksamaan:** $f\ge g$ dari $h=f-g$ dengan $h(a)\ge0$ dan $h'\ge0$.
 - **Kegunaan:** arah partikel, puncak parabola, dan invers fungsi monoton tegas.
-- **Berikutnya:** turunan kedua menyatakan bagaimana grafik melengkung, topik artikel berikutnya.
+- **Berikutnya:** turunan kedua menyatakan bagaimana grafik melengkung, topik [artikel berikutnya](article:concavity-and-curve-sketching).
 - **Kode:** ´sp.solve_univariate_inequality(df > 0, x, relational=False)´, atau tanda ´df´ di titik tengah setiap selang.`,
           ),
         },

@@ -13,7 +13,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A triangle ABC drawn to scale on a plain canvas; `extra` adds construction lines and `also` widens the frame. */
@@ -787,8 +787,8 @@ not a triangle
             prompt: L('A right triangle has legs $9$ and $12$. Find its hypotenuse and its area.', 'Sebuah segitiga siku-siku memiliki sisi tegak $9$ dan $12$. Tentukan hipotenusa dan luasnya.'),
             given: String.raw`a=9,\ b=12`,
             blanks: [
-              { label: L('hypotenuse =', 'hipotenusa ='), answer: 15 },
-              { label: L('area =', 'luas ='), answer: 54 },
+              { label: { en: '\\text{hypotenuse} =', id: '\\text{hipotenusa} =' }, answer: 15 },
+              { label: { en: '\\text{area} =', id: '\\text{luas} =' }, answer: 54 },
             ],
           },
         },
@@ -1007,8 +1007,8 @@ not a triangle
     {
       q: L('What is the difference between a median and an altitude?', 'Apa beda garis berat dan garis tinggi?'),
       a: L(
-        'A median goes from a vertex to the midpoint of the opposite side and splits that side in half. An altitude goes from a vertex perpendicular to the opposite side and measures the height. They are the same line only in an isosceles triangle, for the apex.',
-        'Garis berat berjalan dari titik sudut ke titik tengah sisi di depannya dan membagi sisi itu menjadi dua. Garis tinggi berjalan dari titik sudut tegak lurus sisi di depannya dan mengukur tinggi. Keduanya garis yang sama hanya pada segitiga sama kaki, untuk puncaknya.',
+        'A median goes from a vertex to the midpoint of the opposite side and splits that side in half. An altitude goes from a vertex perpendicular to the opposite side and measures the height. They are the same line only in special cases: from the apex of an isosceles triangle, and from every vertex of an equilateral one.',
+        'Garis berat berjalan dari titik sudut ke titik tengah sisi di depannya dan membagi sisi itu menjadi dua. Garis tinggi berjalan dari titik sudut tegak lurus sisi di depannya dan mengukur tinggi. Keduanya garis yang sama hanya pada kasus khusus: dari puncak segitiga sama kaki, dan dari setiap titik sudut segitiga sama sisi.',
       ),
     },
     {

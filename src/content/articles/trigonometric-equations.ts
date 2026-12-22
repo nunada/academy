@@ -15,7 +15,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a
@@ -165,7 +165,7 @@ export const body: ArticleBody = {
 
   keyPoints: [
     L(
-      T`A trigonometric equation has infinitely many solutions unless an interval is given, because the functions repeat: $\sin x=\frac12$ is solved by $30^\circ+360^\circ n$ and $150^\circ+360^\circ n$ for every whole number $n$, and the interval decides which values of $n$ are used.`,
+      T`A trigonometric equation has infinitely many solutions unless an interval is given, because the functions repeat: $\sin x=\frac12$ is solved by $30^\circ+360^\circ n$ and $150^\circ+360^\circ n$ for every integer $n$, and the interval decides which values of $n$ are used.`,
       T`Persamaan trigonometri memiliki tak berhingga penyelesaian kecuali interval diberikan, karena fungsinya berulang: $\sin x=\frac12$ diselesaikan oleh $30^\circ+360^\circ n$ dan $150^\circ+360^\circ n$ untuk setiap bilangan bulat $n$, dan interval menentukan nilai $n$ yang dipakai.`,
     ),
     L(
@@ -199,7 +199,7 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**A trigonometric equation is an equation in which the unknown is the angle inside one or more trigonometric functions, such as $\sin x=\frac12$ or $2\cos^2x=\cos x$; because the functions repeat, a solution is never alone.** If $x$ solves $\sin x=\frac12$ then so does $x+360^\circ$, and so does $x-360^\circ$, since a full turn brings the point on the unit circle back to the same place. Sine and cosine repeat every $360^\circ$ (that is $2\pi$ radians), and tangent every $180^\circ$ ($\pi$ radians). So the answer to an equation is either **a family** with a whole number $n$ in it, or **a list** of the solutions inside an interval that the question names.
+            T`**A trigonometric equation is an equation in which the unknown is the angle inside one or more trigonometric functions, such as $\sin x=\frac12$ or $2\cos^2x=\cos x$; because the functions repeat, a solution is never alone.** If $x$ solves $\sin x=\frac12$ then so does $x+360^\circ$, and so does $x-360^\circ$, since a full turn brings the point on the unit circle back to the same place. Sine and cosine repeat every $360^\circ$ (that is $2\pi$ radians), and tangent every $180^\circ$ ($\pi$ radians). So the answer to an equation is either **a family** with an integer $n$ in it, or **a list** of the solutions inside an interval that the question names.
 
 This is what separates an equation from an identity (see [the article on identities](article:trigonometric-identities#identity-or-equation)): an identity is true for every angle, while an equation is true for some, and solving it means finding them all. The basic cases, $\sin x=c$, $\cos x=c$ and $\tan x=c$, are in [the article on basic trigonometry](article:basic-trigonometry#equations). Here is what comes after them: how to list solutions in an interval, equations with multiple angles, quadratic ones, ones that need an identity, why some steps lose solutions or add false ones, and what to do when no formula exists.
 
@@ -223,7 +223,7 @@ Sudut di bawah ini dalam derajat, seperti pada artikel trigonometri lain, kecual
         {
           kind: 'text',
           text: L(
-            T`**To list the solutions in an interval, write the general solution with a whole number $n$, put it into the inequality that describes the interval, and keep the whole numbers $n$ that fit.** The interval then chooses the members of each family, and nothing is guessed.
+            T`**To list the solutions in an interval, write the general solution with an integer $n$, put it into the inequality that describes the interval, and keep the integers $n$ that fit.** The interval then chooses the members of each family, and nothing is guessed.
 
 For $\sin x=\frac12$ with $-180^\circ\le x<540^\circ$ the two families are $30^\circ+360^\circ n$ and $150^\circ+360^\circ n$:
 
@@ -348,7 +348,7 @@ Take $\sin2x=\cos x$ on $0^\circ\le x<360^\circ$.
 | $x=30^\circ,\ 150^\circ$ | $\cos x=0$ gives $90^\circ,\ 270^\circ$; $\sin x=\frac12$ gives $30^\circ,\ 150^\circ$ |
 | **2 solutions, two lost** | **4 solutions** |
 
-The lost angles, $90^\circ$ and $270^\circ$, are exactly the ones where $\cos x=0$, the thing that was divided by. The same happens with $\tan x=2\sin x$: writing $\tan x=\frac{\sin x}{\cos x}$ and then cancelling $\sin x$ loses $0^\circ$ and $180^\circ$, while $\sin x\,(1-2\cos x)=0$ after multiplying by $\cos x$ finds $\sin x=0$ and $\cos x=\frac12$ and so $0^\circ,\ 60^\circ,\ 180^\circ,\ 300^\circ$. If you do want to divide, first solve the case where the divisor is zero on its own, then divide and solve the rest.`,
+The lost angles, $90^\circ$ and $270^\circ$, are exactly the ones where $\cos x=0$, the thing that was divided by. The same happens with $\tan x=2\sin x$: writing $\tan x=\frac{\sin x}{\cos x}$ and then canceling $\sin x$ loses $0^\circ$ and $180^\circ$, while $\sin x\,(1-2\cos x)=0$ after multiplying by $\cos x$ finds $\sin x=0$ and $\cos x=\frac12$ and so $0^\circ,\ 60^\circ,\ 180^\circ,\ 300^\circ$. If you do want to divide, first solve the case where the divisor is zero on its own, then divide and solve the rest.`,
             T`**Membagi kedua ruas dengan $\sin x$ atau $\cos x$ hanya sah pada sudut yang fungsi itu tidak nol, dan sudut yang membuatnya nol bisa jadi penyelesaian, yang diam-diam dibuang oleh pembagian itu.** Langkah yang aman adalah langkah dari aljabar: bawa semuanya ke satu ruas lalu faktorkan.
 
 Ambil $\sin2x=\cos x$ pada $0^\circ\le x<360^\circ$.
@@ -522,7 +522,7 @@ Menekan tombol kosinus berulang-ulang pada kalkulator mode radian memang menuju 
         {
           kind: 'text',
           text: L(
-            T`**A program solves $\sin(kx+b)=c$ by the same steps as on paper: take the principal angle with ´asin´, add its mirror image, step through the whole numbers $n$ and keep the $x$ that fall in the interval.** Three details matter. ´asin´ and ´acos´ return only one angle (´asin´ between $-90^\circ$ and $90^\circ$), so the second family is yours to add. Roots that coincide, as at $c=1$, must not be listed twice, and floating-point errors such as $89.99999999$ make equality tests unreliable, so round before comparing. And a value beyond $\pm1$ makes ´asin´ fail, so test for it first.
+            T`**A program solves $\sin(kx+b)=c$ by the same steps as on paper: take the principal angle with ´asin´, add its mirror image, step through the integers $n$ and keep the $x$ that fall in the interval.** Three details matter. ´asin´ and ´acos´ return only one angle (´asin´ between $-90^\circ$ and $90^\circ$), so the second family is yours to add. Roots that coincide, as at $c=1$, must not be listed twice, and floating-point errors such as $89.99999999$ make equality tests unreliable, so round before comparing. And a value beyond $\pm1$ makes ´asin´ fail, so test for it first.
 
 The programs below solve four equations from this article, $\sin x=\frac12$, $\sin2x=\frac12$, $\sin x=2$ (no solution) and $2\sin^2x-\sin x-1=0$ through its roots $u=-\frac12$ and $u=1$, and then solve $\cos x=x$ by bisection on $[0,1]$ until the interval is shorter than $10^{-12}$, which takes $40$ steps and gives $0.7390851332$.`,
             T`**Program menyelesaikan $\sin(kx+b)=c$ dengan langkah yang sama seperti di kertas: ambil sudut pokok dengan ´asin´, tambahkan bayangan cerminnya, telusuri bilangan bulat $n$, dan simpan $x$ yang jatuh dalam interval.** Tiga hal penting. ´asin´ dan ´acos´ hanya mengembalikan satu sudut (´asin´ antara $-90^\circ$ dan $90^\circ$), sehingga keluarga kedua harus kita tambahkan sendiri. Akar yang berimpit, seperti pada $c=1$, tidak boleh didaftar dua kali, dan galat bilangan desimal seperti $89{,}99999999$ membuat uji kesamaan tidak andal, jadi bulatkan sebelum membandingkan. Dan nilai di luar $\pm1$ membuat ´asin´ gagal, jadi ujilah terlebih dulu.
@@ -731,10 +731,10 @@ none
         {
           kind: 'text',
           text: L(
-            T`**Trigonometric equations began as table look-ups run backwards in astronomy, and the one that mattered most, Kepler's equation, is exactly the kind with no formula.**
+            T`**Trigonometric equations began as table look-ups run backward in astronomy, and the one that mattered most, Kepler's equation, is exactly the kind with no formula.**
 
-- **About 150 AD.** Ptolemy's *Almagest* gives a table of chords of a circle. Finding the angle for a given chord means reading the table backwards and interpolating between two entries, which is solving $\sin x=c$ numerically.
-- **About 500 AD.** Aryabhata's sine table has 24 values, one for every $3.75^\circ$, and such a table can be read forwards, from angle to sine, or backwards, from sine to angle, which is solving $\sin x=c$ by look-up.
+- **About 150 AD.** Ptolemy's *Almagest* gives a table of chords of a circle. Finding the angle for a given chord means reading the table backward and interpolating between two entries, which is solving $\sin x=c$ numerically.
+- **About 500 AD.** Aryabhata's sine table has 24 values, one for every $3.75^\circ$, and such a table can be read forward, from angle to sine, or backward, from sine to angle, which is solving $\sin x=c$ by look-up.
 - **1609.** Kepler's *Astronomia nova* contains the equation $M=E-e\sin E$ that links the time since a planet passed its nearest point ($M$) to its position ($E$). No formula solves it for $E$ in terms of $M$, so it has been solved ever since by iteration.
 - **1687.** Newton's *Principia* gives an iterative method for Kepler's problem, a forerunner of the method that carries his name.
 - **1824.** Bessel writes $E$ as a series of the functions that now carry his name, a different answer to the same equation.
@@ -1001,8 +1001,8 @@ none
         {
           kind: 'text',
           text: L(
-            T`- **Many solutions:** the functions repeat ($360^\circ$ for sine and cosine, $180^\circ$ for tangent), so an answer is a family with a whole number $n$ or a list inside an interval.
-- **Interval:** put the family into the inequality and keep the whole numbers $n$ that fit; about two solutions per turn for $\sin x=c$ and $\cos x=c$, one per $180^\circ$ for $\tan x=c$.
+            T`- **Many solutions:** the functions repeat ($360^\circ$ for sine and cosine, $180^\circ$ for tangent), so an answer is a family with an integer $n$ or a list inside an interval.
+- **Interval:** put the family into the inequality and keep the integers $n$ that fit; about two solutions per turn for $\sin x=c$ and $\cos x=c$, one per $180^\circ$ for $\tan x=c$.
 - **Multiple angle:** $\sin(kx+b)=c$: solve for $u=kx+b$ over a $k$ times longer interval, then $x=\frac{u-b}{k}$; $2k$ solutions per turn.
 - **Quadratic:** substitute $u$, solve, discard $|u|>1$ for sine and cosine, solve the basic equations; a root $u=\pm1$ gives one angle.
 - **Dividing:** never by a function that can be zero; move everything to one side and factor.
@@ -1025,7 +1025,7 @@ none
 
   glossary: [
     { term: L('Trigonometric equation', 'Persamaan trigonometri'), definition: L('An equation whose unknown is the angle inside one or more trigonometric functions, true for some angles and not for others.', 'Persamaan yang bilangan tak diketahuinya adalah sudut di dalam satu atau lebih fungsi trigonometri, benar untuk sebagian sudut dan tidak untuk yang lain.') },
-    { term: L('General solution', 'Penyelesaian umum'), definition: L('The family of all solutions of a trigonometric equation, written with a whole number n, such as 30 degrees plus 360 degrees times n.', 'Keluarga semua penyelesaian sebuah persamaan trigonometri, ditulis dengan bilangan bulat n, seperti 30 derajat ditambah 360 derajat kali n.') },
+    { term: L('General solution', 'Penyelesaian umum'), definition: L('The family of all solutions of a trigonometric equation, written with an integer n, such as 30 degrees plus 360 degrees times n.', 'Keluarga semua penyelesaian sebuah persamaan trigonometri, ditulis dengan bilangan bulat n, seperti 30 derajat ditambah 360 derajat kali n.') },
     { term: L('Principal value', 'Nilai pokok'), definition: L('The one angle that an inverse function such as arcsine returns, from which the other solution families are built.', 'Satu sudut yang dikembalikan fungsi invers seperti arcsin, yang darinya keluarga penyelesaian lain dibangun.') },
     { term: L('Multiple-angle equation', 'Persamaan sudut kelipatan'), definition: L('An equation such as sin 2x = 1/2 in which the function is applied to a multiple of the unknown, so that it has 2k solutions per turn.', 'Persamaan seperti sin 2x = 1/2 dengan fungsi yang dikenakan pada kelipatan bilangan tak diketahui, sehingga memiliki 2k penyelesaian per putaran.') },
     { term: L('Quadratic in a trigonometric function', 'Kuadrat dalam fungsi trigonometri'), definition: L('An equation of the form a u squared plus b u plus c equal to zero, where u is sin x, cos x or tan x, solved by substituting u.', 'Persamaan berbentuk a u kuadrat ditambah b u ditambah c sama dengan nol, dengan u adalah sin x, cos x, atau tan x, yang diselesaikan dengan memisalkan u.') },

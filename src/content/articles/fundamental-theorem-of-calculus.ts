@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -321,7 +321,7 @@ Jadi untuk menghitung integral tentu dengan Bagian 2, cari antiturunan, hitung n
         {
           kind: 'text',
           text: L(
-            T`**It is Part 2 read backwards: the integral of a rate of change is the net change of the quantity, $\int_a^b F'(x)\,dx=F(b)-F(a)$, so a final amount equals the starting amount plus the integral of the rate.** Whenever a rate is known and a total is wanted, an integral is the tool.
+            T`**It is Part 2 read backward: the integral of a rate of change is the net change of the quantity, $\int_a^b F'(x)\,dx=F(b)-F(a)$, so a final amount equals the starting amount plus the integral of the rate.** Whenever a rate is known and a total is wanted, an integral is the tool.
 
 For a moving object, velocity $v$ is the rate of change of position $s$. The integral $\int_a^b v\,dt=s(b)-s(a)$ is the displacement. The distance traveled is $\int_a^b\vert v\vert\,dt$, which is found by cutting where $v$ changes sign, as in [displacement and distance](article:area-and-estimating-with-finite-sums#displacement-and-distance), where the same question was answered with sums.
 

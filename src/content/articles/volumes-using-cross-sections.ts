@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -318,7 +318,7 @@ Lensa yang sama mengelilingi enam garis:
 **The wedge.** Cut a cylinder of radius $r$ by its base plane and by a second plane through a diameter of the base, at angle $\theta$ to it. Slices perpendicular to $x$, the distance from that diameter, are rectangles $2\sqrt{r^2-x^2}$ wide and $x\tan\theta$ high:
 $$V=2\tan\theta\int_0^rx\sqrt{r^2-x^2}\,dx$$
 $$V=\frac23r^3\tan\theta.$$
-For $r=6$ and $\theta=30^\circ$ that is $48\sqrt3\approx83.14$. Slicing the other way, parallel to the diameter's perpendicular, gives right triangles of area $\frac12\left(r^2-y^2\right)\tan\theta$, and integrating them from $-r$ to $r$ gives the same volume.
+For $r=6$ and $\theta=30^\circ$ that is $48\sqrt3\approx83.14$. Slicing the other way, with planes perpendicular to the diameter, gives right triangles of area $\frac12\left(r^2-y^2\right)\tan\theta$, and integrating them from $-r$ to $r$ gives the same volume.
 
 **Two crossed cylinders.** Two cylinders of radius $r$ have axes that meet at right angles; the solid inside both is called a **Steinmetz solid**. A plane parallel to both axes, at height $z$, cuts each cylinder in a strip $2\sqrt{r^2-z^2}$ wide, and the two strips cross in a square:
 $$V=\int_{-r}^{r}4\left(r^2-z^2\right)dz=\frac{16}{3}r^3.$$
@@ -334,7 +334,7 @@ That is the disk area $\pi a^2$ times the length $2\pi b$ of the circle its cent
 **Baji.** Potong tabung berjari-jari $r$ dengan bidang alasnya dan dengan bidang kedua yang melalui diameter alas, membentuk sudut $\theta$ dengannya. Irisan yang tegak lurus $x$, jarak dari diameter itu, adalah persegi panjang selebar $2\sqrt{r^2-x^2}$ dan setinggi $x\tan\theta$:
 $$V=2\tan\theta\int_0^rx\sqrt{r^2-x^2}\,dx$$
 $$V=\frac23r^3\tan\theta.$$
-Untuk $r=6$ dan $\theta=30^\circ$ hasilnya $48\sqrt3\approx83{,}14$. Mengiris ke arah lain, sejajar garis yang tegak lurus pada diameter, memberi segitiga siku-siku berluas $\frac12\left(r^2-y^2\right)\tan\theta$, dan mengintegralkannya dari $-r$ sampai $r$ memberi volume yang sama.
+Untuk $r=6$ dan $\theta=30^\circ$ hasilnya $48\sqrt3\approx83{,}14$. Mengiris ke arah lain, dengan bidang yang tegak lurus pada diameter, memberi segitiga siku-siku berluas $\frac12\left(r^2-y^2\right)\tan\theta$, dan mengintegralkannya dari $-r$ sampai $r$ memberi volume yang sama.
 
 **Dua tabung bersilang.** Dua tabung berjari-jari $r$ mempunyai sumbu yang berpotongan tegak lurus; benda yang berada di dalam keduanya disebut **benda Steinmetz**. Bidang yang sejajar kedua sumbu, pada ketinggian $z$, memotong tiap tabung menjadi pita selebar $2\sqrt{r^2-z^2}$, dan kedua pita bersilang dalam sebuah persegi:
 $$V=\int_{-r}^{r}4\left(r^2-z^2\right)dz=\frac{16}{3}r^3.$$

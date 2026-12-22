@@ -309,7 +309,7 @@ export function PrismCylinder() {
           </table>
         </div>
         <p className="small muted" style={{ overflowWrap: 'anywhere' }}>
-          {tc(L('As n grows the prism fills the cylinder: both numbers climb towards the cylinder’s, and they never pass them.', 'Saat n bertambah prisma itu memenuhi tabung: kedua bilangan naik menuju bilangan tabung, dan tidak pernah melewatinya.'))}
+          {tc(L('As n grows the prism fills the cylinder: both numbers climb toward the cylinder’s, and they never pass them.', 'Saat n bertambah prisma itu memenuhi tabung: kedua bilangan naik menuju bilangan tabung, dan tidak pernah melewatinya.'))}
         </p>
       </div>
     </Frame>

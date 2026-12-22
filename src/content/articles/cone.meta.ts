@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'kerucut, kerucut dalam geometri, rumus volume kerucut, mengapa kerucut sepertiga tabung, garis pelukis kerucut, luas permukaan kerucut, luas selimut kerucut, sudut juring jaring-jaring kerucut, membuat kerucut dari lingkaran kertas, volume kerucut terpancung, volume ember, kerucut terisi setengah tingginya, irisan kerucut, elips parabola hiperbola, eksentrisitas irisan kerucut, apollonius conics, volume kerucut es krim, volume kerucut di python',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-22',
   readingMinutes: 16,
   about: [
     { name: { en: 'Cone', id: 'Kerucut' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Cone', id: 'https://id.wikipedia.org/wiki/Kerucut' } },

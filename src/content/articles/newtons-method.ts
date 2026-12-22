@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -110,7 +110,7 @@ Persamaan seperti $f(x)=g(x)$ diselesaikan dengan menerapkan metode pada $f(x)-g
 
 **Example 1: the square root of 2.** Approximate the positive root of $f(x)=x^2-2$. With $f'(x)=2x$ the formula becomes
 $$x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}=\frac{x_n}{2}+\frac1{x_n}.$$
-From $x_0=1$ we get $x_1=\frac32=1.5$, then $x_2=\frac{17}{12}\approx1.41667$ and $x_3=\frac{577}{408}\approx1.41422$. The true value is $\sqrt2=1.41421356\ldots$, so the errors are about $0.414$, $0.086$, $0.0025$ and $0.000002$, and the next step is correct to twelve decimals. Each step roughly doubles the number of correct digits.
+From $x_0=1$ we get $x_1=\frac32=1.5$, then $x_2=\frac{17}{12}\approx1.41667$ and $x_3=\frac{577}{408}\approx1.41422$. The true value is $\sqrt2=1.41421356\ldots$, so the errors are about $0.414$, $0.086$, $0.0025$ and $0.000002$, and the next step is correct to eleven decimals. Each step roughly doubles the number of correct digits.
 
 **Example 2: a cubic.** Find the $x$-coordinate where the curve $y=x^3-x$ crosses the line $y=1$. That is a root of $f(x)=x^3-x-1$. Since $f(1)=-1$ and $f(2)=5$, the Intermediate Value Theorem gives a root in $(1,2)$. With $f'(x)=3x^2-1$,
 $$x_{n+1}=x_n-\frac{x_n^3-x_n-1}{3x_n^2-1}.$$
@@ -125,7 +125,7 @@ Type a function and a starting value below, or choose one of the examples. The s
 
 **Contoh 1: akar kuadrat 2.** Hampiri akar positif $f(x)=x^2-2$. Dengan $f'(x)=2x$ rumusnya menjadi
 $$x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}=\frac{x_n}{2}+\frac1{x_n}.$$
-Dari $x_0=1$ kita dapat $x_1=\frac32=1{,}5$, lalu $x_2=\frac{17}{12}\approx1{,}41667$ dan $x_3=\frac{577}{408}\approx1{,}41422$. Nilai sebenarnya $\sqrt2=1{,}41421356\ldots$, sehingga galatnya sekitar $0{,}414$, $0{,}086$, $0{,}0025$, dan $0{,}000002$, dan langkah berikutnya benar sampai dua belas desimal. Setiap langkah kira-kira melipatduakan banyaknya angka benar.
+Dari $x_0=1$ kita dapat $x_1=\frac32=1{,}5$, lalu $x_2=\frac{17}{12}\approx1{,}41667$ dan $x_3=\frac{577}{408}\approx1{,}41422$. Nilai sebenarnya $\sqrt2=1{,}41421356\ldots$, sehingga galatnya sekitar $0{,}414$, $0{,}086$, $0{,}0025$, dan $0{,}000002$, dan langkah berikutnya benar sampai sebelas desimal. Setiap langkah kira-kira melipatduakan banyaknya angka benar.
 
 **Contoh 2: kubik.** Tentukan absis tempat kurva $y=x^3-x$ memotong garis $y=1$. Itu adalah akar $f(x)=x^3-x-1$. Karena $f(1)=-1$ dan $f(2)=5$, Teorema Nilai Antara memberi akar di $(1,2)$. Dengan $f'(x)=3x^2-1$,
 $$x_{n+1}=x_n-\frac{x_n^3-x_n-1}{3x_n^2-1}.$$
@@ -197,7 +197,7 @@ Pilih satu kasus di bawah: tabel memberi galat, angka benar, dan kedua rasio, de
             T`**Newton's method does not always converge, and when it does, it may converge to a root you did not have in mind.** If it converges, the limit is a root: when $x_n\to L$ and $f$ and $f'$ are continuous with $f'(L)\ne0$, letting $n\to\infty$ in the formula gives $\frac{f(L)}{f'(L)}=0$. The trouble is whether it converges at all. The usual failures are these.
 
 1. **A horizontal tangent.** If $f'(x_n)=0$ the tangent never meets the axis and the formula divides by zero; if $f'(x_n)$ is merely tiny the next guess is thrown far away.
-2. **A cycle.** For $f(x)=x^3-2x+2$ and $x_0=0$ the tangent at $0$ meets the axis at $1$, and the tangent at $1$ meets it at $0$: the approximations are $0,1,0,1,\ldots$ forever, while the real root is near $-1.77$. In the textbook the function $f(x)=\sqrt{x-r}$ for $x\ge r$ and $-\sqrt{r-x}$ for $x<r$ swings between $r-h$ and $r+h$ in the same way.
+2. **A cycle.** For $f(x)=x^3-2x+2$ and $x_0=0$ the tangent at $0$ meets the axis at $1$, and the tangent at $1$ meets it at $0$: the approximations are $0,1,0,1,\ldots$ forever, while the real root is near $-1.77$. The function $f(x)=\sqrt{x-r}$ for $x\ge r$ and $-\sqrt{r-x}$ for $x<r$ swings between $r-h$ and $r+h$ in the same way.
 3. **Running off.** For $f(x)=\sqrt[3]{x}$ the root is $0$, but $x_{n+1}=x_n-3x_n=-2x_n$, so the approximations are $1,-2,4,-8,\ldots$ Another case is $\arctan x$: if $|x_0|$ is greater than about $1.3917$, where $2x=(1+x^2)\arctan x$, each step lands farther out than the last.
 4. **The wrong root.** $\sin x$ has a root at every multiple of $\pi$, but from $x_0=1.7$ the tangent is nearly flat, the next guess is $9.40$, and the sequence settles on $3\pi$. If you start too far away, the method may miss the root you want.
 5. **A flat root.** At a root of multiplicity $m>1$ the convergence is only linear, as above.
@@ -206,11 +206,11 @@ Pilih satu kasus di bawah: tabel memberi galat, angka benar, dan kedua rasio, de
 
 **Safeguards.** Graph the function first; start from a bracket $[a,b]$ with $f(a)f(b)<0$ and fall back to a bisection step whenever Newton's step leaves the bracket; limit the number of steps; stop on both $|x_{n+1}-x_n|$ and $|f(x_{n+1})|$.
 
-The first widget shows each failure with its steps, and the second colours the starting values by the root they reach.`,
+The first widget shows each failure with its steps, and the second colors the starting values by the root they reach.`,
             T`**Metode Newton tidak selalu konvergen, dan ketika konvergen, ia dapat menuju akar yang tidak kamu maksud.** Jika ia konvergen, limitnya adalah akar: ketika $x_n\to L$ dan $f$ dan $f'$ kontinu dengan $f'(L)\ne0$, mengambil $n\to\infty$ pada rumus memberi $\frac{f(L)}{f'(L)}=0$. Masalahnya adalah apakah ia konvergen sama sekali. Kegagalan yang lazim adalah berikut.
 
 1. **Garis singgung mendatar.** Jika $f'(x_n)=0$ garis singgung tidak pernah memotong sumbu dan rumusnya membagi dengan nol; jika $f'(x_n)$ hanya sangat kecil tebakan berikutnya terlempar jauh.
-2. **Siklus.** Untuk $f(x)=x^3-2x+2$ dan $x_0=0$ garis singgung di $0$ memotong sumbu di $1$, dan garis singgung di $1$ memotongnya di $0$: hampirannya $0,1,0,1,\ldots$ selamanya, sedangkan akar nyatanya dekat $-1{,}77$. Dalam buku, fungsi $f(x)=\sqrt{x-r}$ untuk $x\ge r$ dan $-\sqrt{r-x}$ untuk $x<r$ berayun antara $r-h$ dan $r+h$ dengan cara yang sama.
+2. **Siklus.** Untuk $f(x)=x^3-2x+2$ dan $x_0=0$ garis singgung di $0$ memotong sumbu di $1$, dan garis singgung di $1$ memotongnya di $0$: hampirannya $0,1,0,1,\ldots$ selamanya, sedangkan akar nyatanya dekat $-1{,}77$. Fungsi $f(x)=\sqrt{x-r}$ untuk $x\ge r$ dan $-\sqrt{r-x}$ untuk $x<r$ berayun antara $r-h$ dan $r+h$ dengan cara yang sama.
 3. **Menjauh.** Untuk $f(x)=\sqrt[3]{x}$ akarnya $0$, tetapi $x_{n+1}=x_n-3x_n=-2x_n$, sehingga hampirannya $1,-2,4,-8,\ldots$ Kasus lain adalah $\arctan x$: jika $|x_0|$ lebih besar dari sekitar $1{,}3917$, tempat $2x=(1+x^2)\arctan x$, setiap langkah mendarat lebih jauh daripada sebelumnya.
 4. **Akar yang keliru.** $\sin x$ memiliki akar di setiap kelipatan $\pi$, tetapi dari $x_0=1{,}7$ garis singgungnya hampir mendatar, tebakan berikutnya $9{,}40$, dan barisan menetap di $3\pi$. Jika mulai terlalu jauh, metode dapat melewatkan akar yang kamu inginkan.
 5. **Akar yang datar.** Di akar berkelipatan $m>1$ konvergensinya hanya linear, seperti di atas.
@@ -622,7 +622,7 @@ int main() {
             explain: L(T`$\frac{e_{n+1}}{e_n}=\frac{m-1}{m}=\frac34=0.75$.`, T`$\frac{e_{n+1}}{e_n}=\frac{m-1}{m}=\frac34=0{,}75$.`),
             prompt: L(T`For a root of multiplicity $4$, what is the ratio $\frac{e_{n+1}}{e_n}$ of Newton's method?`, T`Untuk akar berkelipatan $4$, berapa rasio $\frac{e_{n+1}}{e_n}$ metode Newton?`),
             given: String.raw`\frac{e_{n+1}}{e_n}=v`,
-            blanks: [{ label: 'rasio =', answer: 0.75 }],
+            blanks: [{ label: { en: '\\text{ratio} =', id: '\\text{rasio} =' }, answer: 0.75 }],
           },
         },
         {
@@ -661,7 +661,7 @@ int main() {
 - **Basins:** the starts that reach each root; the boundaries between them can be fine.
 - **By hand:** $\frac12\left(x+\frac ax\right)$ for $\sqrt a$ and $x(2-ax)$ for $\frac1a$.
 - **Safeguards:** a bracket and bisection as a fallback, a step limit, and a check of both the step and $|f|$.
-- **Next:** antiderivatives, the reverse of differentiation.
+- **Next:** [antiderivatives](article:antiderivatives), the reverse of differentiation.
 - **Code:** a loop with a stopping rule; SymPy ´lambdify´ and ´diff´, or a central difference.`,
             T`- **Rumusnya:** $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$, nol garis singgung di $x_n$; ia memerlukan $f'(x_n)\ne0$.
 - **Cara memakainya:** tulis persamaan sebagai $f(x)=0$, pilih $x_0$ dari grafik atau perubahan tanda, beriterasi, dan berhenti ketika langkah dan $f(x_n)$ sama-sama kecil.
@@ -670,7 +670,7 @@ int main() {
 - **Daerah tarikan:** awal yang mencapai tiap akar; batas di antaranya dapat sangat halus.
 - **Dengan tangan:** $\frac12\left(x+\frac ax\right)$ untuk $\sqrt a$ dan $x(2-ax)$ untuk $\frac1a$.
 - **Pengaman:** selang dan bisection sebagai cadangan, batas langkah, dan pemeriksaan langkah serta $|f|$.
-- **Berikutnya:** antiturunan, kebalikan dari diferensiasi.
+- **Berikutnya:** [antiturunan](article:antiderivatives), kebalikan dari diferensiasi.
 - **Kode:** perulangan dengan aturan berhenti; SymPy ´lambdify´ dan ´diff´, atau selisih pusat.`,
           ),
         },
@@ -750,8 +750,8 @@ int main() {
     {
       q: L('How is Newton’s method used to compute square roots?', 'Bagaimana metode Newton dipakai untuk menghitung akar kuadrat?'),
       a: L(
-        'Apply it to x squared minus a. The formula becomes the average of x and a divided by x, which is the Babylonian rule. Starting from 1, the square root of 2 is correct to twelve decimals after four steps.',
-        'Terapkan pada x kuadrat dikurangi a. Rumusnya menjadi rata-rata x dan a dibagi x, yaitu aturan Babilonia. Dimulai dari 1, akar kuadrat 2 benar sampai dua belas desimal setelah empat langkah.',
+        'Apply it to x squared minus a. The formula becomes the average of x and a divided by x, which is the Babylonian rule. Starting from 1, the square root of 2 is correct to eleven decimals after four steps.',
+        'Terapkan pada x kuadrat dikurangi a. Rumusnya menjadi rata-rata x dan a dibagi x, yaitu aturan Babilonia. Dimulai dari 1, akar kuadrat 2 benar sampai sebelas desimal setelah empat langkah.',
       ),
     },
     {

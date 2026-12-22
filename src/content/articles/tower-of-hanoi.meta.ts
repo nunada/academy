@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'menara hanoi, solusi menara hanoi, rekursi menara hanoi, langkah minimum menara hanoi, menara hanoi 2^n - 1, solusi rekursif menara hanoi, menara hanoi python, menara hanoi iteratif, menara hanoi empat tiang, dugaan frame-stewart, menara hanoi kode gray, menara hanoi segitiga sierpinski, legenda menara hanoi 64 cakram, contoh rekursi',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 20,
   about: [
     { name: { en: 'Tower of Hanoi', id: 'Menara Hanoi' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Tower_of_Hanoi', id: 'https://id.wikipedia.org/wiki/Menara_Hanoi' } },

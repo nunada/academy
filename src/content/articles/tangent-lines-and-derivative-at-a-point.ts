@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -104,7 +104,7 @@ Now let the second point approach $(1,1)$:
 
 The slopes close in on $2$ from both sides, and we write $\lim_{h\to0}(2+h)=2$. That limit is the slope of the tangent line.
 
-Why not simply put $h=0$ in the quotient? Because it gives $\frac00$, which has no value: the two points would be the same point and there is no line through "two" points. The limit does not ask for the value at $h=0$; it asks what the quotient *approaches* when $h$ is near $0$ but not $0$. After cancelling $h$ the answer is plain.
+Why not simply put $h=0$ in the quotient? Because it gives $\frac00$, which has no value: the two points would be the same point and there is no line through "two" points. The limit does not ask for the value at $h=0$; it asks what the quotient *approaches* when $h$ is near $0$ but not $0$. After canceling $h$ the answer is plain.
 
 Two details matter. The limit has to exist from *both* sides, because the second point may lie to the left ($h<0$) or to the right ($h>0$). And when it exists it gives the definition:
 
@@ -170,7 +170,7 @@ Three examples show the three usual algebra tricks.
 
 **1. A polynomial: expand and cancel $h$.** For $f(x)=x^3-3x$ at $a=2$ we have $f(2)=2$, and $(2+h)^3=8+12h+6h^2+h^3$, so subtracting $f(2)$ leaves
 $$\frac{f(2+h)-f(2)}{h}=\frac{9h+6h^2+h^3}{h}.$$
-Cancelling $h$ gives $9+6h+h^2$, which tends to $9$ as $h\to0$. So $f'(2)=9$, and the tangent line there is steep.
+Canceling $h$ gives $9+6h+h^2$, which tends to $9$ as $h\to0$. So $f'(2)=9$, and the tangent line there is steep.
 
 **2. A fraction: combine over a common denominator.** For $f(x)=\frac1x$ at $a=2$, using [adding fractions](article:rational-numbers#add-subtract-fractions),
 $$\frac{\frac1{2+h}-\frac12}{h}=\frac{2-(2+h)}{2(2+h)\,h}=\frac{-1}{2(2+h)}\to-\frac14.$$
@@ -178,7 +178,7 @@ The same steps at any $a\ne0$ give $f'(a)=-\frac{1}{a^2}$: the slope is negative
 
 **3. A root: multiply by the conjugate.** For $f(x)=\sqrt x$ at $a=4$, by [rationalizing](article:exponents-and-radicals#rationalise) the numerator: multiplying top and bottom by $\sqrt{4+h}+2$ turns the numerator into $(4+h)-4=h$, so
 $$\frac{\sqrt{4+h}-2}{h}=\frac{h}{h\left(\sqrt{4+h}+2\right)}.$$
-Cancelling $h$ leaves $\frac{1}{\sqrt{4+h}+2}$, which tends to $\frac14$ as $h\to0$.
+Canceling $h$ leaves $\frac{1}{\sqrt{4+h}+2}$, which tends to $\frac14$ as $h\to0$.
 
 The quotient can be handled from one side at a time. The *right-hand derivative* uses $h\to0^+$ and the *left-hand derivative* uses $h\to0^-$; $f$ is differentiable at $a$ exactly when both exist and are equal. Doing the same limit at every $a$ at once gives a new function, the derivative function $f'$, and its rules are shortcuts for this limit; the definition above is what they are shortcuts *for*.`,
             T`**Turunan $f$ di $a$, ditulis $f'(a)$, adalah limit hasil bagi selisih, $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$, bila limit itu ada; ia adalah gradien garis singgung di $x=a$ dan laju perubahan sesaat $f$ di sana.** Menulis $x=a+h$ memberi limit yang sama dalam bentuk kedua,
@@ -846,8 +846,8 @@ h=1e-4  forward 4.2e-05   central 9.0e-10
     {
       q: L('When is a function not differentiable at a point?', 'Kapan fungsi tidak terdiferensialkan di suatu titik?'),
       a: L(
-        'A function is not differentiable where the limit of the difference quotient does not exist: at a corner such as the absolute value of x at 0, at a cusp, at a jump, at a vertical tangent, or where it oscillates without settling. It must also be continuous there.',
-        'Fungsi tidak terdiferensialkan di tempat limit hasil bagi selisih tidak ada: pada sudut tajam seperti nilai mutlak x di 0, pada cusp, pada lompatan, pada garis singgung tegak, atau tempat ia berosilasi tanpa menetap. Ia juga harus kontinu di sana.',
+        'A function is not differentiable where the limit of the difference quotient does not exist: at a corner such as the absolute value of x at 0, at a cusp, at a jump, at a vertical tangent, or where it oscillates without settling. And a function can be differentiable only where it is continuous.',
+        'Fungsi tidak terdiferensialkan di tempat limit hasil bagi selisih tidak ada: pada sudut tajam seperti nilai mutlak x di 0, pada cusp, pada lompatan, pada garis singgung tegak, atau tempat ia berosilasi tanpa menetap. Selain itu, fungsi hanya dapat terdiferensialkan di tempat ia kontinu.',
       ),
     },
     {

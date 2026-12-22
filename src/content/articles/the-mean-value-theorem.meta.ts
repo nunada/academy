@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'teorema nilai rata-rata, teorema nilai rata-rata Lagrange, teorema Rolle, laju perubahan rata-rata sama dengan laju sesaat, garis singgung sejajar tali busur, mencari nilai c, syarat teorema nilai rata-rata, turunan nol berarti konstan, fungsi dengan turunan sama berbeda konstanta, ketunggalan antiturunan, tilang kecepatan teorema nilai rata-rata, tepat satu akar real, di antara dua nol ada nol turunan, bukti teorema nilai rata-rata, sympy teorema nilai rata-rata',
   },
   published: '2026-10-21',
-  updated: '2026-12-03',
+  updated: '2026-12-22',
   readingMinutes: 17,
   about: [
     { name: { en: 'Mean value theorem', id: 'Teorema nilai rata-rata' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Mean_value_theorem', id: 'https://id.wikipedia.org/wiki/Teorema_nilai_rata-rata' } },

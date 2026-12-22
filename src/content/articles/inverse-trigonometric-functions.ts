@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -183,7 +183,7 @@ We cannot expect a derivative at $x=\pm1$: the graph has vertical tangent lines 
 $$\left(\arctan\right)'(x)=\frac{1}{\sec^2(\arctan x)}$$
 $$=\frac{1}{1+\tan^2(\arctan x)}$$
 $$=\frac{1}{1+x^2}.$$
-This is defined for all real $x$, is largest, $1$, at $x=0$, and tends to $0$ as $x\to\pm\infty$: the graph flattens towards its horizontal asymptotes.
+This is defined for all real $x$, is largest, $1$, at $x=0$, and tends to $0$ as $x\to\pm\infty$: the graph flattens toward its horizontal asymptotes.
 
 **With the chain rule.** If $u$ is a differentiable function of $x$,
 $$\frac{d}{dx}\arcsin u=\frac{1}{\sqrt{1-u^2}}\cdot\frac{du}{dx}\quad(|u|<1)$$
@@ -195,7 +195,7 @@ $$\frac{d}{dx}\arctan u=\frac{1}{1+u^2}\cdot\frac{du}{dx}.$$
 
 **A surprising simplification.** $\frac{d}{dx}\arctan\frac1x=\frac{1}{1+\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right)=-\frac{1}{x^2+1}$, the derivative of $-\arctan x$. Indeed $\arctan\frac1x=\frac\pi2-\arctan x$ for $x>0$.
 
-**An antiderivative in disguise.** The two formulas say that $\arcsin x$ and $\arctan x$ are functions whose slopes are the algebraic expressions $\frac{1}{\sqrt{1-x^2}}$ and $\frac{1}{1+x^2}$. Reading them backwards is what a later chapter of integration does.`,
+**An antiderivative in disguise.** The two formulas say that $\arcsin x$ and $\arctan x$ are functions whose slopes are the algebraic expressions $\frac{1}{\sqrt{1-x^2}}$ and $\frac{1}{1+x^2}$. Read backward, they give two [antiderivatives](article:antiderivatives) that integration uses often.`,
             T`**$\frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}$ untuk $-1<x<1$ dan $\frac{d}{dx}\arctan x=\frac{1}{1+x^2}$ untuk setiap $x$ real.** Keduanya berasal dari [aturan turunan untuk invers](article:derivatives-of-inverse-functions-and-logarithms#inverse-rule): $\left(f^{-1}\right)'(x)=\frac{1}{f'\left(f^{-1}(x)\right)}$.
 
 **Arkus sinus.** Sinus terdiferensialkan dengan turunan $\cos y>0$ pada $-\frac\pi2<y<\frac\pi2$, sehingga arkus sinus terdiferensialkan pada $-1<x<1$. Dengan $f=\sin$:
@@ -220,7 +220,7 @@ $$\frac{d}{dx}\arctan u=\frac{1}{1+u^2}\cdot\frac{du}{dx}.$$
 
 **Penyederhanaan yang mengejutkan.** $\frac{d}{dx}\arctan\frac1x=\frac{1}{1+\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right)=-\frac{1}{x^2+1}$, turunan $-\arctan x$. Memang $\arctan\frac1x=\frac\pi2-\arctan x$ untuk $x>0$.
 
-**Antiturunan yang menyamar.** Kedua rumus itu menyatakan bahwa $\arcsin x$ dan $\arctan x$ adalah fungsi yang gradiennya ekspresi aljabar $\frac{1}{\sqrt{1-x^2}}$ dan $\frac{1}{1+x^2}$. Membacanya mundur adalah yang dilakukan bab integrasi kemudian.`,
+**Antiturunan yang menyamar.** Kedua rumus itu menyatakan bahwa $\arcsin x$ dan $\arctan x$ adalah fungsi yang gradiennya ekspresi aljabar $\frac{1}{\sqrt{1-x^2}}$ dan $\frac{1}{1+x^2}$. Bila dibaca mundur, keduanya memberi dua [antiturunan](article:antiderivatives) yang sering dipakai dalam pengintegralan.`,
           ),
         },
       ],
@@ -620,7 +620,7 @@ int main() {
             explain: L('With $\\sin\\theta=\\frac35$ the adjacent side is $4$, so $\\cos\\theta=\\frac45=0.8$.', 'Dengan $\\sin\\theta=\\frac35$ sisi sampingnya $4$, sehingga $\\cos\\theta=\\frac45=0{,}8$.'),
             prompt: L('Find $\\cos\\left(\\arcsin\\frac35\\right)$ (as a decimal).', 'Tentukan $\\cos\\left(\\arcsin\\frac35\\right)$ (sebagai desimal).'),
             given: String.raw`\cos\left(\arcsin\tfrac35\right)=v`,
-            blanks: [{ label: 'value =', answer: 0.8 }],
+            blanks: [{ label: { en: '\\text{value} =', id: '\\text{nilai} =' }, answer: 0.8 }],
           },
         },
         {
@@ -734,7 +734,7 @@ int main() {
     {
       q: L('What is the derivative of arctan x?', 'Berapa turunan arctan x?'),
       a: L(
-        'The derivative of arctan x is 1 over 1 plus x squared, for every real x. It is largest, equal to 1, at the origin and tends to zero for large x, which is why the graph flattens towards its asymptotes at plus and minus pi over 2.',
+        'The derivative of arctan x is 1 over 1 plus x squared, for every real x. It is largest, equal to 1, at the origin and tends to zero for large x, which is why the graph flattens toward its asymptotes at plus and minus pi over 2.',
         'Turunan arctan x adalah 1 per 1 ditambah x kuadrat, untuk setiap x real. Ia terbesar, sama dengan 1, di titik asal dan menuju nol untuk x besar, itulah sebabnya grafik melandai menuju asimtotnya di plus dan minus pi per 2.',
       ),
     },

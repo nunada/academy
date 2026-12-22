@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'aturan l hopital, aturan lhopital, bentuk tak tentu, 0/0 dan tak hingga per tak hingga, cara memakai l hopital, limit dengan turunan, hasil kali dan selisih tak tentu, pangkat tak tentu 1 pangkat tak hingga, ambil logaritma fungsi, kapan l hopital gagal, aturan yang berputar, teorema nilai rata-rata Cauchy, bukti aturan l hopital, limit x ln x, limit (1 tambah x) pangkat 1 per x, sympy limit',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 17,
   about: [
     { name: { en: 'L’Hôpital’s rule', id: 'Aturan L’Hôpital' }, sameAs: { en: 'https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule', id: 'https://id.wikipedia.org/wiki/Aturan_L%27H%C3%B4pital' } },

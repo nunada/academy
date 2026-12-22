@@ -13,7 +13,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A quadrilateral ABCD drawn to scale on a plain canvas, with its diagonals dashed on request. */
@@ -220,7 +220,7 @@ Jadi "apakah persegi itu persegi panjang?" dijawab *ya*: persegi panjang adalah 
           tone: 'warning',
           title: L('Two names depend on the book', 'Dua nama bergantung pada bukunya'),
           text: L(
-            T`**Trapezoid and kite are defined slightly differently in different books, and this article uses the exclusive school definition.** Here a trapezoid has *exactly* one pair of parallel sides, so a parallelogram is not a trapezoid; many university texts say *at least* one pair, which makes every parallelogram a trapezoid. Both are fine if you say which you use. The name also differs by country: what American English calls a trapezoid is a *trapezium* in British English and *trapesium* in Indonesian. Likewise a kite here may have two or four equal-side pairs, so a rhombus counts as a kite; some books require the two pairs to be different.`,
+            T`**Trapezoid and kite are defined slightly differently in different books, and this article uses the exclusive school definition.** Here a trapezoid has *exactly* one pair of parallel sides, so a parallelogram is not a trapezoid; many university texts say *at least* one pair, which makes every parallelogram a trapezoid. Both are fine if you say which you use. The name also differs by country: what American English calls a trapezoid is a *trapezium* in British English and *trapesium* in Indonesian. Likewise a kite here may have all four sides equal, so a rhombus counts as a kite; some books require the two pairs to be different.`,
             T`**Trapesium dan layang-layang didefinisikan sedikit berbeda di buku yang berbeda, dan artikel ini memakai definisi eksklusif ala sekolah.** Di sini trapesium memiliki *tepat* satu pasang sisi sejajar, sehingga jajargenjang bukan trapesium; banyak buku perguruan tinggi menulis *paling sedikit* satu pasang, yang membuat setiap jajargenjang menjadi trapesium. Keduanya sah asalkan kamu menyebut yang kamu pakai. Namanya juga berbeda menurut negara: yang disebut *trapezoid* dalam bahasa Inggris Amerika adalah *trapezium* dalam bahasa Inggris Britania dan *trapesium* dalam bahasa Indonesia. Demikian pula layang-layang di sini boleh memiliki dua atau empat sisi berpasangan sama panjang, sehingga belah ketupat tergolong layang-layang; sebagian buku mengharuskan kedua pasangan itu berbeda.`,
           ),
         },
@@ -747,8 +747,8 @@ Namanya sendiri bergeser. Seiring waktu bahasa Inggris Britania mempertahankan *
             prompt: L('A rhombus has diagonals $10$ and $24$. Find its area and its perimeter.', 'Sebuah belah ketupat memiliki diagonal $10$ dan $24$. Tentukan luas dan kelilingnya.'),
             given: String.raw`d_1=10,\ d_2=24`,
             blanks: [
-              { label: L('area =', 'luas ='), answer: 120 },
-              { label: L('perimeter =', 'keliling ='), answer: 52 },
+              { label: { en: '\\text{area} =', id: '\\text{luas} =' }, answer: 120 },
+              { label: { en: '\\text{perimeter} =', id: '\\text{keliling} =' }, answer: 52 },
             ],
           },
         },

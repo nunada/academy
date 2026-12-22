@@ -251,7 +251,7 @@ export function CubeMeasure() {
           </table>
         </div>
         <p className="small muted" style={{ overflowWrap: 'anywhere' }}>
-          {tc(L(`Double the edge to ${short(2 * a, sep)}: the surface area becomes ${fmt(measures(2 * a).surface, sep, 2)}, ${d.area} times as much, and the volume ${fmt(measures(2 * a).volume, sep, 2)}, ${d.volume} times as much. If a is in decimetres, the volume is in litres.`, `Gandakan rusuknya menjadi ${short(2 * a, sep)}: luas permukaan menjadi ${fmt(measures(2 * a).surface, sep, 2)}, ${d.area} kali lipat, dan volume ${fmt(measures(2 * a).volume, sep, 2)}, ${d.volume} kali lipat. Bila a dalam desimeter, volumenya dalam liter.`))}
+          {tc(L(`Double the edge to ${short(2 * a, sep)}: the surface area becomes ${fmt(measures(2 * a).surface, sep, 2)}, ${d.area} times as much, and the volume ${fmt(measures(2 * a).volume, sep, 2)}, ${d.volume} times as much. If a is in decimeters, the volume is in liters.`, `Gandakan rusuknya menjadi ${short(2 * a, sep)}: luas permukaan menjadi ${fmt(measures(2 * a).surface, sep, 2)}, ${d.area} kali lipat, dan volume ${fmt(measures(2 * a).volume, sep, 2)}, ${d.volume} kali lipat. Bila a dalam desimeter, volumenya dalam liter.`))}
         </p>
       </div>
     </Frame>

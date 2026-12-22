@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -382,7 +382,7 @@ Jadi $I^2=\pi$ dan $I=\sqrt\pi\approx1{,}772$. Separuhnya, $\frac{\sqrt\pi}{2}\a
           text: L(
             T`**In 1643 Evangelista Torricelli, a follower of Galileo, measured an infinitely long solid by splitting it into cylindrical surfaces.**
 
-Turn the hyperbola $xy=1$ about the $y$ axis and keep everything within $x\le\frac1a$, above the $x$ axis. The solid shoots up for ever near the axis. Torricelli noticed that every cylindrical surface inside it has the same area:
+Turn the hyperbola $xy=1$ about the $y$ axis and keep everything within $x\le\frac1a$, above the $x$ axis. The solid shoots up forever near the axis. Torricelli noticed that every cylindrical surface inside it has the same area:
 $$2\pi x\cdot\frac1x=2\pi.$$
 That is the area of a circle of radius $\sqrt2$. Matching each surface with one such circle, he concluded that the endless solid equals an ordinary cylinder of radius $\sqrt2$ and height $\frac1a$. In today's notation,
 $$V=\int_0^{1/a}2\pi x\cdot\frac1x\,dx=\frac{2\pi}{a},$$
@@ -770,7 +770,7 @@ Volume kini dapat dihitung dengan dua cara. Pertanyaan berikutnya dalam kalkulus
     {
       q: L('Does an endless solid always have an infinite volume?', 'Apakah benda tak berujung selalu bervolume tak hingga?'),
       a: L(
-        "No. Torricelli's trumpet goes on for ever but has a finite volume, because it narrows fast enough. Its surface area, on the other hand, is infinite.",
+        "No. Torricelli's trumpet goes on forever but has a finite volume, because it narrows fast enough. Its surface area, on the other hand, is infinite.",
         'Tidak. Terompet Torricelli berlanjut tanpa akhir tetapi volumenya berhingga, karena menyempit cukup cepat. Sebaliknya, luas permukaannya tak hingga.',
       ),
     },

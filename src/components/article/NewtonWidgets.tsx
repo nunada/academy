@@ -405,7 +405,7 @@ export function NewtonBasin() {
       const failed = B.starts.filter((s) => s.root < 0).length
       body = (
         <>
-          <svg viewBox={`0 0 ${W} 54`} className="dersvg" role="img" aria-label={tc(L('A strip of starting values, each coloured by the root that Newton’s method reaches', 'Pita nilai awal, masing-masing diwarnai oleh akar yang dicapai metode Newton'))}>
+          <svg viewBox={`0 0 ${W} 54`} className="dersvg" role="img" aria-label={tc(L('A strip of starting values, each colored by the root that Newton’s method reaches', 'Pita nilai awal, masing-masing diwarnai oleh akar yang dicapai metode Newton'))}>
             <rect x={0} y={0} width={W} height={54} className="tanframe" />
             {B.starts.map((s, i) => (
               <rect key={i} x={(i * W) / total} y={4} width={W / total + 0.6} height={34} style={{ fill: colors(s.root), opacity: s.root < 0 ? 0.45 : 0.9 }} />
@@ -442,7 +442,7 @@ export function NewtonBasin() {
                 </li>
               )}
             </ul>
-            <p className="small">{tc(L('The strip is made of 480 starting values. The boundaries between colours are where a tiny change in the start changes the root: zoom in on one with the ends a and b.', 'Pita ini terdiri atas 480 nilai awal. Batas antarwarna adalah tempat perubahan kecil pada nilai awal mengubah akar yang dicapai: perbesar salah satunya dengan ujung a dan b.'))}</p>
+            <p className="small">{tc(L('The strip is made of 480 starting values. The boundaries between colors are where a tiny change in the start changes the root: zoom in on one with the ends a and b.', 'Pita ini terdiri atas 480 nilai awal. Batas antarwarna adalah tempat perubahan kecil pada nilai awal mengubah akar yang dicapai: perbesar salah satunya dengan ujung a dan b.'))}</p>
           </div>
         </>
       )

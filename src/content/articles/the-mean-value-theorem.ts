@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -97,7 +97,7 @@ Kebalikannya juga perlu hati-hati: syarat yang gagal tidak membuat kesimpulan sa
 $$f'(x)=3x^2+3$$
 is never zero, because it is always at least $3$. So there cannot be two zeros, and there is *exactly* one.
 
-The same reasoning counts roots in general. A cubic has a quadratic derivative with at most two zeros, so a cubic has at most three real zeros. For a polynomial with $n$ different real zeros, every one of the $n-1$ gaps between neighbours holds a zero of $f'$, and $f'$ has degree $n-1$, so those are all of its zeros: exactly one in each gap. Choose the zeros below and see it happen; the point with the horizontal tangent is always caught between two zeros.`,
+The same reasoning counts roots in general. A cubic has a quadratic derivative with at most two zeros, so a cubic has at most three real zeros. For a polynomial with $n$ different real zeros, every one of the $n-1$ gaps between neighbors holds a zero of $f'$, and $f'$ has degree $n-1$, so those are all of its zeros: exactly one in each gap. Choose the zeros below and see it happen; the point with the horizontal tangent is always caught between two zeros.`,
             T`**Teorema Rolle mengubah pernyataan tentang nol $f$ menjadi pernyataan tentang nol $f'$: di antara dua nol $f$ ada nol $f'$.** Jadi jika $f'$ memiliki $k$ nol, $f$ tidak dapat memiliki lebih dari $k+1$.
 
 **Contoh 1.** Tunjukkan bahwa $x^3+3x+1=0$ memiliki tepat satu penyelesaian real. Misalkan $f(x)=x^3+3x+1$, yang kontinu. Karena $f(-1)=-3$ dan $f(0)=1$, Teorema Nilai Antara menyatakan grafik memotong sumbu $x$ di suatu tempat dalam $(-1,0)$, sehingga ada *paling sedikit* satu penyelesaian. Sekarang andaikan ada dua nol $x=a$ dan $x=b$. Teorema Rolle akan memberi titik $c$ di antara keduanya dengan $f'(c)=0$. Tetapi
@@ -457,13 +457,13 @@ slope=-0.2500 c=2.0000 f'(c)=-0.2500
             T`**The theorem is older than the definition of the derivative it is stated with, and it was proved first for polynomials.**
 
 - **Parameshvara, 15th century.** The Indian astronomer Parameshvara of the Kerala school is credited with a special case of the theorem, for the sine function.
-- **Rolle, 1691.** Michel Rolle showed, for polynomial equations, that between two roots there lies a root of the derivative, as a step in a method for separating the roots. He was a critic of the new infinitesimal calculus, and the name *Rolle's theorem* was given to the result in the 19th century (by Giusto Bellavitis, in 1846).
+- **Rolle, 1691.** Michel Rolle showed, for polynomial equations, that between two roots there lies a root of the derivative, as a step in a method for separating the roots. He was a critic of the new infinitesimal calculus, and the name *Rolle's theorem* came into use in the 19th century (Moritz Drobisch used it in 1834 and Giusto Bellavitis in 1846).
 - **Lagrange, 1797.** Joseph-Louis Lagrange stated the Mean Value Theorem and used it as the base of his attempt to build calculus on power series. Its other name, the Lagrange mean value theorem, is from this.
 - **Cauchy, 1823.** Augustin-Louis Cauchy, with the derivative defined as a limit, gave the proof by Rolle's Theorem used in books today, and a generalization to two functions, $\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}$, from which the rule of l'Hôpital for limits follows.`,
             T`**Teorema ini lebih tua daripada definisi turunan yang dipakai menyatakannya, dan mula-mula dibuktikan untuk polinom.**
 
 - **Parameshvara, abad ke-15.** Astronom India Parameshvara dari aliran Kerala dianggap menemukan kasus khusus teorema ini, untuk fungsi sinus.
-- **Rolle, 1691.** Michel Rolle menunjukkan, untuk persamaan polinom, bahwa di antara dua akar terdapat akar turunan, sebagai langkah dalam metode memisahkan akar. Ia seorang pengkritik kalkulus infinitesimal yang baru, dan nama *teorema Rolle* diberikan pada hasil ini pada abad ke-19 (oleh Giusto Bellavitis, tahun 1846).
+- **Rolle, 1691.** Michel Rolle menunjukkan, untuk persamaan polinom, bahwa di antara dua akar terdapat akar turunan, sebagai langkah dalam metode memisahkan akar. Ia seorang pengkritik kalkulus infinitesimal yang baru, dan nama *teorema Rolle* mulai dipakai pada abad ke-19 (Moritz Drobisch memakainya pada 1834 dan Giusto Bellavitis pada 1846).
 - **Lagrange, 1797.** Joseph-Louis Lagrange menyatakan Teorema Nilai Rata-rata dan memakainya sebagai dasar upayanya membangun kalkulus di atas deret pangkat. Nama lainnya, teorema nilai rata-rata Lagrange, berasal dari sini.
 - **Cauchy, 1823.** Augustin-Louis Cauchy, dengan turunan yang didefinisikan sebagai limit, memberi bukti dengan Teorema Rolle yang dipakai di buku sekarang, dan perampatan untuk dua fungsi, $\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}$, yang darinya aturan l'Hôpital untuk limit diturunkan.`,
           ),
@@ -726,7 +726,7 @@ slope=-0.2500 c=2.0000 f'(c)=-0.2500
 - **Rates:** the average rate over an interval is the instantaneous rate at some interior instant.
 - **Corollaries:** $f'=0$ on an interval means constant; $f'=g'$ means $f=g+C$.
 - **Bounds:** $m\le f'\le M$ gives $m(b-a)\le f(b)-f(a)\le M(b-a)$.
-- **Next:** the sign of $f'$ on an interval tells where $f$ rises and falls, the subject of the next article.
+- **Next:** the sign of $f'$ on an interval tells where $f$ rises and falls, the subject of [the next article](article:monotonic-functions-and-the-first-derivative-test).
 - **Code:** ´sp.solveset(sp.diff(f, x) - slope, x, sp.Interval.open(a, b))´, or a scan with bisection that rejects jumps.`,
             T`- **Teorema Rolle:** $f$ kontinu pada $[a,b]$, terdiferensialkan pada $(a,b)$, $f(a)=f(b)$ memberi suatu $c$ dengan $f'(c)=0$.
 - **Teorema Nilai Rata-rata:** dua syarat yang sama memberi suatu $c$ dengan $f'(c)=\frac{f(b)-f(a)}{b-a}$, garis singgung sejajar tali busur.
@@ -735,7 +735,7 @@ slope=-0.2500 c=2.0000 f'(c)=-0.2500
 - **Laju:** laju rata-rata pada suatu selang adalah laju sesaat di suatu saat di dalamnya.
 - **Akibat:** $f'=0$ pada suatu selang berarti konstan; $f'=g'$ berarti $f=g+C$.
 - **Batas:** $m\le f'\le M$ memberi $m(b-a)\le f(b)-f(a)\le M(b-a)$.
-- **Berikutnya:** tanda $f'$ pada suatu selang menunjukkan di mana $f$ naik dan turun, topik artikel berikutnya.
+- **Berikutnya:** tanda $f'$ pada suatu selang menunjukkan di mana $f$ naik dan turun, topik [artikel berikutnya](article:monotonic-functions-and-the-first-derivative-test).
 - **Kode:** ´sp.solveset(sp.diff(f, x) - slope, x, sp.Interval.open(a, b))´, atau pemindaian dengan bisection yang menolak lompatan.`,
           ),
         },

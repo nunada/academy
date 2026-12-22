@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'fungsi monoton, fungsi naik dan turun, uji turunan pertama, tanda turunan, bagan tanda, maksimum dan minimum lokal dari f aksen, di mana fungsi naik, akibat teorema nilai rata-rata, monoton tegas berarti satu-satu, invers fungsi monoton, membuktikan pertidaksamaan dengan turunan, e pangkat x lebih besar sama dengan 1 tambah x, gerak partikel ke kiri dan kanan, sympy solve_univariate_inequality',
   },
   published: '2026-10-21',
-  updated: '2026-10-21',
+  updated: '2026-12-22',
   readingMinutes: 18,
   about: [
     { name: { en: 'Monotonic function', id: 'Fungsi monoton' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Monotonic_function', id: 'https://id.wikipedia.org/wiki/Fungsi_monoton' } },

@@ -202,11 +202,11 @@ export function ViewingAngle() {
           <Tex src={`\\theta(x)=\\arctan\\frac{${show(qv, sep)}}{x}-\\arctan\\frac{${show(p, sep)}}{x}`.replace(/−/g, '-')} />
         </p>
         <p className="okline">
-          {tc(L('at this distance', 'pada jarak ini'))}: θ = <b>{show(deg(a), sep)}°</b>, <Tex src={`\\theta'(x)=-\\frac{${show(qv, sep)}}{x^2+${show(qv * qv, sep)}}+\\frac{${show(p, sep)}}{x^2+${show(p * p, sep)}}=${tx(s, sep)}`.replace(/−/g, '-')} /> {tc(L('rad per metre', 'rad per meter'))}
+          {tc(L('at this distance', 'pada jarak ini'))}: θ = <b>{show(deg(a), sep)}°</b>, <Tex src={`\\theta'(x)=-\\frac{${show(qv, sep)}}{x^2+${show(qv * qv, sep)}}+\\frac{${show(p, sep)}}{x^2+${show(p * p, sep)}}=${tx(s, sep)}`.replace(/−/g, '-')} /> {tc(L('rad per meter', 'rad per meter'))}
           {Math.abs(s) < 0.002 ? ` — ${tc(L('the top of the curve', 'puncak kurva'))}` : s > 0 ? ` — ${tc(L('step back: the angle is still growing', 'mundurlah: sudutnya masih membesar'))}` : ` — ${tc(L('step closer: the angle is shrinking as you move away', 'mendekatlah: sudutnya mengecil saat kamu menjauh'))}`}
         </p>
         <p className="small">
-          {tc(L('The slope is zero at', 'Gradiennya nol di'))} <Tex src={`x=\\sqrt{pq}=${tx(best, sep)}`} /> {tc(L('metres, where the angle is largest:', 'meter, tempat sudutnya terbesar:'))} <b>{show(deg(top), sep)}°</b>.
+          {tc(L('The slope is zero at', 'Gradiennya nol di'))} <Tex src={`x=\\sqrt{pq}=${tx(best, sep)}`} /> {tc(L('meters, where the angle is largest:', 'meter, tempat sudutnya terbesar:'))} <b>{show(deg(top), sep)}°</b>.
         </p>
       </div>
     </Frame>

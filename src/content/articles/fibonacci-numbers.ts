@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -245,7 +245,7 @@ That is $21\,891$ calls for $n=20$, $331\,160\,281$ for $n=40$, $40\,730\,022\,1
 
 **Fast doubling.** The identities $F_{2k}=F_k(2F_{k+1}-F_k)$ and $F_{2k+1}=F_k^2+F_{k+1}^2$ get $(F_{2k},F_{2k+1})$ from $(F_k,F_{k+1})$, so reading the bits of $n$ from the top, one doubling step per bit gives $(F_n,F_{n+1})$ with $3\lceil\log_2n\rceil$ multiplications. This is exponentiation by squaring applied to the matrix $Q$ of the last section, with the redundant entries dropped. To get $F_{10^6}$ it takes $20$ steps instead of a million additions.
 
-**The numbers get long.** $F_n$ has $\lfloor n\log_{10}\varphi-\log_{10}\sqrt5\rfloor+1$ digits, about $0.209\,n$: $F_{100}$ has $21$, $F_{1000}$ has $209$, $F_{10^5}$ has $20\,899$ and $F_{10^6}$ has $208\,988$. So an addition is not one step but about $0.2\,n$ digit operations, and the loop really costs about $n^2$ digit operations. Fast doubling also wins here, since it multiplies a few very long numbers. Note also that fixed-size integers overflow early: a 32-bit signed integer stops at $F_{46}=1\,836\,311\,903$ and a double stops being exact at $F_{78}$ (see [binary numbers](article:binary-numbers#binary-arithmetic)).
+**The numbers get long.** $F_n$ has $\lfloor n\log_{10}\varphi-\log_{10}\sqrt5\rfloor+1$ digits, about $0.209\,n$: $F_{100}$ has $21$, $F_{1000}$ has $209$, $F_{10^5}$ has $20\,899$ and $F_{10^6}$ has $208\,988$. So an addition is not one step but about $0.2\,n$ digit operations, and the loop really costs about $n^2$ digit operations. Fast doubling also wins here, since it multiplies a few very long numbers. Note also that fixed-size integers overflow early: a 32-bit signed integer stops at $F_{46}=1\,836\,311\,903$ and a double is exact only up to $F_{78}$ (see [binary numbers](article:binary-numbers#binary-arithmetic)).
 
 Slide $n$ below to compare the four methods and read the first and last digits of the exact answer.`,
             T`**Rekurensi mengundang fungsi rekursif, dan itulah cara paling lambat menghitung bilangan Fibonacci; perulangan cukup cepat untuk kebanyakan keperluan, dan penggandaan cepat adalah cara mencapai $n$ yang sangat besar.**
@@ -258,7 +258,7 @@ Itu $21\,891$ panggilan untuk $n=20$, $331\,160\,281$ untuk $n=40$, $40\,730\,02
 
 **Penggandaan cepat.** Identitas $F_{2k}=F_k(2F_{k+1}-F_k)$ dan $F_{2k+1}=F_k^2+F_{k+1}^2$ mendapatkan $(F_{2k},F_{2k+1})$ dari $(F_k,F_{k+1})$, sehingga dengan membaca bit $n$ dari atas, satu langkah penggandaan per bit memberi $(F_n,F_{n+1})$ dengan $3\lceil\log_2n\rceil$ perkalian. Ini adalah perpangkatan dengan pengkuadratan yang diterapkan pada matriks $Q$ di bagian sebelumnya, dengan entri yang berlebih dibuang. Untuk mendapatkan $F_{10^6}$ diperlukan $20$ langkah, bukan sejuta penjumlahan.
 
-**Bilangannya menjadi panjang.** $F_n$ memiliki $\lfloor n\log_{10}\varphi-\log_{10}\sqrt5\rfloor+1$ angka, sekitar $0{,}209\,n$: $F_{100}$ memiliki $21$, $F_{1000}$ memiliki $209$, $F_{10^5}$ memiliki $20\,899$ dan $F_{10^6}$ memiliki $208\,988$. Jadi satu penjumlahan bukan satu langkah melainkan sekitar $0{,}2\,n$ operasi angka, dan perulangan sebenarnya berbiaya sekitar $n^2$ operasi angka. Penggandaan cepat juga menang di sini, karena ia mengalikan beberapa bilangan yang sangat panjang. Perhatikan pula bahwa bilangan bulat berukuran tetap meluap lebih awal: bilangan bulat bertanda 32-bit berhenti di $F_{46}=1\,836\,311\,903$ dan sebuah double berhenti eksak di $F_{78}$ (lihat [bilangan biner](article:binary-numbers#binary-arithmetic)).
+**Bilangannya menjadi panjang.** $F_n$ memiliki $\lfloor n\log_{10}\varphi-\log_{10}\sqrt5\rfloor+1$ angka, sekitar $0{,}209\,n$: $F_{100}$ memiliki $21$, $F_{1000}$ memiliki $209$, $F_{10^5}$ memiliki $20\,899$ dan $F_{10^6}$ memiliki $208\,988$. Jadi satu penjumlahan bukan satu langkah melainkan sekitar $0{,}2\,n$ operasi angka, dan perulangan sebenarnya berbiaya sekitar $n^2$ operasi angka. Penggandaan cepat juga menang di sini, karena ia mengalikan beberapa bilangan yang sangat panjang. Perhatikan pula bahwa bilangan bulat berukuran tetap meluap lebih awal: bilangan bulat bertanda 32-bit berhenti di $F_{46}=1\,836\,311\,903$ dan sebuah double hanya eksak sampai $F_{78}$ (lihat [bilangan biner](article:binary-numbers#binary-arithmetic)).
 
 Geser $n$ di bawah untuk membandingkan keempat cara dan membaca angka pertama dan terakhir dari jawaban eksak.`,
           ),
@@ -587,7 +587,7 @@ int main() {
           text: L(
             T`**The Fibonacci numbers were found in India as a count of poetic rhythms, centuries before Fibonacci's rabbits.**
 
-- **About 200 BC.** The Indian scholar Pingala, in his work on Sanskrit metre, counted the patterns of short and long syllables, which leads to the numbers $1,2,3,5,8,\ldots$.
+- **About 200 BC.** The Indian scholar Pingala, in his work on Sanskrit meter, counted the patterns of short and long syllables, which leads to the numbers $1,2,3,5,8,\ldots$.
 - **About 700 and 1150.** Virahanka stated the rule that each count is the sum of the two before it, and Hemachandra gave it again; Gopala had done so around 1135.
 - **1202.** Leonardo of Pisa, known as Fibonacci, published *Liber Abaci* with the rabbit problem and the first terms up to $377$. The book mainly taught Europeans the Hindu-Arabic numerals.
 - **1730–1843.** Abraham de Moivre and Leonhard Euler knew the closed formula; Jacques Binet published it in 1843.
@@ -629,7 +629,7 @@ int main() {
 | ❌ The recursion is fine up to $n=50$ | It makes $2F_{51}-1\approx4\times10^{10}$ calls; use a loop, a memo, or fast doubling. |
 | ❌ A memoized recursion handles any $n$ | Python's default limit of $1000$ nested calls stops it near $n=1000$; use a loop. |
 | ❌ $F_n$ fits in a normal integer | A 32-bit signed integer stops at $F_{46}$, a 64-bit one at $F_{92}$ and a double is exact only to $F_{78}$. |
-| ❌ $\frac{F_{n+1}}{F_n}$ is always below $\varphi$ | It alternates: below for even $n$ and above for odd $n$, and gets closer each time. |
+| ❌ $\frac{F_{n+1}}{F_n}$ is always below $\varphi$ | It alternates: above for even $n$ and below for odd $n$, and gets closer each time. |
 | ❌ Fibonacci numbers are in the pyramids, the Parthenon and the Mona Lisa | Those claims are not supported by measurements; the real appearances are phyllotaxis, Euclid's algorithm and counting problems. |
 | ❌ A Zeckendorf sum may use two neighboring Fibonacci numbers | No two are neighbors: greedy takes the largest that fits, so $100=89+8+3$ and not $55+34+8+3$, where $55$ and $34$ are neighbors. |
 | ❌ The last digits of Fibonacci numbers look random | They repeat: the last digit every $60$ numbers, the last two every $300$ (Pisano periods). |`,
@@ -642,7 +642,7 @@ int main() {
 | ❌ Rekursi baik-baik saja sampai $n=50$ | Ia membuat $2F_{51}-1\approx4\times10^{10}$ panggilan; pakai perulangan, memo, atau penggandaan cepat. |
 | ❌ Rekursi bermemo menangani $n$ mana pun | Batas bawaan Python sebesar $1000$ panggilan bersarang menghentikannya di sekitar $n=1000$; pakai perulangan. |
 | ❌ $F_n$ muat dalam bilangan bulat biasa | Bilangan bulat bertanda 32-bit berhenti di $F_{46}$, yang 64-bit di $F_{92}$, dan double hanya eksak sampai $F_{78}$. |
-| ❌ $\frac{F_{n+1}}{F_n}$ selalu di bawah $\varphi$ | Ia bergantian: di bawah untuk $n$ genap dan di atas untuk $n$ ganjil, dan makin dekat setiap kali. |
+| ❌ $\frac{F_{n+1}}{F_n}$ selalu di bawah $\varphi$ | Ia bergantian: di atas untuk $n$ genap dan di bawah untuk $n$ ganjil, dan makin dekat setiap kali. |
 | ❌ Bilangan Fibonacci ada di piramida, Parthenon, dan Mona Lisa | Klaim itu tidak didukung pengukuran; kemunculan yang nyata adalah filotaksis, algoritma Euclid, dan soal menghitung. |
 | ❌ Jumlah Zeckendorf boleh memakai dua bilangan Fibonacci bertetangga | Tidak ada dua yang bertetangga: rakus mengambil yang terbesar yang muat, sehingga $100=89+8+3$ dan bukan $55+34+8+3$, yang $55$ dan $34$-nya bertetangga. |
 | ❌ Angka terakhir bilangan Fibonacci tampak acak | Mereka berulang: angka terakhir setiap $60$ bilangan, dua angka terakhir setiap $300$ (periode Pisano). |`,

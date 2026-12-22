@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -414,12 +414,12 @@ Kalender Bulan memecahkan persoalan lain. Dua belas bulan Bulan berjumlah sekita
           text: L(
             T`**No. The axis slowly sweeps out a cone, like a wobbling top, once in about $25\,770$ years, the precession of the equinoxes.** The Sun and the Moon pull on the equatorial bulge and keep trying to straighten the axis, and the spin turns that pull into a slow circling.
 
-Around 2800 BCE the star closest to the north pole of the sky was Thuban, in Draco; Polaris will come closest around the year 2100; in about $12\,000$ years the bright star Vega will be near the pole. Precession is also why there are two years. The Earth meets the March equinox again after $365.24219$ days, while a full turn against the stars takes $365.25636$ days, about $20$ minutes $24$ seconds longer. The difference per year, divided into the year, gives the period: $\frac{365.24219}{365.25636-365.24219}\approx25\,776$ years.
+Around 2800 BCE the star closest to the north pole of the sky was Thuban, in Draco; Polaris will come closest around the year 2100; in about $12\,000$ years the bright star Vega will be near the pole. Precession is also why there are two years. The Earth meets the March equinox again after $365.24219$ days, while a full turn against the stars takes $365.256363$ days, about $20$ minutes $24$ seconds longer. The difference per year, divided into the year, gives the period: $\frac{365.24219}{365.256363-365.24219}\approx25\,770$ years.
 
 Two other changes are much smaller or slower. The tides raised by the Moon slowly slow the rotation, lengthening the day by about two thousandths of a second a century, which is part of why [the same side of the Moon always faces us](article:moon-rotation-and-revolution#same-side). And the tilt itself swings between about $22.1^\circ$ and $24.5^\circ$ over some $41\,000$ years.`,
             T`**Tidak. Sumbu Bumi pelan-pelan menyapu sebuah kerucut, seperti gasing yang oleng, sekali dalam sekitar $25\,770$ tahun, yaitu presesi ekuinoks.** Matahari dan Bulan menarik gembungan khatulistiwa dan terus berusaha menegakkan sumbu, dan putaran Bumi mengubah tarikan itu menjadi gerak melingkar yang lambat.
 
-Sekitar 2800 SM bintang terdekat dengan kutub utara langit adalah Thuban, di rasi Draco; Polaris akan paling dekat sekitar tahun 2100; sekitar $12\,000$ tahun lagi bintang terang Vega akan berada di dekat kutub. Presesi juga menjadi sebab adanya dua macam tahun. Bumi kembali ke ekuinoks Maret setelah $365{,}24219$ hari, sedangkan satu putaran penuh terhadap bintang memerlukan $365{,}25636$ hari, lebih lama sekitar $20$ menit $24$ detik. Selisih per tahun itu, dibagikan ke dalam setahun, memberi periodenya: $\frac{365{,}24219}{365{,}25636-365{,}24219}\approx25\,776$ tahun.
+Sekitar 2800 SM bintang terdekat dengan kutub utara langit adalah Thuban, di rasi Draco; Polaris akan paling dekat sekitar tahun 2100; sekitar $12\,000$ tahun lagi bintang terang Vega akan berada di dekat kutub. Presesi juga menjadi sebab adanya dua macam tahun. Bumi kembali ke ekuinoks Maret setelah $365{,}24219$ hari, sedangkan satu putaran penuh terhadap bintang memerlukan $365{,}256363$ hari, lebih lama sekitar $20$ menit $24$ detik. Selisih per tahun itu, dibagikan ke dalam setahun, memberi periodenya: $\frac{365{,}24219}{365{,}256363-365{,}24219}\approx25\,770$ tahun.
 
 Dua perubahan lain jauh lebih kecil atau lebih lambat. Pasang surut akibat Bulan perlahan memperlambat rotasi, sehingga hari bertambah panjang sekitar dua perseribu detik per abad, bagian dari sebab [sisi Bulan yang sama selalu menghadap kita](article:moon-rotation-and-revolution#same-side). Kemiringan sumbu sendiri juga berayun antara sekitar $22{,}1^\circ$ dan $24{,}5^\circ$ dalam kira-kira $41\,000$ tahun.`,
           ),
@@ -692,7 +692,7 @@ precession: 25770 years
             explain: L(T`$(112.75-95.32)\cdot4=17.43\cdot4\approx69.7$ minutes.`, T`$(112{,}75-95{,}32)\cdot4=17{,}43\cdot4\approx69{,}7$ menit.`),
             prompt: L(T`Banda Aceh is at $95.32^\circ$ E and Surabaya at $112.75^\circ$ E. By how many minutes does the Sun cross the meridian later in Banda Aceh, to one decimal place?`, T`Banda Aceh berada pada $95{,}32^\circ$ BT dan Surabaya pada $112{,}75^\circ$ BT. Berapa menit Matahari lebih lambat melintasi meridian di Banda Aceh, sampai satu angka di belakang koma?`),
             given: String.raw`95.32^\circ,\ 112.75^\circ`,
-            blanks: [{ label: 'min ≈', answer: (112.75 - 95.32) * 4, tol: 0.1 }],
+            blanks: [{ label: { en: '\\text{min} \\approx', id: '\\text{menit} \\approx' }, answer: (112.75 - 95.32) * 4, tol: 0.1 }],
           },
         },
         {

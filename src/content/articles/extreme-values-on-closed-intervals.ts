@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -128,9 +128,9 @@ Teorema ini memberi jaminan dan bukan kesetaraan. Fungsi yang melanggar suatu sy
         {
           kind: 'text',
           text: L(
-            T`**A function $f$ has a local maximum at $c$ if $f(x)\le f(c)$ for all $x$ of the domain in some open interval around $c$, and a local minimum if $f(x)\ge f(c)$ there; local extrema are also called relative extrema.** The word *local* means that only the neighbours of $c$ are compared, and not the whole domain. At an endpoint $x=a$ of $[a,b]$ the neighbours are the $x$ in a half-open interval $[a,a+\delta)$, and at $x=b$ those in $(b-\delta,b]$.
+            T`**A function $f$ has a local maximum at $c$ if $f(x)\le f(c)$ for all $x$ of the domain in some open interval around $c$, and a local minimum if $f(x)\ge f(c)$ there; local extrema are also called relative extrema.** The word *local* means that only the neighbors of $c$ are compared, and not the whole domain. At an endpoint $x=a$ of $[a,b]$ the neighbors are the $x$ in a half-open interval $[a,a+\delta)$, and at $x=b$ those in $(b-\delta,b]$.
 
-An absolute maximum is also a local maximum, because it is the largest value overall and so also the largest in its neighbourhood; the list of local maxima therefore includes the absolute maximum if there is one, and the same holds for minima. The converse is false. For $f(x)=x^3-3x$ on $[-2,3]$ the local maximum $f(-1)=2$ is far below the absolute maximum $f(3)=18$, and the local minimum $f(1)=-2$ equals the endpoint value $f(-2)=-2$, so the absolute minimum is taken twice.
+An absolute maximum is also a local maximum, because it is the largest value overall and so also the largest in its neighborhood; the list of local maxima therefore includes the absolute maximum if there is one, and the same holds for minima. The converse is false. For $f(x)=x^3-3x$ on $[-2,3]$ the local maximum $f(-1)=2$ is far below the absolute maximum $f(3)=18$, and the local minimum $f(1)=-2$ equals the endpoint value $f(-2)=-2$, so the absolute minimum is taken twice.
 
 A function can have many local extrema, even on a finite interval: $f(x)=\sin\frac1x$ on $(0,1]$ has infinitely many.`,
             T`**Fungsi $f$ memiliki maksimum lokal di $c$ jika $f(x)\le f(c)$ untuk semua $x$ di domain pada suatu selang terbuka di sekitar $c$, dan minimum lokal jika $f(x)\ge f(c)$ di sana; ekstrem lokal juga disebut ekstrem relatif.** Kata *lokal* berarti hanya tetangga $c$ yang dibandingkan, dan bukan seluruh domain. Di ujung $x=a$ pada $[a,b]$ tetangganya adalah $x$ pada selang setengah terbuka $[a,a+\delta)$, dan di $x=b$ adalah yang pada $(b-\delta,b]$.
@@ -310,8 +310,8 @@ def closed_interval(f, a, b):
 examples = (
     (x**2, -2, 1),                                       # Example 2
     (10 * x * (2 - sp.log(x)), 1, sp.E**2),              # Example 3
-    (x * (10 - 2 * x) * (16 - 2 * x), 0, 5),             # the box of Exercise 67
-    (2 * sp.cos(x) + 2 * sp.sin(x), 0, 2 * sp.pi),       # Exercise 70, the peak current
+    (x * (10 - 2 * x) * (16 - 2 * x), 0, 5),             # an open box cut from a 10 by 16 sheet
+    (2 * sp.cos(x) + 2 * sp.sin(x), 0, 2 * sp.pi),       # the peak of a current
     (x**3, -1, 1),                                       # a critical point that is not an extreme value
 )
 for f, a, b in examples:
@@ -380,7 +380,7 @@ int main() {
 
   // Example 4: x^(2/3) on [-2, 3]; the only critical point is 0, where f' does not exist
   printf("%.4f %.4f %.4f\\n", pow(fabs(-2.0), 2.0 / 3), 0.0, pow(3.0, 2.0 / 3));
-  // the box of Exercise 67: V(x) = x (10 - 2x)(16 - 2x) at 0, at the critical point 2 and at 5
+  // the open box: V(x) = x (10 - 2x)(16 - 2x) at 0, at the critical point 2 and at 5
   printf("%.0f %.0f %.0f\\n", 0.0, 2 * (10 - 4.0) * (16 - 4.0), 5 * (10 - 10.0) * (16 - 10.0));
   return 0;
 }
@@ -625,7 +625,7 @@ maximum 27.1828 at x = 2.7183; minimum 0.0000 at x = 7.3891
           step: {
             kind: 'math',
             id: 'p11',
-            hints: [L('$s\'=-9.8t+14.7=0$ at $t=1.5$.', '$s\'=-9.8t+14.7=0$ di $t=1{,}5$.'), L('$s(1.5)=-4.9\\cdot2.25+14.7\\cdot1.5+2$.', '$s(1{,}5)=-4{,}9\\cdot2{,}25+14{,}7\\cdot1{,}5+2$.')],
+            hints: [L('$s\'=-9.8t+14.7=0$ at $t=1.5$.', '$s\'=-9{,}8t+14{,}7=0$ di $t=1{,}5$.'), L('$s(1.5)=-4.9\\cdot2.25+14.7\\cdot1.5+2$.', '$s(1{,}5)=-4{,}9\\cdot2{,}25+14{,}7\\cdot1{,}5+2$.')],
             explain: L('$s(1.5)=-11.025+22.05+2=13.025$ m.', '$s(1{,}5)=-11{,}025+22{,}05+2=13{,}025$ m.'),
             prompt: L('The height of a ball is $s=-4.9t^2+14.7t+2$ meters, $0\\le t\\le3$. Find its maximum height in meters.', 'Tinggi sebuah bola adalah $s=-4{,}9t^2+14{,}7t+2$ meter, $0\\le t\\le3$. Tentukan tinggi maksimumnya dalam meter.'),
             given: String.raw`s_{\max}=v`,
@@ -641,8 +641,8 @@ maximum 27.1828 at x = 2.7183; minimum 0.0000 at x = 7.3891
             prompt: L('Which statement is true?', 'Pernyataan mana yang benar?'),
             options: [L('an absolute maximum is also a local maximum', 'maksimum mutlak juga maksimum lokal'), L('a local maximum is always the absolute maximum', 'maksimum lokal selalu merupakan maksimum mutlak'), L('a function has at most one local maximum', 'fungsi memiliki paling banyak satu maksimum lokal'), L('a local maximum cannot be at an endpoint', 'maksimum lokal tidak dapat berada di ujung selang')],
             answer: 0,
-            explain: L('The largest value overall is also the largest in its own neighbourhood. The converse is false, and a function can have many local maxima, some at endpoints.', 'Nilai terbesar secara keseluruhan juga terbesar di lingkungannya sendiri. Kebalikannya salah, dan suatu fungsi dapat memiliki banyak maksimum lokal, sebagian di ujung selang.'),
-            hint: L('Think of the definition: compare with the neighbours only.', 'Pikirkan definisinya: bandingkan hanya dengan tetangga.'),
+            explain: L('The largest value overall is also the largest in its own neighborhood. The converse is false, and a function can have many local maxima, some at endpoints.', 'Nilai terbesar secara keseluruhan juga terbesar di lingkungannya sendiri. Kebalikannya salah, dan suatu fungsi dapat memiliki banyak maksimum lokal, sebagian di ujung selang.'),
+            hint: L('Think of the definition: compare with the neighbors only.', 'Pikirkan definisinya: bandingkan hanya dengan tetangga.'),
           },
         },
       ],

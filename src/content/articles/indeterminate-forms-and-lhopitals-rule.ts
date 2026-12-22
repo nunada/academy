@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -63,7 +63,7 @@ In each, the numerator and the denominator both approach $0$, yet the results ar
 $$\lim_{x\to a}\frac{f(x)}{g(x)}\quad\text{with}\quad\lim_{x\to a}f(x)=0\ \text{and}\ \lim_{x\to a}g(x)=0$$
 has the *indeterminate form* $\frac00$. The symbol "$\frac00$" looks like a number but is not one: it is not an instruction to divide $0$ by $0$, only a label for the limit of a ratio of two functions that each go to zero. Knowing that both go to zero is not enough to find the limit of the ratio; one has to look more closely, by algebra or by the rule of this article.
 
-If both the numerator and the denominator go to $+\infty$ or $-\infty$, the form is $\frac\infty\infty$. The other forms are $\infty\cdot0$, $\infty-\infty$, $1^\infty$, $0^0$ and $\infty^0$. Each is a label for a kind of limit whose value can come out in several ways: $x\ln x$ and $x\cdot\frac1{x}$ are both of the form $0\cdot\infty$ at $0^+$ and $\infty\cdot0$ at $\infty$, and they give $0$ and $1$.
+If both the numerator and the denominator go to $+\infty$ or $-\infty$, the form is $\frac\infty\infty$. The other forms are $\infty\cdot0$, $\infty-\infty$, $1^\infty$, $0^0$ and $\infty^0$. Each is a label for a kind of limit whose value can come out in several ways: $x\ln x$ and $x\cdot\frac1{x}$ are both of the form $0\cdot\infty$ at $0^+$, and they give $0$ and $1$.
 
 Some forms are *not* indeterminate. A numerator that goes to $1$ over a denominator that goes to $0$ is $\frac10$, which is infinite (or does not exist if the sign differs on the two sides); $\frac0\infty$ is $0$; $\infty+\infty$ is $\infty$; $0^\infty$ is $0$. Only the forms above leave the limit open.
 
@@ -74,7 +74,7 @@ Pada masing-masing, pembilang dan penyebut sama-sama mendekati $0$, namun hasiln
 $$\lim_{x\to a}\frac{f(x)}{g(x)}\quad\text{dengan}\quad\lim_{x\to a}f(x)=0\ \text{dan}\ \lim_{x\to a}g(x)=0$$
 berbentuk *tak tentu* $\frac00$. Lambang "$\frac00$" tampak seperti bilangan tetapi bukan: ia bukan perintah membagi $0$ dengan $0$, hanya label untuk limit hasil bagi dua fungsi yang masing-masing menuju nol. Mengetahui bahwa keduanya menuju nol belum cukup untuk mencari limit hasil baginya; kita harus melihat lebih dekat, dengan aljabar atau dengan aturan di artikel ini.
 
-Jika pembilang dan penyebut sama-sama menuju $+\infty$ atau $-\infty$, bentuknya $\frac\infty\infty$. Bentuk lainnya $\infty\cdot0$, $\infty-\infty$, $1^\infty$, $0^0$, dan $\infty^0$. Masing-masing adalah label untuk jenis limit yang nilainya dapat muncul dengan beberapa cara: $x\ln x$ dan $x\cdot\frac1{x}$ keduanya berbentuk $0\cdot\infty$ di $0^+$ dan $\infty\cdot0$ di $\infty$, dan memberi $0$ dan $1$.
+Jika pembilang dan penyebut sama-sama menuju $+\infty$ atau $-\infty$, bentuknya $\frac\infty\infty$. Bentuk lainnya $\infty\cdot0$, $\infty-\infty$, $1^\infty$, $0^0$, dan $\infty^0$. Masing-masing adalah label untuk jenis limit yang nilainya dapat muncul dengan beberapa cara: $x\ln x$ dan $x\cdot\frac1{x}$ keduanya berbentuk $0\cdot\infty$ di $0^+$, dan memberi $0$ dan $1$.
 
 Beberapa bentuk *bukan* tak tentu. Pembilang yang menuju $1$ di atas penyebut yang menuju $0$ adalah $\frac10$, yang tak hingga (atau tidak ada jika tandanya berbeda di kedua sisi); $\frac0\infty$ adalah $0$; $\infty+\infty$ adalah $\infty$; $0^\infty$ adalah $0$. Hanya bentuk di atas yang membiarkan limitnya terbuka.
 
@@ -94,7 +94,7 @@ John (Johann) Bernoulli menemukan aturan memakai turunan untuk menghitung limit 
           text: L(
             T`**L'Hôpital's Rule: suppose $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$, that $f$ and $g$ are differentiable on an open interval $I$ containing $a$, and that $g'(x)\ne0$ on $I$ if $x\ne a$. Then**
 $$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)},$$
-**assuming that the limit on the right side exists.** The theorem also applies if $x\to\pm\infty$ or when $f(x)$ and $g(x)$ go to $\pm\infty$ (the form $\frac\infty\infty$), and to one-sided limits; the number $a$ may be finite or infinite. The reason is that near $a$ a function is close to its tangent line, so the ratio of two functions that vanish at $a$ is the ratio of their slopes. Section 5 proves it.
+**assuming that the limit on the right side exists.** The theorem also applies if $x\to\pm\infty$ or when $f(x)$ and $g(x)$ go to $\pm\infty$ (the form $\frac\infty\infty$), and to one-sided limits; the number $a$ may be finite or infinite. The reason is that near $a$ a function is close to its tangent line, so the ratio of two functions that vanish at $a$ is the ratio of their slopes. The proof is given further down.
 
 **Caution.** To apply the rule to $\frac fg$, divide the derivative of $f$ by the derivative of $g$. Do not take the derivative of the quotient: the quotient to use is $\frac{f'}{g'}$ and not $\left(\frac fg\right)'$. For $\frac{x^2-1}{x-1}$ at $1$ the right number is $\frac{2x}1\to2$, while the derivative of the quotient $x+1$ is $1$.
 
@@ -114,7 +114,7 @@ $=\lim_{x\to0}\frac{\sin x}{6x}=\lim_{x\to0}\frac{\cos x}{6}=\frac16$.
 Type a numerator, a denominator and a point below, or choose an example. The stepper applies the rule one round at a time, names the form at each step and stops when the quotient is no longer indeterminate.`,
             T`**Aturan L'Hôpital: misalkan $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$, $f$ dan $g$ terdiferensialkan pada selang terbuka $I$ yang memuat $a$, dan $g'(x)\ne0$ pada $I$ jika $x\ne a$. Maka**
 $$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)},$$
-**dengan anggapan limit di ruas kanan ada.** Teorema ini juga berlaku jika $x\to\pm\infty$ atau ketika $f(x)$ dan $g(x)$ menuju $\pm\infty$ (bentuk $\frac\infty\infty$), dan untuk limit satu sisi; bilangan $a$ boleh terhingga atau tak hingga. Alasannya, di dekat $a$ fungsi mendekati garis singgungnya, sehingga hasil bagi dua fungsi yang lenyap di $a$ adalah hasil bagi gradiennya. Bagian 5 membuktikannya.
+**dengan anggapan limit di ruas kanan ada.** Teorema ini juga berlaku jika $x\to\pm\infty$ atau ketika $f(x)$ dan $g(x)$ menuju $\pm\infty$ (bentuk $\frac\infty\infty$), dan untuk limit satu sisi; bilangan $a$ boleh terhingga atau tak hingga. Alasannya, di dekat $a$ fungsi mendekati garis singgungnya, sehingga hasil bagi dua fungsi yang lenyap di $a$ adalah hasil bagi gradiennya. Buktinya diberikan di bagian lebih bawah.
 
 **Peringatan.** Untuk menerapkan aturan pada $\frac fg$, bagi turunan $f$ dengan turunan $g$. Jangan menurunkan hasil baginya: hasil bagi yang dipakai adalah $\frac{f'}{g'}$ dan bukan $\left(\frac fg\right)'$. Untuk $\frac{x^2-1}{x-1}$ di $1$ bilangan yang benar adalah $\frac{2x}1\to2$, sedangkan turunan hasil bagi $x+1$ adalah $1$.
 
@@ -154,7 +154,7 @@ Ketik pembilang, penyebut, dan titik di bawah, atau pilih contoh. Alat ini mener
 $=\lim_{x\to\infty}\frac1{\sqrt x}=0$.
 (c) $\lim_{x\to\infty}\frac{e^x}{x^2}=\lim\frac{e^x}{2x}=\lim\frac{e^x}{2}=\infty$.
 
-The last two are the comparison of growth rates: a logarithm grows more slowly than any positive power of $x$, and an exponential grows faster than any power, so $\frac{\ln x}{x^p}\to0$ and $\frac{e^x}{x^p}\to\infty$ for every $p>0$. Many limits in later chapters are settled by this ordering: $\ln x\ll x^p\ll e^x$ as $x\to\infty$.
+The last two are the comparison of growth rates: a logarithm grows more slowly than any positive power of $x$, and an exponential grows faster than any power, so $\frac{\ln x}{x^p}\to0$ and $\frac{e^x}{x^p}\to\infty$ for every $p>0$. Many limits are settled by this ordering: $\ln x\ll x^p\ll e^x$ as $x\to\infty$.
 
 **Leading terms.** For a ratio of polynomials the rule gives the familiar answer: $\lim_{x\to\infty}\frac{5x^2-3x}{7x^2+1}=\lim\frac{10x-3}{14x}=\lim\frac{10}{14}=\frac57$, the ratio of the leading coefficients.`,
             T`**Aturan L'Hôpital berlaku untuk $\frac\infty\infty$ persis seperti untuk $\frac00$: jika $f(x)\to\pm\infty$ dan $g(x)\to\pm\infty$ ketika $x\to a$, maka $\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}$, asalkan limit di ruas kanan ada atau $\pm\infty$.** Di sini $a$ boleh terhingga atau tak hingga, dan $x\to a$ boleh diganti $x\to a^+$ atau $x\to a^-$. Bukti kasus ini lebih sulit dan tidak diberikan di sini; ia hasil abad ke-19.
@@ -165,7 +165,7 @@ The last two are the comparison of growth rates: a logarithm grows more slowly t
 $=\lim_{x\to\infty}\frac1{\sqrt x}=0$.
 (c) $\lim_{x\to\infty}\frac{e^x}{x^2}=\lim\frac{e^x}{2x}=\lim\frac{e^x}{2}=\infty$.
 
-Dua yang terakhir adalah perbandingan laju tumbuh: logaritma tumbuh lebih lambat daripada pangkat positif $x$ mana pun, dan eksponensial tumbuh lebih cepat daripada pangkat mana pun, sehingga $\frac{\ln x}{x^p}\to0$ dan $\frac{e^x}{x^p}\to\infty$ untuk setiap $p>0$. Banyak limit di bab berikutnya diselesaikan dengan urutan ini: $\ln x\ll x^p\ll e^x$ ketika $x\to\infty$.
+Dua yang terakhir adalah perbandingan laju tumbuh: logaritma tumbuh lebih lambat daripada pangkat positif $x$ mana pun, dan eksponensial tumbuh lebih cepat daripada pangkat mana pun, sehingga $\frac{\ln x}{x^p}\to0$ dan $\frac{e^x}{x^p}\to\infty$ untuk setiap $p>0$. Banyak limit diselesaikan dengan urutan ini: $\ln x\ll x^p\ll e^x$ ketika $x\to\infty$.
 
 **Suku utama.** Untuk hasil bagi polinom aturan ini memberi jawaban yang kita kenal: $\lim_{x\to\infty}\frac{5x^2-3x}{7x^2+1}=\lim\frac{10x-3}{14x}=\lim\frac{10}{14}=\frac57$, perbandingan koefisien utama.`,
           ),
@@ -730,7 +730,7 @@ h=0.001 0.16667 0.16667 0.16667 0.16667
 - **Growth:** $\ln x\ll x^p\ll e^x$ as $x\to\infty$.
 - **When it fails:** a determinate quotient, a cycle ($\sqrt{9x+1}/(\sqrt x+1)$), or $\frac{f'}{g'}$ without a limit ($(x+\sin x)/x$).
 - **Proof:** Cauchy's Mean Value Theorem, $\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}$, then squeeze $c$ between $a$ and $x$.
-- **Next:** applied optimization, the closed interval method put to work on real problems.
+- **Next:** [applied optimization](article:applied-optimization), the closed interval method put to work on real problems.
 - **Code:** ´sp.limit(expr, x, a, '+')´, ´sp.diff´ for the rounds, and tables at moderate distances.`,
             T`- **Bentuk tak tentu:** $\frac00$, $\frac\infty\infty$, $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, $\infty^0$ menggambarkan limit yang tidak ditentukan oleh bagian-bagiannya.
 - **Aturan:** $\frac00$ atau $\frac\infty\infty$ di $a$ memberi $\lim\frac fg=\lim\frac{f'}{g'}$ jika ruas kanan ada atau $\pm\infty$; juga untuk limit satu sisi dan $a=\pm\infty$.
@@ -739,7 +739,7 @@ h=0.001 0.16667 0.16667 0.16667 0.16667
 - **Pertumbuhan:** $\ln x\ll x^p\ll e^x$ ketika $x\to\infty$.
 - **Ketika gagal:** hasil bagi yang sudah tentu, putaran ($\sqrt{9x+1}/(\sqrt x+1)$), atau $\frac{f'}{g'}$ tanpa limit ($(x+\sin x)/x$).
 - **Bukti:** Teorema Nilai Rata-rata Cauchy, $\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}$, lalu jepit $c$ di antara $a$ dan $x$.
-- **Berikutnya:** optimisasi terapan, metode selang tertutup yang dipakai pada masalah nyata.
+- **Berikutnya:** [optimisasi terapan](article:applied-optimization), metode selang tertutup yang dipakai pada masalah nyata.
 - **Kode:** ´sp.limit(expr, x, a, '+')´, ´sp.diff´ untuk putarannya, dan tabel pada jarak sedang.`,
           ),
         },
@@ -839,8 +839,8 @@ h=0.001 0.16667 0.16667 0.16667 0.16667
     {
       q: L('Who discovered L’Hôpital’s Rule?', 'Siapa yang menemukan Aturan L’Hôpital?'),
       a: L(
-        'Johann Bernoulli found it and taught it to Guillaume de l’Hôpital, who printed it in 1696 in the first textbook of the differential calculus. It is named after the author of the book, and Bernoulli’s own notes confirm it was his.',
-        'Johann Bernoulli menemukannya dan mengajarkannya kepada Guillaume de l’Hôpital, yang mencetaknya pada 1696 dalam buku teks pertama kalkulus diferensial. Aturan ini dinamai menurut penulis buku itu, dan catatan Bernoulli sendiri menegaskan bahwa itu miliknya.',
+        'Johann Bernoulli found it and taught it to Guillaume de l’Hôpital, who printed it in 1696 in the first textbook of the differential calculus. It is named after the author of the book, and Bernoulli’s own notes show that the rule was Bernoulli’s.',
+        'Johann Bernoulli menemukannya dan mengajarkannya kepada Guillaume de l’Hôpital, yang mencetaknya pada 1696 dalam buku teks pertama kalkulus diferensial. Aturan ini dinamai menurut penulis buku itu, dan catatan Bernoulli sendiri menunjukkan bahwa aturan itu temuan Bernoulli.',
       ),
     },
   ],

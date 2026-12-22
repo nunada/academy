@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'bola, bola dalam geometri, rumus volume bola, mengapa volume bola empat pertiga pi r pangkat tiga, luas permukaan bola, volume setengah bola, luas permukaan setengah bola, mencari jari-jari bola dari volumenya, volume bola berongga, volume tudung bola, volume tangki bola pada kedalaman tertentu, jarak lingkaran besar antara dua kota, rumus haversine, luas antara dua garis lintang, susunan jeruk paling rapat, konjektur kepler susunan bola, prinsip cavalieri bola, volume bola di python',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-22',
   readingMinutes: 14,
   about: [
     { name: { en: 'Sphere', id: 'Bola' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Sphere', id: 'https://id.wikipedia.org/wiki/Bola_(geometri)' } },

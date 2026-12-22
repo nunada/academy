@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -93,7 +93,7 @@ export const body: ArticleBody = {
 | gradian (gon) | $400$ | $100$ | surveying, some calculators |
 | turn | $1$ | $\frac14$ | rotations, frequency |
 
-**Degrees.** The degree is $\frac{1}{360}$ of a turn. The number $360$ comes from the Babylonians, who counted in sixties and whose year was close to $360$ days; it is divisible by $24$ numbers, which makes halves, thirds, quarters, fifths, sixths and eighths of a turn whole numbers. A degree is cut into $60$ *minutes* ($1^\circ=60'$) and a minute into $60$ *seconds* ($1'=60''$), as an hour is: $12^\circ30'15''=12+\frac{30}{60}+\frac{15}{3600}=12.504\overline{16}^\circ$. Latitude and longitude on maps are written this way.
+**Degrees.** The degree is $\frac{1}{360}$ of a turn. The number $360$ comes from the Babylonians, who counted in sixties and whose year was close to $360$ days; it is divisible by $24$ numbers, which makes halves, thirds, quarters, fifths, sixths and eighths of a turn whole numbers. A degree is cut into $60$ *minutes* ($1^\circ=60'$) and a minute into $60$ *seconds* ($1'=60''$), as an hour is: $12^\circ30'15''=12+\frac{30}{60}+\frac{15}{3600}=12.5041\overline{6}^\circ$. Latitude and longitude on maps are written this way.
 
 **Radians.** One radian is the angle at the center of a circle that cuts an arc as long as the radius. Since the circumference is $2\pi r$, a full turn is $2\pi$ radians, and an angle of $\theta$ radians cuts an arc of length $r\theta$ (see [arcs and sectors](article:circles#arcs-and-sectors) for the circle). Radians make the formulas of calculus clean (the derivative of $\sin x$ is $\cos x$ only when $x$ is in radians), so mathematicians and programming languages use them by default.
 
@@ -111,7 +111,7 @@ Type an angle in any unit below, or pick one of the common angles, and read it i
 | gradian (gon) | $400$ | $100$ | survei, beberapa kalkulator |
 | putaran | $1$ | $\frac14$ | rotasi, frekuensi |
 
-**Derajat.** Derajat adalah $\frac{1}{360}$ putaran. Bilangan $360$ berasal dari bangsa Babilonia, yang menghitung dalam enam puluhan dan yang tahunnya mendekati $360$ hari; ia habis dibagi $24$ bilangan, sehingga setengah, sepertiga, seperempat, seperlima, seperenam, dan seperdelapan putaran menjadi bilangan bulat. Sebuah derajat dipotong menjadi $60$ *menit* ($1^\circ=60'$) dan sebuah menit menjadi $60$ *detik* ($1'=60''$), seperti pada jam: $12^\circ30'15''=12+\frac{30}{60}+\frac{15}{3600}=12{,}504\overline{16}^\circ$. Lintang dan bujur pada peta ditulis dengan cara ini.
+**Derajat.** Derajat adalah $\frac{1}{360}$ putaran. Bilangan $360$ berasal dari bangsa Babilonia, yang menghitung dalam enam puluhan dan yang tahunnya mendekati $360$ hari; ia habis dibagi $24$ bilangan, sehingga setengah, sepertiga, seperempat, seperlima, seperenam, dan seperdelapan putaran menjadi bilangan bulat. Sebuah derajat dipotong menjadi $60$ *menit* ($1^\circ=60'$) dan sebuah menit menjadi $60$ *detik* ($1'=60''$), seperti pada jam: $12^\circ30'15''=12+\frac{30}{60}+\frac{15}{3600}=12{,}5041\overline{6}^\circ$. Lintang dan bujur pada peta ditulis dengan cara ini.
 
 **Radian.** Satu radian adalah sudut di pusat lingkaran yang memotong busur sepanjang jari-jari. Karena kelilingnya $2\pi r$, satu putaran penuh adalah $2\pi$ radian, dan sudut $\theta$ radian memotong busur sepanjang $r\theta$ (lihat [busur dan juring](article:circles#arcs-and-sectors) untuk lingkarannya). Radian membuat rumus kalkulus bersih (turunan $\sin x$ adalah $\cos x$ hanya bila $x$ dalam radian), sehingga matematikawan dan bahasa pemrograman memakainya secara bawaan.
 

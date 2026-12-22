@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -762,7 +762,7 @@ int main() {
 - **Cases:** state best, worst or average; amortized cost spreads rare expensive steps over many cheap ones.
 - **Master theorem:** $T(n)=aT(n/b)+n^d$ compares $d$ with $\log_ba$: $\Theta(n^d)$, $\Theta(n^d\log n)$ or $\Theta(n^{\log_ba})$.
 - **Limits of Big-O:** constants for small $n$, memory, the size of the input is its digits, and hidden costs of operations.
-- **Next:** a search or a sort with its steps counted.
+- **Next:** [a search or a sort](article:binary-search-and-sorting) with its steps counted.
 - **Code:** count steps with a counter instead of timing.`,
             T`- **Definisi:** $f=O(g)$ jika $f(n)\le c\,g(n)$ untuk semua $n\ge n_0$; $\Omega$ batas bawah, $\Theta$ yang ketat.
 - **Buang** konstanta dan suku rendah: $3n^2+5n+7=O(n^2)$.
@@ -771,7 +771,7 @@ int main() {
 - **Kasus:** sebut terbaik, terburuk, atau rata-rata; biaya teramortisasi menyebarkan langkah mahal yang jarang ke banyak langkah murah.
 - **Teorema Master:** $T(n)=aT(n/b)+n^d$ membandingkan $d$ dengan $\log_ba$: $\Theta(n^d)$, $\Theta(n^d\log n)$, atau $\Theta(n^{\log_ba})$.
 - **Batas Big-O:** konstanta untuk $n$ kecil, memori, ukuran input adalah angkanya, dan biaya tersembunyi operasi.
-- **Berikutnya:** pencarian atau pengurutan dengan langkah yang dihitung.
+- **Berikutnya:** [pencarian atau pengurutan](article:binary-search-and-sorting) dengan langkah yang dihitung.
 - **Kode:** hitung langkah dengan penghitung, jangan mengukur waktu.`,
           ),
         },

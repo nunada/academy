@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a drawing are
@@ -106,7 +106,7 @@ const FIG_HEX: ArticleBlock = {
       { t: 'point', at: [1, 2, 0], color: 'muted' },
     ],
     caption: L(
-      T`The plane $x+y+z=3$ through the centre of a cube of edge $2$, perpendicular to a space diagonal, cuts the six edges at their midpoints. The cut is a regular hexagon of side $\sqrt2$, and its area is $\frac{3\sqrt3}{4}a^2\approx1.299a^2$ for edge $a$.`,
+      T`The plane $x+y+z=3$ through the center of a cube of edge $2$, perpendicular to a space diagonal, cuts the six edges at their midpoints. The cut is a regular hexagon of side $\sqrt2$, and its area is $\frac{3\sqrt3}{4}a^2\approx1.299a^2$ for edge $a$.`,
       T`Bidang $x+y+z=3$ melalui pusat kubus berusuk $2$, tegak lurus pada sebuah diagonal ruang, memotong keenam rusuk di titik tengahnya. Irisannya adalah segienam beraturan bersisi $\sqrt2$, dan luasnya $\frac{3\sqrt3}{4}a^2\approx1{,}299a^2$ untuk rusuk $a$.`,
     ),
   },
@@ -136,7 +136,7 @@ export const body: ArticleBody = {
       T`Dari $35$ cara menyambung enam persegi sisi ke sisi, tepat $11$ yang terlipat menjadi kubus. Jaring-jaring tak boleh memuat blok $2\times2$, baris berisi lima, atau dua persegi yang mendarat di sisi yang sama; menggelindingkan kubus di atas persegi-persegi itu memeriksa semuanya.`,
     ),
     L(
-      T`A plane cuts a cube in a triangle, a quadrilateral, a pentagon or a hexagon: never more than six sides, since it meets at most six faces. Through the centre, perpendicular to a space diagonal, the cut is a regular hexagon of area $\frac{3\sqrt3}{4}a^2$.`,
+      T`A plane cuts a cube in a triangle, a quadrilateral, a pentagon or a hexagon: never more than six sides, since it meets at most six faces. Through the center, perpendicular to a space diagonal, the cut is a regular hexagon of area $\frac{3\sqrt3}{4}a^2$.`,
       T`Sebuah bidang mengiris kubus menjadi segitiga, segiempat, segilima, atau segienam: tak pernah lebih dari enam sisi, karena ia memotong paling banyak enam sisi kubus. Melalui pusat, tegak lurus pada diagonal ruang, irisannya segienam beraturan dengan luas $\frac{3\sqrt3}{4}a^2$.`,
     ),
     L(
@@ -215,9 +215,9 @@ Cara menguji susunan mana pun adalah *menggelindingkan kubus di atasnya*: letakk
 
 *Scaling.* If every edge is multiplied by $k$, a length is multiplied by $k$, an area by $k^2$ and a volume by $k^3$. Doubling the edge ($k=2$) multiplies the surface by $4$ and the volume by $8$; tripling it ($k=3$) gives $9$ and $27$. A cube of edge $2$ has volume $8$ and surface $24$, while the unit cube has $1$ and $6$. This is why a large animal needs thick legs: its weight grows with the cube of its size and the strength of a leg with only the square.
 
-*Units.* Volume uses cubic units, and one cubic decimetre is exactly one litre, so a cube-shaped water tank with an edge of $40$ cm $=4$ dm holds $4^3=64$ litres. A cube of edge $1$ m is $1000$ dm³: $1000$ litres.
+*Units.* Volume uses cubic units, and one cubic decimeter is exactly one liter, so a cube-shaped water tank with an edge of $40$ cm $=4$ dm holds $4^3=64$ liters. A cube of edge $1$ m is $1000$ dm³: $1000$ liters.
 
-*Going backwards.* Given the volume, take the cube root: a cube of volume $216$ cm³ has edge $\sqrt[3]{216}=6$ cm. Slide the edge below and read every measure, including what doubling does.`,
+*Going backward.* Given the volume, take the cube root: a cube of volume $216$ cm³ has edge $\sqrt[3]{216}=6$ cm. Slide the edge below and read every measure, including what doubling does.`,
             T`**Luas permukaan kubus dengan rusuk $a$ adalah $6a^2$, enam persegi dengan luas $a^2$, dan volumenya $a^3$, banyaknya kubus satuan dalam tumpukan sepanjang $a$, selebar $a$, dan setinggi $a$.** Untuk $a=3$ cm: satu sisi $9$ cm², permukaannya $6\cdot9=54$ cm², dan volumenya $3^3=27$ cm³, karena $3$ lapis kubus satuan $3\times3$ membentuk $27$. Kubus juga adalah balok dengan ketiga sisinya sama, jadi $V=a\cdot a\cdot a$ adalah panjang kali lebar kali tinggi.
 
 *Perubahan skala.* Bila setiap rusuk dikalikan $k$, panjang dikalikan $k$, luas dikalikan $k^2$, dan volume dikalikan $k^3$. Menggandakan rusuk ($k=2$) mengalikan luas permukaan dengan $4$ dan volume dengan $8$; melipattigakannya ($k=3$) memberi $9$ dan $27$. Kubus berusuk $2$ memiliki volume $8$ dan luas permukaan $24$, sedangkan kubus satuan memiliki $1$ dan $6$. Inilah sebabnya hewan besar memerlukan kaki yang tebal: beratnya tumbuh menurut pangkat tiga ukurannya dan kekuatan sebuah kaki hanya menurut kuadratnya.
@@ -241,7 +241,7 @@ Cara menguji susunan mana pun adalah *menggelindingkan kubus di atasnya*: letakk
           text: L(
             T`**The diagonal of a face of a cube with edge $a$ is $a\sqrt2$ and the space diagonal, joining opposite corners through the inside, is $a\sqrt3$: the [Pythagorean theorem](article:pythagorean-theorem#distance-and-diagonals) used twice.** A face is a square, so its diagonal is the hypotenuse of a right triangle with both legs $a$: $f^2=a^2+a^2=2a^2$. The space diagonal $d$ is the hypotenuse of a second right triangle whose legs are that face diagonal $f$ and the edge $a$ standing up from its end: $d^2=f^2+a^2=3a^2$. So $d=a\sqrt3\approx1.732a$; for $a=5$ it is $5\sqrt3\approx8.66$. The longest straight rod that fits inside a cube-shaped room of edge $4$ m is $4\sqrt3\approx6.93$ m, along the space diagonal.
 
-A cube has $4$ space diagonals, all of the same length, and they all pass through the centre, where each is cut in half. Take the corners of the unit cube: the diagonals have directions $(1,1,1)$, $(-1,1,1)$, $(1,-1,1)$ and $(1,1,-1)$. Two of them meet at an angle with $\cos\theta=\frac{|(1,1,1)\cdot(-1,1,1)|}{3}=\frac13$, so $\theta=\arccos\frac13\approx70.53^\circ$. A space diagonal and the face it starts from make the angle $\arctan\frac{1}{\sqrt2}\approx35.26^\circ$, since the diagonal rises $a$ over a horizontal run $a\sqrt2$. From any corner, the other seven corners are at three distances: $3$ at $a$ (along the edges), $3$ at $a\sqrt2$ (across the faces), and $1$ at $a\sqrt3$ (the opposite corner). Those counts $3,3,1$ are the coefficients of $(1+x)^3$.`,
+A cube has $4$ space diagonals, all of the same length, and they all pass through the center, where each is cut in half. Take the corners of the unit cube: the diagonals have directions $(1,1,1)$, $(-1,1,1)$, $(1,-1,1)$ and $(1,1,-1)$. Two of them meet at an angle with $\cos\theta=\frac{|(1,1,1)\cdot(-1,1,1)|}{3}=\frac13$, so $\theta=\arccos\frac13\approx70.53^\circ$. A space diagonal and the face it starts from make the angle $\arctan\frac{1}{\sqrt2}\approx35.26^\circ$, since the diagonal rises $a$ over a horizontal run $a\sqrt2$. From any corner, the other seven corners are at three distances: $3$ at $a$ (along the edges), $3$ at $a\sqrt2$ (across the faces), and $1$ at $a\sqrt3$ (the opposite corner). Those counts $3,3,1$ are the coefficients of $(1+x)^3$.`,
             T`**Diagonal sisi kubus berusuk $a$ adalah $a\sqrt2$ dan diagonal ruang, yang menghubungkan titik sudut berhadapan melalui bagian dalam, adalah $a\sqrt3$: [teorema Pythagoras](article:pythagorean-theorem#distance-and-diagonals) yang dipakai dua kali.** Sebuah sisi adalah persegi, sehingga diagonalnya sisi miring segitiga siku-siku dengan kedua sisi tegak $a$: $f^2=a^2+a^2=2a^2$. Diagonal ruang $d$ adalah sisi miring segitiga siku-siku kedua yang sisi tegaknya diagonal sisi $f$ itu dan rusuk $a$ yang berdiri dari ujungnya: $d^2=f^2+a^2=3a^2$. Jadi $d=a\sqrt3\approx1{,}732a$; untuk $a=5$ ia $5\sqrt3\approx8{,}66$. Batang lurus terpanjang yang muat dalam ruangan berbentuk kubus berusuk $4$ m adalah $4\sqrt3\approx6{,}93$ m, menurut diagonal ruang.
 
 Kubus memiliki $4$ diagonal ruang, semuanya sama panjang, dan semuanya melalui pusat, tempat masing-masing terbagi dua. Ambil titik sudut kubus satuan: arah diagonalnya $(1,1,1)$, $(-1,1,1)$, $(1,-1,1)$, dan $(1,1,-1)$. Dua di antaranya bertemu dengan sudut yang $\cos\theta=\frac{|(1,1,1)\cdot(-1,1,1)|}{3}=\frac13$, sehingga $\theta=\arccos\frac13\approx70{,}53^\circ$. Sebuah diagonal ruang dan sisi tempat ia mulai membentuk sudut $\arctan\frac{1}{\sqrt2}\approx35{,}26^\circ$, karena diagonal naik $a$ pada jarak mendatar $a\sqrt2$. Dari titik sudut mana pun, tujuh titik sudut lainnya berada pada tiga jarak: $3$ pada $a$ (menurut rusuk), $3$ pada $a\sqrt2$ (melintasi sisi), dan $1$ pada $a\sqrt3$ (titik sudut yang berhadapan). Banyak $3,3,1$ itu adalah koefisien $(1+x)^3$.`,
@@ -264,9 +264,9 @@ Kubus memiliki $4$ diagonal ruang, semuanya sama panjang, dan semuanya melalui p
 - a plane parallel to a face cuts a **square** of area $a^2$;
 - a plane parallel to an edge, such as $x+y=t$, cuts a **rectangle** that is $a$ high and $t\sqrt2$ wide (a square when $t=\frac{a}{\sqrt2}$), and through two opposite edges ($x+y=a$) it is the rectangle $a\times a\sqrt2$ of area $a^2\sqrt2$;
 - a plane that cuts off a corner, such as $x+y+z=t$ for $t\le a$, cuts an **equilateral triangle**, and the corner it removes is a small pyramid of volume $\frac{t^3}{6}$ (for $t=a$ a sixth of the cube, with the triangle of side $a\sqrt2$ and area $\frac{\sqrt3}{2}a^2$);
-- the same plane moved to the middle, $x+y+z=\frac{3a}{2}$, perpendicular to a space diagonal and through the centre, cuts a **regular hexagon**. Its corners are the midpoints of six edges, its side is $\frac{a\sqrt2}{2}$, and its area is $6\cdot\frac{\sqrt3}{4}\cdot\left(\frac{a\sqrt2}{2}\right)^2=\frac{3\sqrt3}{4}a^2\approx1.299a^2$.
+- the same plane moved to the middle, $x+y+z=\frac{3a}{2}$, perpendicular to a space diagonal and through the center, cuts a **regular hexagon**. Its corners are the midpoints of six edges, its side is $\frac{a\sqrt2}{2}$, and its area is $6\cdot\frac{\sqrt3}{4}\cdot\left(\frac{a\sqrt2}{2}\right)^2=\frac{3\sqrt3}{4}a^2\approx1.299a^2$.
 
-A plane such as $x+2y+3z=t$ shows the whole sequence as it moves: a triangle, then a four-sided cut, then a pentagon, then (through the centre) a parallelogram, and back down the other way. Move the plane in the widget: the shape on the right is the cut laid flat, with its true side lengths. Not every polygon appears: no seven-sided cut exists, and a regular hexagon appears only when the plane passes through the centre perpendicular to a space diagonal.`,
+A plane such as $x+2y+3z=t$ shows the whole sequence as it moves: a triangle, then a four-sided cut, then a pentagon, then (through the center) a parallelogram, and back down the other way. Move the plane in the widget: the shape on the right is the cut laid flat, with its true side lengths. Not every polygon appears: no seven-sided cut exists, and a regular hexagon appears only when the plane passes through the center perpendicular to a space diagonal.`,
             T`**Sebuah bidang mengiris kubus menjadi segitiga, segiempat, segilima, atau segienam, tak pernah menjadi segi banyak dengan lebih dari enam sisi, karena tiap sisi irisan terletak pada satu sisi kubus dan kubus hanya punya enam.** Irisan juga dapat berupa persegi, persegi panjang, belah ketupat, trapesium, atau jajar genjang, dan posisi khusus memberi bentuk yang paling indah:
 
 - bidang yang sejajar sebuah sisi mengiris **persegi** dengan luas $a^2$;
@@ -463,7 +463,7 @@ face diagonal 4.243; space diagonal 5.196
           text: L(
             T`**There are $30$ different dice if the faces carry $1$ to $6$ once each and turning a die does not make a new one, and only $2$ of them have opposite faces adding to $7$, which are mirror images of each other.** Without turning there are $6!=720$ ways to write the numbers on six faces, and a cube can be turned in $24$ ways (the $6$ faces that can lie on the table times $4$ quarter turns), so $\frac{720}{24}=30$. Fix the pairs of opposite faces as $(1,6)$, $(2,5)$, $(3,4)$ and only the left or right handed arrangement remains: place $1$ on top and $2$ in front, and $3$ goes either on the right or on the left. Dice for games use one of the two, the other being their reflection. Dice are very old: cubes marked this way are about $5000$ years old.
 
-A $3\times3\times3$ puzzle cube has $8$ corner pieces, $12$ edge pieces and $6$ centres. The corners can be arranged in $8!$ ways and each can be twisted in $3$ ways (the last twist is forced), the edges in $12!$ ways and each flipped in $2$ ways (the last flip is forced), and half of these combinations cannot be reached by turning the faces, giving
+A $3\times3\times3$ puzzle cube has $8$ corner pieces, $12$ edge pieces and $6$ centers. The corners can be arranged in $8!$ ways and each can be twisted in $3$ ways (the last twist is forced), the edges in $12!$ ways and each flipped in $2$ ways (the last flip is forced), and half of these combinations cannot be reached by turning the faces, giving
 $$\frac{8!\cdot3^7\cdot12!\cdot2^{11}}{2}=43\,252\,003\,274\,489\,856\,000\approx4.3\times10^{19}$$
 positions. Of the $27$ little cubes of a $3\times3\times3$ block, $26$ show a face and the middle one is hidden, which is also $3^3-1^3$. How the puzzle is counted, solved and why a position can be impossible is the subject of the [Rubik’s cube](article:rubiks-cube) article.`,
             T`**Ada $30$ dadu yang berbeda bila sisinya memuat $1$ sampai $6$ masing-masing sekali dan memutar dadu tak membuat dadu baru, dan hanya $2$ di antaranya yang sisi berhadapannya berjumlah $7$, yang saling merupakan bayangan cermin.** Tanpa memutar ada $6!=720$ cara menuliskan bilangan pada enam sisi, dan kubus dapat diputar dalam $24$ cara ($6$ sisi yang dapat berada di meja kali $4$ putaran seperempat), jadi $\frac{720}{24}=30$. Tetapkan pasangan sisi berhadapan sebagai $(1,6)$, $(2,5)$, $(3,4)$ dan hanya tersisa susunan kidal atau kanan: letakkan $1$ di atas dan $2$ di depan, dan $3$ berada di kanan atau di kiri. Dadu untuk permainan memakai salah satu dari keduanya, yang lain adalah bayangannya. Dadu sangat tua: kubus yang ditandai seperti ini berumur sekitar $5000$ tahun.
@@ -487,18 +487,18 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
             T`**The cube is among the oldest shapes in mathematics: it is one of the five regular solids the Greeks described, and a problem about it stood open for more than two thousand years.**
 
 - **About 3000 BCE.** Dice shaped like cubes, with the faces marked by dots, are found in the ancient Near East; the oldest known are about $5000$ years old.
+- **About 430 BCE onward.** The Delian problem, doubling a cube, is posed. Hippocrates of Chios reduces it to finding two mean proportionals, and Archytas finds a construction in three dimensions.
 - **About 360 BCE.** Plato’s *Timaeus* associates the five regular solids with the elements, and gives the cube to earth, the most stable.
 - **About 300 BCE.** Euclid’s *Elements* ends with Book XIII, which constructs the five regular solids; Proposition 15 constructs the cube and encloses it in a sphere.
-- **About 430 BCE onward.** The Delian problem, doubling a cube, is posed. Hippocrates of Chios reduces it to finding two mean proportionals, and Archytas finds a construction in three dimensions.
 - **1750.** Euler states the formula $V-E+F=2$ for solids such as the cube, in a letter to Goldbach.
 - **1837.** Pierre Wantzel proves that doubling the cube, and trisecting an angle, cannot be done with a compass and straightedge.
 - **1974.** Ernő Rubik, a Hungarian architect, invents the puzzle cube; it is sold around the world from 1980.`,
             T`**Kubus termasuk bentuk tertua dalam matematika: ia satu dari lima bangun beraturan yang diuraikan orang Yunani, dan sebuah masalah tentangnya terbuka lebih dari dua ribu tahun.**
 
 - **Sekitar 3000 SM.** Dadu berbentuk kubus, dengan sisi bertanda titik, ditemukan di Timur Dekat kuno; yang tertua dikenal berumur sekitar $5000$ tahun.
+- **Sekitar 430 SM dan sesudahnya.** Masalah Delos, menggandakan kubus, diajukan. Hippocrates dari Chios menyederhanakannya menjadi mencari dua rata-rata geometrik, dan Archytas menemukan konstruksi dalam tiga dimensi.
 - **Sekitar 360 SM.** *Timaeus* karya Plato mengaitkan lima bangun beraturan dengan unsur, dan memberikan kubus kepada tanah, yang paling mantap.
 - **Sekitar 300 SM.** *Elements* Euclid berakhir dengan Buku XIII, yang mengonstruksi lima bangun beraturan; Proposisi 15 mengonstruksi kubus dan melingkupinya dalam bola.
-- **Sekitar 430 SM dan sesudahnya.** Masalah Delos, menggandakan kubus, diajukan. Hippocrates dari Chios menyederhanakannya menjadi mencari dua rata-rata geometrik, dan Archytas menemukan konstruksi dalam tiga dimensi.
 - **1750.** Euler menyatakan rumus $V-E+F=2$ untuk bangun seperti kubus, dalam surat kepada Goldbach.
 - **1837.** Pierre Wantzel membuktikan bahwa menggandakan kubus, dan membagi tiga sebuah sudut, tak dapat dilakukan dengan jangka dan penggaris.
 - **1974.** Ernő Rubik, seorang arsitek Hungaria, menciptakan kubus teka-teki; ia dijual ke seluruh dunia sejak 1980.`,
@@ -527,7 +527,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
 | ❌ Any six squares joined together make a net | Only $11$ of the $35$ do: no $2\times2$ block, no row of five, no overlap. |
 | ❌ The cut of a cube is always a square | It can be a triangle, a rectangle, a pentagon or a hexagon too. |
 | ❌ The inscribed sphere has radius $a$ | Its diameter is $a$, so its radius is $\frac a2$. |
-| ❌ Mixing units: edge in cm, volume in litres | $1$ dm³ $=1$ litre, $1000$ cm³ $=1$ litre: convert the edge first. |`,
+| ❌ Mixing units: edge in cm, volume in liters | $1$ dm³ $=1$ liter, $1000$ cm³ $=1$ liter: convert the edge first. |`,
             T`**Kesalahan paling umum pada kubus adalah sembilan hal berikut, masing-masing dengan pernyataan yang benar.**
 
 | Kesalahan | Yang benar |
@@ -575,7 +575,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
             ],
             answer: [true, false, true, false, true, true],
             explain: L(
-              T`The surface is $6a^2$; $a^3$ is the volume. $a\sqrt3>a\sqrt2$. Doubling the edge multiplies the volume by $8$. There are $11$ nets. The plane through the centre perpendicular to a space diagonal cuts a regular hexagon.`,
+              T`The surface is $6a^2$; $a^3$ is the volume. $a\sqrt3>a\sqrt2$. Doubling the edge multiplies the volume by $8$. There are $11$ nets. The plane through the center perpendicular to a space diagonal cuts a regular hexagon.`,
               T`Luas permukaannya $6a^2$; $a^3$ adalah volume. $a\sqrt3>a\sqrt2$. Menggandakan rusuk mengalikan volume dengan $8$. Ada $11$ jaring-jaring. Bidang melalui pusat tegak lurus pada diagonal ruang mengiris segienam beraturan.`,
             ),
             hint: L(T`Check each formula against its units: area in square units, volume in cubic units, and think about what multiplying every edge by $2$ does.`, T`Periksa tiap rumus terhadap satuannya: luas dalam satuan persegi, volume dalam satuan kubik, dan pikirkan apa yang dilakukan pengalian setiap rusuk dengan $2$.`),
@@ -626,9 +626,9 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
           step: {
             kind: 'math',
             id: 'p5',
-            hints: [L(T`Change $40$ cm to decimetres first: $4$ dm.`, T`Ubah $40$ cm menjadi desimeter lebih dulu: $4$ dm.`), L(T`$1$ dm³ is $1$ litre.`, T`$1$ dm³ adalah $1$ liter.`)],
-            explain: L(T`$40$ cm $=4$ dm, so the volume is $4^3=64$ dm³ $=64$ litres.`, T`$40$ cm $=4$ dm, sehingga volumenya $4^3=64$ dm³ $=64$ liter.`),
-            prompt: L(T`A cube-shaped tank has an edge of $40$ cm. How many litres does it hold?`, T`Sebuah bak berbentuk kubus berusuk $40$ cm. Berapa liter yang dimuatnya?`),
+            hints: [L(T`Change $40$ cm to decimeters first: $4$ dm.`, T`Ubah $40$ cm menjadi desimeter lebih dulu: $4$ dm.`), L(T`$1$ dm³ is $1$ liter.`, T`$1$ dm³ adalah $1$ liter.`)],
+            explain: L(T`$40$ cm $=4$ dm, so the volume is $4^3=64$ dm³ $=64$ liters.`, T`$40$ cm $=4$ dm, sehingga volumenya $4^3=64$ dm³ $=64$ liter.`),
+            prompt: L(T`A cube-shaped tank has an edge of $40$ cm. How many liters does it hold?`, T`Sebuah bak berbentuk kubus berusuk $40$ cm. Berapa liter yang dimuatnya?`),
             given: String.raw`L=v`,
             blanks: [{ label: 'L =', answer: 64 }],
           },
@@ -681,7 +681,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
             prompt: L('Which of these can be the cut of a plane through a cube? Choose **all** that apply.', 'Mana dari berikut yang dapat menjadi irisan sebuah bidang melalui kubus? Pilih **semua** yang benar.'),
             options: [L('an equilateral triangle', 'segitiga sama sisi'), L('a square', 'persegi'), L('a regular hexagon', 'segienam beraturan'), L('a heptagon (seven sides)', 'segi tujuh'), L('a circle', 'lingkaran')],
             answer: [0, 1, 2],
-            explain: L('Each side of the cut lies in a face, and a cube has six, so there cannot be seven sides; a cut has straight sides, so never a circle. The triangle (a corner), the square (parallel to a face) and the regular hexagon (through the centre) all occur.', 'Tiap sisi irisan terletak pada sebuah sisi kubus, dan kubus punya enam, sehingga tak mungkin ada tujuh sisi; irisan bersisi lurus, jadi tak pernah lingkaran. Segitiga (sebuah sudut), persegi (sejajar sebuah sisi), dan segienam beraturan (melalui pusat) semuanya terjadi.'),
+            explain: L('Each side of the cut lies in a face, and a cube has six, so there cannot be seven sides; a cut has straight sides, so never a circle. The triangle (a corner), the square (parallel to a face) and the regular hexagon (through the center) all occur.', 'Tiap sisi irisan terletak pada sebuah sisi kubus, dan kubus punya enam, sehingga tak mungkin ada tujuh sisi; irisan bersisi lurus, jadi tak pernah lingkaran. Segitiga (sebuah sudut), persegi (sejajar sebuah sisi), dan segienam beraturan (melalui pusat) semuanya terjadi.'),
             hint: L('How many faces does a plane meet at most?', 'Paling banyak berapa sisi yang dipotong sebuah bidang?'),
           },
         },
@@ -741,7 +741,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
           kind: 'text',
           text: L(
             T`- **Parts:** $6$ faces, $12$ edges, $8$ corners; $8-12+6=2$. The corners are the triples of $0$s and $1$s.
-- **Area and volume:** surface $6a^2$, volume $a^3$; scaling by $k$ gives $k^2$ and $k^3$; $1$ dm³ is $1$ litre.
+- **Area and volume:** surface $6a^2$, volume $a^3$; scaling by $k$ gives $k^2$ and $k^3$; $1$ dm³ is $1$ liter.
 - **Diagonals:** face $a\sqrt2$, space $a\sqrt3$; two space diagonals meet at $\arccos\frac13\approx70.53^\circ$.
 - **Nets:** $11$ of the $35$ hexominoes fold; check by rolling a cube; opposite faces are one square apart in a row.
 - **Cuts:** triangle, quadrilateral, pentagon, hexagon, never more than six sides; the central cut perpendicular to a space diagonal is a regular hexagon of area $\frac{3\sqrt3}{4}a^2$.
@@ -781,7 +781,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
         { name: L('Measure the edge', 'Ukur rusuknya'), text: L('Write the edge a with its unit, and check that all lengths use the same unit.', 'Tulis rusuk a beserta satuannya, dan pastikan semua panjang memakai satuan yang sama.') },
         { name: L('Find the area of one face', 'Cari luas satu sisi'), text: L('A face is a square, so its area is a times a, a squared.', 'Sebuah sisi adalah persegi, jadi luasnya a kali a, a kuadrat.') },
         { name: L('Multiply by six', 'Kalikan enam'), text: L('The surface area is the six faces together: 6 times a squared, in square units.', 'Luas permukaan adalah keenam sisi bersama: 6 kali a kuadrat, dalam satuan persegi.') },
-        { name: L('Cube the edge for the volume', 'Pangkatkan tiga rusuk untuk volume'), text: L('The volume is a times a times a, a cubed, in cubic units; one cubic decimetre is one litre.', 'Volumenya a kali a kali a, a pangkat tiga, dalam satuan kubik; satu desimeter kubik adalah satu liter.') },
+        { name: L('Cube the edge for the volume', 'Pangkatkan tiga rusuk untuk volume'), text: L('The volume is a times a times a, a cubed, in cubic units; one cubic decimeter is one liter.', 'Volumenya a kali a kali a, a pangkat tiga, dalam satuan kubik; satu desimeter kubik adalah satu liter.') },
       ],
     },
     {
@@ -852,7 +852,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
     {
       q: L('What shapes can you get by slicing a cube?', 'Bentuk apa yang bisa diperoleh dengan mengiris kubus?'),
       a: L(
-        'A plane can cut a cube in a triangle, a quadrilateral such as a square or rectangle, a pentagon or a hexagon, never more than six sides. A plane through the centre, perpendicular to a space diagonal, gives a regular hexagon.',
+        'A plane can cut a cube in a triangle, a quadrilateral such as a square or rectangle, a pentagon or a hexagon, never more than six sides. A plane through the center, perpendicular to a space diagonal, gives a regular hexagon.',
         'Sebuah bidang dapat mengiris kubus menjadi segitiga, segiempat seperti persegi atau persegi panjang, segilima, atau segienam, tak pernah lebih dari enam sisi. Bidang melalui pusat, tegak lurus pada diagonal ruang, memberi segienam beraturan.',
       ),
     },

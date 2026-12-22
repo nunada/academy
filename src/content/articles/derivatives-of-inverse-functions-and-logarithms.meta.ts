@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'turunan ln x, turunan logaritma natural, turunan fungsi invers, aturan turunan untuk invers, turunan a pangkat x, turunan logaritma basis a, diferensiasi logaritmik, turunan x pangkat x, aturan pangkat umum, pangkat irasional, bilangan e sebagai limit, satu tambah h pangkat satu per h, turunan ln nilai mutlak x, gradien berkebalikan, turunan 2 pangkat x, sympy diff log',
   },
   published: '2026-10-17',
-  updated: '2026-10-17',
+  updated: '2026-12-22',
   readingMinutes: 14,
   about: [
     { name: { en: 'Natural logarithm', id: 'Logaritma natural' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Natural_logarithm', id: 'https://id.wikipedia.org/wiki/Logaritma_natural' } },

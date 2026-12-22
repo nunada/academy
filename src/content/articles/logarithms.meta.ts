@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'logaritma, apa itu logaritma, pengertian logaritma, logaritma basis 10, sifat-sifat logaritma, sifat perkalian logaritma, sifat pembagian logaritma, sifat pangkat logaritma, rumus ganti basis logaritma, log jumlah bukan jumlah log, cara menyelesaikan persamaan eksponen dengan logaritma, persamaan logaritma, akar palsu persamaan logaritma, banyak digit suatu bilangan berpangkat, banyak digit 2 pangkat 100, hukum benford digit pertama, skala logaritma, skala ph dan logaritma, skala desibel, energi magnitudo gempa, cara kerja mistar hitung, waktu penggandaan dan aturan 72, peluruhan karbon waktu paruh, math.log di python',
   },
   published: '2026-12-04',
-  updated: '2026-12-04',
+  updated: '2026-12-22',
   readingMinutes: 14,
   about: [
     { name: { en: 'Logarithm', id: 'Logaritma' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Logarithm', id: 'https://id.wikipedia.org/wiki/Logaritma' } },

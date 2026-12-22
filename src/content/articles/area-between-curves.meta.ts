@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'luas di antara kurva, rumus luas di antara dua kurva, luas di antara kurva yang berpotongan, luas di antara kurva terhadap y, mencari batas integral untuk luas di antara kurva, fungsi atas dikurangi fungsi bawah, integral fungsi genap dan ganjil, integral fungsi ganjil pada selang simetris, luas antara parabola dan garis, segmen parabola Archimedes, nilai mutlak selisih dua fungsi, kurva kanan dikurangi kurva kiri',
   },
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-22',
   readingMinutes: 13,
   about: [
     { name: { en: 'Archimedes', id: 'Archimedes' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Archimedes', id: 'https://id.wikipedia.org/wiki/Archimedes' } },

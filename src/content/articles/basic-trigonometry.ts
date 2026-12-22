@@ -13,7 +13,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a
@@ -440,7 +440,7 @@ Fungsi invers adalah topik [artikelnya sendiri](article:inverse-trigonometric-fu
 | $\cos\theta$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ |
 | $\tan\theta$ | $0$ | $\frac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | undefined |
 
-**A pattern to remember.** Write the sines of $0^\circ,30^\circ,45^\circ,60^\circ,90^\circ$ as $\frac{\sqrt0}{2},\frac{\sqrt1}{2},\frac{\sqrt2}{2},\frac{\sqrt3}{2},\frac{\sqrt4}{2}$; the cosines are the same list backwards, and the tangent is the sine divided by the cosine. The angle $0^\circ$ is a degenerate triangle with no height ($\sin0^\circ=0$) and at $90^\circ$ the adjacent side shrinks to nothing, so $\tan90^\circ=\frac{1}{0}$ has no value.
+**A pattern to remember.** Write the sines of $0^\circ,30^\circ,45^\circ,60^\circ,90^\circ$ as $\frac{\sqrt0}{2},\frac{\sqrt1}{2},\frac{\sqrt2}{2},\frac{\sqrt3}{2},\frac{\sqrt4}{2}$; the cosines are the same list backward, and the tangent is the sine divided by the cosine. The angle $0^\circ$ is a degenerate triangle with no height ($\sin0^\circ=0$) and at $90^\circ$ the adjacent side shrinks to nothing, so $\tan90^\circ=\frac{1}{0}$ has no value.
 
 The multiples of $15^\circ$ need a little more: $\sin15^\circ=\frac{\sqrt6-\sqrt2}{4}$, $\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$ and $\tan15^\circ=2-\sqrt3$, which follow from the angle formulas below ($15^\circ=45^\circ-30^\circ$). The unit circle further down gives the exact value of all of them. These triangles are also the ones from [right triangles](article:triangles#right-triangles), where their sides appear as the ratios $1:1:\sqrt2$ and $1:\sqrt3:2$.`,
             T`| $\theta$ | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ |
@@ -948,7 +948,7 @@ int main() {
             id: 'p3',
             hints: [L(T`Opposite and adjacent: use the tangent.`, T`Sisi depan dan samping: pakai tangen.`), L(T`$\tan45^\circ=1$, so $h=30\cdot1$.`, T`$\tan45^\circ=1$, jadi $h=30\cdot1$.`)],
             explain: L(T`$h=30\tan45^\circ=30$ m.`, T`$h=30\tan45^\circ=30$ m.`),
-            prompt: L(T`From $30$ m away you see the top of a tower at an angle of elevation of $45^\circ$. How tall is the tower above your eye, in metres?`, T`Dari jarak $30$ m Anda melihat puncak sebuah menara dengan sudut elevasi $45^\circ$. Berapa tinggi menara di atas mata Anda, dalam meter?`),
+            prompt: L(T`From $30$ m away you see the top of a tower at an angle of elevation of $45^\circ$. How tall is the tower above your eye, in meters?`, T`Dari jarak $30$ m Anda melihat puncak sebuah menara dengan sudut elevasi $45^\circ$. Berapa tinggi menara di atas mata Anda, dalam meter?`),
             given: String.raw`h=v`,
             blanks: [{ label: 'h =', answer: 30 }],
           },
@@ -1196,7 +1196,7 @@ int main() {
     {
       q: L('What are the exact values of sin, cos and tan for 30, 45 and 60 degrees?', 'Berapa nilai eksak sin, cos, dan tan untuk 30, 45, dan 60 derajat?'),
       a: L(
-        'Sine is one half, root 2 over 2 and root 3 over 2; cosine is the same list backwards; tangent is root 3 over 3, 1 and root 3. They come from half an equilateral triangle and half a square.',
+        'Sine is one half, root 2 over 2 and root 3 over 2; cosine is the same list backward; tangent is root 3 over 3, 1 and root 3. They come from half an equilateral triangle and half a square.',
         'Sinus adalah setengah, akar 2 per 2, dan akar 3 per 2; kosinus adalah daftar yang sama dari belakang; tangen adalah akar 3 per 3, 1, dan akar 3. Nilai-nilai itu berasal dari setengah segitiga sama sisi dan setengah persegi.',
       ),
     },

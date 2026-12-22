@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -103,8 +103,8 @@ Lingkaran sangat simetris: setiap garis melalui pusat adalah sumbu simetri, dan 
               { t: 'param', x: '5*cos(t)', y: '5*sin(t)', from: 0, to: 6.2832, color: 'a' },
               { t: 'seg', from: [-5, 0], to: [5, 0], color: 'b', dashed: true, label: 'd' },
               { t: 'seg', from: [0, 0], to: [3.83, 3.21], color: 'result', label: 'r' },
-              { t: 'seg', from: [-3, 4], to: [4, 3], color: 'c', label: 'chord' },
-              { t: 'seg', from: [-4, -5], to: [4, -5], color: 'muted', dashed: true, label: 'tangent' },
+              { t: 'seg', from: [-3, 4], to: [4, 3], color: 'c' },
+              { t: 'seg', from: [-4, -5], to: [4, -5], color: 'muted', dashed: true },
               { t: 'point', at: [0, 0], label: 'O', color: 'b' },
             ],
             caption: L(
@@ -657,8 +657,8 @@ secant tangent none
             prompt: L('A sector has radius $6$ and central angle $120^\\circ$. Write its arc length and its area as multiples of $\\pi$.', 'Sebuah juring berjari-jari $6$ dan sudut pusat $120^\\circ$. Tuliskan panjang busur dan luasnya sebagai kelipatan $\\pi$.'),
             given: String.raw`r=6,\ \theta=120^\circ`,
             blanks: [
-              { label: L('arc (times π) =', 'busur (kali π) ='), answer: 4 },
-              { label: L('sector (times π) =', 'juring (kali π) ='), answer: 12 },
+              { label: { en: '\\text{arc (times } \\pi \\text{)} =', id: '\\text{busur (kali } \\pi \\text{)} =' }, answer: 4 },
+              { label: { en: '\\text{sector (times } \\pi \\text{)} =', id: '\\text{juring (kali } \\pi \\text{)} =' }, answer: 12 },
             ],
           },
         },

@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -889,7 +889,7 @@ Matematika di dalam tabel-tabel itu adalah trigonometri bola yang sama dengan ya
             explain: L(T`$(112.75-95.32)\times 4=69.7$ minutes. Latitude does not enter, because solar noon depends only on longitude.`, T`$(112{,}75-95{,}32)\times 4=69{,}7$ menit. Lintang tidak ikut, karena tengah hari matahari hanya bergantung pada bujur.`),
             prompt: L(T`Surabaya is at $112.75^\circ$ east and Banda Aceh at $95.32^\circ$ east. How many minutes after Surabaya does solar noon come in Banda Aceh? Give one decimal place.`, T`Surabaya di $112{,}75^\circ$ bujur timur dan Banda Aceh di $95{,}32^\circ$ bujur timur. Berapa menit setelah Surabaya tengah hari matahari tiba di Banda Aceh? Tulis satu angka di belakang koma.`),
             given: String.raw`\Delta t=\Delta\lambda\times 4\ \text{min}`,
-            blanks: [{ label: 'min ≈', answer: (112.75 - 95.32) * 4, tol: 0.1 }],
+            blanks: [{ label: { en: '\\text{min} \\approx', id: '\\text{menit} \\approx' }, answer: (112.75 - 95.32) * 4, tol: 0.1 }],
           },
         },
         {
@@ -902,7 +902,7 @@ Matematika di dalam tabel-tabel itu adalah trigonometri bola yang sama dengan ya
             explain: L(T`$12+7-7+14/60$ gives $12$ h $14$ min: noon is $14$ minutes after 12:00.`, T`$12+7-7+14/60$ memberi $12$ jam $14$ menit: tengah hari $14$ menit setelah pukul 12:00.`),
             prompt: L(T`At $105^\circ$ east in the zone UTC+7, with an equation of time of $-14$ minutes, how many minutes after 12:00 is solar noon?`, T`Di $105^\circ$ bujur timur pada zona UTC+7, dengan perata waktu $-14$ menit, berapa menit setelah pukul 12:00 tengah hari matahari terjadi?`),
             given: String.raw`Z=7,\ \lambda=105^\circ,\ E=-14\ \text{min}`,
-            blanks: [{ label: 'min =', answer: 14, tol: 0.01 }],
+            blanks: [{ label: { en: '\\text{min} =', id: '\\text{menit} =' }, answer: 14, tol: 0.01 }],
           },
         },
         {
@@ -946,7 +946,7 @@ Matematika di dalam tabel-tabel itu adalah trigonometri bola yang sama dengan ya
             explain: L(T`$420/7=60$ minutes, so Isha is one hour after sunset.`, T`$420/7=60$ menit, jadi Isya satu jam setelah matahari terbenam.`),
             prompt: L(T`The Sun sets at 22:00 and rises at 05:00. Under the one-seventh rule, how many minutes after sunset is Isha?`, T`Matahari terbenam pukul 22:00 dan terbit pukul 05:00. Menurut aturan sepertujuh malam, Isya berapa menit setelah terbenam?`),
             given: String.raw`\text{Isha}=\text{sunset}+\tfrac17\times\text{night}`,
-            blanks: [{ label: 'min =', answer: 60, tol: 0.01 }],
+            blanks: [{ label: { en: '\\text{min} =', id: '\\text{menit} =' }, answer: 60, tol: 0.01 }],
           },
         },
       ],

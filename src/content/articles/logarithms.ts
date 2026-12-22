@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -625,7 +625,7 @@ Aceh 9.1 vs Palu 7.5: 251 times the energy
             explain: L(T`$\lfloor15.05\rfloor+1=16$, and indeed $2^{50}=1\,125\,899\,906\,842\,624$.`, T`$\lfloor15{,}05\rfloor+1=16$, dan memang $2^{50}=1\,125\,899\,906\,842\,624$.`),
             prompt: L(T`How many digits does $2^{50}$ have? Use $\log_{10}2\approx0.30103$.`, T`Berapa banyak digit $2^{50}$? Pakai $\log_{10}2\approx0{,}30103$.`),
             given: String.raw`2^{50}`,
-            blanks: [{ label: 'digits =', answer: 16 }],
+            blanks: [{ label: { en: '\\text{digits} =', id: '\\text{digit} =' }, answer: 16 }],
           },
         },
         {

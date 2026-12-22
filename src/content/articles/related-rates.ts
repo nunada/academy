@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -262,7 +262,7 @@ Karena $\frac xy$ kecil di dekat dinding dan besar di dekat lantai, ujung atas l
         {
           kind: 'text',
           text: L(
-            T`**Differentiate first and substitute afterwards: until the very end every changing quantity is a function of time, and a number put in too early is a constant, whose rate of change is $0$.** Take the balloon again. If you set $r=5$ in $V=\frac43\pi r^3$ at the start, you get $V=\frac{500\pi}{3}$, a constant, and differentiating gives $\frac{dV}{dt}=0$, which says that the balloon does not grow. The numbers you are given belong to *one moment*, while the equation holds at *every* moment. Differentiate the equation that holds at every moment, then read it at the one moment you care about.
+            T`**Differentiate first and substitute afterward: until the very end every changing quantity is a function of time, and a number put in too early is a constant, whose rate of change is $0$.** Take the balloon again. If you set $r=5$ in $V=\frac43\pi r^3$ at the start, you get $V=\frac{500\pi}{3}$, a constant, and differentiating gives $\frac{dV}{dt}=0$, which says that the balloon does not grow. The numbers you are given belong to *one moment*, while the equation holds at *every* moment. Differentiate the equation that holds at every moment, then read it at the one moment you care about.
 
 **What you may put in before differentiating** is only what never changes or always holds:
 - the constants of the problem: the $150$ m to the range finder, the $10$ km altitude of the jet, the length of the ladder, the $6$ m height of the pulley;
@@ -398,7 +398,7 @@ int main() {
             T`**Related rates are the original problem of Newton's calculus: given a relation between quantities that flow with time, find the relation between their rates of flow.**
 
 - **Fluents and fluxions.** In his *Method of Fluxions*, written in 1671 and published in 1736, Isaac Newton called a quantity that changes with time a *fluent* and its rate of change a *fluxion*, written with a dot, $\dot x$. His first problem is the one of this article: the relation of the fluents to each other is given, and the relation of their fluxions is wanted.
-- **Two notations.** Leibniz published his differential notation $\frac{dx}{dt}$ in 1684, and it prevailed in textbooks, because it shows which quantity is differentiated with respect to which and makes the chain rule look like a cancelation of fractions. Newton's dot survives in physics and engineering, where $\dot x$ is the derivative of a position with respect to time.
+- **Two notations.** Leibniz published his differential notation $\frac{dx}{dt}$ in 1684, and it prevailed in textbooks, because it shows which quantity is differentiated with respect to which and makes the chain rule look like a cancellation of fractions. Newton's dot survives in physics and engineering, where $\dot x$ is the derivative of a position with respect to time.
 - **Time as the variable.** Newton thought of time as the quantity that flows evenly and of everything else as depending on it. This is the reason why in a related rates problem there is no $x$-axis with a function on it: all the quantities are functions of $t$, and the equation between them is a constraint that holds at every moment.`,
             T`**Laju terkait adalah masalah asli kalkulus Newton: diberikan hubungan antarbesaran yang mengalir terhadap waktu, carilah hubungan antara laju aliran mereka.**
 
@@ -422,7 +422,7 @@ int main() {
 
 | Mistake | Correct |
 |---|---|
-| ❌ Put $r=5$ into $V=\frac43\pi r^3$ and then differentiate, getting $\frac{dV}{dt}=0$ | Differentiate first, $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$, and put $r=5$ afterwards. |
+| ❌ Put $r=5$ into $V=\frac43\pi r^3$ and then differentiate, getting $\frac{dV}{dt}=0$ | Differentiate first, $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$, and put $r=5$ afterward. |
 | ❌ $\frac{d}{dt}\left(r^2\right)=2r$ | $r$ depends on $t$, so the chain rule gives $2r\frac{dr}{dt}$. |
 | ❌ $\frac{dA}{dt}=2\pi r$ for $A=\pi r^2$ | That is $\frac{dA}{dr}$. The rate in time is $2\pi r\frac{dr}{dt}$. |
 | ❌ Write $\frac{dy}{dt}=100$ for a cruiser that is approaching the intersection at $100$ km/h | $y$ is decreasing, so $\frac{dy}{dt}=-100$. |

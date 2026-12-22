@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'turunan sinus, turunan kosinus, turunan tangen, turunan kotangen, turunan sekan, turunan kosekan, limit sin x per x, teorema apit untuk sinus, mengapa kalkulus memakai radian, tabel turunan trigonometri, sec kuadrat, gerak harmonik sederhana, beban pada pegas, hukum Hooke, turunan ke-n sinus, turunan berulang setiap empat, turunan sinus dalam derajat, turunan trigonometri di sympy',
   },
   published: '2026-10-14',
-  updated: '2026-10-14',
+  updated: '2026-12-22',
   readingMinutes: 15,
   about: [
     { name: { en: 'Differentiation of trigonometric functions', id: 'Turunan fungsi trigonometri' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Differentiation_of_trigonometric_functions', id: 'https://id.wikipedia.org/wiki/Turunan_fungsi_trigonometri' } },

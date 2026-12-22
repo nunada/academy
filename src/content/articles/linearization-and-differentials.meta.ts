@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'linearisasi, hampiran linear, hampiran garis singgung, hampiran linear baku, diferensial, dy = f aksen x dx, diferensial fungsi, memperkirakan dengan diferensial, galat hampiran, perubahan relatif, perubahan persen, galat persen pengukuran, perambatan galat, hampiran sudut kecil, satu tambah x pangkat k, metode Newton sebagai linearisasi, hampiran kesetaraan massa energi, sympy linearisasi',
   },
   published: '2026-10-20',
-  updated: '2026-10-20',
+  updated: '2026-12-22',
   readingMinutes: 17,
   about: [
     { name: { en: 'Differential of a function', id: 'Diferensial fungsi' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Differential_of_a_function', id: 'https://id.wikipedia.org/wiki/Diferensial_fungsi' } },

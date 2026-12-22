@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** The rows of the catalog for some groups, as a table of left side, equals sign and right side. A dagger marks an identity that holds only
@@ -46,7 +46,7 @@ export const body: ArticleBody = {
       T`Memutar titik pada $x$ sebesar $y$ memberi rumus jumlah, karena bayangan $(1,0)$ dan $(0,1)$ adalah $(\cos y,\sin y)$ dan $(-\sin y,\cos y)$. Ganti $y$ dengan $-y$ untuk rumus selisih, dan bagi untuk tangen.`,
     ),
     L(
-      T`Put $y=x$ in the sum formulas and you get the double-angle formulas, with three forms of $\cos2x$; solve them for the squares and you get the half-angle and power-reducing formulas. Add and subtract the sum formulas and you get the product-to-sum formulas, and the sum-to-product ones are the same thing read backwards.`,
+      T`Put $y=x$ in the sum formulas and you get the double-angle formulas, with three forms of $\cos2x$; solve them for the squares and you get the half-angle and power-reducing formulas. Add and subtract the sum formulas and you get the product-to-sum formulas, and the sum-to-product ones are the same thing read backward.`,
       T`Pasang $y=x$ pada rumus jumlah dan diperoleh rumus sudut ganda, dengan tiga bentuk $\cos2x$; selesaikan untuk kuadratnya dan diperoleh rumus sudut paruh dan pengurangan pangkat. Jumlahkan dan kurangkan rumus jumlah dan diperoleh rumus hasil kali menjadi jumlah, dan yang jumlah menjadi hasil kali adalah hal yang sama dibaca terbalik.`,
     ),
     L(
@@ -72,7 +72,7 @@ export const body: ArticleBody = {
 
 Two details are worth knowing from the start.
 
-- **The sides need not exist everywhere.** $\tan x=\frac{\sin x}{\cos x}$ is an identity although neither side exists at $90^\circ$, because the claim is only about the angles where both do. Cancelling can change where an expression is defined: $\frac{\sin x\cos x}{\cos x}$ is not defined at $90^\circ$ but $\sin x$ is, so the two are equal *wherever both are defined*, which is as much as an identity ever asks.
+- **The sides need not exist everywhere.** $\tan x=\frac{\sin x}{\cos x}$ is an identity although neither side exists at $90^\circ$, because the claim is only about the angles where both do. Canceling can change where an expression is defined: $\frac{\sin x\cos x}{\cos x}$ is not defined at $90^\circ$ but $\sin x$ is, so the two are equal *wherever both are defined*, which is as much as an identity ever asks.
 - **A false formula needs only one counterexample.** $\sin(x+y)=\sin x+\sin y$ looks reasonable, but at $x=y=30^\circ$ the left side is $\sin60^\circ\approx0.866$ and the right side is $0.5+0.5=1$. A true identity, on the other hand, can never be shown by trying angles, since there are infinitely many; it has to be *proved*.
 
 This article lists the identities worth knowing, shows where they come from (everything follows from the unit circle and one rotation), and then shows how to prove one and how to test a claim before spending time on it. The basics of the sine, cosine and tangent are in [the article on basic trigonometry](article:basic-trigonometry#identities); here are the proofs and the longer list.`,
@@ -226,7 +226,7 @@ Taking the square root gives $\sin\frac{x}{2}=\pm\sqrt{\frac{1-\cos x}{2}}$ and 
 
 ${table(['power'], EN_L, EN_R)}
 
-**Exact values.** With these formulas the angles of $30^\circ$, $45^\circ$ and $60^\circ$ lead to many more. $\sin15^\circ=\sin(45^\circ-30^\circ)$, which is $\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12$, that is $\frac{\sqrt6-\sqrt2}{4}$. $\sin22.5^\circ$ is half of $45^\circ$: $\sin^2 22.5^\circ=\frac{1-\cos45^\circ}{2}=\frac{2-\sqrt2}{4}$, so $\sin22.5^\circ=\frac{\sqrt{2-\sqrt2}}{2}$. Even the pentagon's angles ($18^\circ$, $36^\circ$, $54^\circ$, $72^\circ$) are exact: $\cos36^\circ=\frac{1+\sqrt5}{4}$, half the golden ratio. Pick any of them below to see the derivation.`,
+**Exact values.** With these formulas the angles of $30^\circ$, $45^\circ$ and $60^\circ$ lead to many more. $\sin15^\circ=\sin(45^\circ-30^\circ)$, which is $\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12$, that is $\frac{\sqrt6-\sqrt2}{4}$. $22.5^\circ$ is half of $45^\circ$: $\sin^2 22.5^\circ=\frac{1-\cos45^\circ}{2}=\frac{2-\sqrt2}{4}$, so $\sin22.5^\circ=\frac{\sqrt{2-\sqrt2}}{2}$. Even the pentagon's angles ($18^\circ$, $36^\circ$, $54^\circ$, $72^\circ$) are exact: $\cos36^\circ=\frac{1+\sqrt5}{4}$, half the golden ratio. Pick any of them below to see the derivation.`,
             T`**Pasang $y=x$ pada rumus jumlah dan diperoleh rumus sudut ganda; selesaikan untuk kuadratnya dan diperoleh rumus sudut paruh dan pengurangan pangkat.** Tidak ada yang baru diperlukan: ini rotasi yang sama.
 
 **Sudut ganda.** $\sin2x=\sin(x+x)=2\sin x\cos x$ dan $\cos2x=\cos^2x-\sin^2x$. Karena $\sin^2x+\cos^2x=1$, kosinus memiliki tiga bentuk: ganti $\sin^2x$ dengan $1-\cos^2x$ dan diperoleh $2\cos^2x-1$; ganti $\cos^2x$ dengan $1-\sin^2x$ dan diperoleh $1-2\sin^2x$. Bentuk mana yang dipakai bergantung pada apa yang ingin tersisa.
@@ -245,7 +245,7 @@ Menarik akar kuadrat memberi $\sin\frac{x}{2}=\pm\sqrt{\frac{1-\cos x}{2}}$ dan 
 
 ${table(['power'], ID_L, ID_R)}
 
-**Nilai eksak.** Dengan rumus-rumus ini sudut $30^\circ$, $45^\circ$, dan $60^\circ$ menuntun ke banyak sudut lain. $\sin15^\circ=\sin(45^\circ-30^\circ)$, yaitu $\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12$, atau $\frac{\sqrt6-\sqrt2}{4}$. $\sin22{,}5^\circ$ adalah setengah dari $45^\circ$: $\sin^2 22{,}5^\circ=\frac{1-\cos45^\circ}{2}=\frac{2-\sqrt2}{4}$, jadi $\sin22{,}5^\circ=\frac{\sqrt{2-\sqrt2}}{2}$. Bahkan sudut-sudut segi lima ($18^\circ$, $36^\circ$, $54^\circ$, $72^\circ$) eksak: $\cos36^\circ=\frac{1+\sqrt5}{4}$, setengah rasio emas. Pilih salah satunya di bawah untuk melihat penurunannya.`,
+**Nilai eksak.** Dengan rumus-rumus ini sudut $30^\circ$, $45^\circ$, dan $60^\circ$ menuntun ke banyak sudut lain. $\sin15^\circ=\sin(45^\circ-30^\circ)$, yaitu $\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12$, atau $\frac{\sqrt6-\sqrt2}{4}$. $22{,}5^\circ$ adalah setengah dari $45^\circ$: $\sin^2 22{,}5^\circ=\frac{1-\cos45^\circ}{2}=\frac{2-\sqrt2}{4}$, jadi $\sin22{,}5^\circ=\frac{\sqrt{2-\sqrt2}}{2}$. Bahkan sudut-sudut segi lima ($18^\circ$, $36^\circ$, $54^\circ$, $72^\circ$) eksak: $\cos36^\circ=\frac{1+\sqrt5}{4}$, setengah rasio emas. Pilih salah satunya di bawah untuk melihat penurunannya.`,
           ),
         },
         { kind: 'widget', name: 'idexact' },
@@ -354,7 +354,7 @@ What a test cannot do is prove. $\sin2x=2\sin x$ is true at $x=0^\circ$ and $x=1
 
 A test also has to deal with two practical matters:
 
-- **Undefined points.** If one side is undefined where the other is not (cancelling $\cos x$ removes $90^\circ$ from the domain), the sides are equal *where both are defined*, and the tester below reports that case separately instead of calling it a difference.
+- **Undefined points.** If one side is undefined where the other is not (canceling $\cos x$ removes $90^\circ$ from the domain), the sides are equal *where both are defined*, and the tester below reports that case separately instead of calling it a difference.
 - **Rounding.** A computer does not get $\sin^2x+\cos^2x=1$ exactly: the difference is about $10^{-16}$, so compare with a small tolerance, never with equality. Near $90^\circ$ a tangent is huge, and a difference of two huge numbers loses its digits, so a sensible tester skips points where the numbers are too large.
 
 Type your own claim below, in degrees, with $x$ (and $y$ for two angles). It compares the sides at every whole degree from $0^\circ$ to $359^\circ$ and at hundreds of other angles.`,
@@ -386,14 +386,14 @@ Ketik klaim Anda sendiri di bawah, dalam derajat, dengan $x$ (dan $y$ untuk dua 
 
 $$(\cos x+i\sin x)(\cos y+i\sin y)=(\cos x\cos y-\sin x\sin y)+i(\sin x\cos y+\cos x\sin y).$$
 
-The left side is $e^{i(x+y)}=\cos(x+y)+i\sin(x+y)$. Two complex numbers are equal only if their real parts and their imaginary parts are equal, so the real parts give the cosine sum formula and the imaginary parts give the sine sum formula. It is the rotation of the previous section, since multiplying by $e^{iy}$ is turning through $y$.
+The left side is $e^{i(x+y)}=\cos(x+y)+i\sin(x+y)$. Two complex numbers are equal only if their real parts and their imaginary parts are equal, so the real parts give the cosine sum formula and the imaginary parts give the sine sum formula. It is the rotation from the section on sum formulas, since multiplying by $e^{iy}$ is turning through $y$.
 
 Raising to a power gives de Moivre's formula, $(\cos x+i\sin x)^n=\cos nx+i\sin nx$. For $n=3$, expanding the left side gives $\cos3x=\cos^3x-3\cos x\sin^2x$ and $\sin3x=3\cos^2x\sin x-\sin^3x$, which are the triple-angle formulas written with both functions (use $\sin^2x+\cos^2x=1$ to get the forms above). Exactly one rule about exponents sits behind the whole list.`,
             T`**Ada: rumus Euler $e^{i\theta}=\cos\theta+i\sin\theta$ memuat rumus jumlah, dan bersamanya semua yang lain dalam artikel ini.** Eksponensial memiliki aturan $e^{ix}\cdot e^{iy}=e^{i(x+y)}$. Tulis setiap faktor dengan rumus Euler dan kalikan, ingat $i^2=-1$:
 
 $$(\cos x+i\sin x)(\cos y+i\sin y)=(\cos x\cos y-\sin x\sin y)+i(\sin x\cos y+\cos x\sin y).$$
 
-Ruas kiri adalah $e^{i(x+y)}=\cos(x+y)+i\sin(x+y)$. Dua bilangan kompleks sama hanya jika bagian real dan bagian imajinernya sama, jadi bagian real memberi rumus jumlah kosinus dan bagian imajiner memberi rumus jumlah sinus. Inilah rotasi pada bagian sebelumnya, karena mengalikan dengan $e^{iy}$ adalah memutar sebesar $y$.
+Ruas kiri adalah $e^{i(x+y)}=\cos(x+y)+i\sin(x+y)$. Dua bilangan kompleks sama hanya jika bagian real dan bagian imajinernya sama, jadi bagian real memberi rumus jumlah kosinus dan bagian imajiner memberi rumus jumlah sinus. Inilah rotasi pada bagian rumus jumlah, karena mengalikan dengan $e^{iy}$ adalah memutar sebesar $y$.
 
 Memangkatkan memberi rumus de Moivre, $(\cos x+i\sin x)^n=\cos nx+i\sin nx$. Untuk $n=3$, menjabarkan ruas kiri memberi $\cos3x=\cos^3x-3\cos x\sin^2x$ dan $\sin3x=3\cos^2x\sin x-\sin^3x$, yaitu rumus sudut rangkap tiga yang ditulis dengan kedua fungsi (pakai $\sin^2x+\cos^2x=1$ untuk mendapat bentuk di atas). Tepat satu aturan tentang eksponen berada di balik seluruh daftar.`,
           ),
@@ -654,7 +654,7 @@ int main() {
             explain: L(T`$\cos2x=1-2\cdot\frac{9}{25}=\frac{7}{25}$, so $25\cos2x=7$.`, T`$\cos2x=1-2\cdot\frac{9}{25}=\frac{7}{25}$, jadi $25\cos2x=7$.`),
             prompt: L(T`If $\sin x=\frac35$, what is $25\cos2x$?`, T`Jika $\sin x=\frac35$, berapa $25\cos2x$?`),
             given: String.raw`v=v`,
-            blanks: [{ label: '25 cos 2x =', answer: 7 }],
+            blanks: [{ label: '25\\cos 2x =', answer: 7 }],
           },
         },
         {

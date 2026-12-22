@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -59,7 +59,7 @@ export const body: ArticleBody = {
           text: L(
             T`**An irrational number is a real number that is not rational: no two integers $p$ and $q\neq0$ make $\frac pq$ equal to it.** The real numbers split cleanly into the two families, as the article on [real numbers](article:real-numbers#irrational-numbers) explains, so a number is rational or irrational and never both.
 
-Because every [rational number](article:rational-numbers#decimals-percent) has a decimal expansion that terminates or eventually repeats periodically, the same fact can be turned round: **a real number is irrational exactly when its decimal expansion is infinite and never periodic.** The digits go on for ever and no block of them ever repeats from some point on.
+Because every [rational number](article:rational-numbers#decimals-percent) has a decimal expansion that terminates or eventually repeats periodically, the same fact can be turned round: **a real number is irrational exactly when its decimal expansion is infinite and never periodic.** The digits go on without end, and from no point on does a block of them repeat.
 
 | Number | Value | Why irrational |
 |---|---|---|
@@ -71,7 +71,7 @@ Because every [rational number](article:rational-numbers#decimals-percent) has a
 | $\varphi=\frac{1+\sqrt5}{2}$ | $1.61803398\ldots$ | $\sqrt5$ is irrational |
 | $\log_{10}2$ | $0.30102999\ldots$ | no power of 2 is a power of 10 |
 
-Three things are *not* irrational, although they are often mistaken for it. A root sign does not decide it: $\sqrt{16}=4$ and $\sqrt[3]{27}=3$ are whole numbers. A long decimal does not decide it: $\frac1{97}$ has a block of 96 repeating digits. And a decimal that goes on for ever is not enough: $0.333\ldots=\frac13$.
+Three things are *not* irrational, although they are often mistaken for it. A root sign does not decide it: $\sqrt{16}=4$ and $\sqrt[3]{27}=3$ are whole numbers. A long decimal does not decide it: $\frac1{97}$ has a block of 96 repeating digits. And an infinite decimal is not enough: $0.333\ldots=\frac13$.
 
 The word "irrational" comes from *ratio*, the same root as in rational numbers: an irrational number is one that is *not a ratio* of integers. It does not mean "unreasonable". Irrational numbers are exact, well-behaved numbers; it is only their decimal expansions that cannot be written down in full.`,
             T`**Bilangan irasional adalah bilangan real yang tidak rasional: tidak ada dua bilangan bulat $p$ dan $q\neq0$ yang membuat $\frac pq$ sama dengannya.** Bilangan real terbagi bersih menjadi dua keluarga itu, seperti dijelaskan artikel [bilangan real](article:real-numbers#irrational-numbers), sehingga sebuah bilangan rasional atau irasional dan tidak pernah keduanya.
@@ -378,7 +378,7 @@ Setiap bilangan rasional bersifat aljabar, sehingga bilangan aljabar memuat bila
         {
           kind: 'text',
           text: L(
-            T`**Every irrational number can be approximated as closely as you like by fractions, and the best ones come from its continued fraction: $x=a_0+\dfrac{1}{a_1+\dfrac{1}{a_2+\cdots}}$.** To build it, take the integer part $a_0$, invert what is left over, and repeat. A rational number gives a continued fraction that stops; an irrational number gives one that goes on for ever, which is another way to say that it is irrational.
+            T`**Every irrational number can be approximated as closely as you like by fractions, and the best ones come from its continued fraction: $x=a_0+\dfrac{1}{a_1+\dfrac{1}{a_2+\cdots}}$.** To build it, take the integer part $a_0$, invert what is left over, and repeat. A rational number gives a continued fraction that stops; an irrational number gives one that never stops, which is another way to say that it is irrational.
 
 The fractions you get by stopping early are the **convergents** $\frac{p_k}{q_k}$, found by $p_k=a_kp_{k-1}+p_{k-2}$ and the same rule for $q_k$. For $\pi=[3;7,15,1,292,\ldots]$:
 
@@ -392,7 +392,7 @@ The fractions you get by stopping early are the **convergents** $\frac{p_k}{q_k}
 
 $\frac{22}{7}$ is the classroom approximation. $\frac{355}{113}$ was found by Zu Chongzhi in the fifth century and is accurate to six decimals with a denominator of only three digits: the big partial quotient 292 that follows is why it is so good. For $\sqrt2=[1;2,2,2,\ldots]$ the convergents $\frac32,\frac75,\frac{17}{12},\frac{41}{29}$ satisfy $p^2-2q^2=\pm1$. For $e=[2;1,2,1,1,4,1,1,6,\ldots]$ there is a pattern, and for $\pi$ there is none that anyone knows.
 
-**The golden ratio is the hardest to approximate.** $\varphi=[1;1,1,1,\ldots]$, and its convergents $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ are ratios of consecutive Fibonacci numbers. Every partial quotient is the smallest possible, so the fractions approach it more slowly than they approach any other number. It is the root of $x^2-x-1=0$, which the section on [factoring](article:algebraic-expressions#factor) shows has no whole-number factors.
+**The golden ratio is the hardest to approximate.** $\varphi=[1;1,1,1,\ldots]$, and its convergents $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ are ratios of consecutive Fibonacci numbers. Every partial quotient is the smallest possible, so the fractions approach it more slowly than they approach any other number. It is the root of $x^2-x-1=0$, whose discriminant, $5$, is not a perfect square, so it has no whole-number factors (see [factoring](article:algebraic-expressions#factor)).
 
 **Rational numbers cannot be reached.** Dirichlet proved that for every irrational $x$ there are infinitely many fractions with $\left|x-\frac pq\right|<\frac1{q^2}$. For a rational $x$ there are only finitely many, so the error of a convergent is not just small: it is never zero. Choose a constant and the number of terms below.`,
             T`**Setiap bilangan irasional dapat dihampiri sedekat yang kamu mau oleh pecahan, dan hampiran terbaiknya berasal dari pecahan berantainya: $x=a_0+\dfrac{1}{a_1+\dfrac{1}{a_2+\cdots}}$.** Untuk membangunnya, ambil bagian bulat $a_0$, balik sisanya, dan ulangi. Bilangan rasional menghasilkan pecahan berantai yang berhenti; bilangan irasional menghasilkan yang berlanjut tanpa akhir, yang merupakan cara lain mengatakan bahwa ia irasional.
@@ -409,7 +409,7 @@ Pecahan yang kamu dapat dengan berhenti lebih awal adalah **konvergen** $\frac{p
 
 $\frac{22}{7}$ adalah hampiran yang diajarkan di kelas. $\frac{355}{113}$ ditemukan oleh Zu Chongzhi pada abad ke-5 dan akurat sampai enam desimal dengan penyebut yang hanya tiga angka: hasil bagi parsial 292 yang menyusul itulah yang membuatnya begitu baik. Untuk $\sqrt2=[1;2,2,2,\ldots]$ konvergen $\frac32,\frac75,\frac{17}{12},\frac{41}{29}$ memenuhi $p^2-2q^2=\pm1$. Untuk $e=[2;1,2,1,1,4,1,1,6,\ldots]$ ada pola, dan untuk $\pi$ tidak ada pola yang diketahui siapa pun.
 
-**Rasio emas adalah yang paling sulit dihampiri.** $\varphi=[1;1,1,1,\ldots]$, dan konvergennya $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ adalah perbandingan bilangan Fibonacci berurutan. Setiap hasil bagi parsial yang paling kecil mungkin, sehingga pecahannya mendekatinya lebih lambat daripada mendekati bilangan lain mana pun. Ia akar dari $x^2-x-1=0$, yang menurut bagian [pemfaktoran](article:algebraic-expressions#factor) tidak punya faktor bilangan bulat.
+**Rasio emas adalah yang paling sulit dihampiri.** $\varphi=[1;1,1,1,\ldots]$, dan konvergennya $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ adalah perbandingan bilangan Fibonacci berurutan. Setiap hasil bagi parsial yang paling kecil mungkin, sehingga pecahannya mendekatinya lebih lambat daripada mendekati bilangan lain mana pun. Ia akar dari $x^2-x-1=0$, yang diskriminannya, $5$, bukan kuadrat sempurna, sehingga tidak punya faktor bilangan bulat (lihat [pemfaktoran](article:algebraic-expressions#factor)).
 
 **Bilangan rasional tidak dapat dicapai.** Dirichlet membuktikan bahwa untuk setiap $x$ irasional ada tak berhingga banyak pecahan dengan $\left|x-\frac pq\right|<\frac1{q^2}$. Untuk $x$ rasional hanya ada berhingga banyak, sehingga galat sebuah konvergen bukan hanya kecil: ia tidak pernah nol. Pilih sebuah konstanta dan banyak suku di bawah.`,
           ),
@@ -503,7 +503,7 @@ Untuk sisi yang berulang dari cerita ini, lihat bagaimana [pecahan menjadi desim
 Yet the two kinds are tightly mixed. Between any two different real numbers there is both a rational and an irrational number, which is the *density* described in the article on [the number line](article:real-numbers#number-line-density).
 
 - **An irrational between two rationals $a<b$:** the number $a+\dfrac{b-a}{\sqrt2}$ lies between them, because $\frac1{\sqrt2}\approx0.707$ is between 0 and 1, and it is irrational because it is a rational plus a non-zero rational times an irrational.
-- **A rational between two irrationals $x<y$:** choose $n$ with $10^{-n}<y-x$ and cut $y$ off after $n$ decimals. The result is a terminating decimal, so it is rational, it is less than $y$ by less than $10^{-n}$, so it is greater than $x$, and it is not equal to $y$ because $y$ is irrational.
+- **A rational between two irrationals $x<y$:** choose $n$ with $10^{-n}<y-x$ and round $y$ down to $n$ decimals. The result is a terminating decimal, so it is rational, it is less than $y$ by less than $10^{-n}$, so it is greater than $x$, and it is not equal to $y$ because $y$ is irrational.
 
 So there is no "next" irrational number after $\sqrt2$, and no "next" rational one either, even though the irrationals are by far the larger set. Pictures of the number line cannot show this: any dot you draw stands for a rational with a short decimal, and the irrational points are in between.`,
             T`**Bilangan irasional jauh lebih banyak daripada bilangan rasional: bilangan rasional dapat didaftar satu per satu, yang irasional tidak, sehingga hampir setiap bilangan real irasional.** Cantor membuktikan pada 1874 bahwa bilangan real tak terhitung, dan karena bilangan rasional terhitung, sisanya, bilangan irasional, pasti tak terhitung. Jika kamu dapat memilih bilangan real secara acak, peluang bahwa ia rasional adalah 0.
@@ -511,7 +511,7 @@ So there is no "next" irrational number after $\sqrt2$, and no "next" rational o
 Namun kedua jenis itu bercampur rapat. Di antara dua bilangan real berbeda mana pun ada bilangan rasional sekaligus irasional, yaitu *kerapatan* yang dijelaskan pada artikel tentang [garis bilangan](article:real-numbers#number-line-density).
 
 - **Bilangan irasional di antara dua bilangan rasional $a<b$:** bilangan $a+\dfrac{b-a}{\sqrt2}$ terletak di antara keduanya, karena $\frac1{\sqrt2}\approx0{,}707$ berada antara 0 dan 1, dan ia irasional karena ia rasional ditambah rasional bukan nol dikali irasional.
-- **Bilangan rasional di antara dua bilangan irasional $x<y$:** pilih $n$ dengan $10^{-n}<y-x$ dan potong $y$ setelah $n$ desimal. Hasilnya desimal berakhir, sehingga rasional, kurang dari $y$ kurang dari $10^{-n}$ sehingga lebih besar dari $x$, dan tidak sama dengan $y$ karena $y$ irasional.
+- **Bilangan rasional di antara dua bilangan irasional $x<y$:** pilih $n$ dengan $10^{-n}<y-x$ dan bulatkan $y$ ke bawah sampai $n$ desimal. Hasilnya desimal berakhir, sehingga rasional, kurang dari $y$ kurang dari $10^{-n}$ sehingga lebih besar dari $x$, dan tidak sama dengan $y$ karena $y$ irasional.
 
 Jadi tidak ada bilangan irasional "berikutnya" setelah $\sqrt2$, dan tidak ada bilangan rasional "berikutnya" pula, walaupun bilangan irasional jauh lebih besar himpunannya. Gambar garis bilangan tidak dapat menunjukkan hal ini: setiap titik yang kamu gambar mewakili bilangan rasional dengan desimal pendek, dan titik-titik irasional berada di antaranya.`,
           ),

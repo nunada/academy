@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'barisan aritmetika, deret aritmetika, beda barisan, rumus suku ke-n, rumus jumlah n suku pertama, jumlah deret aritmetika, jumlah 1 sampai 100, jumlah n bilangan asli pertama, bilangan segitiga, jumlah bilangan ganjil, rata-rata aritmetika, sisipan, menentukan banyak suku, barisan dari dua suku, jumlah parsial, deret tak hingga divergen, barisan aritmetika dan geometri, soal cerita barisan, python range sum, rumus suku ke-n dan jumlah n suku',
   },
   published: '2026-10-10',
-  updated: '2026-12-05',
+  updated: '2026-12-22',
   readingMinutes: 16,
   about: [
     { name: { en: 'Arithmetic progression', id: 'Barisan aritmetika' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Arithmetic_progression', id: 'https://id.wikipedia.org/wiki/Barisan_aritmetika' } },

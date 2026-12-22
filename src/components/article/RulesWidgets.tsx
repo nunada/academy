@@ -43,7 +43,7 @@ const ERR: Record<ParseError['code'], { en: string; id: string }> = {
   chain: { en: 'That needs the chain rule (a power of something other than x, or e to something other than x), which comes later. For now expand it or write it as a product, for example (x+1)(x+1).', id: 'Itu memerlukan aturan rantai (pangkat dari sesuatu selain x, atau e pangkat selain x), yang dibahas kemudian. Untuk sekarang jabarkan atau tulis sebagai hasil kali, misalnya (x+1)(x+1).' },
   base: { en: 'Only powers of x and e^x are covered here: 2^x and similar need the logarithm, which comes later.', id: 'Di sini hanya pangkat dari x dan e^x yang tercakup: 2^x dan sejenisnya memerlukan logaritma, yang dibahas kemudian.' },
   exp: { en: 'An exponent of x must be a number (or pi, or a constant expression such as (pi+1) or (2/3)); e must appear as e^x.', id: 'Pangkat pada x harus berupa bilangan (atau pi, atau ekspresi konstan seperti (pi+1) atau (2/3)); e harus muncul sebagai e^x.' },
-  function: { en: 'Only the functions of this chapter are known: powers of x, sqrt(x) and e^x. Trigonometric and logarithmic functions come later.', id: 'Hanya fungsi pada bab ini yang dikenal: pangkat dari x, sqrt(x), dan e^x. Fungsi trigonometri dan logaritma dibahas kemudian.' },
+  function: { en: 'This tool knows only powers of x, sqrt(x) and e^x. Trigonometric and logarithmic functions are not included.', id: 'Alat ini hanya mengenal pangkat dari x, sqrt(x), dan e^x. Fungsi trigonometri dan logaritma tidak termasuk.' },
   big: { en: 'That expression is too long.', id: 'Ekspresi itu terlalu panjang.' },
 }
 

@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -142,7 +142,7 @@ Ketik sebuah bilangan di bawah dan pilih format. Widget menunjukkan tiga bidang,
 
 A format with very few bits shows it plainly. Take $1$ sign bit, $3$ exponent bits (bias $3$) and $2$ fraction bits. Its non-negative numbers are
 $$0,\ \tfrac1{16},\ \tfrac1{8},\ \tfrac3{16},\ \tfrac14,\ \tfrac5{16},\ \tfrac38,\ \tfrac7{16},\ \tfrac12,\ \tfrac58,\ \tfrac34,\ \tfrac78,\ 1,\ \tfrac54,\ \tfrac32,\ \tfrac74,\ 2,\ \ldots,\ 14.$$
-Between $\frac14$ and $\frac12$ there are four numbers, a quarter of the gap apart, as there are between $1$ and $2$, but there the gap is four times larger. The numbers below $\frac14$, the *subnormal* numbers, share one gap, $\frac1{16}$, which is the gap of the first binade: that is what lets the format reach $0$ gradually instead of jumping from $\frac14$ to $0$.
+Between $\frac14$ and $\frac12$ there are four numbers, spaced $\frac1{16}$ apart. There are also four between $1$ and $2$, but spaced $\frac14$ apart, four times as wide. The numbers below $\frac14$, the *subnormal* numbers, share one gap, $\frac1{16}$, which is the gap of the first binade: that is what lets the format reach $0$ gradually instead of jumping from $\frac14$ to $0$.
 
 Two consequences matter in code. First, **integers are exact only up to $2^{53}$** in a double ($9\,007\,199\,254\,740\,992$) and up to $2^{24}=16\,777\,216$ in a single: above that the gap is $2$, so $2^{53}+1$ rounds back to $2^{53}$. Second, a large number *absorbs* a small one: ´1e16 + 1 == 1e16´ is true.
 
@@ -151,7 +151,7 @@ Choose the number of bits below and slide through the numbers. The table gives t
 
 Format dengan sangat sedikit bit memperlihatkannya dengan jelas. Ambil $1$ bit tanda, $3$ bit eksponen (bias $3$), dan $2$ bit pecahan. Bilangan tak negatifnya adalah
 $$0,\ \tfrac1{16},\ \tfrac1{8},\ \tfrac3{16},\ \tfrac14,\ \tfrac5{16},\ \tfrac38,\ \tfrac7{16},\ \tfrac12,\ \tfrac58,\ \tfrac34,\ \tfrac78,\ 1,\ \tfrac54,\ \tfrac32,\ \tfrac74,\ 2,\ \ldots,\ 14.$$
-Di antara $\frac14$ dan $\frac12$ ada empat bilangan, berjarak seperempat celah, seperti di antara $1$ dan $2$, tetapi di sana jaraknya empat kali lebih besar. Bilangan di bawah $\frac14$, bilangan *subnormal*, berbagi satu jarak, $\frac1{16}$, yaitu jarak binade pertama: itulah yang membuat format mencapai $0$ secara bertahap, bukan melompat dari $\frac14$ ke $0$.
+Di antara $\frac14$ dan $\frac12$ ada empat bilangan, berjarak $\frac1{16}$. Di antara $1$ dan $2$ juga ada empat, tetapi berjarak $\frac14$, empat kali lebih lebar. Bilangan di bawah $\frac14$, bilangan *subnormal*, berbagi satu jarak, $\frac1{16}$, yaitu jarak binade pertama: itulah yang membuat format mencapai $0$ secara bertahap, bukan melompat dari $\frac14$ ke $0$.
 
 Dua akibat penting dalam kode. Pertama, **bilangan bulat tepat hanya sampai $2^{53}$** pada double ($9\,007\,199\,254\,740\,992$) dan sampai $2^{24}=16\,777\,216$ pada single: di atasnya jaraknya $2$, sehingga $2^{53}+1$ dibulatkan kembali ke $2^{53}$. Kedua, bilangan besar *menyerap* bilangan kecil: ´1e16 + 1 == 1e16´ bernilai benar.
 

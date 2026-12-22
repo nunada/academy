@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -617,7 +617,7 @@ Pecahan eksak menghindari pembulatan float, seperti pada artikel [bilangan rasio
 - **c. 250 BCE.** Archimedes, in the *Quadrature of the Parabola*, summed $1+\frac14+\frac1{16}+\cdots=\frac43$ to find the area of a parabolic segment, an early use of an infinite series with the sum found by a careful argument.
 - **1683.** Jacob Bernoulli found the number $e$ as the limit of compound interest $\left(1+\frac1n\right)^n$.
 
-A well-known legend tells of the inventor of chess who asked a king for one grain of rice on the first square, two on the second and so on, and asked for more than the kingdom could ever supply. The tale is old, with versions told in Arabic sources by the 13th century, and it remains the most memorable way to feel how fast $2^{n}$ grows.`,
+A well-known legend tells of the inventor of chess who asked a king for one grain of rice on the first square, two on the second and so on, and so asked for more than the kingdom could ever supply. The tale is old, with versions told in Arabic sources by the 13th century, and it remains the most memorable way to feel how fast $2^{n}$ grows.`,
             T`**Barisan geometri muncul dalam matematika tertua, dan gagasan bahwa tak berhingga banyak suku dapat berjumlah bilangan berhingga membutuhkan berabad-abad bagi bangsa Yunani untuk menerimanya.**
 
 - **Sekitar 1550 SM.** Soal 79 Papirus Rhind mendaftar tujuh rumah, masing-masing dengan tujuh kucing, masing-masing membunuh tujuh tikus, dan seterusnya: pangkat 7 dan jumlahnya, 19607.
@@ -626,7 +626,7 @@ A well-known legend tells of the inventor of chess who asked a king for one grai
 - **Sekitar 250 SM.** Archimedes, dalam *Quadrature of the Parabola*, menjumlahkan $1+\frac14+\frac1{16}+\cdots=\frac43$ untuk mencari luas segmen parabola, penggunaan awal deret tak hingga dengan jumlah yang ditemukan lewat argumen yang cermat.
 - **1683.** Jacob Bernoulli menemukan bilangan $e$ sebagai limit bunga majemuk $\left(1+\frac1n\right)^n$.
 
-Legenda terkenal bercerita tentang penemu catur yang meminta kepada raja satu butir beras pada petak pertama, dua pada petak kedua, dan seterusnya, dan meminta lebih daripada yang dapat disediakan kerajaan. Kisah ini tua, dengan versi yang diceritakan dalam sumber Arab pada abad ke-13, dan tetap menjadi cara paling berkesan untuk merasakan betapa cepat $2^{n}$ tumbuh.`,
+Legenda terkenal bercerita tentang penemu catur yang meminta kepada raja satu butir beras pada petak pertama, dua pada petak kedua, dan seterusnya, sehingga meminta lebih daripada yang dapat disediakan kerajaan. Kisah ini tua, dengan versi yang diceritakan dalam sumber Arab pada abad ke-13, dan tetap menjadi cara paling berkesan untuk merasakan betapa cepat $2^{n}$ tumbuh.`,
           ),
         },
       ],

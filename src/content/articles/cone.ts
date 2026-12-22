@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -267,14 +267,14 @@ dan selimutnya, dengan garis pelukis $s=\sqrt{h^2+(R-r)^2}$, seluas $\pi(R+r)s$.
 
 **Point up.** A pile of sand, or a funnel standing on its rim, is wide at the bottom: up to the fraction $k$ of the height it holds $1-(1-k)^3$, so half the height is already $\frac78$ of the volume.
 
-**Scaling.** The same rule says that a cone twice as tall and twice as wide holds $2^3=8$ times as much, and that a cut halfway up a cone leaves a tip with an eighth of its volume, which is why the bucket above holds seven eighths of its whole cone. How fast the level rises while a cone fills is a problem of [related rates](article:related-rates#strategy).`,
+**Scaling.** The same rule says that a cone twice as tall and twice as wide holds $2^3=8$ times as much, and that a cut halfway up a cone leaves a tip with an eighth of its volume, which is why the frustum of Example 10 holds seven eighths of its whole cone. How fast the level rises while a cone fills is a problem of [related rates](article:related-rates#strategy).`,
             T`**Hanya seperdelapan. Cairan dalam gelas yang berdiri dengan ujung di bawah adalah kerucut lebih kecil yang sebangun dengan gelasnya; pada bagian $k$ dari tinggi, jari-jarinya juga $k$ kali, sehingga volumenya $k^3$ kali keseluruhan.** Pada setengah tinggi, $\left(\frac12\right)^3=\frac18$, yaitu $12{,}5\%$.
 
 **Sebaliknya.** Agar terisi setengah volume, cairan harus mencapai $\sqrt[3]{\frac12}\approx0{,}7937$ dari tinggi, hampir empat perlima. Gelas koktail sedalam $10$ cm dan selebar $10$ cm memuat $\frac13\pi\cdot25\cdot10\approx261{,}8$ mL, dan setengahnya mencapai $7{,}94$ cm. Seperempat volume berada pada $0{,}630$ dari tinggi dan tiga perempat pada $0{,}909$.
 
 **Ujung di atas.** Tumpukan pasir, atau corong yang berdiri pada tepinya, lebar di bawah: sampai bagian $k$ dari tinggi isinya $1-(1-k)^3$, sehingga setengah tinggi sudah $\frac78$ volumenya.
 
-**Penskalaan.** Aturan yang sama mengatakan bahwa kerucut yang dua kali lebih tinggi dan dua kali lebih lebar memuat $2^3=8$ kali lebih banyak, dan bahwa potongan di tengah tinggi kerucut menyisakan ujung yang volumenya seperdelapan, itulah sebabnya ember di atas memuat tujuh perdelapan kerucut utuhnya. Seberapa cepat permukaan naik ketika kerucut diisi adalah soal [laju terkait](article:related-rates#strategy).`,
+**Penskalaan.** Aturan yang sama mengatakan bahwa kerucut yang dua kali lebih tinggi dan dua kali lebih lebar memuat $2^3=8$ kali lebih banyak, dan bahwa potongan di tengah tinggi kerucut menyisakan ujung yang volumenya seperdelapan, itulah sebabnya kerucut terpancung pada Contoh 10 memuat tujuh perdelapan kerucut utuhnya. Seberapa cepat permukaan naik ketika kerucut diisi adalah soal [laju terkait](article:related-rates#strategy).`,
           ),
         },
         { kind: 'widget', name: 'coglass' },

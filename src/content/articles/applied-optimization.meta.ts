@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'optimisasi terapan, soal optimisasi kalkulus, soal cerita maksimum dan minimum, cara menyelesaikan soal optimisasi, meminimalkan luas permukaan kaleng, volume maksimum kotak, persegi panjang dalam setengah lingkaran, prinsip Fermat, hukum Snell pembiasan cahaya, pendapatan marjinal sama dengan biaya marjinal, laba maksimum, jumlah pesanan ekonomis, rumus ukuran lot Wilson, soal pagar di tepi sungai, sympy minimalkan, pencarian golden section',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 18,
   about: [
     { name: { en: 'Mathematical optimization', id: 'Optimisasi (matematika)' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Mathematical_optimization', id: 'https://id.wikipedia.org/wiki/Optimisasi_(matematika)' } },

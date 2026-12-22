@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -494,11 +494,11 @@ h/r=2.0000
               L(T`$f'$ changes from negative to positive there`, T`$f'$ berganti dari negatif ke positif di sana`),
               L(T`$f$ grows without bound at both open ends`, T`$f$ membesar tanpa batas di kedua ujung terbuka`),
               L(T`$f'(x)=0$ alone`, T`$f'(x)=0$ saja`),
-              L(T`the value of $f$ at the other critical points when there are some`, T`nilai $f$ di titik kritis lain bila ada`),
+              L(T`it is a local minimum and $f$ is continuous`, T`titik itu minimum lokal dan $f$ kontinu`),
             ],
             answer: [0, 1, 2, 4],
-            explain: L(T`$f'(x)=0$ alone also happens at maxima and at points that are neither. The other four tell the shape of the graph or compare values.`, T`$f'(x)=0$ saja juga terjadi di maksimum dan di titik yang bukan keduanya. Empat lainnya menunjukkan bentuk grafik atau membandingkan nilai.`),
-            hint: L(T`Which ones say something about the shape of the graph?`, T`Mana yang menyatakan sesuatu tentang bentuk grafik?`),
+            explain: L(T`$f'(x)=0$ alone also happens at maxima and at points that are neither. The other four each rule out a lower value elsewhere.`, T`$f'(x)=0$ saja juga terjadi di maksimum dan di titik yang bukan keduanya. Empat lainnya masing-masing menutup kemungkinan ada nilai yang lebih rendah di tempat lain.`),
+            hint: L(T`Which ones leave no room for a lower value somewhere else?`, T`Mana yang tidak menyisakan kemungkinan nilai lebih rendah di tempat lain?`),
           },
         },
         {

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'kecekungan, cekung ke atas dan cekung ke bawah, uji turunan kedua untuk kecekungan, titik belok, titik belok tempat turunan kedua tidak ada, uji turunan kedua untuk ekstrem lokal, prosedur menggambar kurva, menggambar grafik fungsi langkah demi langkah, asimtot mendatar tegak dan miring, percepatan dan turunan kedua, bertambah cepat dan melambat, titik belok kubik, sympy titik belok, grafik f dari f aksen dan f aksen dua',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 20,
   about: [
     { name: { en: 'Inflection point', id: 'Titik belok' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Inflection_point', id: 'https://id.wikipedia.org/wiki/Titik_belok' } },

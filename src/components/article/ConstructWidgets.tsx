@@ -197,7 +197,7 @@ function pickText(s: Extract<Step, { kind: 'point' }>, lang: 'en' | 'id'): strin
   if (pk) {
     if ('side' in pk) {
       const [a, b, sign] = pk.side
-      parts.push(lang === 'id' ? `yang ada di sebelah ${sign === 1 ? 'kiri' : 'kanan'} bila memandang dari ${show(a)} ke ${show(b)}` : `the one on the ${sign === 1 ? 'left' : 'right'} when you look from ${show(a)} towards ${show(b)}`)
+      parts.push(lang === 'id' ? `yang ada di sebelah ${sign === 1 ? 'kiri' : 'kanan'} bila memandang dari ${show(a)} ke ${show(b)}` : `the one on the ${sign === 1 ? 'left' : 'right'} when you look from ${show(a)} toward ${show(b)}`)
     } else if ('toward' in pk) parts.push(lang === 'id' ? `yang lebih jauh dari ${show(pk.toward[0])} ke arah ${show(pk.toward[1])}` : `the one farther from ${show(pk.toward[0])} in the direction of ${show(pk.toward[1])}`)
     else if ('far' in pk) parts.push(lang === 'id' ? `yang lebih jauh dari ${show(pk.far)}` : `the one farther from ${show(pk.far)}`)
     else parts.push(lang === 'id' ? `yang lebih dekat ke ${show(pk.near)}` : `the one nearer to ${show(pk.near)}`)

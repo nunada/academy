@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'kubus rubik, notasi kubus rubik, arti R U R\' U\' pada kubus rubik, berapa banyak posisi kubus rubik, 43 kuintiliun kombinasi kubus rubik, mengapa satu sudut kubus rubik tidak bisa diputar sendiri, apakah semua kubus rubik yang diacak dapat diselesaikan, apa itu god\'s number kubus rubik, berapa langkah untuk menyelesaikan kubus rubik, teori grup kubus rubik, orde urutan gerakan kubus rubik, paritas permutasi kubus rubik, superflip kubus rubik, cara menyelesaikan kubus rubik lapis demi lapis, kubus rubik dengan python, algoritma t-perm dan sune',
   },
   published: '2026-11-13',
-  updated: '2026-11-13',
+  updated: '2026-12-22',
   readingMinutes: 22,
   about: [
     { name: { en: 'Rubik’s Cube', id: 'Kubus Rubik' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Rubik%27s_Cube', id: 'https://en.wikipedia.org/wiki/Rubik%27s_Cube' } },

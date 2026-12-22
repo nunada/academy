@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -481,7 +481,7 @@ disc 1: A -> C
 - **1939–1941.** A problem in the *American Mathematical Monthly* about four pegs led J. S. Frame and B. M. Stewart to the recurrence that bears their names.
 - **1950s.** The Gray code of Frank Gray (patented in 1953) turned out to describe the sequence of discs.
 - **1970s.** Psychologists, among them Herbert Simon, used the puzzle to study how people plan and solve problems; versions of it are used in tests of planning ability.
-- **1989–1990s.** Andreas Hinz and others studied the graph of positions and its relation to the Sierpiński triangle, and the average distance between positions.
+- **From 1989.** Andreas Hinz and others studied the graph of positions and its relation to the Sierpiński triangle, and the average distance between positions.
 - **2014.** Thierry Bousch proved that the Frame–Stewart numbers are optimal for four pegs.`,
             T`**Menara Hanoi adalah penemuan Prancis tahun 1883, terbungkus legenda yang merupakan bagian dari penemuan itu sendiri.**
 
@@ -491,7 +491,7 @@ disc 1: A -> C
 - **1939–1941.** Sebuah soal dalam *American Mathematical Monthly* tentang empat tiang membawa J. S. Frame dan B. M. Stewart pada rekurensi yang memakai nama mereka.
 - **1950-an.** Kode Gray Frank Gray (dipatenkan 1953) ternyata menjelaskan barisan cakramnya.
 - **1970-an.** Psikolog, di antaranya Herbert Simon, memakai teka-teki ini untuk mempelajari bagaimana orang merencanakan dan memecahkan masalah; versinya dipakai dalam tes kemampuan merencanakan.
-- **1989–1990-an.** Andreas Hinz dan lainnya mempelajari graf posisi dan hubungannya dengan segitiga Sierpiński, dan jarak rata-rata antarposisi.
+- **Sejak 1989.** Andreas Hinz dan lainnya mempelajari graf posisi dan hubungannya dengan segitiga Sierpiński, dan jarak rata-rata antarposisi.
 - **2014.** Thierry Bousch membuktikan bahwa bilangan Frame–Stewart optimal untuk empat tiang.`,
           ),
         },
@@ -518,7 +518,7 @@ disc 1: A -> C
 | ❌ There are many shortest solutions | With three pegs exactly one: every inequality in the proof must be an equality. |
 | ❌ Every position is $2^n-1$ moves from the goal | The distance depends on the position: after $m$ moves of the best solution, only $2^n-1-m$ remain, and the largest disc not yet in place decides the rest. |
 | ❌ A fourth peg saves only a little | Ten discs take $49$ moves instead of $1023$, and $64$ discs take $18\,433$ moves instead of $2^{64}-1$. |
-| ❌ In the loop version the smallest disc changes direction | It always steps the same way around the pegs, towards the target first if $n$ is odd and towards the spare if $n$ is even. |`,
+| ❌ In the loop version the smallest disc changes direction | It always steps the same way around the pegs, toward the target first if $n$ is odd and toward the spare if $n$ is even. |`,
             T`**Kesalahan paling umum pada Menara Hanoi adalah sembilan hal berikut, masing-masing dengan pernyataan yang benar.**
 
 | Kesalahan | Yang benar |
@@ -587,7 +587,7 @@ disc 1: A -> C
               L(T`move $16$ moves disc $4$`, T`langkah $16$ memindahkan cakram $4$`),
             ],
             answer: [0, 1, 3],
-            explain: L(T`Disc number is the number of trailing zeros of $m$ in binary, plus one: $12=1100_2$ has two, so disc $3$; $8=1000_2$ has three, so disc $4$; $6=110_2$ has one, so disc $2$. $7=111_2$ has none, so disc $1$; $16=10000_2$ has four, so disc $5$.`, T`Nomor cakram adalah banyaknya nol di ujung $m$ dalam biner, ditambah satu: $12=1100_2$ memiliki dua, jadi cakram $3$; $8=1000_2$ memiliki tiga, jadi cakram $4$; $6=110_2$ memiliki satu, jadi cakram $2$. $7=111_2$ tidak punya, jadi cakram $1$; $16=10000_2$ memiliki empat, jadi cakram $5$.`),
+            explain: L(T`The disc number is the number of trailing zeros of $m$ in binary, plus one: $12=1100_2$ has two, so disc $3$; $8=1000_2$ has three, so disc $4$; $6=110_2$ has one, so disc $2$. $7=111_2$ has none, so disc $1$; $16=10000_2$ has four, so disc $5$.`, T`Nomor cakram adalah banyaknya nol di ujung $m$ dalam biner, ditambah satu: $12=1100_2$ memiliki dua, jadi cakram $3$; $8=1000_2$ memiliki tiga, jadi cakram $4$; $6=110_2$ memiliki satu, jadi cakram $2$. $7=111_2$ tidak punya, jadi cakram $1$; $16=10000_2$ memiliki empat, jadi cakram $5$.`),
             hint: L(T`Write the move number in binary and count the zeros at its right end.`, T`Tulis nomor langkah dalam biner dan hitung nol di ujung kanannya.`),
           },
         },

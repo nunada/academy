@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -510,7 +510,7 @@ The reason is the rule for decimals applied to base 2. A fraction in lowest term
 | $\frac1{10}$ | $0.0\overline{0011}$ | no: repeats |
 | $\frac15$ | $0.\overline{0011}$ | no: repeats |
 
-To find the digits, multiply the fractional part by 2: the whole part is the next bit, and the rest is carried on. $0.1\to0.2\to0.4\to0.8\to1.6$ gives bit 0, 0, 0, 1 and continues with 0.6, 1.2, 0.4, so the block 0011 repeats for ever.
+To find the digits, multiply the fractional part by 2: the whole part is the next bit, and the rest is carried on. $0.1\to0.2\to0.4\to0.8\to1.6$ gives bit 0, 0, 0, 1 and continues with 0.6, 1.2, 0.4, so the block 0011 repeats periodically.
 
 **Why this matters for programs.** A floating-point number stores a fixed number of significant bits, 53 in the common 64-bit format (IEEE 754 binary64), as a sign, an exponent and a fraction. So only fractions with a power of 2 as denominator, such as 0.5, 0.25, 0.75 and 0.125, are held exactly. Numbers such as 0.1, 0.2 and 0.3 are cut off in the middle of their repeating block, and the nearest stored value is used instead. That is why ´0.1 + 0.2´ is ´0.30000000000000004´, described in the [real numbers article](article:real-numbers#real-numbers-in-code). The cure is to compare with a tolerance, or to count in whole units such as cents.
 
@@ -1048,7 +1048,7 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
     {
       q: L('Why is 0.1 not stored exactly in binary?', 'Mengapa 0,1 tidak disimpan dengan tepat dalam biner?'),
       a: L(
-        'A fraction terminates in binary only if its denominator is a power of 2. One tenth has the factor 5, so its binary expansion 0.000110011 and so on repeats for ever. A float keeps only 53 significant bits, so it stores the nearest value, and 0.1 plus 0.2 is slightly more than 0.3.',
+        'A fraction terminates in binary only if its denominator is a power of 2. One tenth has the factor 5, so its binary expansion 0.000110011 and so on repeats periodically. A float keeps only 53 significant bits, so it stores the nearest value, and 0.1 plus 0.2 is slightly more than 0.3.',
         'Pecahan berakhir dalam biner hanya bila penyebutnya pangkat 2. Sepersepuluh punya faktor 5, sehingga ekspansi binernya 0,000110011 dan seterusnya berulang selamanya. Float hanya menyimpan 53 bit signifikan, sehingga menyimpan nilai terdekat, dan 0,1 ditambah 0,2 sedikit lebih dari 0,3.',
       ),
     },

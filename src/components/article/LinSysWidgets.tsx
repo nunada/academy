@@ -305,7 +305,7 @@ export function LinSysSteps() {
     return (
       <p className={o.kind === 'identity' ? 'warnline' : 'badline'}>
         {o.kind === 'identity'
-          ? tc(L(`Everything cancelled to 0 = 0, which is always true: the two equations say the same thing, and every point of the line is a solution (infinitely many).`, `Semuanya habis menjadi 0 = 0, yang selalu benar: kedua persamaan berkata sama, dan setiap titik pada garis adalah penyelesaian (tak terhingga banyaknya).`))
+          ? tc(L(`Everything canceled to 0 = 0, which is always true: the two equations say the same thing, and every point of the line is a solution (infinitely many).`, `Semuanya habis menjadi 0 = 0, yang selalu benar: kedua persamaan berkata sama, dan setiap titik pada garis adalah penyelesaian (tak terhingga banyaknya).`))
           : tc(L(`The ${v} is gone and what is left is 0 = ${ratPlain(o.c)}, which is never true: the lines are parallel and there is no solution.`, `${v} habis dan yang tersisa adalah 0 = ${ratPlain(o.c)}, yang tak pernah benar: kedua garis sejajar dan tidak ada penyelesaian.`))}
       </p>
     )
@@ -377,7 +377,7 @@ export function LinSysSteps() {
             </>
           ) : (
             <>
-              <Step n={3} math={[outcomeTex(t.outcome, p.other)]}>{tc(L(`The ${p.other} cancelled:`, `${p.other} habis:`))}</Step>
+              <Step n={3} math={[outcomeTex(t.outcome, p.other)]}>{tc(L(`The ${p.other} canceled:`, `${p.other} habis:`))}</Step>
               {verdict(t.outcome, p.other)}
             </>
           )}

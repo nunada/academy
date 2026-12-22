@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -239,7 +239,7 @@ Untuk limas persegi dengan sisi $10$ dan tinggi $12$: $a=5$, $R=5\sqrt2\approx7{
           text: L(
             T`**The net of a pyramid is its base with a triangle folded out over each side, like a star; its area is the surface area, and it folds up only because the angles of the triangles at the apex add up to less than $360^\circ$.** For the square pyramid with side $10$ and slant height $13$, each triangle has the angle $2\arctan\frac{5}{13}\approx42.08^\circ$ at its tip, and the four make $168.3^\circ$. The missing $191.7^\circ$ is the gap that closes when the triangles are folded up to meet.
 
-A lower pyramid has a shorter slant height and wider triangles, so the sum climbs towards $360^\circ$; at height zero the triangles would lie flat around the apex and could not rise. This is true of every corner of every solid: the face angles around a vertex of a convex solid add up to less than a full turn, and the shortfall, summed over all the vertices, is always $720^\circ$ (Descartes' theorem). A net is not unique either: the triangles can also hang from one another instead of from the base.`,
+A lower pyramid has a shorter slant height and wider triangles, so the sum climbs toward $360^\circ$; at height zero the triangles would lie flat around the apex and could not rise. This is true of every corner of every solid: the face angles around a vertex of a convex solid add up to less than a full turn, and the shortfall, summed over all the vertices, is always $720^\circ$ (Descartes' theorem). A net is not unique either: the triangles can also hang from one another instead of from the base.`,
             T`**Jaring-jaring limas adalah alasnya dengan satu segitiga terlipat keluar di setiap sisi, seperti bintang; luasnya adalah luas permukaan, dan jaring-jaring itu dapat dilipat hanya karena sudut-sudut segitiga di puncak berjumlah kurang dari $360^\circ$.** Untuk limas persegi dengan sisi $10$ dan tinggi sisi tegak $13$, setiap segitiga bersudut $2\arctan\frac{5}{13}\approx42{,}08^\circ$ di ujungnya, dan keempatnya berjumlah $168{,}3^\circ$. Sisa $191{,}7^\circ$ adalah celah yang menutup saat segitiga-segitiga dilipat naik hingga bertemu.
 
 Limas yang lebih rendah memiliki tinggi sisi tegak lebih pendek dan segitiga lebih lebar, sehingga jumlahnya naik mendekati $360^\circ$; pada tinggi nol segitiganya terbaring datar di sekitar puncak dan tidak dapat naik. Hal ini berlaku untuk setiap titik sudut setiap bangun: sudut-sudut sisi di sekitar titik sudut bangun konveks berjumlah kurang dari satu putaran penuh, dan kekurangannya, dijumlahkan atas semua titik sudut, selalu $720^\circ$ (teorema Descartes). Jaring-jaring juga tidak tunggal: segitiga-segitiganya dapat pula bergantung satu sama lain, bukan pada alas.`,

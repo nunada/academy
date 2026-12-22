@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -263,7 +263,7 @@ Take the graph through $(0,0)$, $(2,4)$, $(5,4)$, $(7,0)$ and $(9,2)$. Its segme
 
 A vertex is only a corner if the slopes really differ. If the pieces on either side lie on the same line, as in $(0,0)$, $(1,1)$, $(3,3)$, $(4,1)$ at $x=1$, the vertex is not a corner and $f'$ has the value $1$ there.
 
-Going backwards works too, with one thing missing. Given the steps of $f'$ you can rebuild the graph by walking along: start at a point, follow slope $m_1$ to the first break, then $m_2$, and so on. Starting at $(0,0)$ with slope $3$ until $x=2$, then $0$ until $4$, then $-1$ until $6$, then $2$ until $8$ gives the vertices $(0,0)$, $(2,6)$, $(4,6)$, $(6,4)$ and $(8,8)$. The starting point has to be given: moving a graph up or down changes no slope, so a derivative alone determines the graph only up to a constant.
+Going backward works too, with one thing missing. Given the steps of $f'$ you can rebuild the graph by walking along: start at a point, follow slope $m_1$ to the first break, then $m_2$, and so on. Starting at $(0,0)$ with slope $3$ until $x=2$, then $0$ until $4$, then $-1$ until $6$, then $2$ until $8$ gives the vertices $(0,0)$, $(2,6)$, $(4,6)$, $(6,4)$ and $(8,8)$. The starting point has to be given: moving a graph up or down changes no slope, so a derivative alone determines the graph only up to a constant.
 
 Try both directions below. Type the corners of a graph, or the steps of a derivative, and read off the other one.`,
             T`**Turunan grafik yang tersusun dari ruas garis adalah fungsi tangga: pada tiap ruas ia sama dengan gradien ruas itu, dan di sudut tajam, tempat dua ruas dengan gradien berbeda bertemu, ia tidak bernilai.** Setiap ruas adalah bagian dari garis $y=mx+b$, yang turunannya adalah konstanta $m$.
@@ -518,7 +518,7 @@ Definisi limit yang menjadi titik tolak artikel ini lebih kemudian dan diuraikan
             statements: [
               L('The derivative $f\'$ of a function $f$ is itself a function of $x$.', 'Turunan $f\'$ dari fungsi $f$ sendiri adalah fungsi dari $x$.'),
               L('The domain of $f\'$ is always the same as the domain of $f$.', 'Daerah asal $f\'$ selalu sama dengan daerah asal $f$.'),
-              L('The symbol $\\frac{dy}{dx}$ is a fraction in which the $d$\'s can be cancelled.', 'Lambang $\\frac{dy}{dx}$ adalah pecahan yang $d$-nya dapat dicoret.'),
+              L('The symbol $\\frac{dy}{dx}$ is a fraction in which the $d$\'s can be canceled.', 'Lambang $\\frac{dy}{dx}$ adalah pecahan yang $d$-nya dapat dicoret.'),
               L('The derivative of $|x|$ does not exist at $0$.', 'Turunan $|x|$ tidak ada di $0$.'),
               L('The derivative of a constant function is $0$.', 'Turunan fungsi konstan adalah $0$.'),
               L('If $f$ is differentiable everywhere, then $f\'$ is continuous everywhere.', 'Jika $f$ terdiferensialkan di mana-mana, maka $f\'$ kontinu di mana-mana.'),
@@ -808,7 +808,7 @@ Definisi limit yang menjadi titik tolak artikel ini lebih kemudian dan diuraikan
     {
       q: L('Is dy over dx a fraction?', 'Apakah dy per dx sebuah pecahan?'),
       a: L(
-        'Not at this stage. Dy over dx is a single symbol for the derivative of y with respect to x, so the d letters cannot be cancelled like numbers. Later in calculus dx and dy get meanings of their own, which makes the notation convenient, but that is a separate idea.',
+        'Not at this stage. Dy over dx is a single symbol for the derivative of y with respect to x, so the d letters cannot be canceled like numbers. Later in calculus dx and dy get meanings of their own, which makes the notation convenient, but that is a separate idea.',
         'Belum pada tahap ini. Dy per dx adalah satu lambang untuk turunan y terhadap x, sehingga huruf d tidak dapat dicoret seperti bilangan. Kemudian dalam kalkulus dx dan dy mendapat arti sendiri, yang membuat notasi ini praktis, tetapi itu gagasan yang terpisah.',
       ),
     },

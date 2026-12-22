@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'bilangan irasional, pengertian bilangan irasional, contoh bilangan irasional, apakah pi irasional, apakah e irasional, akar 2 irasional, bukti akar 2 irasional, akar kuadrat irasional, apakah akar 16 irasional, jumlah bilangan irasional, hasil kali bilangan irasional, rasional ditambah irasional, bilangan transenden, bilangan aljabar, Liouville, Lindemann, kuadratur lingkaran, rasio emas, pecahan berantai, hampiran rasional pi, 22/7, 355/113, ekspansi desimal tidak berulang, bilangan normal, banyaknya bilangan irasional, math.pi, python decimal akar',
   },
   published: '2026-10-10',
-  updated: '2026-10-10',
+  updated: '2026-12-22',
   readingMinutes: 19,
   about: [
     { name: { en: 'Irrational number', id: 'Bilangan irasional' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Irrational_number', id: 'https://id.wikipedia.org/wiki/Bilangan_irasional' } },

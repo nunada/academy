@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'notasi big o, kompleksitas waktu, kompleksitas algoritma, tabel kompleksitas big o, o(n) o(log n) o(n log n) o(n^2), cara menghitung kompleksitas waktu, big omega dan big theta, kasus terbaik terburuk dan rata-rata, analisis teramortisasi, kompleksitas ruang, teorema master, relasi rekurensi bagi dan taklukkan, analisis algoritma, mengapa pencarian biner log n, kompleksitas merge sort',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-22',
   readingMinutes: 16,
   about: [
     { name: { en: 'Big O notation', id: 'Notasi O besar' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Big_O_notation', id: 'https://id.wikipedia.org/wiki/Notasi_O_besar' } },

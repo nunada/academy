@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'sudut, jenis-jenis sudut, sudut lancip siku-siku tumpul lurus refleks, cara mengukur sudut dengan busur derajat, derajat menit detik, mengubah derajat ke radian, sudut berpenyiku dan berpelurus, sudut bertolak belakang, garis sejajar dan garis lintang, sudut sehadap, sudut dalam berseberangan, rumus sudut dalam segi banyak, jumlah sudut luar 360, bearing dan arah kompas, sudut antara jarum jam, sudut antara dua vektor, atan2, menormalkan sudut',
   },
   published: '2026-10-23',
-  updated: '2026-10-23',
+  updated: '2026-12-22',
   readingMinutes: 21,
   about: [
     { name: { en: 'Angle', id: 'Sudut' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Angle', id: 'https://id.wikipedia.org/wiki/Sudut_(geometri)' } },

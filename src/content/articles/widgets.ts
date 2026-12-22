@@ -652,8 +652,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   ratestool: {
     title: { en: 'Interactive: solve a related rates problem', id: 'Interaktif: selesaikan soal laju terkait' },
     description: {
-      en: 'Pick one of the textbook problems or type your own equation, give the values and rates of one moment, choose the rate to find, and see the equation differentiated in time, the numbers put in, and the unknown rate solved.',
-      id: 'Pilih salah satu soal buku atau ketik persamaanmu sendiri, isi nilai dan laju pada satu saat, pilih laju yang dicari, lalu lihat persamaan diturunkan terhadap waktu, bilangan dimasukkan, dan laju yang dicari diselesaikan.',
+      en: 'Pick one of the ready-made problems or type your own equation, give the values and rates of one moment, choose the rate to find, and see the equation differentiated in time, the numbers put in, and the unknown rate solved.',
+      id: 'Pilih salah satu soal yang tersedia atau ketik persamaanmu sendiri, isi nilai dan laju pada satu saat, pilih laju yang dicari, lalu lihat persamaan diturunkan terhadap waktu, bilangan dimasukkan, dan laju yang dicari diselesaikan.',
     },
   },
   ladder: {
@@ -673,8 +673,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   linearize: {
     title: { en: 'Interactive: a function and its linearization', id: 'Interaktif: sebuah fungsi dan linearisasinya' },
     description: {
-      en: 'Type a function and a center a, or pick one of the textbook examples, and see the tangent-line approximation L(x) = f(a) + f′(a)(x − a) with its formula, its values and the error, which is zero at a and flat there.',
-      id: 'Ketik sebuah fungsi dan pusat a, atau pilih salah satu contoh buku, dan lihat hampiran garis singgung L(x) = f(a) + f′(a)(x − a) dengan rumus, nilai, dan galatnya, yang nol di a dan mendatar di sana.',
+      en: 'Type a function and a center a, or pick one of the ready-made examples, and see the tangent-line approximation L(x) = f(a) + f′(a)(x − a) with its formula, its values and the error, which is zero at a and flat there.',
+      id: 'Ketik sebuah fungsi dan pusat a, atau pilih salah satu contoh yang tersedia, dan lihat hampiran garis singgung L(x) = f(a) + f′(a)(x − a) dengan rumus, nilai, dan galatnya, yang nol di a dan mendatar di sana.',
     },
   },
   zoomin: {
@@ -701,8 +701,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   extremetool: {
     title: { en: 'Interactive: the closed interval method', id: 'Interaktif: metode selang tertutup' },
     description: {
-      en: 'Type a function and the ends of a closed interval, or pick a textbook example, and see its critical points and endpoints, the value of the function at each, and the absolute maximum and minimum marked on the graph.',
-      id: 'Ketik fungsi dan ujung selang tertutup, atau pilih salah satu contoh buku, dan lihat titik kritis dan ujungnya, nilai fungsi di masing-masing, serta maksimum dan minimum mutlak yang ditandai pada grafik.',
+      en: 'Type a function and the ends of a closed interval, or pick a ready-made example, and see its critical points and endpoints, the value of the function at each, and the absolute maximum and minimum marked on the graph.',
+      id: 'Ketik fungsi dan ujung selang tertutup, atau pilih salah satu contoh yang tersedia, dan lihat titik kritis dan ujungnya, nilai fungsi di masing-masing, serta maksimum dan minimum mutlak yang ditandai pada grafik.',
     },
   },
   evtcases: {
@@ -722,8 +722,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   mvtexplorer: {
     title: { en: 'Interactive: the Mean Value Theorem', id: 'Interaktif: Teorema Nilai Rata-rata' },
     description: {
-      en: 'Type a function and the ends of an interval, or pick a textbook example, and see the secant through the two ends, every tangent line parallel to it, and whether the two hypotheses (continuous, differentiable inside) hold.',
-      id: 'Ketik fungsi dan ujung selang, atau pilih salah satu contoh buku, dan lihat tali busur melalui kedua ujung, setiap garis singgung yang sejajar dengannya, serta apakah kedua syarat (kontinu, terdiferensialkan di dalam) terpenuhi.',
+      en: 'Type a function and the ends of an interval, or pick a ready-made example, and see the secant through the two ends, every tangent line parallel to it, and whether the two hypotheses (continuous, differentiable inside) hold.',
+      id: 'Ketik fungsi dan ujung selang, atau pilih salah satu contoh yang tersedia, dan lihat tali busur melalui kedua ujung, setiap garis singgung yang sejajar dengannya, serta apakah kedua syarat (kontinu, terdiferensialkan di dalam) terpenuhi.',
     },
   },
   rollecases: {
@@ -750,8 +750,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   monotool: {
     title: { en: 'Interactive: where a function rises and falls', id: 'Interaktif: di mana fungsi naik dan turun' },
     description: {
-      en: 'Type a function and a window, or pick a textbook example, and see the graph coloured by what it does, the graph of its derivative, the table of signs between the critical points, and the local and absolute extreme values.',
-      id: 'Ketik fungsi dan jendela, atau pilih salah satu contoh buku, dan lihat grafik yang diwarnai menurut perilakunya, grafik turunannya, tabel tanda di antara titik kritis, serta nilai ekstrem lokal dan mutlak.',
+      en: 'Type a function and a window, or pick a ready-made example, and see the graph colored by what it does, the graph of its derivative, the table of signs between the critical points, and the local and absolute extreme values.',
+      id: 'Ketik fungsi dan jendela, atau pilih salah satu contoh yang tersedia, dan lihat grafik yang diwarnai menurut perilakunya, grafik turunannya, tabel tanda di antara titik kritis, serta nilai ekstrem lokal dan mutlak.',
     },
   },
   firsttest: {
@@ -764,8 +764,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   signchart: {
     title: { en: 'Interactive: from the derivative to the function', id: 'Interaktif: dari turunan ke fungsi' },
     description: {
-      en: 'Type the derivative f′ (the textbook gives it in Exercises 1 to 14) and see the sign chart, where f rises and falls, and which critical points are local extremes, including double factors that do not change the sign.',
-      id: 'Ketik turunan f′ (buku memberikannya di Latihan 1 sampai 14) dan lihat bagan tanda, di mana f naik dan turun, serta titik kritis mana yang ekstrem lokal, termasuk faktor ganda yang tidak mengubah tanda.',
+      en: 'Type the derivative f′ and see the sign chart, where f rises and falls, and which critical points are local extremes, including double factors that do not change the sign.',
+      id: 'Ketik turunan f′ dan lihat bagan tanda, di mana f naik dan turun, serta titik kritis mana yang ekstrem lokal, termasuk faktor ganda yang tidak mengubah tanda.',
     },
   },
   inequality: {
@@ -778,7 +778,7 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   concavitytool: {
     title: { en: 'Interactive: how a graph bends', id: 'Interaktif: bagaimana grafik melengkung' },
     description: {
-      en: 'Type a function and a window, or pick an example, and see the graph coloured by its concavity, the graph of f″, the table of signs, and every point where f″ is zero or does not exist with the verdict on whether it is a point of inflection.',
+      en: 'Type a function and a window, or pick an example, and see the graph colored by its concavity, the graph of f″, the table of signs, and every point where f″ is zero or does not exist with the verdict on whether it is a point of inflection.',
       id: 'Ketik fungsi dan jendela, atau pilih contoh, dan lihat grafik yang diwarnai menurut kecekungannya, grafik f″, tabel tanda, serta setiap titik tempat f″ nol atau tidak ada dengan putusan apakah itu titik belok.',
     },
   },
@@ -799,15 +799,15 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   sketchtool: {
     title: { en: 'Interactive: sketch a curve step by step', id: 'Interaktif: sketsa kurva langkah demi langkah' },
     description: {
-      en: 'Type a function and a window, or pick one of the five graphed examples of the textbook, and get the seven steps of curve sketching: domain and symmetry, derivatives, critical points, rising and falling, inflection points, asymptotes and intercepts.',
-      id: 'Ketik fungsi dan jendela, atau pilih salah satu dari lima contoh grafik di buku, dan dapatkan tujuh langkah penggambaran kurva: domain dan simetri, turunan, titik kritis, naik dan turun, titik belok, asimtot, dan perpotongan.',
+      en: 'Type a function and a window, or pick one of the five graphed examples, and get the seven steps of curve sketching: domain and symmetry, derivatives, critical points, rising and falling, inflection points, asymptotes and intercepts.',
+      id: 'Ketik fungsi dan jendela, atau pilih salah satu dari lima contoh grafik, dan dapatkan tujuh langkah penggambaran kurva: domain dan simetri, turunan, titik kritis, naik dan turun, titik belok, asimtot, dan perpotongan.',
     },
   },
   lhopitaltool: {
     title: { en: 'Interactive: l’Hôpital’s Rule, round by round', id: 'Interaktif: Aturan l’Hôpital, putaran demi putaran' },
     description: {
-      en: 'Type a numerator, a denominator and the point (a number, inf or -inf), or pick a textbook example, and watch the rule applied round by round: the form at each step, the quotient of derivatives, and the limit where it stops.',
-      id: 'Ketik pembilang, penyebut, dan titiknya (bilangan, inf, atau -inf), atau pilih contoh buku, dan lihat aturan diterapkan putaran demi putaran: bentuk di tiap langkah, hasil bagi turunan, dan limit di tempat ia berhenti.',
+      en: 'Type a numerator, a denominator and the point (a number, inf or -inf), or pick a ready-made example, and watch the rule applied round by round: the form at each step, the quotient of derivatives, and the limit where it stops.',
+      id: 'Ketik pembilang, penyebut, dan titiknya (bilangan, inf, atau -inf), atau pilih contoh yang tersedia, dan lihat aturan diterapkan putaran demi putaran: bentuk di tiap langkah, hasil bagi turunan, dan limit di tempat ia berhenti.',
     },
   },
   formstool: {
@@ -832,10 +832,10 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
     },
   },
   optproblems: {
-    title: { en: 'Interactive: fifteen textbook optimization problems', id: 'Interaktif: lima belas soal optimisasi dari buku' },
+    title: { en: 'Interactive: fifteen optimization problems', id: 'Interaktif: lima belas soal optimisasi' },
     description: {
-      en: 'Pick a textbook problem and see the four steps: what x stands for, the relations that reduce the problem to one variable, the domain, the graph, a table of the critical points and ends with the best marked, and the answer in the words of the problem.',
-      id: 'Pilih satu soal dari buku dan lihat empat langkahnya: arti x, hubungan yang mengubah soal menjadi satu peubah, domain, grafik, tabel titik kritis dan ujung dengan yang terbaik ditandai, dan jawaban dalam kata-kata soal.',
+      en: 'Pick a problem and see the four steps: what x stands for, the relations that reduce the problem to one variable, the domain, the graph, a table of the critical points and ends with the best marked, and the answer in the words of the problem.',
+      id: 'Pilih satu soal dan lihat empat langkahnya: arti x, hubungan yang mengubah soal menjadi satu peubah, domain, grafik, tabel titik kritis dan ujung dengan yang terbaik ditandai, dan jawaban dalam kata-kata soal.',
     },
   },
   optcan: {
@@ -855,8 +855,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   profittool: {
     title: { en: 'Interactive: marginal revenue equals marginal cost', id: 'Interaktif: pendapatan marjinal sama dengan biaya marjinal' },
     description: {
-      en: 'With revenue px and the textbook cost curve, change the price and the production level: the profit peaks where marginal cost equals marginal revenue, there is a maximum loss at the other solution, and below a price of 3 there is none.',
-      id: 'Dengan pendapatan px dan kurva biaya dari buku, ubah harga dan tingkat produksi: laba mencapai puncak di tempat biaya marjinal sama dengan pendapatan marjinal, rugi terbesar ada di penyelesaian lainnya, dan di bawah harga 3 tidak ada keduanya.',
+      en: 'With revenue px and a cubic cost curve, change the price and the production level: the profit peaks where marginal cost equals marginal revenue, there is a maximum loss at the other solution, and below a price of 3 there is none.',
+      id: 'Dengan pendapatan px dan kurva biaya pangkat tiga, ubah harga dan tingkat produksi: laba mencapai puncak di tempat biaya marjinal sama dengan pendapatan marjinal, rugi terbesar ada di penyelesaian lainnya, dan di bawah harga 3 tidak ada keduanya.',
     },
   },
   deliverytool: {
@@ -869,8 +869,8 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   newtontool: {
     title: { en: 'Interactive: Newton’s method, step by step', id: 'Interaktif: metode Newton, langkah demi langkah' },
     description: {
-      en: 'Type a function and a starting value, or pick a textbook example, and watch the tangent lines: from each approximation up to the curve, along the tangent down to the x-axis, with the table of xₙ, f(xₙ), f′(xₙ) and xₙ₊₁.',
-      id: 'Ketik sebuah fungsi dan nilai awal, atau pilih contoh buku, dan amati garis singgungnya: dari setiap hampiran naik ke kurva, menyusuri garis singgung ke sumbu-x, dengan tabel xₙ, f(xₙ), f′(xₙ), dan xₙ₊₁.',
+      en: 'Type a function and a starting value, or pick a ready-made example, and watch the tangent lines: from each approximation up to the curve, along the tangent down to the x-axis, with the table of xₙ, f(xₙ), f′(xₙ) and xₙ₊₁.',
+      id: 'Ketik sebuah fungsi dan nilai awal, atau pilih contoh yang tersedia, dan amati garis singgungnya: dari setiap hampiran naik ke kurva, menyusuri garis singgung ke sumbu-x, dengan tabel xₙ, f(xₙ), f′(xₙ), dan xₙ₊₁.',
     },
   },
   newtonspeed: {
@@ -890,7 +890,7 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   newtonbasin: {
     title: { en: 'Interactive: which root do you reach?', id: 'Interaktif: akar mana yang kamu capai?' },
     description: {
-      en: 'A strip of 480 starting values, each coloured by the root that Newton’s method reaches, with the share of each root and the starts that reach none: the boundaries between colours are where tiny changes in the start matter.',
+      en: 'A strip of 480 starting values, each colored by the root that Newton’s method reaches, with the share of each root and the starts that reach none: the boundaries between colors are where tiny changes in the start matter.',
       id: 'Pita 480 nilai awal, masing-masing diwarnai oleh akar yang dicapai metode Newton, dengan bagian tiap akar dan awal yang tidak mencapai akar mana pun: batas antarwarna adalah tempat perubahan kecil pada awal berpengaruh.',
     },
   },
@@ -926,13 +926,13 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
     title: { en: 'Interactive: from acceleration to height', id: 'Interaktif: dari percepatan ke ketinggian' },
     description: {
       en: 'An object released with speed v0 at height s0 falls with acceleration g: two antiderivatives give v(t) and s(t). Change v0, s0 and g (the book’s balloon, a dropped stone, a thrown ball, the Moon) and read the highest point and the landing time.',
-      id: 'Benda yang dilepas dengan kecepatan v0 pada ketinggian s0 jatuh dengan percepatan g: dua antiturunan memberi v(t) dan s(t). Ubah v0, s0, dan g (balon di buku, batu yang dijatuhkan, bola yang dilempar, Bulan) dan baca titik tertinggi serta waktu mendaratnya.',
+      id: 'Benda yang dilepas dengan kecepatan v0 pada ketinggian s0 jatuh dengan percepatan g: dua antiturunan memberi v(t) dan s(t). Ubah v0, s0, dan g (balon, batu yang dijatuhkan, bola yang dilempar, Bulan) dan baca titik tertinggi serta waktu mendaratnya.',
     },
   },
   fpbits: {
     title: { en: 'Interactive: the bits of a floating-point number', id: 'Interaktif: bit sebuah bilangan floating-point' },
     description: {
-      en: 'Type a number and a format (float16, bfloat16, float32, float64) and see its sign, exponent and fraction bits, the formula they stand for, the exact value stored, the rounding error and the gap to its neighbours.',
+      en: 'Type a number and a format (float16, bfloat16, float32, float64) and see its sign, exponent and fraction bits, the formula they stand for, the exact value stored, the rounding error and the gap to its neighbors.',
       id: 'Ketik sebuah bilangan dan format (float16, bfloat16, float32, float64) dan lihat bit tanda, eksponen, dan pecahannya, rumus yang diwakilinya, nilai tepat yang tersimpan, galat pembulatan, dan jarak ke tetangganya.',
     },
   },
@@ -2150,7 +2150,7 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
   prcyl: {
     title: { en: 'Interactive: from a prism to a cylinder', id: 'Interaktif: dari prisma menuju tabung' },
     description: {
-      en: 'Give the base more and more sides inside a fixed circle and watch the volume and the surface of the prism climb towards those of the cylinder.',
+      en: 'Give the base more and more sides inside a fixed circle and watch the volume and the surface of the prism climb toward those of the cylinder.',
       id: 'Beri alas makin banyak sisi di dalam lingkaran yang tetap dan lihat volume dan luas permukaan prisma naik menuju milik tabung.',
     },
   },

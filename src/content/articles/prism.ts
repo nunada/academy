@@ -14,7 +14,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray, ...v: string[]): string =>
   String.raw({ raw: s.raw }, ...v)
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 /** A static drawing on a plain canvas: the figure items are the only things in it, with no sliders and nothing to drag. The labels inside a drawing are
@@ -108,7 +108,7 @@ const FIG_OBLIQUE: ArticleBlock = {
 
 export const body: ArticleBody = {
   answer: L(
-    T`**A prism is a solid with two identical parallel polygons as bases, joined by parallelogram faces; its volume is the base area times the perpendicular height, $V=Bh$, and the surface of an upright one is $S=2B+Ph$.** A base with $n$ sides gives $n+2$ faces, $3n$ edges and $2n$ corners. A prism that leans keeps the volume of the upright prism, and a glass prism bends light towards its base.`,
+    T`**A prism is a solid with two identical parallel polygons as bases, joined by parallelogram faces; its volume is the base area times the perpendicular height, $V=Bh$, and the surface of an upright one is $S=2B+Ph$.** A base with $n$ sides gives $n+2$ faces, $3n$ edges and $2n$ corners. A prism that leans keeps the volume of the upright prism, and a glass prism bends light toward its base.`,
     T`**Prisma adalah bangun ruang dengan dua poligon sejajar yang sama sebagai alas dan tutup, dihubungkan oleh sisi-sisi berbentuk jajar genjang; volumenya luas alas kali tinggi tegak lurus, $V=L_a\,t$, dan luas permukaan prisma tegak adalah $L_p=2L_a+Kt$.** Alas dengan $n$ sisi menghasilkan $n+2$ sisi, $3n$ rusuk, dan $2n$ titik sudut. Prisma yang miring tetap bervolume sama dengan prisma tegak, dan prisma kaca membelokkan cahaya ke arah alasnya.`,
   ),
 
@@ -199,7 +199,7 @@ The surface comes from the net. Unfold a right prism and the side faces make one
 | regular $n$-gon, side $s$ | $\dfrac{ns^2}{4\tan(\pi/n)}$ | $ns$ |
 | regular hexagon, side $s$ | $\dfrac{3\sqrt3}{2}s^2$ | $6s$ |
 
-*Everyday uses.* A water trough with a triangular cross-section $60$ cm wide and $40$ cm deep and $2$ m long is a prism lying on its side: the base has area $\frac12\cdot60\cdot40=1200$ cm², the height is $200$ cm, and it holds $240\,000$ cm³, which is $240$ litres. A hexagonal pencil of side $4$ mm and length $17$ cm has a base of area $\frac{3\sqrt3}{2}\cdot4^2\approx41.6$ mm².
+*Everyday uses.* A water trough with a triangular cross-section $60$ cm wide and $40$ cm deep and $2$ m long is a prism lying on its side: the base has area $\frac12\cdot60\cdot40=1200$ cm², the height is $200$ cm, and it holds $240\,000$ cm³, which is $240$ liters. A hexagonal pencil of side $4$ mm and length $17$ cm has a base of area $\frac{3\sqrt3}{2}\cdot4^2\approx41.6$ mm².
 
 The widget builds any of these prisms; the second one unfolds it into its net.`,
             T`**Volume prisma adalah luas alas kali tingginya, $V=L_a\,t$, dan luas permukaan prisma tegak adalah $L_p=2L_a+Kt$, dua alas ditambah luas selimut, dengan $K$ keliling alas.** Rumus volume berasal dari gagasan lapisan: potong prisma menjadi irisan tipis yang sejajar dengan alas; setiap irisan adalah salinan alas, berluas $L_a$, dan ada setinggi $t$ banyaknya. Untuk prisma pada segitiga $3$-$4$-$5$ dengan tinggi $5$, alasnya berluas $\frac12\cdot3\cdot4=6$, jadi $V=6\cdot5=30$.
@@ -244,10 +244,10 @@ whatever $n$ is, as for every solid without holes.
 | hexagonal ($n=6$) | $8$ | $18$ | $12$ |
 | octagonal ($n=8$) | $10$ | $24$ | $16$ |
 
-*Diagonals of a right prism on a regular base with side $s$ and height $h$.* A side face is a rectangle $s\times h$ with diagonal $\sqrt{s^2+h^2}$. A *space diagonal* joins two corners that share no face: a corner of one base and a corner of the other that is not the one straight above it nor one of its two neighbours. From each corner there are $n-3$ of them, so $n(n-3)$ in all; a triangular prism has none, and a cuboid has $4$. If $R=\dfrac{s}{2\sin(\pi/n)}$ is the radius of the circle through the corners of the base, the space diagonal that skips $k$ places round has length
+*Diagonals of a right prism on a regular base with side $s$ and height $h$.* A side face is a rectangle $s\times h$ with diagonal $\sqrt{s^2+h^2}$. A *space diagonal* joins two corners that share no face: a corner of one base and a corner of the other that is not the one straight above it nor one of its two neighbors. From each corner there are $n-3$ of them, so $n(n-3)$ in all; a triangular prism has none, and a cuboid has $4$. If $R=\dfrac{s}{2\sin(\pi/n)}$ is the radius of the circle through the corners of the base, the space diagonal that skips $k$ places round has length
 $$d_k=\sqrt{h^2+\left(2R\sin\frac{k\pi}{n}\right)^2},\qquad 2\le k\le\frac n2.$$
 
-*Worked example.* The hexagonal prism with $s=2$ and $h=5$ has $R=2$, base area $6\sqrt3\approx10.392$, volume $30\sqrt3\approx51.962$, lateral area $12\cdot5=60$ and surface $12\sqrt3+60\approx80.785$. It has $6\cdot3=18$ space diagonals, in two lengths: $d_2=\sqrt{25+12}=\sqrt{37}\approx6.083$ (twelve of them) and $d_3=\sqrt{25+16}=\sqrt{41}\approx6.403$ (six, through the centre).`,
+*Worked example.* The hexagonal prism with $s=2$ and $h=5$ has $R=2$, base area $6\sqrt3\approx10.392$, volume $30\sqrt3\approx51.962$, lateral area $12\cdot5=60$ and surface $12\sqrt3+60\approx80.785$. It has $6\cdot3=18$ space diagonals, in two lengths: $d_2=\sqrt{25+12}=\sqrt{37}\approx6.083$ (twelve of them) and $d_3=\sqrt{25+16}=\sqrt{41}\approx6.403$ (six, through the center).`,
             T`**Prisma yang alasnya memiliki $n$ sisi memiliki $n+2$ sisi, $3n$ rusuk, dan $2n$ titik sudut.** Sisinya adalah alas dan tutup serta $n$ sisi tegak; rusuknya adalah $n$ sisi tiap alas, seluruhnya $2n$, dan $n$ rusuk tegak; titik sudutnya adalah $n$ sudut tiap alas. Banyaknya memenuhi [rumus Euler](article:euler-polyhedron-formula#what-is-eulers-formula),
 $$V-E+F=2n-3n+(n+2)=2,$$
 berapa pun $n$, seperti pada setiap bangun ruang tanpa lubang.
@@ -337,7 +337,7 @@ Volume $\frac n2r^2t\sin\frac{2\pi}n$ lalu naik menuju $\pi r^2t$, dan luas seli
         {
           kind: 'text',
           text: L(
-            T`**A glass prism bends a ray of light towards its base by the angle $D=i+e-A$, where $A$ is the apex angle between the two faces the light crosses, $i$ the angle at which it arrives and $e$ the angle at which it leaves.** At each face Snell’s law holds, $\sin i=n\sin r_1$ on the way in and $\sin e=n\sin r_2$ on the way out, with $n$ the refractive index of the glass; and the triangle formed by the ray inside and the two faces gives $r_1+r_2=A$. For $A=60^\circ$, $n=1.5$ and $i=50^\circ$: $r_1=30.71^\circ$, $r_2=29.29^\circ$, $e=47.21^\circ$ and $D=37.21^\circ$.
+            T`**A glass prism bends a ray of light toward its base by the angle $D=i+e-A$, where $A$ is the apex angle between the two faces the light crosses, $i$ the angle at which it arrives and $e$ the angle at which it leaves.** At each face Snell’s law holds, $\sin i=n\sin r_1$ on the way in and $\sin e=n\sin r_2$ on the way out, with $n$ the refractive index of the glass; and the triangle formed by the ray inside and the two faces gives $r_1+r_2=A$. For $A=60^\circ$, $n=1.5$ and $i=50^\circ$: $r_1=30.71^\circ$, $r_2=29.29^\circ$, $e=47.21^\circ$ and $D=37.21^\circ$.
 
 *The least turn.* The deviation is smallest when the ray crosses symmetrically, $i=e$ and $r_1=r_2=\frac A2$, and then
 $$D_{\min}=2\arcsin\!\left(n\sin\frac A2\right)-A,\qquad n=\frac{\sin\frac{A+D_{\min}}{2}}{\sin\frac A2}.$$
@@ -369,7 +369,7 @@ Untuk $A=60^\circ$ dan $n=1{,}5$, $D_{\min}=37{,}18^\circ$. Rumus kedua adalah c
         {
           kind: 'text',
           text: L(
-            T`**A program computes a prism from the corners of its base: the shoelace formula gives the base area, the distances between neighbouring corners give the perimeter, and then $V=Bh$ and $S=2B+Ph$.** The shoelace formula adds $x_iy_{i+1}-x_{i+1}y_i$ round the polygon and halves the absolute value; it works for any simple polygon, not only for regular ones. The programs below print the volume, lateral area and surface of the $3$-$4$-$5$ prism, the measures of the hexagonal prism with $s=2$ and $h=5$, the counts of vertices, edges and faces with $V-E+F$, the share of the circle taken by the inscribed polygon for $n=6,12,100$, and the minimum deviation of a $60^\circ$ glass prism of index $1.5$.`,
+            T`**A program computes a prism from the corners of its base: the shoelace formula gives the base area, the distances between neighboring corners give the perimeter, and then $V=Bh$ and $S=2B+Ph$.** The shoelace formula adds $x_iy_{i+1}-x_{i+1}y_i$ round the polygon and halves the absolute value; it works for any simple polygon, not only for regular ones. The programs below print the volume, lateral area and surface of the $3$-$4$-$5$ prism, the measures of the hexagonal prism with $s=2$ and $h=5$, the counts of vertices, edges and faces with $V-E+F$, the share of the circle taken by the inscribed polygon for $n=6,12,100$, and the minimum deviation of a $60^\circ$ glass prism of index $1.5$.`,
             T`**Program menghitung prisma dari sudut-sudut alasnya: rumus tali sepatu memberi luas alas, jarak antar sudut yang bertetangga memberi keliling, lalu $V=L_a\,t$ dan $L_p=2L_a+Kt$.** Rumus tali sepatu menjumlahkan $x_iy_{i+1}-x_{i+1}y_i$ mengelilingi poligon dan membagi dua nilai mutlaknya; ia berlaku untuk poligon sederhana mana pun, tidak hanya yang beraturan. Program di bawah mencetak volume, luas selimut, dan luas permukaan prisma $3$-$4$-$5$, ukuran prisma segienam dengan $s=2$ dan $t=5$, banyak titik sudut, rusuk, dan sisi beserta $V-E+F$, bagian lingkaran yang diambil poligon di dalamnya untuk $n=6,12,100$, dan deviasi minimum prisma kaca $60^\circ$ berindeks $1{,}5$.`,
           ),
         },
@@ -565,7 +565,7 @@ base 10.392; volume 51.962; surface 80.785
 | ❌ The base area of a regular hexagon is $6s^2$ | It is $\frac{3\sqrt3}{2}s^2$, six equilateral triangles of area $\frac{\sqrt3}{4}s^2$. |
 | ❌ A prism and a pyramid hold the same | A pyramid on the same base and height holds only $\frac13$ as much. |
 | ❌ A cylinder is a prism | A prism has flat faces and a polygon base; the cylinder is only the limit of prisms as $n$ grows. |
-| ❌ Light is bent towards the apex of the prism | It is bent towards the base, the thick side of the glass. |`,
+| ❌ Light is bent toward the apex of the prism | It is bent toward the base, the thick side of the glass. |`,
             T`**Kesalahan paling umum pada prisma adalah sembilan berikut, masing-masing dengan pernyataan yang benar.**
 
 | Kesalahan | Yang benar |
@@ -608,12 +608,12 @@ base 10.392; volume 51.962; surface 80.785
               L(T`Every side face of every prism is a rectangle.`, T`Setiap sisi tegak dari setiap prisma adalah persegi panjang.`),
               L(T`The volume of any prism is the base area times the perpendicular height.`, T`Volume prisma mana pun adalah luas alas kali tinggi tegak lurus.`),
               L(T`A cylinder is a prism.`, T`Tabung adalah prisma.`),
-              L(T`A ray of light going through a glass prism is bent towards the base.`, T`Sinar cahaya yang melalui prisma kaca dibelokkan ke arah alas.`),
+              L(T`A ray of light going through a glass prism is bent toward the base.`, T`Sinar cahaya yang melalui prisma kaca dibelokkan ke arah alas.`),
               L(T`A triangular prism has no space diagonals.`, T`Prisma segitiga tidak memiliki diagonal ruang.`),
             ],
             answer: [true, false, true, false, true, true],
             explain: L(
-              T`The faces are the $n$ lateral faces and the two bases. The side faces are rectangles only when the prism is right. Cavalieri’s principle gives $V=Bh$ for leaning prisms too. A cylinder has a curved side. A glass prism turns light towards its thick side, the base. In a triangular prism any two corners lie on a common face, so no segment joins two corners through the inside only.`,
+              T`The faces are the $n$ lateral faces and the two bases. The side faces are rectangles only when the prism is right. Cavalieri’s principle gives $V=Bh$ for leaning prisms too. A cylinder has a curved side. A glass prism turns light toward its thick side, the base. In a triangular prism any two corners lie on a common face, so no segment joins two corners through the inside only.`,
               T`Sisinya adalah $n$ sisi tegak dan dua alas. Sisi tegak berupa persegi panjang hanya bila prisma itu tegak. Prinsip Cavalieri memberi $V=L_a\,t$ untuk prisma miring juga. Tabung bersisi lengkung. Prisma kaca membelokkan cahaya ke sisi tebalnya, alas. Pada prisma segitiga dua titik sudut mana pun terletak pada satu sisi yang sama, jadi tak ada ruas yang menghubungkan dua titik sudut hanya melalui bagian dalam.`,
             ),
             hint: L(T`Test each claim on a cuboid, a leaning stack of cards and a can.`, T`Uji tiap pernyataan pada balok, setumpuk kartu yang miring, dan kaleng.`),

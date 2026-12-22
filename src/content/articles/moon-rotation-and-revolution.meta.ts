@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'rotasi dan revolusi bulan, apakah bulan berotasi, mengapa sisi bulan yang terlihat selalu sama, berapa lama bulan mengelilingi bumi, periode rotasi bulan, bulan sideris dan bulan sinodis, mengapa bulan kamariah lebih panjang dari orbit, rotasi sinkron, penguncian pasang surut bulan, fase bulan, mengapa bulan mengalami fase, bulan sabit dan bulan cembung, mengapa bulan terbit lebih lambat setiap hari, librasi bulan, berapa bagian bulan yang terlihat, sisi jauh bulan, apakah bulan menjauhi bumi, lintasan bulan mengelilingi matahari, mengapa gerhana tidak terjadi setiap bulan, siklus saros, kalender hijriah dan bulan, mengapa ramadan maju sebelas hari, fase bulan dengan python, umur bulan dari tanggal',
   },
   published: '2026-12-04',
-  updated: '2026-12-04',
+  updated: '2026-12-22',
   readingMinutes: 17,
   about: [
     { name: { en: 'Moon', id: 'Bulan' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Moon', id: 'https://id.wikipedia.org/wiki/Bulan' } },

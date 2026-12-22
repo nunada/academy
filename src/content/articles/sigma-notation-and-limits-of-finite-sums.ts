@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -805,7 +805,7 @@ Leibniz memilih huruf S yang diregangkan, ∫, untuk limit jumlah ketika lebarny
             given: String.raw`R_n=\sum_{k=1}^{n}f\!\left(\tfrac{3k}{n}\right)\tfrac3n`,
             blanks: [
               { label: 'R =', answer: 11.375, tol: 0.001 },
-              { label: 'lim =', answer: 9, tol: 0.001 },
+              { label: '\\lim =', answer: 9, tol: 0.001 },
             ],
           },
         },
@@ -886,7 +886,7 @@ Leibniz memilih huruf S yang diregangkan, ∫, untuk limit jumlah ketika lebarny
 | area as a limit | $\lim_{n\to\infty}\sum f(x_k)\,\Delta x$ | add first, then take the limit |
 | Riemann sum | $\sum f(c_k)\,\Delta x_k$ | the norm must go to zero |
 
-The next step is to give the common limit of all Riemann sums its own name and symbol: the definite integral.`,
+The next step is to give the common limit of all Riemann sums its own name and symbol: the [definite integral](article:definite-integral).`,
             T`**Notasi sigma menamai jumlah lewat suku umum dan batas indeksnya, sifat serta rumus memendekkannya, dan limit mengubah jumlah hingga menjadi nilai eksak.**
 
 | Gagasan | Rumus | Ingat |
@@ -900,7 +900,7 @@ The next step is to give the common limit of all Riemann sums its own name and s
 | luas sebagai limit | $\lim_{n\to\infty}\sum f(x_k)\,\Delta x$ | jumlahkan dahulu, baru ambil limit |
 | jumlah Riemann | $\sum f(c_k)\,\Delta x_k$ | norma harus menuju nol |
 
-Langkah berikutnya adalah memberi nama dan lambang tersendiri pada limit bersama semua jumlah Riemann: integral tentu.`,
+Langkah berikutnya adalah memberi nama dan lambang tersendiri pada limit bersama semua jumlah Riemann: [integral tentu](article:definite-integral).`,
           ),
         },
       ],

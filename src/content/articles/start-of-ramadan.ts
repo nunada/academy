@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -291,7 +291,7 @@ In the 1930s André Danjon noticed that near new moon the crescent is shorter th
 $$V=\text{ARCV}-\left(-0.1018W^3+0.7319W^2-6.3226W+7.1651\right),$$
 and the zones are: A, $V\ge5.65$, visible to the naked eye; B, $V\ge2$, visible to the eye in perfect conditions; C, $V\ge-0.96$, needs binoculars or a telescope; D, below that, not visible even with a telescope.
 
-On the evening of 19 March 2026, Banda Aceh was in zone D ($V\approx-2.9$) while Mecca was in zone C. On 18 February 2026, one day after the month began for Muhammadiyah and Saudi Arabia, Banda Aceh had the hilal $10^\circ$ high and $12.2^\circ$ from the Sun, zone B. Cameras that image the Moon in daylight can catch it even at the moment of conjunction, but the criteria are about the crescent after sunset.`,
+On the evening of 19 March 2026, Banda Aceh was in zone D ($V\approx-2.9$) while Mecca was in zone C. On the evening of 18 February 2026, when Muhammadiyah and Saudi Arabia had already fasted one day, Banda Aceh had the hilal $10^\circ$ high and $12.2^\circ$ from the Sun, zone B. Cameras that image the Moon in daylight can catch it even at the moment of conjunction, but the criteria are about the crescent after sunset.`,
             T`**Hilal tidak dapat terlihat jika jaraknya dari Matahari kurang dari sekitar $7^\circ$, yaitu limit Danjon, dan rukyat dengan mata telanjang untuk Bulan yang umurnya kurang dari sekitar $15$ jam sangat jarang; kriteria modern seperti kriteria Odeh memperkirakan visibilitas dari ketinggian Bulan terhadap Matahari dan lebar sabitnya.**
 
 Pada 1930-an André Danjon memperhatikan bahwa menjelang bulan baru, sabit Bulan lebih pendek daripada setengah lingkaran, dan bahwa di dekat Matahari sabit itu hilang sama sekali; ia menetapkan batasnya sekitar $7^\circ$. Rukyat dengan alat optik terendah dalam data Odeh, pada $6{,}4^\circ$, dekat dengan batas itu. Di atas batas itu, terlihat atau tidaknya hilal bergantung pada kontras: sabit yang lebarnya sepersekian menit busur, rendah di langit senja yang terang, menembus udara tebal di dekat ufuk.
@@ -300,7 +300,7 @@ Pada 1930-an André Danjon memperhatikan bahwa menjelang bulan baru, sabit Bulan
 $$V=\text{ARCV}-\left(-0{,}1018W^3+0{,}7319W^2-6{,}3226W+7{,}1651\right),$$
 dan zonanya adalah: A, $V\ge5{,}65$, terlihat dengan mata telanjang; B, $V\ge2$, terlihat dengan mata bila kondisi sempurna; C, $V\ge-0{,}96$, perlu binokular atau teleskop; D, di bawahnya, tidak terlihat walau dengan teleskop.
 
-Pada sore 19 Maret 2026, Banda Aceh berada di zona D ($V\approx-2{,}9$) sedangkan Makkah di zona C. Pada 18 Februari 2026, sehari setelah bulan dimulai bagi Muhammadiyah dan Arab Saudi, hilal di Banda Aceh setinggi $10^\circ$ dan berjarak $12{,}2^\circ$ dari Matahari, zona B. Kamera yang memotret Bulan di siang hari bahkan dapat menangkapnya tepat saat konjungsi, tetapi kriteria-kriteria itu berbicara tentang sabit setelah Matahari terbenam.`,
+Pada sore 19 Maret 2026, Banda Aceh berada di zona D ($V\approx-2{,}9$) sedangkan Makkah di zona C. Pada sore 18 Februari 2026, ketika Muhammadiyah dan Arab Saudi sudah berpuasa satu hari, hilal di Banda Aceh setinggi $10^\circ$ dan berjarak $12{,}2^\circ$ dari Matahari, zona B. Kamera yang memotret Bulan di siang hari bahkan dapat menangkapnya tepat saat konjungsi, tetapi kriteria-kriteria itu berbicara tentang sabit setelah Matahari terbenam.`,
           ),
         },
       ],

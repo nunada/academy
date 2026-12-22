@@ -12,7 +12,7 @@ const L = (en: string, id: string): Loc => ({ en, id })
 const T = (s: TemplateStringsArray): string =>
   s.raw[0]
     .replace(/´([^´\n]+)´/g, '`$1`')
-    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+    .replace(/(`[^`\n]+`)|(?<!\*)\*([^*\n]+)\*(?!\*)/g, (_, code: string | undefined, word: string) => code ?? word) // no italics, but code keeps its stars
     .replace(/^\s+|\s+$/g, '')
 
 export const body: ArticleBody = {
@@ -641,7 +641,7 @@ int main() {
 - **1994.** LaTeX2e, the version in use today, was released by a team led by Frank Mittelbach, and is still developed.
 - **1997–2007.** New engines followed: pdfTeX (PDF output directly, by Hàn Thế Thành), XeTeX (Unicode and system fonts, by Jonathan Kew, 2004) and LuaTeX (2007, scriptable in Lua).
 - **2009–2014.** MathJax (2009) and KaTeX (2014) brought LaTeX mathematics to web pages; Overleaf (2012) put the whole system in a browser.
-- **2021.** Knuth made the last scheduled update of TeX, version 3.141592653. The version number of TeX gets closer to π with every update, and Knuth has said it will become π at his death, when the program is to be frozen. For decades he has paid a reward, starting at 2.56 US dollars and doubling every year up to 327.68, for every error found in his programs.`,
+- **2021.** Knuth's 2021 round of fixes brought TeX to version 3.141592653. The version number of TeX gets closer to π with every update, and Knuth has said it will become π at his death, when the program is to be frozen. For decades he has paid a reward, starting at 2.56 US dollars and doubling every year up to 327.68, for every error found in his programs.`,
             T`**LaTeX tumbuh dari ketidaksukaan seorang matematikawan pada penampilan bukunya.**
 
 - **1976–1977.** Donald Knuth, ketika menyelesaikan edisi kedua jilid 2 *The Art of Computer Programming*, kecewa pada contoh cetaknya, yang disusun dengan proses fotografi baru dan tampak jauh lebih buruk daripada huruf logam sebelumnya. Ia memutuskan menulis sistem yang akan menyusun matematika sebaik percetakan terbaik, dan memulai TeX pada 1977.
@@ -651,7 +651,7 @@ int main() {
 - **1994.** LaTeX2e, versi yang dipakai sekarang, dirilis oleh tim yang dipimpin Frank Mittelbach, dan masih dikembangkan.
 - **1997–2007.** Mesin baru menyusul: pdfTeX (output PDF langsung, oleh Hàn Thế Thành), XeTeX (Unicode dan huruf sistem, oleh Jonathan Kew, 2004), dan LuaTeX (2007, dapat diprogram dengan Lua).
 - **2009–2014.** MathJax (2009) dan KaTeX (2014) membawa matematika LaTeX ke halaman web; Overleaf (2012) menaruh seluruh sistem di browser.
-- **2021.** Knuth membuat pembaruan terjadwal terakhir TeX, versi 3,141592653. Nomor versi TeX makin dekat ke π pada setiap pembaruan, dan Knuth berkata ia akan menjadi π pada saat ia meninggal, ketika program itu dibekukan. Selama puluhan tahun ia membayar hadiah, dimulai dari 2,56 dolar AS dan berlipat dua setiap tahun sampai 327,68, untuk setiap error yang ditemukan pada programnya.`,
+- **2021.** Putaran perbaikan Knuth tahun 2021 membawa TeX ke versi 3,141592653. Nomor versi TeX makin dekat ke π pada setiap pembaruan, dan Knuth berkata ia akan menjadi π pada saat ia meninggal, ketika program itu dibekukan. Selama puluhan tahun ia membayar hadiah, dimulai dari 2,56 dolar AS dan berlipat dua setiap tahun sampai 327,68, untuk setiap error yang ditemukan pada programnya.`,
           ),
         },
       ],
