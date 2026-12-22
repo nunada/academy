@@ -194,7 +194,7 @@ export const m7s1: Submodule = {
           id: 'c1',
           title: L('Look Closely: A Hole You Can Fill', 'Ayo Amati: Lubang yang Dapat Ditutup'),
           body: L(
-            'Substituting $x=3$ into $\\dfrac{x^2-9}{x-3}$ gives $\\dfrac00$, which tells us nothing. The function is not defined at $3$, but it is the same as a simpler function everywhere else:\n\n$$\\frac{x^2-9}{x-3}=\\frac{(x-3)(x+3)}{x-3}=x+3\\quad(x\\ne3)$$\n\nSo the graph is the line $y=x+3$ with a **hole** at $x=3$ (the hollow circle). The limit is the height of the hole:\n\n$$\\lim_{x\\to3}\\frac{x^2-9}{x-3}=\\lim_{x\\to3}(x+3)=6$$\n\nCancelling is allowed because $x\\to3$ means $x\\ne3$.',
+            'Substituting $x=3$ into $\\dfrac{x^2-9}{x-3}$ gives $\\dfrac00$, which tells us nothing. The function is not defined at $3$, but it is the same as a simpler function everywhere else:\n\n$$\\frac{x^2-9}{x-3}=\\frac{(x-3)(x+3)}{x-3}=x+3\\quad(x\\ne3)$$\n\nSo the graph is the line $y=x+3$ with a **hole** at $x=3$ (the hollow circle). The limit is the height of the hole:\n\n$$\\lim_{x\\to3}\\frac{x^2-9}{x-3}=\\lim_{x\\to3}(x+3)=6$$\n\nCanceling is allowed because $x\\to3$ means $x\\ne3$.',
             'Substitusi $x=3$ ke $\\dfrac{x^2-9}{x-3}$ memberi $\\dfrac00$, yang tidak memberi tahu apa-apa. Fungsi itu tidak terdefinisi di $3$, tetapi sama dengan fungsi yang lebih sederhana di tempat lain:\n\n$$\\frac{x^2-9}{x-3}=\\frac{(x-3)(x+3)}{x-3}=x+3\\quad(x\\ne3)$$\n\nJadi grafiknya garis $y=x+3$ dengan **lubang** di $x=3$ (lingkaran kosong). Limitnya adalah tinggi lubang itu:\n\n$$\\lim_{x\\to3}\\frac{x^2-9}{x-3}=\\lim_{x\\to3}(x+3)=6$$\n\nMencoret dibolehkan karena $x\\to3$ berarti $x\\ne3$.',
           ),
           figure: {

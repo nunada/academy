@@ -818,7 +818,7 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: L(
-                'Mum has $\\frac{7}{8}$ of a tray of cake (the first bar). The children eat $\\frac{3}{8}$ of a tray (the second bar). Which fraction of a tray is left, in simplest form?',
+                'Mom has $\\frac{7}{8}$ of a tray of cake (the first bar). The children eat $\\frac{3}{8}$ of a tray (the second bar). Which fraction of a tray is left, in simplest form?',
                 'Ibu punya $\\frac{7}{8}$ loyang kue (batang pertama). Anak-anak memakan $\\frac{3}{8}$ loyang (batang kedua). Berapa bagian loyang yang tersisa, dalam bentuk paling sederhana?',
               ),
               figure: {
@@ -826,7 +826,7 @@ export const module3: Module = {
                   { parts: 8, shaded: 7, label: '7/8' },
                   { parts: 8, shaded: 3, label: '3/8' },
                 ]),
-                caption: L('First bar: the cake Mum has. Second bar: the cake eaten.', 'Batang pertama: kue yang Ibu punya. Batang kedua: kue yang dimakan.'),
+                caption: L('First bar: the cake Mom has. Second bar: the cake eaten.', 'Batang pertama: kue yang Ibu punya. Batang kedua: kue yang dimakan.'),
               },
               options: [
                 L('$\\frac{1}{2}$', '$\\frac{1}{2}$'),
@@ -1583,7 +1583,7 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: L(
-                'Mum has $\\frac{1}{3}$ of a tray of cake (the gray part). She shares it equally between 2 children, as the picture shows. How much of the whole tray does each child get?',
+                'Mom has $\\frac{1}{3}$ of a tray of cake (the gray part). She shares it equally between 2 children, as the picture shows. How much of the whole tray does each child get?',
                 'Ibu punya $\\frac{1}{3}$ loyang kue (bagian abu-abu). Ia membaginya sama banyak untuk 2 anak, seperti terlihat pada gambar. Berapa bagian dari seluruh loyang yang didapat tiap anak?',
               ),
               figure: {
@@ -1802,7 +1802,7 @@ export const module3: Module = {
           },
           {
             prompt: L(
-              'Mum buys 6 packs of rice. Each pack weighs $2\\frac{1}{4}$ kg. How many kilograms of rice is that? Write it as a mixed number in simplest form.',
+              'Mom buys 6 packs of rice. Each pack weighs $2\\frac{1}{4}$ kg. How many kilograms of rice is that? Write it as a mixed number in simplest form.',
               'Ibu membeli 6 bungkus beras. Tiap bungkus beratnya $2\\frac{1}{4}$ kg. Berapa kilogram beras itu? Tulis sebagai pecahan campuran dalam bentuk paling sederhana.',
             ),
             inline: true,
@@ -1811,7 +1811,7 @@ export const module3: Module = {
           },
           {
             prompt: L(
-              'Mum has $\\frac{3}{4}$ liter of syrup. She pours it equally into 6 glasses. How many liters of syrup are in each glass? Write the fraction in simplest form.',
+              'Mom has $\\frac{3}{4}$ liter of syrup. She pours it equally into 6 glasses. How many liters of syrup are in each glass? Write the fraction in simplest form.',
               'Ibu punya $\\frac{3}{4}$ liter sirup. Ia menuangkannya sama banyak ke 6 gelas. Berapa liter sirup di tiap gelas? Tulis pecahannya dalam bentuk paling sederhana.',
             ),
             inline: true,

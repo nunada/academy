@@ -286,7 +286,7 @@ $$\Rightarrow\ x=\sqrt{12}\approx3.46\text{ m}$$
 $$M(\sqrt{12})=12\sqrt{12}-\frac{12\sqrt{12}}{3}$$
 $$=8\sqrt{12}\approx27.71\text{ kN·m}.$$
 
-The peak is **not** at the middle: it has moved towards the heavier side. At the ends $M(0)=M(6)=0$, so the closed interval method confirms that $27.71$ is the largest value on $[0,6]$. This is the number the beam has to be designed for.`,
+The peak is **not** at the middle: it has moved toward the heavier side. At the ends $M(0)=M(6)=0$, so the closed interval method confirms that $27.71$ is the largest value on $[0,6]$. This is the number the beam has to be designed for.`,
                 T`
 Simetri menemukan tengah bentang untuk kita. Hilangkan simetri itu. Balok $6$ m yang sama kini memikul beban yang membesar dari $0$ di tumpuan kiri sampai $12$ kN/m di tumpuan kanan, seperti tanah atau air yang menekan dinding. Momen lenturnya adalah
 $$M(x)=12x-\frac{x^3}{3}\ \text{kN·m}$$
@@ -379,7 +379,7 @@ Puncaknya **bukan** di tengah: ia bergeser ke sisi yang lebih berat. Di ujung-uj
                 L('$x^2=27$, so $x=\\sqrt{27}$. You may type sqrt(27).', '$x^2=27$, jadi $x=\\sqrt{27}$. Kamu boleh mengetik sqrt(27).'),
               ],
               explain: L(
-                '$V=9-\\frac{x^2}{3}=0$ gives $x=\\sqrt{27}\\approx5.20$ m, and $M(\\sqrt{27})=9\\sqrt{27}-3\\sqrt{27}=6\\sqrt{27}\\approx31.18$ kN·m, again past the middle, towards the heavier end.',
+                '$V=9-\\frac{x^2}{3}=0$ gives $x=\\sqrt{27}\\approx5.20$ m, and $M(\\sqrt{27})=9\\sqrt{27}-3\\sqrt{27}=6\\sqrt{27}\\approx31.18$ kN·m, again past the middle, toward the heavier end.',
                 '$V=9-\\frac{x^2}{3}=0$ memberi $x=\\sqrt{27}\\approx5{,}20$ m, dan $M(\\sqrt{27})=9\\sqrt{27}-3\\sqrt{27}=6\\sqrt{27}\\approx31{,}18$ kN·m, lagi-lagi melewati tengah, ke arah ujung yang lebih berat.',
               ),
               solution: S("V=M'=9-\\dfrac{x^2}{3}=0\\Rightarrow x=\\sqrt{27}\\approx5.196", 'M(\\sqrt{27})=9\\sqrt{27}-\\dfrac{27\\sqrt{27}}{9}=6\\sqrt{27}\\approx31.18'),

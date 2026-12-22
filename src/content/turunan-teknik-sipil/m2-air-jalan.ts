@@ -431,7 +431,7 @@ Setiap soal laju terkait mengikuti langkah yang sama: namai besaran-besarannya d
         ),
         requirements: [
           L('Minimize the wetted perimeter, not the area: the area is given.', 'Minimalkan keliling basah, bukan luas: luasnya diketahui.'),
-          L('For a rate, differentiate first and substitute the instant afterwards.', 'Untuk laju, turunkan dulu dan masukkan nilai saat itu sesudahnya.'),
+          L('For a rate, differentiate first and substitute the instant afterward.', 'Untuk laju, turunkan dulu dan masukkan nilai saat itu sesudahnya.'),
         ],
         tasks: [
           {
@@ -556,7 +556,7 @@ $$y'(x)=0.04-0.0002x.$$
 The road is highest where it is level, $y'=0$:
 $$0.04-0.0002x=0\ \Rightarrow\ x=200\text{ m}$$
 $$y(200)=100+8-4=104\text{ m}.$$
-The top is **not** at the middle of the curve ($x=150$): it lies towards the gentler grade. The curve ends at $y(300)=100+12-9=103$ m.
+The top is **not** at the middle of the curve ($x=150$): it lies toward the gentler grade. The curve ends at $y(300)=100+12-9=103$ m.
 
 In general the grade is zero at
 $$x=\frac{-g_1L}{g_2-g_1},$$

@@ -31,7 +31,7 @@ import {
 const L = (en: string, id: string): Loc => ({ en, id })
 
 const LEVEL_INFO: Record<Level, { name: Loc; about: Loc }> = {
-  1: { name: L('Integers', 'Bilangan bulat'), about: L('Count the ticks from a labelled number. Left of 0 is negative.', 'Hitung tandanya dari bilangan yang diberi label. Di kiri 0 bilangannya negatif.') },
+  1: { name: L('Integers', 'Bilangan bulat'), about: L('Count the ticks from a labeled number. Left of 0 is negative.', 'Hitung tandanya dari bilangan yang diberi label. Di kiri 0 bilangannya negatif.') },
   2: { name: L('Fractions and decimals', 'Pecahan dan desimal'), about: L('The ticks cut each unit into equal parts: count how many parts a unit has.', 'Tanda-tanda membagi setiap satuan menjadi bagian yang sama: hitung berapa bagian dalam satu satuan.') },
   3: { name: L('Below zero', 'Di bawah nol'), about: L('Some numbers are negative, and some repeat: a third is a tick only when the unit is cut in three.', 'Ada bilangan yang negatif, dan ada yang berulang: sepertiga adalah satu tanda hanya bila satuan dibagi tiga.') },
   4: { name: L('Zoom in', 'Perbesar'), about: L('Only the two ends have labels. The ticks cut the stretch between them into equal parts.', 'Hanya kedua ujung yang diberi label. Tanda-tandanya membagi jarak di antaranya menjadi bagian yang sama.') },

@@ -117,7 +117,7 @@ export const m4s1: Submodule = {
         ),
         multi(
           'm1',
-          L('A program sets **a** to 1 and **b** to 0, and then runs: change a by 1, change b by 1, change a by 1, change b by 1. Which statements are true afterwards? Choose ALL.', 'Sebuah program mengatur **a** menjadi 1 dan **b** menjadi 0, lalu menjalankan: ubah a sebesar 1, ubah b sebesar 1, ubah a sebesar 1, ubah b sebesar 1. Pernyataan mana yang benar sesudahnya? Pilih SEMUA.'),
+          L('A program sets **a** to 1 and **b** to 0, and then runs: change a by 1, change b by 1, change a by 1, change b by 1. Which statements are true afterward? Choose ALL.', 'Sebuah program mengatur **a** menjadi 1 dan **b** menjadi 0, lalu menjalankan: ubah a sebesar 1, ubah b sebesar 1, ubah a sebesar 1, ubah b sebesar 1. Pernyataan mana yang benar sesudahnya? Pilih SEMUA.'),
           [L('a is 5', 'a bernilai 5'), L('a is 3', 'a bernilai 3'), L('b is 5', 'b bernilai 5'), L('b is 2', 'b bernilai 2')],
           [1, 3],
           L('a starts at 1 and gets +1 twice: 3. b starts at 0 and gets +1 twice: 2. The two variables are separate boxes.', 'a mulai dari 1 dan ditambah +1 dua kali: 3. b mulai dari 0 dan ditambah +1 dua kali: 2. Kedua variabel adalah kotak yang terpisah.'),

@@ -2181,7 +2181,7 @@ export const module1: Module = {
           },
           {
             prompt: {
-              en: 'Mum buys 5 kg of oranges at Rp18,000 per kg and 3 kg of apples at Rp25,000 per kg. She pays with Rp200,000. How much change does she get?',
+              en: 'Mom buys 5 kg of oranges at Rp18,000 per kg and 3 kg of apples at Rp25,000 per kg. She pays with Rp200,000. How much change does she get?',
               id: 'Ibu membeli 5 kg jeruk seharga Rp18.000 per kg dan 3 kg apel seharga Rp25.000 per kg. Ia membayar dengan Rp200.000. Berapa kembaliannya?',
             },
             blanks: [{ answer: 35000, label: '\\text{Rp}' }],

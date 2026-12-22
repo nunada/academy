@@ -63,7 +63,7 @@ export const INVTRIGS: InvTrig[] = [
     dy: [-0.1, 1.2],
     domain: { en: 'all real x', id: 'semua x real' },
     range: { en: '−π/2 < y < π/2', id: '−π/2 < y < π/2' },
-    note: { en: 'The slope 1/(1 + x²) is defined for every x, is greatest (1) at the origin and tends to 0 on both sides: the graph flattens towards the horizontal asymptotes y = ±π/2.', id: 'Gradien 1/(1 + x²) terdefinisi untuk setiap x, terbesar (1) di titik asal dan menuju 0 di kedua sisi: grafik melandai menuju asimtot mendatar y = ±π/2.' },
+    note: { en: 'The slope 1/(1 + x²) is defined for every x, is greatest (1) at the origin and tends to 0 on both sides: the graph flattens toward the horizontal asymptotes y = ±π/2.', id: 'Gradien 1/(1 + x²) terdefinisi untuk setiap x, terbesar (1) di titik asal dan menuju 0 di kedua sisi: grafik melandai menuju asimtot mendatar y = ±π/2.' },
   },
   {
     id: 'arccot',

@@ -798,7 +798,7 @@ export const module6: Module = {
           id: 'tka-m6-s2-l2',
           title: L('Speed Word Problems', 'Soal Cerita Kecepatan'),
           goal: L(
-            'You can solve speed problems with minutes, arrival times, two travellers and average speed.',
+            'You can solve speed problems with minutes, arrival times, two travelers and average speed.',
             'Kamu bisa menyelesaikan soal kecepatan dengan menit, waktu tiba, dua pejalan, dan kecepatan rata-rata.',
           ),
           xp: 20,

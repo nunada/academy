@@ -25,7 +25,7 @@ export const m1s1: Submodule = {
           'c1',
           L('Look Closely: A Robot That Follows Orders', 'Ayo Amati: Robot yang Menuruti Perintah'),
           L(
-            'A **program** is a list of orders. In this course the orders are **blocks**, and a little robot carries them out on a map.\n\nThe robot always **faces** one way, shown by the pointed end of its body. A **move** block makes it walk forward, and the number in the block says how many **steps**.\n\n- A grey square is a wall. The robot cannot walk into it, or off the map.\n- The square with the green frame is the **goal**.\n\nPress a block in the palette and it joins your program. Press **Run** to watch the robot.',
+            'A **program** is a list of orders. In this course the orders are **blocks**, and a little robot carries them out on a map.\n\nThe robot always **faces** one way, shown by the pointed end of its body. A **move** block makes it walk forward, and the number in the block says how many **steps**.\n\n- A gray square is a wall. The robot cannot walk into it, or off the map.\n- The square with the green frame is the **goal**.\n\nPress a block in the palette and it joins your program. Press **Run** to watch the robot.',
             '**Program** adalah daftar perintah. Di kursus ini perintahnya berupa **blok**, dan sebuah robot kecil melaksanakannya di atas peta.\n\nRobot selalu **menghadap** satu arah, ditunjukkan oleh ujung runcing badannya. Blok **maju** membuatnya berjalan ke depan, dan angka pada blok menyatakan berapa **langkah**.\n\n- Kotak gelap adalah tembok. Robot tidak bisa menabraknya, atau keluar dari peta.\n- Kotak berbingkai hijau adalah **garis finis**.\n\nTekan sebuah blok di palet dan blok itu masuk ke programmu. Tekan **Jalankan** untuk melihat robot bergerak.',
           ),
           L('move 3', 'maju 3'),
@@ -104,7 +104,7 @@ export const m1s1: Submodule = {
         quiz(
           'q1',
           L('The robot faces right and runs `turn left`. Which way does it face now?', 'Robot menghadap ke kanan dan menjalankan `belok kiri`. Sekarang ia menghadap ke mana?'),
-          [L('Up, towards the top of the map', 'Atas, ke bagian atas peta'), L('Down, towards the bottom of the map', 'Bawah, ke bagian bawah peta'), L('Left', 'Kiri'), L('Still right', 'Tetap kanan')],
+          [L('Up, toward the top of the map', 'Atas, ke bagian atas peta'), L('Down, toward the bottom of the map', 'Bawah, ke bagian bawah peta'), L('Left', 'Kiri'), L('Still right', 'Tetap kanan')],
           0,
           L('A left turn from facing right points the robot up. Facing right, its left hand is on the top side of the map.', 'Belok kiri dari menghadap kanan membuat robot menghadap atas. Saat menghadap kanan, tangan kirinya ada di sisi atas peta.'),
           L('Imagine standing where the robot stands, facing right. Which way is your left hand?', 'Bayangkan kamu berdiri di tempat robot, menghadap kanan. Ke mana tangan kirimu menunjuk?'),
@@ -114,7 +114,7 @@ export const m1s1: Submodule = {
           L('Walk to the goal around the corner.', 'Berjalanlah ke garis finis melewati tikungan.'),
           level({ worlds: ['>...', '###.', '###G'], allowed: ['move', 'turn'], reach: true }),
           prog([move(3), right(), move(2)]),
-          [L('Go along the top row first. Then turn towards the goal.', 'Susuri baris atas dulu. Lalu belok ke arah garis finis.'), L('3 steps, turn right, 2 steps.', '3 langkah, belok kanan, 2 langkah.')],
+          [L('Go along the top row first. Then turn toward the goal.', 'Susuri baris atas dulu. Lalu belok ke arah garis finis.'), L('3 steps, turn right, 2 steps.', '3 langkah, belok kanan, 2 langkah.')],
         ),
         order(
           'o1',

@@ -248,7 +248,7 @@ export function FloatToy() {
           return <circle key={i} cx={px(q.value)} cy={isSel ? 24 : 36} r={isSel ? 5.5 : 3.2} className={`tandot${binade < 0 ? ' open' : binade % 2 === 0 ? '' : ' sec'}`} />
         })}
       </svg>
-      <p className="small muted">{tc(L('Open circles are zero and the subnormal numbers; the colour changes at every power of two.', 'Lingkaran kosong adalah nol dan bilangan subnormal; warnanya berganti di setiap pangkat dua.'))}</p>
+      <p className="small muted">{tc(L('Open circles are zero and the subnormal numbers; the color changes at every power of two.', 'Lingkaran kosong adalah nol dan bilangan subnormal; warnanya berganti di setiap pangkat dua.'))}</p>
       <div className="fpgroup">
         <span className="fpbit s">{bitsSel.sign}</span> <span className="fpbit e">{bitsSel.exp}</span> <span className="fpbit m">{bitsSel.man}</span>
       </div>

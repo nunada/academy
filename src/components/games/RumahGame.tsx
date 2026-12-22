@@ -1254,7 +1254,7 @@ export default function RumahGame({ op }: { op: Op }) {
         <div className="dmway">
           <h2 className="dmh">{t('Options', 'Pilihan')}</h2>
           <label className="dmhelp">
-            <input type="checkbox" checked={cfg.hafalan} onChange={(e) => update({ hafalan: e.target.checked })} /> {t('Memorised mode', 'Mode sudah hafal')} <span className="muted">({t(`hide the help with the ${op === 'times' ? 'product' : 'sum'}`, `sembunyikan bantuan hasil ${op === 'times' ? 'kali' : 'jumlah'}`)})</span>
+            <input type="checkbox" checked={cfg.hafalan} onChange={(e) => update({ hafalan: e.target.checked })} /> {t('Memorized mode', 'Mode sudah hafal')} <span className="muted">({t(`hide the help with the ${op === 'times' ? 'product' : 'sum'}`, `sembunyikan bantuan hasil ${op === 'times' ? 'kali' : 'jumlah'}`)})</span>
           </label>
           <label className="dmhelp">
             <input type="checkbox" checked={cfg.timeOn} onChange={(e) => update({ timeOn: e.target.checked })} /> {t('Time limit per turn', 'Batas waktu per giliran')}

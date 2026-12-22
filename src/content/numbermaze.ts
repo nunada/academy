@@ -65,7 +65,7 @@ const TUTORIAL: MazeLevel[] = [
 /** The ideas that the hint of a generated level gives: there is no hint for the particular level, but a way of looking at this kind of puzzle. */
 const IDEAS: Record<string, Loc[]> = {
   arithmetic: [
-    L('Work backwards from the exit: which tiles could give that exact number? A tile that is used up once can be spent only once, so the order matters.', 'Bekerjalah mundur dari pintu keluar: petak mana yang bisa menghasilkan angka yang tepat itu? Petak yang habis sekali pakai hanya bisa dibelanjakan sekali, jadi urutannya penting.'),
+    L('Work backward from the exit: which tiles could give that exact number? A tile that is used up once can be spent only once, so the order matters.', 'Bekerjalah mundur dari pintu keluar: petak mana yang bisa menghasilkan angka yang tepat itu? Petak yang habis sekali pakai hanya bisa dibelanjakan sekali, jadi urutannya penting.'),
     L('Not every tile is needed. A gate that no number you can make will pass is only there to mislead you.', 'Tidak semua petak diperlukan. Gerbang yang tidak bisa dilewati angka apa pun yang bisa kamu buat hanyalah pengecoh.'),
     L('Look at even and odd. Some tiles never change it, and the exit may need the other kind.', 'Perhatikan genap dan ganjil. Sebagian petak tidak pernah mengubahnya, dan pintu keluar mungkin butuh yang lain.'),
   ],

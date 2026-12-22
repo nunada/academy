@@ -268,7 +268,7 @@ export const planScene: Scene3D = {
     { label: L('radius R', 'jari-jari R'), value: RAD, dp: 1, unit: 'm' },
   ],
   caption: L(
-    'A road seen from above, with centerline $y=\\frac{x^2}{400}$. At the car the dashed line is the radius of the circle that hugs the road best there. The bend is tightest at the middle and opens up towards the ends.',
+    'A road seen from above, with centerline $y=\\frac{x^2}{400}$. At the car the dashed line is the radius of the circle that hugs the road best there. The bend is tightest at the middle and opens up toward the ends.',
     'Jalan dilihat dari atas, dengan garis tengah $y=\\frac{x^2}{400}$. Di mobil, garis putus-putus adalah jari-jari lingkaran yang paling pas memeluk jalan di sana. Tikungan paling tajam di tengah dan makin landai ke ujung.',
   ),
   view: [0, 62],

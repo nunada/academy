@@ -141,7 +141,7 @@ Karena sebuah bilangan dapat ditulis dengan banyak cara, dua kartu yang tampak b
         ),
       },
       {
-        q: L('Which math topics does the game practise?', 'Topik matematika apa yang dilatih permainan ini?'),
+        q: L('Which math topics does the game practice?', 'Topik matematika apa yang dilatih permainan ini?'),
         a: L(
           'Equivalent fractions, mixed numbers, converting between fractions, decimals and percents, repeating decimals, scientific notation, powers with negative and fractional exponents, and simplifying square roots, including rationalizing a denominator.',
           'Pecahan senilai, pecahan campuran, mengubah antara pecahan, desimal, dan persen, desimal berulang, notasi ilmiah, pangkat dengan eksponen negatif dan pecahan, serta menyederhanakan akar kuadrat, termasuk merasionalkan penyebut.',
@@ -223,7 +223,7 @@ Sebagian besar ikan yang datang bilangannya dekat dengan milikmu, karena membeda
           `- **Natural numbers:** the one with more digits is larger, $875<1250$. With the same number of digits, compare from the left, the thousands first: $3720>3375$ because the hundreds, $7$ and $3$, are the first digits that differ.
 - **Turn both into decimals** when you can: $\\frac58=0.625$ is more than $0.6$, and $\\frac13=0.\\overline3$ is more than $0.33$.
 - **Fractions:** put them over a common denominator, or cross-multiply: $\\frac35$ against $\\frac58$ is $3\\cdot8=24$ against $5\\cdot5=25$, so $\\frac58$ is the larger.
-- **Negatives run backwards:** $-\\frac34$ is less than $-\\frac12$, and every negative number is less than every positive one.
+- **Negatives run backward:** $-\\frac34$ is less than $-\\frac12$, and every negative number is less than every positive one.
 - **Roots:** compare the squares. $\\sqrt5$ against $\\frac94$ is $5$ against $\\frac{81}{16}=5.0625$, so $\\sqrt5$ is the smaller.
 - **$\\pi$ and $e$:** $\\pi=3.14159\\ldots$ is a little less than $\\frac{22}{7}=3.142857\\ldots$, and $e=2.71828\\ldots$.
 
@@ -459,7 +459,7 @@ Kamu mendapat tiga bintang untuk paling banyak satu kesalahan dalam sepuluh bila
 | 1 Integers | ticks of $1$, $2$ or $5$, some of the line below $0$ | integers, negative ones too |
 | 2 Fractions and decimals | from $0$, with each unit cut into $2$, $4$, $5$, $8$ or $10$ parts | fractions (also not in lowest terms), mixed numbers, decimals that end, percents |
 | 3 Below zero | also left of $0$, with units cut in $3$ or $6$ parts | adds negative numbers and repeating decimals such as $0.\\overline{3}$ |
-| 4 Zoom in | only the two ends are labelled, such as $0.4$ and $0.5$ or $\\frac12$ and $\\frac34$ | decimals, fractions and percents that sit between two close numbers |
+| 4 Zoom in | only the two ends are labeled, such as $0.4$ and $0.5$ or $\\frac12$ and $\\frac34$ | decimals, fractions and percents that sit between two close numbers |
 | 5 Roots, $\\pi$ and $e$ | ticks at every half or whole number; the number is not on a tick | $\\sqrt2$, $\\frac{\\sqrt3}{2}$, $-\\sqrt5$, $\\pi$, $\\frac{\\pi}{2}$, $e$ and similar |
 
 Every number in a game is different, and the line changes from number to number, so you have to read the line each time instead of remembering where things were.`,
@@ -535,7 +535,7 @@ Gambaran utuh bilangan-bilangan ini ada di [bilangan real](article:real-numbers)
         ),
       },
       {
-        q: L('Which math topics does Number Line practise?', 'Topik matematika apa yang dilatih Garis Bilangan?'),
+        q: L('Which math topics does Number Line practice?', 'Topik matematika apa yang dilatih Garis Bilangan?'),
         a: L(
           'Reading and placing integers, fractions, mixed numbers, decimals, percents and repeating decimals on a number line, negative numbers, scale and zooming, and estimating square roots, π and e between whole numbers.',
           'Membaca dan meletakkan bilangan bulat, pecahan, pecahan campuran, desimal, persen, dan desimal berulang pada garis bilangan, bilangan negatif, skala dan memperbesar, serta memperkirakan akar, π, dan e di antara bilangan bulat.',
@@ -714,11 +714,11 @@ Komputer yang salah hitung memasang kartu di tempat yang tidak cocok, mengambil 
       },
       {
         id: 'why-domino',
-        heading: L('Why practise math with dominoes?', 'Mengapa berlatih matematika dengan domino?'),
+        heading: L('Why practice math with dominoes?', 'Mengapa berlatih matematika dengan domino?'),
         text: L(
           `The one idea behind the game is that **one value has many names**. $3+4$, $10-3$ and $14\\div2$ all stand for $7$, and $\\frac12$, $\\frac36$ and $\\frac14+\\frac14$ all stand for the same number. To play, you have to work each half out and compare the results, which is how you check an equation, and a quick, correct answer is rewarded at once because it lets you play a tile.
 
-The integer kinds practise the sign rules, such as $4-(-2)=6$ and $(-2)\\times(-3)=6$; see [integers](article:integers). The fraction kind practises equal fractions and sums over a common denominator; see [rational numbers](article:rational-numbers). The last kind practises doing multiplication and division before addition and subtraction.`,
+The integer kinds practice the sign rules, such as $4-(-2)=6$ and $(-2)\\times(-3)=6$; see [integers](article:integers). The fraction kind practices equal fractions and sums over a common denominator; see [rational numbers](article:rational-numbers). The last kind practices doing multiplication and division before addition and subtraction.`,
           `Gagasan di balik game ini adalah bahwa **satu nilai punya banyak nama**. $3+4$, $10-3$, dan $14\\div2$ semuanya menyatakan $7$, dan $\\frac12$, $\\frac36$, dan $\\frac14+\\frac14$ semuanya menyatakan bilangan yang sama. Untuk bermain, kamu harus menghitung tiap sisi dan membandingkan hasilnya, seperti cara memeriksa sebuah persamaan, dan jawaban yang cepat dan benar langsung berbalas karena memungkinkanmu memasang kartu.
 
 Jenis bilangan bulat melatih aturan tanda, seperti $4-(-2)=6$ dan $(-2)\\times(-3)=6$; lihat [bilangan bulat](article:integers). Jenis pecahan melatih pecahan senilai dan penjumlahan dengan penyebut sama; lihat [bilangan rasional](article:rational-numbers). Jenis terakhir melatih pengerjaan perkalian dan pembagian sebelum penjumlahan dan pengurangan.`,
@@ -769,7 +769,7 @@ Jenis bilangan bulat melatih aturan tanda, seperti $4-(-2)=6$ dan $(-2)\\times(-
         ),
       },
       {
-        q: L('Which math topics does Math Domino practise?', 'Topik matematika apa yang dilatih Domino Matematika?'),
+        q: L('Which math topics does Math Domino practice?', 'Topik matematika apa yang dilatih Domino Matematika?'),
         a: L(
           'Adding and subtracting natural numbers, integers and decimals, multiplying and dividing (also with negative numbers), equal fractions and adding fractions, percents of a number, powers and roots, solving simple equations for x, and the order of operations.',
           'Menjumlah dan mengurangi bilangan asli, bilangan bulat, dan desimal, mengalikan dan membagi (juga dengan bilangan negatif), pecahan senilai dan penjumlahan pecahan, persen dari suatu bilangan, pangkat dan akar, menyelesaikan persamaan sederhana untuk x, serta urutan operasi hitung.',
@@ -844,7 +844,7 @@ Bila semua petak yang berisi hasilnya sudah terisi, gilirannya dilewati tanpa me
 
 The game never tells you the right answer; it only says, at the end, that the cell was not the product. That is what makes it a game of knowing your times table, not of clicking until something works.
 
-**Memorised mode** is on at first: it hides the product and the cells that hold it. Switch the help on to see them, for learning. At level 0 the help is always on.`,
+**Memorized mode** is on at first: it hides the product and the cells that hold it. Switch the help on to see them, for learning. At level 0 the help is always on.`,
           `Setelah kamu mengklik sebuah petak, kamu punya **5 detik** untuk memeriksanya. Tekan **Undo** bila ragu, atau **Yakin** untuk langsung lanjut. Bila waktunya habis dan petak itu bukan hasil kali kedua pion, **kamu kalah.** Petak yang sudah terisi langsung ditolak dan tidak merugikan apa-apa.
 
 Game tidak pernah memberi tahu jawaban yang benar; ia hanya mengatakan, di akhir, bahwa petak itu bukan hasil kali. Itulah yang membuatnya permainan untuk mengetahui tabel perkalianmu, bukan permainan mengklik sampai ada yang cocok.
@@ -896,9 +896,9 @@ Browser tuan rumah menjaga aturan, jadi bila tuan rumah keluar, ruangannya ditut
       },
       {
         id: 'why-multiplication-house',
-        heading: L('What does Multiplication House practise?', 'Apa yang dilatih Rumah Perkalian?'),
+        heading: L('What does Multiplication House practice?', 'Apa yang dilatih Rumah Perkalian?'),
         text: L(
-          `It practises your times table, because every turn asks for a new product that you must find yourself. Only a few products appear more than once, so each pair of pawns points at a small set of cells: you have to know the products, or find them by counting in steps.
+          `It practices your times table, because every turn asks for a new product that you must find yourself. Only a few products appear more than once, so each pair of pawns points at a small set of cells: you have to know the products, or find them by counting in steps.
 
 The move that wins is rarely the first one you see: you also look at what your pawn move leaves for your opponent. If you like this game, try **Addition House**, which has the same rules with the other operation.`,
           `Ia melatih tabel perkalianmu, karena setiap giliran meminta hasil kali baru yang harus kamu temukan sendiri. Hanya sedikit hasil kali yang muncul lebih dari sekali, jadi tiap pasangan pion menunjuk ke sekumpulan kecil petak: kamu harus tahu hasil kalinya, atau mencarinya dengan berhitung loncat.
@@ -1009,7 +1009,7 @@ Bila semua petak yang berisi hasilnya sudah terisi, gilirannya dilewati tanpa me
 
 The game never tells you the right answer; it only says, at the end, that the cell was not the sum. That is what makes it a game of knowing your addition facts, not of clicking until something works.
 
-**Memorised mode** is on at first: it hides the sum and the cells that hold it. Switch the help on to see them, for learning. At level 0 the help is always on.`,
+**Memorized mode** is on at first: it hides the sum and the cells that hold it. Switch the help on to see them, for learning. At level 0 the help is always on.`,
           `Setelah kamu mengklik sebuah petak, kamu punya **5 detik** untuk memeriksanya. Tekan **Undo** bila ragu, atau **Yakin** untuk langsung lanjut. Bila waktunya habis dan petak itu bukan hasil jumlah kedua pion, **kamu kalah.** Petak yang sudah terisi langsung ditolak dan tidak merugikan apa-apa.
 
 Game tidak pernah memberi tahu jawaban yang benar; ia hanya mengatakan, di akhir, bahwa petak itu bukan hasil jumlah. Itulah yang membuatnya permainan untuk mengetahui fakta penjumlahanmu, bukan permainan mengklik sampai ada yang cocok.
@@ -1061,9 +1061,9 @@ Browser tuan rumah menjaga aturan, jadi bila tuan rumah keluar, ruangannya ditut
       },
       {
         id: 'why-addition-house',
-        heading: L('What does Addition House practise?', 'Apa yang dilatih Rumah Penjumlahan?'),
+        heading: L('What does Addition House practice?', 'Apa yang dilatih Rumah Penjumlahan?'),
         text: L(
-          `It practises your addition facts, because every turn asks for a new sum that you must find yourself. Sums only run from 2 to 18, so every result sits on many cells and the board is quick and friendly for younger players; the game is about seeing which pawn move keeps your options open and blocks your opponent.
+          `It practices your addition facts, because every turn asks for a new sum that you must find yourself. Sums only run from 2 to 18, so every result sits on many cells and the board is quick and friendly for younger players; the game is about seeing which pawn move keeps your options open and blocks your opponent.
 
 The move that wins is rarely the first one you see: you also look at what your pawn move leaves for your opponent. If you like this game, try **Multiplication House**, which has the same rules with the other operation.`,
           `Ia melatih fakta penjumlahanmu, karena setiap giliran meminta hasil jumlah baru yang harus kamu temukan sendiri. Hasil jumlah hanya berkisar dari 2 sampai 18, jadi setiap hasil ada di banyak petak dan papannya cepat dan ramah untuk pemain yang lebih muda; yang dilatih adalah melihat gerakan pion mana yang menjaga pilihanmu tetap terbuka dan menghalangi lawan.
@@ -1171,7 +1171,7 @@ Langkah yang tidak boleh tidak diambil, dan sebuah pesan singkat menjelaskan seb
           `| Tile | What it looks like | What it does |
 |---|---|---|
 | Operator that never runs out | **blue**, solid border, such as $+1$ | works every time you step on it, so you can go back and forth to tune your number |
-| Operator used up once | **gold**, dashed border, such as $\\times7$ | works once; afterwards it is just empty floor |
+| Operator used up once | **gold**, dashed border, such as $\\times7$ | works once; afterward it is just empty floor |
 | Gate | **green**, with a condition such as $\\ge 6$, odd or prime | lets you through only if your value fits the condition; it never changes your value |
 | Exit | a flag, dark green | ends the level; with a condition it needs exactly that kind of value |
 | One-way tile | an arrow | you may step onto it from anywhere, but leave it only the way the arrow points |
@@ -1206,9 +1206,9 @@ Sebuah level terbuka bila level sebelumnya sudah selesai. Semua bab terbuka seja
       },
       {
         id: 'chapters',
-        heading: L('What do the chapters practise?', 'Apa yang dilatih tiap bab?'),
+        heading: L('What do the chapters practice?', 'Apa yang dilatih tiap bab?'),
         text: L(
-          `| Chapter | Levels | What you practise |
+          `| Chapter | Levels | What you practice |
 |---|---|---|
 | Arithmetic | 14 | adding, subtracting, multiplying and dividing in the right order, with tiles that are used up once |
 | Negatives | 14 | going below zero, flipping and folding the sign, and the cost of climbing back up |
@@ -1236,7 +1236,7 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
         id: 'think-backwards',
         heading: L('How do you solve a level?', 'Bagaimana cara menyelesaikan sebuah level?'),
         text: L(
-          `- **Start from the exit.** If the exit wants exactly 12, which tiles could give 12? Work backwards, gate by gate, to the number you start with.
+          `- **Start from the exit.** If the exit wants exactly 12, which tiles could give 12? Work backward, gate by gate, to the number you start with.
 - **Ask which tiles are used up once.** Spending a $\\times3$ early or late gives different numbers: $(2+1)\\times3 = 9$ but $2\\times3+1 = 7$.
 - **Look at parity.** If you start on an odd number and only add 2 and multiply by 3, you stay odd; an even exit means a tile that changes parity must be used.
 - **Use the tiles that never run out to tune.** A $+1$ and a $-1$ on blue let you walk back and forth to land on the exact value.
@@ -1298,7 +1298,7 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
       L('Inequalities, ranges and negative numbers', 'Pertidaksamaan, rentang, dan bilangan negatif'),
       L('Absolute value and changing the sign', 'Nilai mutlak dan mengubah tanda'),
       L('Primes, even and odd numbers, and multiples', 'Bilangan prima, genap, ganjil, dan kelipatan'),
-      L('Working backwards from a goal', 'Bekerja mundur dari sebuah tujuan'),
+      L('Working backward from a goal', 'Bekerja mundur dari sebuah tujuan'),
     ],
   },
   {
