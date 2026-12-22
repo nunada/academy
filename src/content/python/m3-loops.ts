@@ -422,9 +422,10 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Swap the break for continue in the code above. What is printed then?',
-                id: 'Ganti break menjadi continue pada kode di atas. Apa yang dicetak?',
+                en: 'Swap the break for continue in the code below. What is printed then?',
+                id: 'Ganti break menjadi continue pada kode di bawah. Apa yang dicetak?',
               },
+              code: 'for i in range(5):\n    if i == 2:\n        break\n    print(i)',
               options: [
                 { en: '0, 1, 3, 4', id: '0, 1, 3, 4' },
                 { en: '0 then 1', id: '0 lalu 1' },

@@ -299,7 +299,7 @@ export const m10s2: Submodule = {
             'Try it together: the range of the scores 12, 4, 9, 15, 7 and 11.',
             'Coba bersama: jangkauan nilai 12, 4, 9, 15, 7, dan 11.',
           ),
-          template: '\\text{max}-\\text{min}=___-___=___',
+          template: { en: '\\text{max}-\\text{min}=___-___=___', id: '\\text{maks}-\\text{min}=___-___=___' },
           blanks: ['15', '4', '11'],
           explain: L(
             'The biggest score is 15 and the smallest is 4, so the range is $15-4=11$. The range ignores every score in between.',

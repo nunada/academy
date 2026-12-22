@@ -283,8 +283,8 @@ export const module3: Module = {
               kind: 'game',
               id: 'k1',
               prompt: {
-                en: 'The state holds `base` and `height`. Write `start()` returning `{"base": 90, "height": 60}`. Write `draw` drawing the right triangle from the concept above, origin fixed at (60, 180). Write `update` returning the state unchanged.',
-                id: 'Keadaannya menyimpan `base` dan `height`. Tulis `start()` yang mengembalikan `{"base": 90, "height": 60}`. Tulis `draw` yang menggambar segitiga siku-siku dari konsep di atas, titik asal tetap di (60, 180). Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
+                en: 'The state holds `base` and `height`. Write `start()` returning `{"base": 90, "height": 60}`. Write `draw` drawing the right triangle from the concept step, origin fixed at (60, 180). Write `update` returning the state unchanged.',
+                id: 'Keadaannya menyimpan `base` dan `height`. Tulis `start()` yang mengembalikan `{"base": 90, "height": 60}`. Tulis `draw` yang menggambar segitiga siku-siku dari konsep sebelumnya, titik asal tetap di (60, 180). Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
               },
               starter:
                 'def start():\n    return {}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    return []\n',

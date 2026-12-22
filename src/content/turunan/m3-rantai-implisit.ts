@@ -92,8 +92,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y=(2x-1)^3$, what is the slope of its tangent line at $x=1$?',
-                id: 'Dengan membaca grafik $y=(2x-1)^3$ di atas, berapa kemiringan garis singgungnya di $x=1$?',
+                en: 'Reading the graph below of $y=(2x-1)^3$, what is the slope of its tangent line at $x=1$?',
+                id: 'Dengan membaca grafik $y=(2x-1)^3$ di bawah, berapa kemiringan garis singgungnya di $x=1$?',
               },
               figure: {
                 dim: 2,
@@ -134,7 +134,7 @@ export const module3: Module = {
                 { label: "y'(1) =", answer: 160 },
               ],
               hints: [
-                { en: 'This is the worked example above — check your formula matches, then substitute.', id: 'Ini contoh yang dikerjakan di atas — cocokkan rumusmu, lalu substitusikan.' },
+                { en: 'This is the worked example from earlier — check your formula matches, then substitute.', id: 'Ini contoh yang dikerjakan sebelumnya — cocokkan rumusmu, lalu substitusikan.' },
               ],
               explain: {
                 en: '$y\' = 10x(x^2+1)^4$, and $y\'(1) = 10(1)(2)^4 = 10 \\cdot 16 = 160$.',
@@ -258,7 +258,7 @@ export const module3: Module = {
                 { en: '$5(3)+1 = 16$, and $\\sqrt{16}=4$.', id: '$5(3)+1 = 16$, dan $\\sqrt{16}=4$.' },
               ],
               explain: {
-                en: '$y\' = \\dfrac{5}{2\\sqrt{5x+1}}$, and $y\'(3) = \\dfrac{5}{2(4)} = \\dfrac{5}{8} = 0{,}625$.',
+                en: '$y\' = \\dfrac{5}{2\\sqrt{5x+1}}$, and $y\'(3) = \\dfrac{5}{2(4)} = \\dfrac{5}{8} = 0.625$.',
                 id: '$y\' = \\dfrac{5}{2\\sqrt{5x+1}}$, dan $y\'(3) = \\dfrac{5}{2(4)} = \\dfrac{5}{8} = 0{,}625$.',
               },
             },
@@ -297,10 +297,16 @@ export const module3: Module = {
               { label: 'y\' =', formula: '2*((2*x+1)^2+1)*2*(2*x+1)*2', domain: [-1, 1] },
               { label: "y'(0) =", answer: 16 },
             ],
-            solution: [
-              'u=2x+1, \\ v=u^2+1, \\ y=v^2 \\Rightarrow y\' = 2v \\cdot 2u \\cdot 2 = 8uv',
-              '\\text{at } x=0: u=1, v=2 \\Rightarrow y\' = 8(1)(2) = 16',
-            ],
+            solution: {
+              en: [
+                'u=2x+1, \\ v=u^2+1, \\ y=v^2 \\Rightarrow y\' = 2v \\cdot 2u \\cdot 2 = 8uv',
+                '\\text{at } x=0: u=1, v=2 \\Rightarrow y\' = 8(1)(2) = 16',
+              ],
+              id: [
+                'u=2x+1, \\ v=u^2+1, \\ y=v^2 \\Rightarrow y\' = 2v \\cdot 2u \\cdot 2 = 8uv',
+                '\\text{di } x=0: u=1, v=2 \\Rightarrow y\' = 8(1)(2) = 16',
+              ],
+            },
           },
         ],
         hints: [
@@ -381,8 +387,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the tangent line at $A(3,4)$ on the circle above, what is $\\dfrac{dy}{dx}$ there?',
-                id: 'Dengan membaca garis singgung di $A(3,4)$ pada lingkaran di atas, berapakah $\\dfrac{dy}{dx}$ di situ?',
+                en: 'Reading the tangent line at $A(3,4)$ on the circle below, what is $\\dfrac{dy}{dx}$ there?',
+                id: 'Dengan membaca garis singgung di $A(3,4)$ pada lingkaran di bawah, berapakah $\\dfrac{dy}{dx}$ di situ?',
               },
               figure: {
                 dim: 2,
@@ -404,7 +410,7 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'The tangent runs from $(-1,7)$ to $(7,1)$: slope $= \\dfrac{1-7}{7-(-1)} = \\dfrac{-6}{8} = -0{,}75$, matching $-\\dfrac{3}{4}$ from $\\dfrac{dy}{dx}=-\\dfrac{x}{y}$ at $(3,4)$.',
+                en: 'The tangent runs from $(-1,7)$ to $(7,1)$: slope $= \\dfrac{1-7}{7-(-1)} = \\dfrac{-6}{8} = -0.75$, matching $-\\dfrac{3}{4}$ from $\\dfrac{dy}{dx}=-\\dfrac{x}{y}$ at $(3,4)$.',
                 id: 'Garis singgungnya berjalan dari $(-1,7)$ ke $(7,1)$: kemiringan $= \\dfrac{1-7}{7-(-1)} = \\dfrac{-6}{8} = -0{,}75$, cocok dengan $-\\dfrac{3}{4}$ dari $\\dfrac{dy}{dx}=-\\dfrac{x}{y}$ di $(3,4)$.',
               },
               hint: {
@@ -453,7 +459,7 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'One example, worked in full', id: 'Satu contoh, dikerjakan tuntas' },
               body: {
-                en: 'For $xy=6$, differentiate both sides:\n$$\\frac{d}{dx}(xy) = \\frac{d}{dx}(6) \\ \\Rightarrow \\ y + x\\frac{dy}{dx} = 0 \\ \\Rightarrow \\ \\frac{dy}{dx} = -\\frac{y}{x}$$\nAt the point $(2,3)$, which satisfies $xy=6$: $\\dfrac{dy}{dx} = -\\dfrac{3}{2} = -1{,}5$.\n\nA slightly busier example, $xy^2=8$, needs both rules on the same term: $\\dfrac{d}{dx}(xy^2) = (1)(y^2) + (x)(2y)\\dfrac{dy}{dx}$, product rule on the outside, chain rule on the $y^2$ that came along for the ride.',
+                en: 'For $xy=6$, differentiate both sides:\n$$\\frac{d}{dx}(xy) = \\frac{d}{dx}(6) \\ \\Rightarrow \\ y + x\\frac{dy}{dx} = 0 \\ \\Rightarrow \\ \\frac{dy}{dx} = -\\frac{y}{x}$$\nAt the point $(2,3)$, which satisfies $xy=6$: $\\dfrac{dy}{dx} = -\\dfrac{3}{2} = -1.5$.\n\nA slightly busier example, $xy^2=8$, needs both rules on the same term: $\\dfrac{d}{dx}(xy^2) = (1)(y^2) + (x)(2y)\\dfrac{dy}{dx}$, product rule on the outside, chain rule on the $y^2$ that came along for the ride.',
                 id: 'Untuk $xy=6$, turunkan kedua ruas:\n$$\\frac{d}{dx}(xy) = \\frac{d}{dx}(6) \\ \\Rightarrow \\ y + x\\frac{dy}{dx} = 0 \\ \\Rightarrow \\ \\frac{dy}{dx} = -\\frac{y}{x}$$\nDi titik $(2,3)$, yang memenuhi $xy=6$: $\\dfrac{dy}{dx} = -\\dfrac{3}{2} = -1{,}5$.\n\nContoh yang sedikit lebih ramai, $xy^2=8$, memerlukan kedua aturan pada suku yang sama: $\\dfrac{d}{dx}(xy^2) = (1)(y^2) + (x)(2y)\\dfrac{dy}{dx}$, aturan hasil kali di luar, aturan rantai pada $y^2$ yang ikut serta.',
               },
               figure: {
@@ -500,8 +506,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the tangent line at $A(2,3)$ on the curve $xy=6$ above, what is $\\dfrac{dy}{dx}$ there?',
-                id: 'Dengan membaca garis singgung di $A(2,3)$ pada kurva $xy=6$ di atas, berapakah $\\dfrac{dy}{dx}$ di situ?',
+                en: 'Reading the tangent line at $A(2,3)$ on the curve $xy=6$ below, what is $\\dfrac{dy}{dx}$ there?',
+                id: 'Dengan membaca garis singgung di $A(2,3)$ pada kurva $xy=6$ di bawah, berapakah $\\dfrac{dy}{dx}$ di situ?',
               },
               figure: {
                 dim: 2,
@@ -522,7 +528,7 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'The tangent runs from $(0,6)$ to $(4,0)$: slope $= \\dfrac{0-6}{4-0} = -1{,}5$, matching $-\\dfrac{y}{x} = -\\dfrac{3}{2}$ at $(2,3)$.',
+                en: 'The tangent runs from $(0,6)$ to $(4,0)$: slope $= \\dfrac{0-6}{4-0} = -1.5$, matching $-\\dfrac{y}{x} = -\\dfrac{3}{2}$ at $(2,3)$.',
                 id: 'Garis singgungnya berjalan dari $(0,6)$ ke $(4,0)$: kemiringan $= \\dfrac{0-6}{4-0} = -1{,}5$, cocok dengan $-\\dfrac{y}{x} = -\\dfrac{3}{2}$ di $(2,3)$.',
               },
               hint: {
@@ -542,7 +548,7 @@ export const module3: Module = {
                 { en: '$y^2 + 2xy\\dfrac{dy}{dx} = 0 \\Rightarrow \\dfrac{dy}{dx} = -\\dfrac{y^2}{2xy} = -\\dfrac{y}{2x}$.', id: '$y^2 + 2xy\\dfrac{dy}{dx} = 0 \\Rightarrow \\dfrac{dy}{dx} = -\\dfrac{y^2}{2xy} = -\\dfrac{y}{2x}$.' },
               ],
               explain: {
-                en: '$\\dfrac{dy}{dx} = -\\dfrac{y}{2x} = -\\dfrac{2}{4} = -0{,}5$.',
+                en: '$\\dfrac{dy}{dx} = -\\dfrac{y}{2x} = -\\dfrac{2}{4} = -0.5$.',
                 id: '$\\dfrac{dy}{dx} = -\\dfrac{y}{2x} = -\\dfrac{2}{4} = -0{,}5$.',
               },
             },
@@ -568,7 +574,10 @@ export const module3: Module = {
               id: 'Untuk $x^2+y^2=100$, tentukan $\\dfrac{dy}{dx}$ di $(6,8)$.',
             },
             blanks: [{ answer: -0.75 }],
-            solution: ['\\dfrac{dy}{dx} = -\\dfrac{x}{y} = -\\dfrac{6}{8} = -0{,}75'],
+            solution: {
+              en: ['\\dfrac{dy}{dx} = -\\dfrac{x}{y} = -\\dfrac{6}{8} = -0.75'],
+              id: ['\\dfrac{dy}{dx} = -\\dfrac{x}{y} = -\\dfrac{6}{8} = -0{,}75'],
+            },
           },
           {
             prompt: {
@@ -576,7 +585,10 @@ export const module3: Module = {
               id: 'Untuk $xy=10$, tentukan $\\dfrac{dy}{dx}$ di $(2,5)$.',
             },
             blanks: [{ answer: -2.5 }],
-            solution: ['\\dfrac{dy}{dx} = -\\dfrac{y}{x} = -\\dfrac{5}{2} = -2{,}5'],
+            solution: {
+              en: ['\\dfrac{dy}{dx} = -\\dfrac{y}{x} = -\\dfrac{5}{2} = -2.5'],
+              id: ['\\dfrac{dy}{dx} = -\\dfrac{y}{x} = -\\dfrac{5}{2} = -2{,}5'],
+            },
           },
           {
             prompt: {

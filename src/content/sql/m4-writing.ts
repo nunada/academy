@@ -377,8 +377,8 @@ export const module4: Module = {
                 id: 'Lihat barisnya, buka transaksi, lakukan perubahannya, periksa, dan baru setelah itu jadikan final.',
               },
               hint: {
-                en: 'Think about the safety habit described just above: you look before you leap, and you keep the door open to back out until you have confirmed the result.',
-                id: 'Pikirkan kebiasaan aman yang dijelaskan tepat di atas: kamu melihat dulu sebelum melangkah, dan kamu menjaga pintu tetap terbuka untuk mundur sampai kamu memastikan hasilnya.',
+                en: 'Think about the safety habit described earlier: you look before you leap, and you keep the door open to back out until you have confirmed the result.',
+                id: 'Pikirkan kebiasaan aman yang dijelaskan sebelumnya: kamu melihat dulu sebelum melangkah, dan kamu menjaga pintu tetap terbuka untuk mundur sampai kamu memastikan hasilnya.',
               },
             },
             {

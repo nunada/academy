@@ -281,7 +281,18 @@ export const module2: Module = {
               id: 'Semesta $\\{2, 3, 4, 5, 6, 7, 8, 9, 10\\}$. Misalkan $p(n)$: "$n$ prima" dan $q(n)$: "$n$ genap". Berapa jumlah semua $n$ dalam semesta yang membuat $p(n) \\Rightarrow q(n)$ benar?',
             },
             blanks: [{ answer: 39 }],
-            solution: ['p \\Rightarrow q\\text{ salah hanya ketika }n\\text{ prima dan ganjil: }n = 3, 5, 7.', '\\text{Sisanya membuatnya benar: }2, 4, 6, 8, 9, 10.', '2+4+6+8+9+10 = 39.'],
+            solution: {
+              en: [
+                'p \\Rightarrow q\\text{ is false only when }n\\text{ is prime and odd: }n = 3, 5, 7.',
+                '\\text{The rest make it true: }2, 4, 6, 8, 9, 10.',
+                '2+4+6+8+9+10 = 39.',
+              ],
+              id: [
+                'p \\Rightarrow q\\text{ salah hanya ketika }n\\text{ prima dan ganjil: }n = 3, 5, 7.',
+                '\\text{Sisanya membuatnya benar: }2, 4, 6, 8, 9, 10.',
+                '2+4+6+8+9+10 = 39.',
+              ],
+            },
           },
           {
             prompt: {
@@ -289,7 +300,18 @@ export const module2: Module = {
               id: 'Semesta yang sama, $p(n)$ dan $q(n)$ yang sama. Berapa jumlah semua $n$ yang membuat konversnya $q(n) \\Rightarrow p(n)$ benar?',
             },
             blanks: [{ answer: 26 }],
-            solution: ['q \\Rightarrow p\\text{ salah hanya ketika }n\\text{ genap dan bukan prima: }n = 4, 6, 8, 10.', '\\text{Sisanya membuatnya benar: }2, 3, 5, 7, 9.', '2+3+5+7+9 = 26.'],
+            solution: {
+              en: [
+                'q \\Rightarrow p\\text{ is false only when }n\\text{ is even and not prime: }n = 4, 6, 8, 10.',
+                '\\text{The rest make it true: }2, 3, 5, 7, 9.',
+                '2+3+5+7+9 = 26.',
+              ],
+              id: [
+                'q \\Rightarrow p\\text{ salah hanya ketika }n\\text{ genap dan bukan prima: }n = 4, 6, 8, 10.',
+                '\\text{Sisanya membuatnya benar: }2, 3, 5, 7, 9.',
+                '2+3+5+7+9 = 26.',
+              ],
+            },
           },
           {
             prompt: {
@@ -297,7 +319,16 @@ export const module2: Module = {
               id: 'Semesta yang sama, $p(n)$ dan $q(n)$ yang sama. Berapa jumlah semua $n$ yang membuat bikondisionalnya $p(n) \\Leftrightarrow q(n)$ benar?',
             },
             blanks: [{ answer: 11 }],
-            solution: ['p \\Leftrightarrow q\\text{ benar ketika keduanya sepakat: }n=2\\text{ (prima dan genap) dan }n=9\\text{ (bukan prima dan ganjil).}', '2+9 = 11.'],
+            solution: {
+              en: [
+                'p \\Leftrightarrow q\\text{ is true when the two agree: }n=2\\text{ (prime and even) and }n=9\\text{ (not prime and odd).}',
+                '2+9 = 11.',
+              ],
+              id: [
+                'p \\Leftrightarrow q\\text{ benar ketika keduanya sepakat: }n=2\\text{ (prima dan genap) dan }n=9\\text{ (bukan prima dan ganjil).}',
+                '2+9 = 11.',
+              ],
+            },
           },
         ],
         hints: [
@@ -333,7 +364,7 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'Three ways to rearrange p ⇒ q', id: 'Tiga cara menyusun ulang p ⇒ q' },
               body: {
-                en: 'From $p \\Rightarrow q$, three related statements are built:\n$$\\text{Konvers: } q \\Rightarrow p \\qquad \\text{Invers: } \\neg p \\Rightarrow \\neg q \\qquad \\text{Kontraposisi: } \\neg q \\Rightarrow \\neg p$$\nThe **converse** swaps hypothesis and conclusion. The **inverse** negates both, keeping the order. The **contrapositive** does both at once: swap **and** negate.\n\n"If a number is divisible by 4, then it is even" has converse "if a number is even, then it is divisible by 4" — true originally, but the converse is false ($6$ is even and not divisible by 4). Swapping the two roles is not a step that preserves truth.',
+                en: 'From $p \\Rightarrow q$, three related statements are built:\n$$\\text{Converse: } q \\Rightarrow p \\qquad \\text{Inverse: } \\neg p \\Rightarrow \\neg q \\qquad \\text{Contrapositive: } \\neg q \\Rightarrow \\neg p$$\nThe **converse** swaps hypothesis and conclusion. The **inverse** negates both, keeping the order. The **contrapositive** does both at once: swap **and** negate.\n\n"If a number is divisible by 4, then it is even" has converse "if a number is even, then it is divisible by 4" — true originally, but the converse is false ($6$ is even and not divisible by 4). Swapping the two roles is not a step that preserves truth.',
                 id: 'Dari $p \\Rightarrow q$, tiga pernyataan terkait dibangun:\n$$\\text{Konvers: } q \\Rightarrow p \\qquad \\text{Invers: } \\neg p \\Rightarrow \\neg q \\qquad \\text{Kontraposisi: } \\neg q \\Rightarrow \\neg p$$\n**Konvers** menukar hipotesis dan konklusi. **Invers** mengingkar keduanya, tetap dengan urutan semula. **Kontraposisi** melakukan keduanya sekaligus: menukar **dan** mengingkar.\n\n"Jika sebuah bilangan habis dibagi 4, maka bilangan itu genap" memiliki konvers "jika sebuah bilangan genap, maka bilangan itu habis dibagi 4" — semula benar, tetapi konversnya salah ($6$ genap dan tak habis dibagi 4). Menukar kedua perannya bukan langkah yang mempertahankan kebenaran.',
               },
             },
@@ -400,7 +431,7 @@ export const module2: Module = {
                 en: 'Complete the three statements built from $p \\Rightarrow q$.',
                 id: 'Lengkapi ketiga pernyataan yang dibangun dari $p \\Rightarrow q$.',
               },
-              template: '\\text{Konvers: } ___ \\qquad \\text{Invers: } ___ \\qquad \\text{Kontraposisi: } ___',
+              template: { en: '\\text{Converse: } ___ \\qquad \\text{Inverse: } ___ \\qquad \\text{Contrapositive: } ___', id: '\\text{Konvers: } ___ \\qquad \\text{Invers: } ___ \\qquad \\text{Kontraposisi: } ___' },
               blanks: ['q \\Rightarrow p', '\\neg p \\Rightarrow \\neg q', '\\neg q \\Rightarrow \\neg p'],
               explain: {
                 en: 'Converse swaps only; inverse negates only; contrapositive does both — and only the contrapositive is guaranteed to match the original\'s truth value.',
@@ -664,7 +695,18 @@ export const module2: Module = {
               id: 'Semesta $\\{2, 3, \\ldots, 12\\}$. Misalkan $p(n)$: "$n$ kelipatan $4$" dan $q(n)$: "$n$ genap". Setiap kelipatan $4$ genap, jadi $p(n) \\Rightarrow q(n)$ berlaku di seluruh semesta. Berapa jumlah semua $n$ dalam semesta yang membuat konversnya $q(n) \\Rightarrow p(n)$ benar?',
             },
             blanks: [{ answer: 59 }],
-            solution: ['\\text{Konversnya salah hanya ketika }n\\text{ genap tetapi bukan kelipatan }4\\text{: }n = 2, 6, 10.', '\\text{Sisa semesta membuatnya benar: }3, 4, 5, 7, 8, 9, 11, 12.', '3+4+5+7+8+9+11+12 = 59.'],
+            solution: {
+              en: [
+                '\\text{The converse is false only when }n\\text{ is even but not a multiple of }4\\text{: }n = 2, 6, 10.',
+                '\\text{The rest of the universe makes it true: }3, 4, 5, 7, 8, 9, 11, 12.',
+                '3+4+5+7+8+9+11+12 = 59.',
+              ],
+              id: [
+                '\\text{Konversnya salah hanya ketika }n\\text{ genap tetapi bukan kelipatan }4\\text{: }n = 2, 6, 10.',
+                '\\text{Sisa semesta membuatnya benar: }3, 4, 5, 7, 8, 9, 11, 12.',
+                '3+4+5+7+8+9+11+12 = 59.',
+              ],
+            },
           },
           {
             prompt: {
@@ -672,7 +714,18 @@ export const module2: Module = {
               id: 'Semesta $\\{1, 2, \\ldots, 10\\}$. Misalkan $p(n)$: "$n$ ganjil" dan $q(n)$: "$n$ kelipatan $3$". Berapa jumlah semua $n$ dalam semesta yang membuat $\\neg(p(n) \\lor q(n))$ benar?',
             },
             blanks: [{ answer: 24 }],
-            solution: ['\\neg(p \\lor q)\\text{ benar tepat ketika }n\\text{ genap dan bukan kelipatan }3\\text{ — De Morgan, }\\neg p \\land \\neg q.', '\\text{Anggota yang memenuhi: }2, 4, 8, 10.', '2+4+8+10 = 24.'],
+            solution: {
+              en: [
+                '\\neg(p \\lor q)\\text{ is true exactly when }n\\text{ is even and not a multiple of }3\\text{ — De Morgan, }\\neg p \\land \\neg q.',
+                '\\text{Members that satisfy it: }2, 4, 8, 10.',
+                '2+4+8+10 = 24.',
+              ],
+              id: [
+                '\\neg(p \\lor q)\\text{ benar tepat ketika }n\\text{ genap dan bukan kelipatan }3\\text{ — De Morgan, }\\neg p \\land \\neg q.',
+                '\\text{Anggota yang memenuhi: }2, 4, 8, 10.',
+                '2+4+8+10 = 24.',
+              ],
+            },
           },
           {
             prompt: {
@@ -680,7 +733,18 @@ export const module2: Module = {
               id: 'Semesta $\\{1, 2, \\ldots, 10\\}$. Misalkan $r(n)$: "$n$ kelipatan $2$" dan $s(n)$: "$n$ kelipatan $3$". Dengan membaca $\\neg r(n) \\land s(n) \\lor r(n)$ menurut kesepakatan sebagai $(\\neg r(n) \\land s(n)) \\lor r(n)$, berapa jumlah semua $n$ yang membuatnya benar?',
             },
             blanks: [{ answer: 42 }],
-            solution: ['(\\neg r \\land s) \\lor r \\equiv r \\lor s\\text{: jika }r\\text{ benar sudah cukup; jika }r\\text{ salah, tersisa }s\\text{ saja.}', '\\text{Benar tepat ketika }n\\text{ kelipatan }2\\text{ atau }3\\text{: semua anggota semesta kecuali }1, 5, 7.', '\\text{Jumlah seluruh semesta adalah }55\\text{; }55 - (1+5+7) = 42.'],
+            solution: {
+              en: [
+                '(\\neg r \\land s) \\lor r \\equiv r \\lor s\\text{: if }r\\text{ is true that is enough; if }r\\text{ is false, what remains is }s\\text{ alone.}',
+                '\\text{True exactly when }n\\text{ is a multiple of }2\\text{ or }3\\text{: every member of the universe except }1, 5, 7.',
+                '\\text{The whole universe sums to }55\\text{; }55 - (1+5+7) = 42.',
+              ],
+              id: [
+                '(\\neg r \\land s) \\lor r \\equiv r \\lor s\\text{: jika }r\\text{ benar sudah cukup; jika }r\\text{ salah, tersisa }s\\text{ saja.}',
+                '\\text{Benar tepat ketika }n\\text{ kelipatan }2\\text{ atau }3\\text{: semua anggota semesta kecuali }1, 5, 7.',
+                '\\text{Jumlah seluruh semesta adalah }55\\text{; }55 - (1+5+7) = 42.',
+              ],
+            },
           },
         ],
         hints: [

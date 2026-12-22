@@ -319,8 +319,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'In the figure above, at roughly what value of $c$ do the two dots merge into one?',
-                id: 'Pada gambar di atas, kira-kira di nilai $c$ berapa kedua titik menyatu menjadi satu?',
+                en: 'In the figure below, at roughly what value of $c$ do the two dots merge into one?',
+                id: 'Pada gambar di bawah, kira-kira di nilai $c$ berapa kedua titik menyatu menjadi satu?',
               },
               figure: {
                 dim: 2,
@@ -379,7 +379,7 @@ export const module3: Module = {
                 { en: '$a=1, b=-2, c=-2$.', id: '$a=1, b=-2, c=-2$.' },
               ],
               explain: {
-                en: '$x = \\dfrac{2\\pm\\sqrt{4+8}}{2} = 1\\pm\\sqrt{3}$; the larger solution is $1+\\sqrt{3}\\approx 2{,}73$.',
+                en: '$x = \\dfrac{2\\pm\\sqrt{4+8}}{2} = 1\\pm\\sqrt{3}$; the larger solution is $1+\\sqrt{3}\\approx 2.73$.',
                 id: '$x = \\dfrac{2\\pm\\sqrt{4+8}}{2} = 1\\pm\\sqrt{3}$; solusi yang lebih besar adalah $1+\\sqrt{3}\\approx 2{,}73$.',
               },
             },
@@ -402,12 +402,18 @@ export const module3: Module = {
           {
             prompt: { en: 'Solve $x^2 + 2x - 15 = 0$. Give the positive solution.', id: 'Selesaikan $x^2 + 2x - 15 = 0$. Berikan solusi positifnya.' },
             blanks: [{ answer: 3 }],
-            solution: ['x^2+2x-15=(x+5)(x-3)=0 \\Rightarrow x=-5 \\text{ or } x=3'],
+            solution: {
+              en: ['x^2+2x-15=(x+5)(x-3)=0 \\Rightarrow x=-5 \\text{ or } x=3'],
+              id: ['x^2+2x-15=(x+5)(x-3)=0 \\Rightarrow x=-5 \\text{ atau } x=3'],
+            },
           },
           {
             prompt: { en: 'Solve $x^2 - 6x + 4 = 0$ by completing the square. Give the larger solution. (Round to two decimal places.)', id: 'Selesaikan $x^2 - 6x + 4 = 0$ dengan melengkapkan kuadrat. Berikan solusi yang lebih besar. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 3 + Math.sqrt(5), tol: 0.01 }],
-            solution: ['(x-3)^2=5 \\Rightarrow x=3\\pm\\sqrt5, \\text{ larger is } 3+\\sqrt5\\approx5{,}24'],
+            solution: {
+              en: ['(x-3)^2=5 \\Rightarrow x=3\\pm\\sqrt5, \\text{ larger is } 3+\\sqrt5\\approx5.24'],
+              id: ['(x-3)^2=5 \\Rightarrow x=3\\pm\\sqrt5, \\text{ yang lebih besar adalah } 3+\\sqrt5\\approx5{,}24'],
+            },
           },
           {
             prompt: { en: 'Find the discriminant of $5x^2 + 2x + 1 = 0$.', id: 'Cari diskriminan dari $5x^2 + 2x + 1 = 0$.' },
@@ -496,8 +502,8 @@ export const module3: Module = {
                 id: 'Menghilangkan penyebut memberi $x=9$ atau $x=-3$, tetapi $x=-3$ ekstraneus sebab membuat penyebut aslinya nol. Hanya $x=9$ yang sah.',
               },
               hint: {
-                en: 'This is the exact equation worked out in the concept above — clear the denominators, solve the quadratic, then reject whichever candidate breaks an original denominator.',
-                id: 'Ini persis persamaan yang dikerjakan pada konsep di atas — hilangkan penyebutnya, selesaikan kuadratnya, lalu tolak kandidat mana pun yang membuat penyebut aslinya nol.',
+                en: 'This is the exact equation worked out in the concept step — clear the denominators, solve the quadratic, then reject whichever candidate breaks an original denominator.',
+                id: 'Ini persis persamaan yang dikerjakan pada konsep sebelumnya — hilangkan penyebutnya, selesaikan kuadratnya, lalu tolak kandidat mana pun yang membuat penyebut aslinya nol.',
               },
             },
             {
@@ -583,8 +589,8 @@ export const module3: Module = {
                 id: 'Memisalkan $W=x^{1/6}$ memberi $W^2-W-2=(W-2)(W+1)=0$; menolak akar negatif $W=-1$ menyisakan $W=2$, sehingga $x=2^6=64$.',
               },
               hint: {
-                en: 'This is the exact equation worked out in the concept above — substitute, solve the quadratic in $W$, reject the root an even root can\'t produce, then undo the substitution.',
-                id: 'Ini persis persamaan yang dikerjakan pada konsep di atas — substitusikan, selesaikan kuadrat dalam $W$, tolak akar yang tak mungkin dihasilkan akar genap, lalu batalkan substitusinya.',
+                en: 'This is the exact equation worked out in the concept step — substitute, solve the quadratic in $W$, reject the root an even root can\'t produce, then undo the substitution.',
+                id: 'Ini persis persamaan yang dikerjakan pada konsep sebelumnya — substitusikan, selesaikan kuadrat dalam $W$, tolak akar yang tak mungkin dihasilkan akar genap, lalu batalkan substitusinya.',
               },
             },
             {
@@ -599,7 +605,7 @@ export const module3: Module = {
                 { en: 'Let $W=x^2$; solve $W^2-8W+8=0$, then take the positive square root of the larger $W$.', id: 'Misalkan $W=x^2$; selesaikan $W^2-8W+8=0$, lalu ambil akar kuadrat positif dari $W$ yang lebih besar.' },
               ],
               explain: {
-                en: '$W=4\\pm2\\sqrt2$; the larger root is $x=\\sqrt{4+2\\sqrt2}\\approx2{,}61$.',
+                en: '$W=4\\pm2\\sqrt2$; the larger root is $x=\\sqrt{4+2\\sqrt2}\\approx2.61$.',
                 id: '$W=4\\pm2\\sqrt2$; akar yang lebih besar adalah $x=\\sqrt{4+2\\sqrt2}\\approx2{,}61$.',
               },
             },
@@ -747,8 +753,8 @@ export const module3: Module = {
                 id: 'FOIL dengan $i^2=-1$: $12-6i+20i-10i^2 = 12+14i+10 = 22+14i$.',
               },
               hint: {
-                en: 'This is the exact product worked out in the concept above — FOIL it out, then replace $i^2$ with $-1$ before combining terms.',
-                id: 'Ini persis hasil kali yang dikerjakan pada konsep di atas — FOIL dulu, lalu ganti $i^2$ dengan $-1$ sebelum menggabungkan suku.',
+                en: 'This is the exact product worked out in the concept step — FOIL it out, then replace $i^2$ with $-1$ before combining terms.',
+                id: 'Ini persis hasil kali yang dikerjakan pada konsep sebelumnya — FOIL dulu, lalu ganti $i^2$ dengan $-1$ sebelum menggabungkan suku.',
               },
             },
             {
@@ -785,7 +791,10 @@ export const module3: Module = {
           {
             prompt: { en: 'Solve $x = \\sqrt{x + 2}$, giving only the valid solution.', id: 'Selesaikan $x = \\sqrt{x + 2}$, berikan hanya solusi yang sah.' },
             blanks: [{ answer: 2 }],
-            solution: ['x^2=x+2 \\Rightarrow x^2-x-2=0 \\Rightarrow (x-2)(x+1)=0; \\ x=-1 \\text{ is extraneous (LHS negative), so } x=2'],
+            solution: {
+              en: ['x^2=x+2 \\Rightarrow x^2-x-2=0 \\Rightarrow (x-2)(x+1)=0; \\ x=-1 \\text{ is extraneous (LHS negative), so } x=2'],
+              id: ['x^2=x+2 \\Rightarrow x^2-x-2=0 \\Rightarrow (x-2)(x+1)=0; \\ x=-1 \\text{ adalah solusi semu (ruas kiri negatif), jadi } x=2'],
+            },
           },
           {
             prompt: { en: 'Solve $x^{2/3} = 4$, giving the positive solution.', id: 'Selesaikan $x^{2/3} = 4$, berikan solusi positifnya.' },
@@ -795,7 +804,10 @@ export const module3: Module = {
           {
             prompt: { en: 'Find the real part of $\\dfrac{1+i}{1-i}$.', id: 'Cari bagian real dari $\\dfrac{1+i}{1-i}$.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\dfrac{1+i}{1-i}\\cdot\\dfrac{1+i}{1+i} = \\dfrac{(1+i)^2}{2} = \\dfrac{2i}{2} = i, \\text{ real part } 0'],
+            solution: {
+              en: ['\\dfrac{1+i}{1-i}\\cdot\\dfrac{1+i}{1+i} = \\dfrac{(1+i)^2}{2} = \\dfrac{2i}{2} = i, \\text{ real part } 0'],
+              id: ['\\dfrac{1+i}{1-i}\\cdot\\dfrac{1+i}{1+i} = \\dfrac{(1+i)^2}{2} = \\dfrac{2i}{2} = i, \\text{ bagian real } 0'],
+            },
           },
         ],
         hints: [
@@ -882,8 +894,8 @@ export const module3: Module = {
                 id: '$200x+75{.}000=115{.}000 \\Rightarrow 200x=40{.}000 \\Rightarrow x=200$ km.',
               },
               hint: {
-                en: 'This follows the same four guidelines as the worked car-rental example above — the per-km rate times $x$, plus the fixed daily cost for the number of days, equals the total bill.',
-                id: 'Ini mengikuti empat pedoman yang sama seperti contoh sewa mobil yang dikerjakan di atas — laju per km dikali $x$, ditambah biaya harian tetap untuk jumlah harinya, sama dengan total tagihan.',
+                en: 'This follows the same four guidelines as the car-rental example worked earlier — the per-km rate times $x$, plus the fixed daily cost for the number of days, equals the total bill.',
+                id: 'Ini mengikuti empat pedoman yang sama seperti contoh sewa mobil yang dikerjakan sebelumnya — laju per km dikali $x$, ditambah biaya harian tetap untuk jumlah harinya, sama dengan total tagihan.',
               },
             },
             {
@@ -989,14 +1001,14 @@ export const module3: Module = {
               id: 'f1',
               math: true,
               prompt: {
-                en: 'Solve $w(w+5) = 500$ for the positive value of $w$. (Round to two decimal places.)',
-                id: 'Selesaikan $w(w+5) = 500$ untuk nilai positif $w$. (Bulatkan ke dua desimal.)',
+                en: 'Solve $w(w+5) = 500$ for the positive value of $w$.',
+                id: 'Selesaikan $w(w+5) = 500$ untuk nilai positif $w$.',
               },
               template: 'w^2+5w-500=0 \\ \\Rightarrow \\ w = ___',
-              blanks: ['20.85'],
+              blanks: ['20'],
               explain: {
-                en: 'By the Quadratic Formula, $w=\\dfrac{-5+\\sqrt{25+2000}}{2}=\\dfrac{-5+\\sqrt{2025}}{2}=\\dfrac{-5+45}{2}=20$. (Note: $\\sqrt{2025}=45$ exactly, giving $w=20$ — round only if your intermediate steps used a decimal approximation.)',
-                id: 'Dengan Rumus Kuadrat, $w=\\dfrac{-5+\\sqrt{25+2000}}{2}=\\dfrac{-5+\\sqrt{2025}}{2}=\\dfrac{-5+45}{2}=20$. (Catatan: $\\sqrt{2025}=45$ persis, memberi $w=20$ — bulatkan hanya jika langkah antaramu memakai pendekatan desimal.)',
+                en: 'By the Quadratic Formula, $w=\\dfrac{-5+\\sqrt{25+2000}}{2}=\\dfrac{-5+\\sqrt{2025}}{2}=\\dfrac{-5+45}{2}=20$.',
+                id: 'Dengan Rumus Kuadrat, $w=\\dfrac{-5+\\sqrt{25+2000}}{2}=\\dfrac{-5+\\sqrt{2025}}{2}=\\dfrac{-5+45}{2}=20$.',
               },
               hint: {
                 en: 'Apply the Quadratic Formula to $w^2+5w-500=0$, and reject the negative root — a width can\'t be negative.',
@@ -1037,7 +1049,10 @@ export const module3: Module = {
           {
             prompt: { en: '﹩20,000 is split between accounts at $7\\%$ and $4\\%$, earning ﹩1160 per year. Find the amount at $7\\%$.', id: 'Rp20.000 dibagi ke rekening berbunga $7\\%$ dan $4\\%$, menghasilkan Rp1.160 per tahun. Cari jumlah pada $7\\%$.' },
             blanks: [{ answer: 12000 }],
-            solution: ['0.07x+0.04(20{,}000-x)=1160 \\Rightarrow 0.03x=360 \\Rightarrow x=12{,}000'],
+            solution: {
+              en: ['0.07x+0.04(20{,}000-x)=1160 \\Rightarrow 0.03x=360 \\Rightarrow x=12{,}000'],
+              id: ['0{,}07x+0{,}04(20{.}000-x)=1160 \\Rightarrow 0{,}03x=360 \\Rightarrow x=12{.}000'],
+            },
           },
           {
             prompt: { en: 'A rectangular lot is $3$ ft longer than it is wide, with area $154 \\text{ ft}^2$. Find the width.', id: 'Lahan persegi panjang $3$ m lebih panjang dari lebarnya, dengan luas $154 \\text{ m}^2$. Cari lebarnya.' },

@@ -191,7 +191,7 @@ export const module1: Module = {
                 items: [
                   { t: 'curve', f: 'x^2', color: 'a' },
                   { t: 'point', at: [3, 9], label: 'A' },
-                  { t: 'seg', from: [1, 3], to: [5, 15], color: 'b' },
+                  { t: 'seg', from: [1.5, 0], to: [3.5, 12], color: 'b' },
                 ],
                 caption: {
                   en: 'The tangent line at $(3,9)$ has slope $6$, exactly the value the limit computed — a picture of the number the algebra just found.',
@@ -237,7 +237,7 @@ export const module1: Module = {
                 items: [
                   { t: 'curve', f: 'x^2', color: 'a' },
                   { t: 'point', at: [3, 9], label: 'A' },
-                  { t: 'seg', from: [1, 3], to: [5, 15], color: 'b' },
+                  { t: 'seg', from: [1.5, 0], to: [3.5, 12], color: 'b' },
                 ],
               },
               options: [
@@ -248,8 +248,8 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'The tangent line rises from $(1,3)$ to $(5,15)$: slope $= \\dfrac{15-3}{5-1} = \\dfrac{12}{4} = 6$.',
-                id: 'Garis singgungnya naik dari $(1,3)$ ke $(5,15)$: kemiringan $= \\dfrac{15-3}{5-1} = \\dfrac{12}{4} = 6$.',
+                en: 'The tangent line passes through $(2,3)$ and $(3,9)$: slope $= \\dfrac{9-3}{3-2} = 6$.',
+                id: 'Garis singgungnya melalui $(2,3)$ dan $(3,9)$: kemiringan $= \\dfrac{9-3}{3-2} = 6$.',
               },
               hint: {
                 en: 'Pick two points the drawn line clearly passes through and compute rise over run between them, exactly as you would for any straight line.',
@@ -407,8 +407,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the two graphs above ($f(x)=x^2$ and $f\'(x)=2x$), on which interval is $f\'(x)$ negative?',
-                id: 'Dengan membaca kedua grafik di atas ($f(x)=x^2$ dan $f\'(x)=2x$), pada selang mana $f\'(x)$ negatif?',
+                en: 'Reading the two graphs below ($f(x)=x^2$ and $f\'(x)=2x$), on which interval is $f\'(x)$ negative?',
+                id: 'Dengan membaca kedua grafik di bawah ($f(x)=x^2$ dan $f\'(x)=2x$), pada selang mana $f\'(x)$ negatif?',
               },
               figure: {
                 dim: 2,
@@ -471,8 +471,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'One implication, and not the other way around', id: 'Satu akibat, dan tak berlaku sebaliknya' },
               body: {
-                en: 'If $f\'(a)$ exists, then $f$ is **continuous at $a$**. The difference quotient having a finite limit forces $f(a+h) - f(a) \\to 0$ as $h \\to 0$, which is exactly $\\lim_{x\\to a} f(x) = f(a)$ — continuity, from Module 4 of the last course.\n\nThe arrow runs only one way. $f(x) = |x|$ is continuous everywhere, including at $x=0$ — no hole, no jump, no run-away — yet, as the next page shows, it has no derivative there at all. **Differentiable implies continuous; continuous does not imply differentiable.** Differentiability is the stronger, harder-to-earn condition.',
-                id: 'Jika $f\'(a)$ ada, maka $f$ **kontinu di $a$**. Hasil bagi selisih yang mempunyai limit berhingga memaksa $f(a+h) - f(a) \\to 0$ saat $h \\to 0$, dan itu persis $\\lim_{x\\to a} f(x) = f(a)$ — kekontinuan, dari Modul 4 kursus sebelumnya.\n\nPanahnya hanya berlaku satu arah. $f(x) = |x|$ kontinu di mana-mana, termasuk di $x=0$ — tak berlubang, tak melompat, tak lari — namun, seperti ditunjukkan halaman berikutnya, ia sama sekali tak punya turunan di situ. **Terdiferensial mengakibatkan kontinu; kontinu tak mengakibatkan terdiferensial.** Keterdiferensialan adalah syarat yang lebih kuat, lebih sulit dipenuhi.',
+                en: 'If $f\'(a)$ exists, then $f$ is **continuous at $a$**. The difference quotient having a finite limit forces $f(a+h) - f(a) \\to 0$ as $h \\to 0$, which is exactly $\\lim_{x\\to a} f(x) = f(a)$ — continuity, from Module 5 of the last course.\n\nThe arrow runs only one way. $f(x) = |x|$ is continuous everywhere, including at $x=0$ — no hole, no jump, no run-away — yet, as the next page shows, it has no derivative there at all. **Differentiable implies continuous; continuous does not imply differentiable.** Differentiability is the stronger, harder-to-earn condition.',
+                id: 'Jika $f\'(a)$ ada, maka $f$ **kontinu di $a$**. Hasil bagi selisih yang mempunyai limit berhingga memaksa $f(a+h) - f(a) \\to 0$ saat $h \\to 0$, dan itu persis $\\lim_{x\\to a} f(x) = f(a)$ — kekontinuan, dari Modul 5 kursus sebelumnya.\n\nPanahnya hanya berlaku satu arah. $f(x) = |x|$ kontinu di mana-mana, termasuk di $x=0$ — tak berlubang, tak melompat, tak lari — namun, seperti ditunjukkan halaman berikutnya, ia sama sekali tak punya turunan di situ. **Terdiferensial mengakibatkan kontinu; kontinu tak mengakibatkan terdiferensial.** Keterdiferensialan adalah syarat yang lebih kuat, lebih sulit dipenuhi.',
               },
             },
             {
@@ -528,8 +528,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph of $y=|x|$ above, why does no single tangent line make sense at $x=0$?',
-                id: 'Dengan membaca grafik $y=|x|$ di atas, mengapa tak ada satu garis singgung pun yang masuk akal di $x=0$?',
+                en: 'Reading the graph of $y=|x|$ below, why does no single tangent line make sense at $x=0$?',
+                id: 'Dengan membaca grafik $y=|x|$ di bawah, mengapa tak ada satu garis singgung pun yang masuk akal di $x=0$?',
               },
               figure: {
                 dim: 2,
@@ -619,7 +619,10 @@ export const module1: Module = {
               { label: '\\lim_{t \\to 0^-} =', answer: -1 },
               { label: '\\lim_{t \\to 0^+} =', answer: 1 },
             ],
-            solution: ['\\text{Same corner shape as } |x|, \\text{ relocated to } x=-3'],
+            solution: {
+              en: ['\\text{Same corner shape as } |x|, \\text{ relocated to } x=-3'],
+              id: ['\\text{Bentuk sudut yang sama seperti } |x|, \\text{ dipindah ke } x=-3'],
+            },
           },
         ],
         hints: [

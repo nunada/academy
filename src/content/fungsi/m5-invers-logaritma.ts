@@ -260,12 +260,20 @@ export const module5: Module = {
                 },
                 { en: 'For the others, ask "what input would $f$ have needed to give this?"', id: 'Untuk sisanya, tanyakan "input apa yang dibutuhkan $f$ untuk menghasilkan ini?"' },
               ],
-              solution: [
-                'f^{-1}(x) = \\tfrac{x-3}{2}',
-                'f^{-1}(7) = \\tfrac{7-3}{2} = 2',
-                'f^{-1}(0) = \\tfrac{-3}{2} = -1{,}5',
-                'g^{-1}(9) = \\sqrt[3]{8} = 2',
-              ],
+              solution: {
+                en: [
+                  'f^{-1}(x) = \\tfrac{x-3}{2}',
+                  'f^{-1}(7) = \\tfrac{7-3}{2} = 2',
+                  'f^{-1}(0) = \\tfrac{-3}{2} = -1.5',
+                  'g^{-1}(9) = \\sqrt[3]{8} = 2',
+                ],
+                id: [
+                  'f^{-1}(x) = \\tfrac{x-3}{2}',
+                  'f^{-1}(7) = \\tfrac{7-3}{2} = 2',
+                  'f^{-1}(0) = \\tfrac{-3}{2} = -1{,}5',
+                  'g^{-1}(9) = \\sqrt[3]{8} = 2',
+                ],
+              },
               explain: {
                 en: 'Check the first: $f(2) = 7$. That round trip is the definition, and it costs one line to run.',
                 id: 'Periksa yang pertama: $f(2) = 7$. Perjalanan bolak-balik itulah definisinya, dan hanya butuh satu baris untuk menjalankannya.',
@@ -335,8 +343,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Looking at the graph above, which of the three inverse functions has domain all of $R$ — it never stops at a vertical edge?',
-                id: 'Melihat grafik di atas, fungsi invers manakah yang berdomain seluruh $R$ — tak pernah berhenti di tepi tegak?',
+                en: 'Looking at the graph below, which of the three inverse functions has domain all of $R$ — it never stops at a vertical edge?',
+                id: 'Melihat grafik di bawah, fungsi invers manakah yang berdomain seluruh $R$ — tak pernah berhenti di tepi tegak?',
               },
               figure: {
                 dim: 2,
@@ -429,11 +437,18 @@ export const module5: Module = {
               { label: 'g^{-1}(3) =', answer: 13 },
               { label: 'x_{\\min} =', answer: 0 },
             ],
-            solution: [
-              'y = \\sqrt{x-4} \\Rightarrow x = \\sqrt{y-4} \\Rightarrow g^{-1}(x) = x^2 + 4',
-              'g^{-1}(3) = 9 + 4 = 13',
-              '\\text{range } g = [0,\\infty) \\Rightarrow \\text{domain } g^{-1} = [0,\\infty)',
-            ],
+            solution: {
+              en: [
+                'y = \\sqrt{x-4} \\Rightarrow x = \\sqrt{y-4} \\Rightarrow g^{-1}(x) = x^2 + 4',
+                'g^{-1}(3) = 9 + 4 = 13',
+                '\\text{range } g = [0,\\infty) \\Rightarrow \\text{domain } g^{-1} = [0,\\infty)',
+              ],
+              id: [
+                'y = \\sqrt{x-4} \\Rightarrow x = \\sqrt{y-4} \\Rightarrow g^{-1}(x) = x^2 + 4',
+                'g^{-1}(3) = 9 + 4 = 13',
+                '\\text{daerah hasil } g = [0,\\infty) \\Rightarrow \\text{domain } g^{-1} = [0,\\infty)',
+              ],
+            },
           },
           {
             prompt: {
@@ -444,10 +459,16 @@ export const module5: Module = {
               { label: '\\arccos 0 =', answer: Math.PI / 2 },
               { label: '\\arctan(-1) =', answer: -Math.PI / 4 },
             ],
-            solution: [
-              '\\cos\\tfrac{\\pi}{2} = 0 \\text{ dan } \\tfrac{\\pi}{2} \\in [0, \\pi]',
-              '\\tan\\left(-\\tfrac{\\pi}{4}\\right) = -1 \\text{ dan } -\\tfrac{\\pi}{4} \\in \\left(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right)',
-            ],
+            solution: {
+              en: [
+                '\\cos\\tfrac{\\pi}{2} = 0 \\text{ and } \\tfrac{\\pi}{2} \\in [0, \\pi]',
+                '\\tan\\left(-\\tfrac{\\pi}{4}\\right) = -1 \\text{ and } -\\tfrac{\\pi}{4} \\in \\left(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right)',
+              ],
+              id: [
+                '\\cos\\tfrac{\\pi}{2} = 0 \\text{ dan } \\tfrac{\\pi}{2} \\in [0, \\pi]',
+                '\\tan\\left(-\\tfrac{\\pi}{4}\\right) = -1 \\text{ dan } -\\tfrac{\\pi}{4} \\in \\left(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}\\right)',
+              ],
+            },
           },
         ],
         hints: [
@@ -653,12 +674,12 @@ export const module5: Module = {
               ],
               answer: 2,
               explain: {
-                en: 'A sum inside a logarithm cannot be split at all. Test it: $\\log(1 + 9) = \\log 10 = 1$, but $\\log 1 + \\log 9 \\approx 0{,}95$. One counterexample settles it.',
+                en: 'A sum inside a logarithm cannot be split at all. Test it: $\\log(1 + 9) = \\log 10 = 1$, but $\\log 1 + \\log 9 \\approx 0.95$. One counterexample settles it.',
                 id: 'Penjumlahan di dalam logaritma sama sekali tak bisa dipecah. Ujilah: $\\log(1 + 9) = \\log 10 = 1$, sedangkan $\\log 1 + \\log 9 \\approx 0{,}95$. Satu contoh penyangkal sudah cukup.',
               },
               hint: {
-                en: 'Three of the four options match a law from the concept above exactly — product, power, or quotient. The remaining one involves an operation the laws never mention doing anything special with.',
-                id: 'Tiga dari empat pilihan cocok persis dengan salah satu hukum pada konsep di atas — hasil kali, pangkat, atau hasil bagi. Yang tersisa melibatkan operasi yang tak pernah disebut hukumnya melakukan apa pun yang istimewa.',
+                en: 'Three of the four options match a law from the concept step exactly — product, power, or quotient. The remaining one involves an operation the laws never mention doing anything special with.',
+                id: 'Tiga dari empat pilihan cocok persis dengan salah satu hukum pada konsep sebelumnya — hasil kali, pangkat, atau hasil bagi. Yang tersisa melibatkan operasi yang tak pernah disebut hukumnya melakukan apa pun yang istimewa.',
               },
             },
             {
@@ -686,7 +707,7 @@ export const module5: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'By the product law, $\\ln(2x) = \\ln 2 + \\ln x$ — a constant added **outside** the function, which Module 2 taught is a vertical shift, here by $\\ln 2 \\approx 0{,}69$.',
+                en: 'By the product law, $\\ln(2x) = \\ln 2 + \\ln x$ — a constant added **outside** the function, which Module 2 taught is a vertical shift, here by $\\ln 2 \\approx 0.69$.',
                 id: 'Menurut hukum hasil kali, $\\ln(2x) = \\ln 2 + \\ln x$ — konstanta yang ditambahkan **di luar** fungsi, dan Modul 2 mengajarkan itu adalah pergeseran tegak, di sini sejauh $\\ln 2 \\approx 0{,}69$.',
               },
               hint: {
@@ -702,7 +723,7 @@ export const module5: Module = {
                 en: 'Combine into one logarithm.',
                 id: 'Gabungkan menjadi satu logaritma.',
               },
-              template: '2\\log x + \\log y = \\log(x^2 y), \\quad \\text{exponent on } x = ___',
+              template: { en: '2\\log x + \\log y = \\log(x^2 y), \\quad \\text{exponent on } x = ___', id: '2\\log x + \\log y = \\log(x^2 y), \\quad \\text{pangkat dari } x = ___' },
               blanks: ['2'],
               explain: {
                 en: 'The coefficient goes up as a power, then the sum becomes a product. Both laws, used in the direction that packs things together.',
@@ -757,7 +778,7 @@ export const module5: Module = {
               id: 'c1',
               title: { en: 'Take the log of both sides', id: 'Ambil logaritma kedua ruas' },
               body: {
-                en: 'When the unknown is in the exponent, a logarithm brings it down — that is the whole method.\n$$3^x = 20 \\ \\to \\ \\ln 3^x = \\ln 20 \\ \\to \\ x\\ln 3 = \\ln 20 \\ \\to \\ x = \\frac{\\ln 20}{\\ln 3} \\approx 2{,}73$$\nThe third law is what does the work: $\\ln 3^x = x\\ln 3$ turns an exponent into a coefficient, and a coefficient can be divided away.\n\nThat last line is also the **change of base** formula:\n$$\\log_a x = \\frac{\\ln x}{\\ln a}$$\nwhich is how a calculator with only $\\ln$ and $\\log$ on it computes a logarithm to any base at all.\n\nThe other direction — the unknown inside a logarithm — is undone by exponentiating:\n$$\\log_2(x - 1) = 3 \\ \\to \\ x - 1 = 2^3 \\ \\to \\ x = 9$$\nCheck it in the original. A solution that makes any logarithm take a non-positive argument has to be thrown out, and that check is not optional.',
+                en: 'When the unknown is in the exponent, a logarithm brings it down — that is the whole method.\n$$3^x = 20 \\ \\to \\ \\ln 3^x = \\ln 20 \\ \\to \\ x\\ln 3 = \\ln 20 \\ \\to \\ x = \\frac{\\ln 20}{\\ln 3} \\approx 2.73$$\nThe third law is what does the work: $\\ln 3^x = x\\ln 3$ turns an exponent into a coefficient, and a coefficient can be divided away.\n\nThat last line is also the **change of base** formula:\n$$\\log_a x = \\frac{\\ln x}{\\ln a}$$\nwhich is how a calculator with only $\\ln$ and $\\log$ on it computes a logarithm to any base at all.\n\nThe other direction — the unknown inside a logarithm — is undone by exponentiating:\n$$\\log_2(x - 1) = 3 \\ \\to \\ x - 1 = 2^3 \\ \\to \\ x = 9$$\nCheck it in the original. A solution that makes any logarithm take a non-positive argument has to be thrown out, and that check is not optional.',
                 id: 'Ketika yang dicari berada di pangkat, logaritma menurunkannya — dan itulah seluruh metodenya.\n$$3^x = 20 \\ \\to \\ \\ln 3^x = \\ln 20 \\ \\to \\ x\\ln 3 = \\ln 20 \\ \\to \\ x = \\frac{\\ln 20}{\\ln 3} \\approx 2{,}73$$\nHukum ketiga yang mengerjakannya: $\\ln 3^x = x\\ln 3$ mengubah pangkat menjadi koefisien, dan koefisien bisa dibagi habis.\n\nBaris terakhir itu sekaligus rumus **perubahan basis**:\n$$\\log_a x = \\frac{\\ln x}{\\ln a}$$\ndan dengan itulah kalkulator yang hanya punya $\\ln$ dan $\\log$ menghitung logaritma dengan basis apa pun.\n\nArah sebaliknya — yang dicari berada di dalam logaritma — dibatalkan dengan memangkatkan:\n$$\\log_2(x - 1) = 3 \\ \\to \\ x - 1 = 2^3 \\ \\to \\ x = 9$$\nPeriksa kembali pada persamaan asalnya. Penyelesaian yang membuat suatu logaritma menerima argumen tak positif harus dibuang, dan pemeriksaan itu bukan pilihan.',
               },
             },
@@ -832,8 +853,8 @@ export const module5: Module = {
               ],
               answer: 0,
               explain: {
-                en: '$3^2 = 9$ and $3^3 = 27$, and 20 sits between them, so the curve crosses the dashed line somewhere between $x = 2$ and $x = 3$ — matching the worked answer $x \\approx 2{,}73$ above.',
-                id: '$3^2 = 9$ dan $3^3 = 27$, dan 20 berada di antara keduanya, jadi kurvanya memotong garis putus-putus di suatu tempat antara $x = 2$ dan $x = 3$ — sesuai jawaban yang dikerjakan di atas, $x \\approx 2{,}73$.',
+                en: '$3^2 = 9$ and $3^3 = 27$, and 20 sits between them, so the curve crosses the dashed line somewhere between $x = 2$ and $x = 3$ — matching the worked answer $x \\approx 2.73$ from earlier.',
+                id: '$3^2 = 9$ dan $3^3 = 27$, dan 20 berada di antara keduanya, jadi kurvanya memotong garis putus-putus di suatu tempat antara $x = 2$ dan $x = 3$ — sesuai jawaban yang dikerjakan sebelumnya, $x \\approx 2{,}73$.',
               },
               hint: {
                 en: 'Compute $3^x$ at a few whole numbers near where you expect the curve to cross the dashed line at $y = 20$, and see which two consecutive results straddle 20.',
@@ -856,11 +877,18 @@ export const module5: Module = {
                 { en: 'You may type `ln(20)/ln(3)` straight into the box.', id: 'Kamu boleh mengetik `ln(20)/ln(3)` langsung ke kotaknya.' },
                 { en: 'For the second, exponentiate both sides with base 2.', id: 'Untuk yang kedua, pangkatkan kedua ruas dengan basis 2.' },
               ],
-              solution: [
-                'x = \\tfrac{\\ln 20}{\\ln 3} \\approx 2{,}73',
-                'x - 1 = 2^3 = 8 \\Rightarrow x = 9',
-                '\\log_5 40 = \\tfrac{\\ln 40}{\\ln 5} \\approx 2{,}29',
-              ],
+              solution: {
+                en: [
+                  'x = \\tfrac{\\ln 20}{\\ln 3} \\approx 2.73',
+                  'x - 1 = 2^3 = 8 \\Rightarrow x = 9',
+                  '\\log_5 40 = \\tfrac{\\ln 40}{\\ln 5} \\approx 2.29',
+                ],
+                id: [
+                  'x = \\tfrac{\\ln 20}{\\ln 3} \\approx 2{,}73',
+                  'x - 1 = 2^3 = 8 \\Rightarrow x = 9',
+                  '\\log_5 40 = \\tfrac{\\ln 40}{\\ln 5} \\approx 2{,}29',
+                ],
+              },
               explain: {
                 en: 'A quick sanity check on the last: $5^2 = 25$ and $5^3 = 125$, so $\\log_5 40$ has to sit between 2 and 3 — and nearer 2, because 40 is much nearer 25.',
                 id: 'Pemeriksaan cepat untuk yang terakhir: $5^2 = 25$ dan $5^3 = 125$, jadi $\\log_5 40$ pasti berada antara 2 dan 3 — dan lebih dekat ke 2, sebab 40 jauh lebih dekat ke 25.',
@@ -896,20 +924,21 @@ export const module5: Module = {
               id: 'Selesaikan $\\ln(2x + 1) = 2$.',
             },
             blanks: [{ label: 'x =', answer: (Math.exp(2) - 1) / 2 }],
-            solution: [
-              '2x + 1 = e^2 \\Rightarrow x = \\tfrac{e^2 - 1}{2} \\approx 3{,}19',
-            ],
+            solution: {
+              en: ['2x + 1 = e^2 \\Rightarrow x = \\tfrac{e^2 - 1}{2} \\approx 3.19'],
+              id: ['2x + 1 = e^2 \\Rightarrow x = \\tfrac{e^2 - 1}{2} \\approx 3{,}19'],
+            },
           },
           {
             prompt: {
-              en: 'A population $P = 5000(1{,}04)^t$ reaches 10000 in how many years?',
+              en: 'A population $P = 5000(1.04)^t$ reaches 10000 in how many years?',
               id: 'Populasi $P = 5000(1{,}04)^t$ mencapai 10000 dalam berapa tahun?',
             },
             blanks: [{ label: 't =', answer: Math.log(2) / Math.log(1.04) }],
             solution: {
               en: [
-                '(1{,}04)^t = 2',
-                't = \\tfrac{\\ln 2}{\\ln 1{,}04} \\approx 17{,}67 \\text{ years}',
+                '(1.04)^t = 2',
+                't = \\tfrac{\\ln 2}{\\ln 1.04} \\approx 17.67 \\text{ years}',
               ],
               id: [
                 '(1{,}04)^t = 2',
@@ -920,7 +949,7 @@ export const module5: Module = {
         ],
         hints: [
           {
-            en: 'In part 3 the starting size cancels: doubling is $1{,}04^t = 2$ whatever the population began at.',
+            en: 'In part 3 the starting size cancels: doubling is $1.04^t = 2$ whatever the population began at.',
             id: 'Pada butir 3 jumlah awalnya saling menghapus: penggandaan berarti $1{,}04^t = 2$ berapa pun populasi awalnya.',
           },
           {

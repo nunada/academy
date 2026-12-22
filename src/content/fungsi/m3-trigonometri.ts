@@ -167,11 +167,18 @@ export const module3: Module = {
                 { en: 'You may type `5*pi/3` — the box reads $\\pi$.', id: 'Kamu boleh mengetik `5*pi/3` — kotaknya membaca $\\pi$.' },
                 { en: 'Area is $\\tfrac{1}{2}r^2\\theta$, so $\\tfrac{1}{2}(25)(\\pi/3)$.', id: 'Luasnya $\\tfrac{1}{2}r^2\\theta$, yaitu $\\tfrac{1}{2}(25)(\\pi/3)$.' },
               ],
-              solution: [
-                '\\tfrac{\\pi}{3} \\cdot \\tfrac{180}{\\pi} = 60^\\circ',
-                's = r\\theta = 5 \\cdot \\tfrac{\\pi}{3} = \\tfrac{5\\pi}{3} \\approx 5{,}24',
-                'L = \\tfrac{1}{2}(5)^2\\tfrac{\\pi}{3} = \\tfrac{25\\pi}{6} \\approx 13{,}09',
-              ],
+              solution: {
+                en: [
+                  '\\tfrac{\\pi}{3} \\cdot \\tfrac{180}{\\pi} = 60^\\circ',
+                  's = r\\theta = 5 \\cdot \\tfrac{\\pi}{3} = \\tfrac{5\\pi}{3} \\approx 5.24',
+                  'L = \\tfrac{1}{2}(5)^2\\tfrac{\\pi}{3} = \\tfrac{25\\pi}{6} \\approx 13.09',
+                ],
+                id: [
+                  '\\tfrac{\\pi}{3} \\cdot \\tfrac{180}{\\pi} = 60^\\circ',
+                  's = r\\theta = 5 \\cdot \\tfrac{\\pi}{3} = \\tfrac{5\\pi}{3} \\approx 5{,}24',
+                  'L = \\tfrac{1}{2}(5)^2\\tfrac{\\pi}{3} = \\tfrac{25\\pi}{6} \\approx 13{,}09',
+                ],
+              },
               explain: {
                 en: 'Neither formula needed a conversion, because the angle was already a pure number. Had it been given as $60^\\circ$, the first job would have been to undo that.',
                 id: 'Kedua rumusnya tak memerlukan konversi, sebab sudutnya sudah berupa bilangan murni. Seandainya diberikan sebagai $60^\\circ$, pekerjaan pertamanya adalah membatalkan itu dulu.',
@@ -415,11 +422,18 @@ export const module3: Module = {
                 { en: 'Cosine first, then tangent is the ratio, then the double angle formula.', id: 'Cosinus dulu, lalu tangen sebagai perbandingannya, baru rumus sudut ganda.' },
                 { en: '$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2 \\cdot \\tfrac{3}{5} \\cdot \\left(-\\tfrac{4}{5}\\right)$.', id: '$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2 \\cdot \\tfrac{3}{5} \\cdot \\left(-\\tfrac{4}{5}\\right)$.' },
               ],
-              solution: [
-                '\\cos\\theta = -\\tfrac{4}{5} = -0{,}8',
-                '\\tan\\theta = \\tfrac{3/5}{-4/5} = -\\tfrac{3}{4} = -0{,}75',
-                '\\sin 2\\theta = 2\\left(\\tfrac{3}{5}\\right)\\left(-\\tfrac{4}{5}\\right) = -\\tfrac{24}{25} = -0{,}96',
-              ],
+              solution: {
+                en: [
+                  '\\cos\\theta = -\\tfrac{4}{5} = -0.8',
+                  '\\tan\\theta = \\tfrac{3/5}{-4/5} = -\\tfrac{3}{4} = -0.75',
+                  '\\sin 2\\theta = 2\\left(\\tfrac{3}{5}\\right)\\left(-\\tfrac{4}{5}\\right) = -\\tfrac{24}{25} = -0.96',
+                ],
+                id: [
+                  '\\cos\\theta = -\\tfrac{4}{5} = -0{,}8',
+                  '\\tan\\theta = \\tfrac{3/5}{-4/5} = -\\tfrac{3}{4} = -0{,}75',
+                  '\\sin 2\\theta = 2\\left(\\tfrac{3}{5}\\right)\\left(-\\tfrac{4}{5}\\right) = -\\tfrac{24}{25} = -0{,}96',
+                ],
+              },
               explain: {
                 en: 'Since $\\sin 2\\theta$ is negative while $\\sin\\theta$ is positive, doubling the angle has carried it out of the second quadrant — and it has: $\\theta$ is about $143^\\circ$, so $2\\theta$ is about $287^\\circ$.',
                 id: 'Karena $\\sin 2\\theta$ negatif sementara $\\sin\\theta$ positif, menggandakan sudutnya telah membawanya keluar dari kuadran kedua — dan memang begitu: $\\theta$ sekitar $143^\\circ$, jadi $2\\theta$ sekitar $287^\\circ$.',
@@ -450,10 +464,16 @@ export const module3: Module = {
               { label: '\\theta =', answer: (5 * Math.PI) / 6 },
               { label: 's =', answer: 5 * Math.PI },
             ],
-            solution: [
-              '150 \\cdot \\tfrac{\\pi}{180} = \\tfrac{5\\pi}{6}',
-              's = 6 \\cdot \\tfrac{5\\pi}{6} = 5\\pi \\approx 15{,}71',
-            ],
+            solution: {
+              en: [
+                '150 \\cdot \\tfrac{\\pi}{180} = \\tfrac{5\\pi}{6}',
+                's = 6 \\cdot \\tfrac{5\\pi}{6} = 5\\pi \\approx 15.71',
+              ],
+              id: [
+                '150 \\cdot \\tfrac{\\pi}{180} = \\tfrac{5\\pi}{6}',
+                's = 6 \\cdot \\tfrac{5\\pi}{6} = 5\\pi \\approx 15{,}71',
+              ],
+            },
           },
           {
             prompt: {
@@ -480,7 +500,7 @@ export const module3: Module = {
               en: [
                 '\\sin^2\\theta = 1 - \\tfrac{25}{169} = \\tfrac{144}{169} \\Rightarrow \\sin\\theta = \\pm\\tfrac{12}{13}',
                 '\\text{quadrant III} \\Rightarrow \\sin\\theta = -\\tfrac{12}{13}',
-                '\\cos 2\\theta = 2\\cos^2\\theta - 1 = \\tfrac{50}{169} - 1 = -\\tfrac{119}{169} \\approx -0{,}704',
+                '\\cos 2\\theta = 2\\cos^2\\theta - 1 = \\tfrac{50}{169} - 1 = -\\tfrac{119}{169} \\approx -0.704',
               ],
               id: [
                 '\\sin^2\\theta = 1 - \\tfrac{25}{169} = \\tfrac{144}{169} \\Rightarrow \\sin\\theta = \\pm\\tfrac{12}{13}',
@@ -542,7 +562,7 @@ export const module3: Module = {
                   { t: 'hline', y: -1 },
                 ],
                 caption: {
-                  en: 'Two copies of one wave, a quarter-turn apart. Neither ever leaves the band between $-1$ and $1$, and both repeat every $2\\pi \\approx 6{,}28$.',
+                  en: 'Two copies of one wave, a quarter-turn apart. Neither ever leaves the band between $-1$ and $1$, and both repeat every $2\\pi \\approx 6.28$.',
                   id: 'Dua salinan dari satu gelombang, berselisih seperempat putaran. Tak satu pun pernah keluar dari pita antara $-1$ dan $1$, dan keduanya berulang tiap $2\\pi \\approx 6{,}28$.',
                 },
               },
@@ -891,7 +911,7 @@ export const module3: Module = {
               ],
               solution: {
                 en: [
-                  '\\tan\\tfrac{\\pi}{3} = \\tfrac{\\sqrt3/2}{1/2} = \\sqrt3 \\approx 1{,}73',
+                  '\\tan\\tfrac{\\pi}{3} = \\tfrac{\\sqrt3/2}{1/2} = \\sqrt3 \\approx 1.73',
                   '\\sec\\pi = \\tfrac{1}{-1} = -1',
                   '\\text{period } \\tan = \\pi, \\qquad \\text{first asymptote } x = \\tfrac{\\pi}{2}',
                 ],
@@ -934,7 +954,7 @@ export const module3: Module = {
             ],
             solution: {
               en: [
-                'B = \\tfrac{1}{2} \\Rightarrow \\text{period} = \\tfrac{2\\pi}{1/2} = 4\\pi \\approx 12{,}57',
+                'B = \\tfrac{1}{2} \\Rightarrow \\text{period} = \\tfrac{2\\pi}{1/2} = 4\\pi \\approx 12.57',
                 'y_{\\min} = D - |A| = -3 - 5 = -8',
               ],
               id: [

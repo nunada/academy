@@ -510,8 +510,8 @@ export const module3: Module = {
                 ],
               },
               explain: {
-                en: 'Same shape as the concept above, with a starting guess of 1.0 instead of n / 2 — Newton\'s method does not need a particular starting point, only a nonzero one.',
-                id: 'Bentuknya sama seperti pada konsep di atas, dengan tebakan awal 1.0 alih-alih n / 2 — metode Newton tidak butuh titik awal tertentu, hanya yang bukan nol.',
+                en: 'Same shape as the concept step, with a starting guess of 1.0 instead of n / 2 — Newton\'s method does not need a particular starting point, only a nonzero one.',
+                id: 'Bentuknya sama seperti pada konsep sebelumnya, dengan tebakan awal 1.0 alih-alih n / 2 — metode Newton tidak butuh titik awal tertentu, hanya yang bukan nol.',
               },
               hint: {
                 en: 'guess needs a starting value before the while condition can test it, and the update line only ever runs as the body of that same loop — think about what must exist before each check.',
@@ -577,7 +577,7 @@ export const module3: Module = {
               },
               hints: [
                 { en: 'The variable must end up named guess — that is what gets checked.', id: 'Variabelnya harus tetap bernama tebak — itulah yang diperiksa.' },
-                { en: 'This is the exact while loop from the concept steps above.', id: 'Ini persis perulangan while dari langkah konsep di atas.' },
+                { en: 'This is the exact while loop from the earlier concept steps.', id: 'Ini persis perulangan while dari langkah konsep sebelumnya.' },
               ],
               solution: {
                 en: 'n = float(input())\nguess = n / 2\nwhile abs(guess * guess - n) > 0.0001:\n    guess = (guess + n / guess) / 2\nprint(round(guess, 4))',

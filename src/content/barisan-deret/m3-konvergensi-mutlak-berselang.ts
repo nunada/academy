@@ -115,8 +115,8 @@ export const module3: Module = {
                 en: 'Complete the classification: $\\sum a_n$ converges but $\\sum |a_n|$ diverges means the series is ___ convergent.',
                 id: 'Lengkapi klasifikasinya: $\\sum a_n$ konvergen tetapi $\\sum |a_n|$ divergen berarti deretnya konvergen ___.',
               },
-              template: '\\text{convergent but not absolutely} \\Rightarrow ___ \\text{ convergent}',
-              blanks: ['conditionally'],
+              template: { en: '\\text{convergent but not absolutely} \\Rightarrow ___ \\text{ convergent}', id: '\\text{konvergen tetapi tidak mutlak} \\Rightarrow \\text{konvergen } ___' },
+              blanks: { en: ['conditionally'], id: ['bersyarat'] },
               explain: {
                 en: 'A series that converges without converging absolutely is, by definition, conditionally convergent.',
                 id: 'Deret yang konvergen tanpa konvergen mutlak adalah, menurut definisi, konvergen bersyarat.',
@@ -181,7 +181,7 @@ export const module3: Module = {
               title: { en: 'The Root Test, for a term that is itself a power', id: 'Uji Akar, untuk suku yang sendiri adalah pangkat' },
               body: {
                 en: 'When $a_n$ is already raised to the $n$th power, the **Root Test** is the more natural tool:\n$$L = \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$$\nwith the same verdict as the Ratio Test: $L<1$ converges absolutely, $L>1$ diverges, $L=1$ inconclusive. For $\\sum \\left(\\dfrac{n}{n+1}\\right)^{n^2}$:\n$$\\sqrt[n]{|a_n|} = \\left(\\frac{n}{n+1}\\right)^{n} = \\left(1-\\frac{1}{n+1}\\right)^n \\to e^{-1} \\approx 0.368$$\nusing the compound-interest limit from the Functions course, run backward. $L=1/e<1$: converges absolutely — a series the Ratio Test could reach too, but far more awkwardly, since $\\left(\\dfrac{n+1}{n+2}\\right)^{(n+1)^2}\\Big/\\left(\\dfrac{n}{n+1}\\right)^{n^2}$ is nowhere near as clean.',
-                id: 'Ketika $a_n$ sudah dipangkatkan ke pangkat ke-$n$, **Uji Akar** adalah alat yang lebih alami:\n$$L = \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$$\ndengan putusan yang sama seperti Uji Rasio: $L<1$ konvergen mutlak, $L>1$ divergen, $L=1$ tak tuntas. Untuk $\\sum \\left(\\dfrac{n}{n+1}\\right)^{n^2}$:\n$$\\sqrt[n]{|a_n|} = \\left(\\frac{n}{n+1}\\right)^{n} = \\left(1-\\frac{1}{n+1}\\right)^n \\to e^{-1} \\approx 0.368$$\nmemakai limit bunga majemuk dari kursus Fungsi, dijalankan terbalik. $L=1/e<1$: konvergen mutlak — deret yang Uji Rasio pun bisa mencapainya, tetapi jauh lebih merepotkan, sebab $\\left(\\dfrac{n+1}{n+2}\\right)^{(n+1)^2}\\Big/\\left(\\dfrac{n}{n+1}\\right)^{n^2}$ sama sekali tak sebersih ini.',
+                id: 'Ketika $a_n$ sudah dipangkatkan ke pangkat ke-$n$, **Uji Akar** adalah alat yang lebih alami:\n$$L = \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$$\ndengan putusan yang sama seperti Uji Rasio: $L<1$ konvergen mutlak, $L>1$ divergen, $L=1$ tak tuntas. Untuk $\\sum \\left(\\dfrac{n}{n+1}\\right)^{n^2}$:\n$$\\sqrt[n]{|a_n|} = \\left(\\frac{n}{n+1}\\right)^{n} = \\left(1-\\frac{1}{n+1}\\right)^n \\to e^{-1} \\approx 0{,}368$$\nmemakai limit bunga majemuk dari kursus Fungsi, dijalankan terbalik. $L=1/e<1$: konvergen mutlak — deret yang Uji Rasio pun bisa mencapainya, tetapi jauh lebih merepotkan, sebab $\\left(\\dfrac{n+1}{n+2}\\right)^{(n+1)^2}\\Big/\\left(\\dfrac{n}{n+1}\\right)^{n^2}$ sama sekali tak sebersih ini.',
               },
               figure: {
                 dim: 2,
@@ -229,11 +229,18 @@ export const module3: Module = {
                 en: 'Order the steps of the Ratio Test applied to $\\sum \\dfrac{3^n}{n!}$.',
                 id: 'Susun langkah Uji Rasio yang diterapkan pada $\\sum \\dfrac{3^n}{n!}$.',
               },
-              lines: [
-                '\\left|\\dfrac{a_{n+1}}{a_n}\\right| = \\dfrac{3^{n+1}/(n+1)!}{3^n/n!} = \\dfrac{3}{n+1}',
-                '\\lim_{n\\to\\infty}\\dfrac{3}{n+1} = 0',
-                'L=0<1 \\Rightarrow \\text{converges absolutely}',
-              ],
+              lines: {
+                en: [
+                  '\\left|\\dfrac{a_{n+1}}{a_n}\\right| = \\dfrac{3^{n+1}/(n+1)!}{3^n/n!} = \\dfrac{3}{n+1}',
+                  '\\lim_{n\\to\\infty}\\dfrac{3}{n+1} = 0',
+                  'L=0<1 \\Rightarrow \\text{converges absolutely}',
+                ],
+                id: [
+                  '\\left|\\dfrac{a_{n+1}}{a_n}\\right| = \\dfrac{3^{n+1}/(n+1)!}{3^n/n!} = \\dfrac{3}{n+1}',
+                  '\\lim_{n\\to\\infty}\\dfrac{3}{n+1} = 0',
+                  'L=0<1 \\Rightarrow \\text{konvergen mutlak}',
+                ],
+              },
               explain: {
                 en: 'First simplify the ratio of consecutive terms algebraically, then take its limit, then read the verdict off the resulting L.',
                 id: 'Pertama sederhanakan rasio suku berurutan secara aljabar, lalu ambil limitnya, lalu baca putusannya dari L yang dihasilkan.',
@@ -278,17 +285,26 @@ export const module3: Module = {
           {
             prompt: { en: 'For $\\sum \\dfrac{2^n}{n!}$, find $L = \\lim_{n\\to\\infty}\\left|\\dfrac{a_{n+1}}{a_n}\\right|$.', id: 'Untuk $\\sum \\dfrac{2^n}{n!}$, cari $L = \\lim_{n\\to\\infty}\\left|\\dfrac{a_{n+1}}{a_n}\\right|$.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\dfrac{a_{n+1}}{a_n} = \\dfrac{2}{n+1} \\to 0 \\Rightarrow \\text{konvergen mutlak}'],
+            solution: {
+              en: ['\\dfrac{a_{n+1}}{a_n} = \\dfrac{2}{n+1} \\to 0 \\Rightarrow \\text{converges absolutely}'],
+              id: ['\\dfrac{a_{n+1}}{a_n} = \\dfrac{2}{n+1} \\to 0 \\Rightarrow \\text{konvergen mutlak}'],
+            },
           },
           {
             prompt: { en: 'For $\\sum \\left(\\dfrac{2n+1}{3n}\\right)^n$, find $L = \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$.', id: 'Untuk $\\sum \\left(\\dfrac{2n+1}{3n}\\right)^n$, cari $L = \\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$.' },
             blanks: [{ answer: 2 / 3, tol: 0.01 }],
-            solution: ['\\sqrt[n]{|a_n|} = \\dfrac{2n+1}{3n} \\to \\dfrac23 \\approx 0{,}67'],
+            solution: {
+              en: ['\\sqrt[n]{|a_n|} = \\dfrac{2n+1}{3n} \\to \\dfrac23 \\approx 0.67'],
+              id: ['\\sqrt[n]{|a_n|} = \\dfrac{2n+1}{3n} \\to \\dfrac23 \\approx 0{,}67'],
+            },
           },
           {
             prompt: { en: 'For $\\sum \\dfrac{n!}{n^n}$, find $L = \\lim_{n\\to\\infty}\\left|\\dfrac{a_{n+1}}{a_n}\\right|$. (Round to four decimal places.)', id: 'Untuk $\\sum \\dfrac{n!}{n^n}$, cari $L = \\lim_{n\\to\\infty}\\left|\\dfrac{a_{n+1}}{a_n}\\right|$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 1 / Math.E, tol: 0.001 }],
-            solution: ["\\dfrac{a_{n+1}}{a_n} = \\dfrac{n^n}{(n+1)^n} = \\left(\\dfrac{n}{n+1}\\right)^n \\to \\dfrac1e \\approx 0{,}3679"],
+            solution: {
+              en: ["\\dfrac{a_{n+1}}{a_n} = \\dfrac{n^n}{(n+1)^n} = \\left(\\dfrac{n}{n+1}\\right)^n \\to \\dfrac1e \\approx 0.3679"],
+              id: ["\\dfrac{a_{n+1}}{a_n} = \\dfrac{n^n}{(n+1)^n} = \\left(\\dfrac{n}{n+1}\\right)^n \\to \\dfrac1e \\approx 0{,}3679"],
+            },
           },
         ],
         hints: [
@@ -399,8 +415,8 @@ export const module3: Module = {
                 en: 'Complete the classification of the alternating harmonic series.',
                 id: 'Lengkapi klasifikasi deret harmonik berselang.',
               },
-              template: '\\sum \\dfrac{(-1)^{n+1}}{n} \\text{ converges, but } \\sum \\dfrac{1}{n} \\text{ diverges} \\Rightarrow ___ \\text{ convergence}',
-              blanks: ['conditional'],
+              template: { en: '\\sum \\dfrac{(-1)^{n+1}}{n} \\text{ converges, but } \\sum \\dfrac{1}{n} \\text{ diverges} \\Rightarrow ___ \\text{ convergence}', id: '\\sum \\dfrac{(-1)^{n+1}}{n} \\text{ konvergen, tetapi } \\sum \\dfrac{1}{n} \\text{ divergen} \\Rightarrow \\text{konvergensi } ___' },
+              blanks: { en: ['conditional'], id: ['bersyarat'] },
               explain: {
                 en: 'A series that converges while its absolute-value series diverges is, by definition, conditionally convergent.',
                 id: 'Deret yang konvergen sementara deret nilai mutlaknya divergen adalah, menurut definisi, konvergen bersyarat.',
@@ -443,7 +459,7 @@ export const module3: Module = {
               title: { en: 'The error is smaller than the first term left out', id: 'Galatnya lebih kecil dari suku pertama yang ditinggalkan' },
               body: {
                 en: 'The zigzag picture from the last lesson gives an error bound for free: since each partial sum overshoots the true sum $S$ by less than the next term, stopping after $n$ terms leaves an error no bigger than the very next one:\n$$|S - S_n| \\leq b_{n+1}$$\nFor the alternating harmonic series, approximating $S=\\ln 2\\approx 0.6931$ by $S_4 = 1-\\tfrac12+\\tfrac13-\\tfrac14 = 0.5833$: the bound says $|S-S_4|\\leq b_5=\\tfrac15=0.2$, and the true error is $|0.6931-0.5833|=0.1098$ — safely under the guaranteed bound, as it must be.',
-                id: 'Gambaran zigzag dari pelajaran terakhir memberi batas galat secara cuma-cuma: karena tiap jumlah parsial melampaui jumlah sebenarnya $S$ dengan kurang dari suku berikutnya, berhenti setelah $n$ suku menyisakan galat tak lebih besar dari suku berikutnya persis:\n$$|S - S_n| \\leq b_{n+1}$$\nUntuk deret harmonik berselang, menghampiri $S=\\ln 2\\approx 0.6931$ dengan $S_4 = 1-\\tfrac12+\\tfrac13-\\tfrac14 = 0.5833$: batasnya mengatakan $|S-S_4|\\leq b_5=\\tfrac15=0.2$, dan galat sebenarnya adalah $|0.6931-0.5833|=0.1098$ — aman di bawah batas yang dijamin, seperti yang seharusnya.',
+                id: 'Gambaran zigzag dari pelajaran terakhir memberi batas galat secara cuma-cuma: karena tiap jumlah parsial melampaui jumlah sebenarnya $S$ dengan kurang dari suku berikutnya, berhenti setelah $n$ suku menyisakan galat tak lebih besar dari suku berikutnya persis:\n$$|S - S_n| \\leq b_{n+1}$$\nUntuk deret harmonik berselang, menghampiri $S=\\ln 2\\approx 0{,}6931$ dengan $S_4 = 1-\\tfrac12+\\tfrac13-\\tfrac14 = 0{,}5833$: batasnya mengatakan $|S-S_4|\\leq b_5=\\tfrac15=0{,}2$, dan galat sebenarnya adalah $|0{,}6931-0{,}5833|=0{,}1098$ — aman di bawah batas yang dijamin, seperti yang seharusnya.',
               },
               figure: {
                 dim: 2,
@@ -457,7 +473,7 @@ export const module3: Module = {
                 ],
                 caption: {
                   en: 'The gap between $S_4$ and the true sum $S$ (the vertical segment) is guaranteed no larger than $b_5=1/5=0.2$ — the size of the very next term, never seen in the sum itself.',
-                  id: 'Celah antara $S_4$ dan jumlah sebenarnya $S$ (segmen tegak) dijamin tak lebih besar dari $b_5=1/5=0.2$ — ukuran suku berikutnya, yang tak pernah terlihat dalam jumlahnya sendiri.',
+                  id: 'Celah antara $S_4$ dan jumlah sebenarnya $S$ (segmen tegak) dijamin tak lebih besar dari $b_5=1/5=0{,}2$ — ukuran suku berikutnya, yang tak pernah terlihat dalam jumlahnya sendiri.',
                 },
               },
             },
@@ -467,7 +483,7 @@ export const module3: Module = {
               title: { en: 'Working backward: how many terms for a target accuracy', id: 'Bekerja mundur: berapa suku untuk akurasi target' },
               body: {
                 en: 'The bound runs equally well in reverse: to guarantee $|S-S_n|<0.001$ for the alternating harmonic series, it suffices that $b_{n+1}=\\dfrac{1}{n+1}<0.001$, i.e. $n+1>1000$, so $n\\geq 1000$ terms are enough. Compare this to numerical integration from the Techniques of Integration course: there too, a target accuracy was turned into a required number of subdivisions by solving an inequality — the exact same move, on a different kind of approximation.',
-                id: 'Batasnya berjalan sama baiknya secara terbalik: untuk menjamin $|S-S_n|<0.001$ untuk deret harmonik berselang, cukup $b_{n+1}=\\dfrac{1}{n+1}<0.001$, yaitu $n+1>1000$, sehingga $n\\geq 1000$ suku sudah cukup. Bandingkan ini dengan integral numerik dari kursus Teknik Pengintegralan: di sana pun, akurasi target diubah menjadi jumlah subdivisi yang diperlukan dengan menyelesaikan sebuah pertidaksamaan — gerakan yang persis sama, pada jenis hampiran yang berbeda.',
+                id: 'Batasnya berjalan sama baiknya secara terbalik: untuk menjamin $|S-S_n|<0{,}001$ untuk deret harmonik berselang, cukup $b_{n+1}=\\dfrac{1}{n+1}<0{,}001$, yaitu $n+1>1000$, sehingga $n\\geq 1000$ suku sudah cukup. Bandingkan ini dengan integral numerik dari kursus Teknik Pengintegralan: di sana pun, akurasi target diubah menjadi jumlah subdivisi yang diperlukan dengan menyelesaikan sebuah pertidaksamaan — gerakan yang persis sama, pada jenis hampiran yang berbeda.',
               },
               figure: {
                 dim: 2,
@@ -513,13 +529,20 @@ export const module3: Module = {
               math: true,
               prompt: {
                 en: 'Order the steps that find how many terms of $\\sum \\dfrac{(-1)^{n+1}}{n^2}$ guarantee an error under $0.01$.',
-                id: 'Susun langkah yang mencari berapa suku dari $\\sum \\dfrac{(-1)^{n+1}}{n^2}$ menjamin galat di bawah $0.01$.',
+                id: 'Susun langkah yang mencari berapa suku dari $\\sum \\dfrac{(-1)^{n+1}}{n^2}$ menjamin galat di bawah $0{,}01$.',
               },
-              lines: [
-                '\\text{Need } b_{n+1} = \\dfrac{1}{(n+1)^2} < 0.01',
-                '(n+1)^2 > 100 \\Rightarrow n+1 > 10',
-                'n \\geq 10 \\text{ terms suffice}',
-              ],
+              lines: {
+                en: [
+                  '\\text{Need } b_{n+1} = \\dfrac{1}{(n+1)^2} < 0.01',
+                  '(n+1)^2 > 100 \\Rightarrow n+1 > 10',
+                  'n \\geq 10 \\text{ terms suffice}',
+                ],
+                id: [
+                  '\\text{Perlu } b_{n+1} = \\dfrac{1}{(n+1)^2} < 0{,}01',
+                  '(n+1)^2 > 100 \\Rightarrow n+1 > 10',
+                  'n \\geq 10 \\text{ suku sudah cukup}',
+                ],
+              },
               explain: {
                 en: 'Set up the inequality from the error bound first, then solve it algebraically, then state the final answer as a whole number of terms.',
                 id: 'Susun pertidaksamaan dari batas galat lebih dahulu, lalu selesaikan secara aljabar, lalu nyatakan jawaban akhir sebagai bilangan bulat suku.',
@@ -545,7 +568,7 @@ export const module3: Module = {
               ],
               explain: {
                 en: '$S_3 = 1-0.5+0.3333=0.8333$, and the guaranteed error is at most $b_4=0.25$.',
-                id: '$S_3 = 1-0.5+0.3333=0.8333$, dan galat yang dijamin paling banyak $b_4=0.25$.',
+                id: '$S_3 = 1-0{,}5+0{,}3333=0{,}8333$, dan galat yang dijamin paling banyak $b_4=0{,}25$.',
               },
             },
           ],
@@ -567,17 +590,26 @@ export const module3: Module = {
           {
             prompt: { en: 'Is $\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n}$ absolutely convergent, conditionally convergent, or divergent? Type $2$ for absolute, $1$ for conditional, $0$ for divergent.', id: 'Apakah $\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n}$ konvergen mutlak, konvergen bersyarat, atau divergen? Ketik $2$ untuk mutlak, $1$ untuk bersyarat, $0$ untuk divergen.' },
             blanks: [{ answer: 1 }],
-            solution: ['\\sum a_n \\text{ konvergen (Uji Deret Berselang)}, \\ \\sum|a_n|=\\sum\\tfrac1n \\text{ divergen} \\Rightarrow \\text{bersyarat}'],
+            solution: {
+              en: ['\\sum a_n \\text{ converges (Alternating Series Test)}, \\ \\sum|a_n|=\\sum\\tfrac1n \\text{ diverges} \\Rightarrow \\text{conditionally}'],
+              id: ['\\sum a_n \\text{ konvergen (Uji Deret Berselang)}, \\ \\sum|a_n|=\\sum\\tfrac1n \\text{ divergen} \\Rightarrow \\text{bersyarat}'],
+            },
           },
           {
             prompt: { en: 'For $\\sum_{n=1}^{\\infty} \\dfrac{(-1)^{n+1}}{n^2}$, find the error bound guaranteed after 5 terms, $b_6$.', id: 'Untuk $\\sum_{n=1}^{\\infty} \\dfrac{(-1)^{n+1}}{n^2}$, cari batas galat yang dijamin setelah 5 suku, $b_6$.' },
             blanks: [{ answer: 1 / 36, tol: 0.001 }],
-            solution: ['b_6 = \\dfrac{1}{6^2} = \\dfrac{1}{36} \\approx 0{,}0278'],
+            solution: {
+              en: ['b_6 = \\dfrac{1}{6^2} = \\dfrac{1}{36} \\approx 0.0278'],
+              id: ['b_6 = \\dfrac{1}{6^2} = \\dfrac{1}{36} \\approx 0{,}0278'],
+            },
           },
           {
-            prompt: { en: 'How many terms n of $\\sum \\dfrac{(-1)^{n+1}}{n^3}$ guarantee an error under $0.001$? (Smallest such n.)', id: 'Berapa suku n dari $\\sum \\dfrac{(-1)^{n+1}}{n^3}$ yang menjamin galat di bawah $0.001$? (n terkecil demikian.)' },
+            prompt: { en: 'How many terms n of $\\sum \\dfrac{(-1)^{n+1}}{n^3}$ guarantee an error under $0.001$? (Smallest such n.)', id: 'Berapa suku n dari $\\sum \\dfrac{(-1)^{n+1}}{n^3}$ yang menjamin galat di bawah $0{,}001$? (n terkecil demikian.)' },
             blanks: [{ answer: 10 }],
-            solution: ['b_{n+1}=\\dfrac{1}{(n+1)^3}<0.001 \\Rightarrow (n+1)^3>1000 \\Rightarrow n+1>10 \\Rightarrow n\\geq 10'],
+            solution: {
+              en: ['b_{n+1}=\\dfrac{1}{(n+1)^3}<0.001 \\Rightarrow (n+1)^3>1000 \\Rightarrow n+1>10 \\Rightarrow n\\geq 10'],
+              id: ['b_{n+1}=\\dfrac{1}{(n+1)^3}<0{,}001 \\Rightarrow (n+1)^3>1000 \\Rightarrow n+1>10 \\Rightarrow n\\geq 10'],
+            },
           },
         ],
         hints: [

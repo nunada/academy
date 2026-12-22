@@ -61,7 +61,7 @@ export const module5: Module = {
               title: { en: 'The remainder shrinks to zero for e^x, everywhere', id: 'Suku sisanya menyusut ke nol untuk e^x, di mana-mana' },
               body: {
                 en: 'For $f(x)=e^x$, every derivative is $e^x$ itself, bounded by $e^{|x|}$ on any interval containing $0$ and $x$. So\n$$|R_n(x)| \\leq \\frac{e^{|x|}}{(n+1)!}|x|^{n+1}$$\nFor any **fixed** $x$, $e^{|x|}$ is just a constant, and $\\dfrac{|x|^{n+1}}{(n+1)!}\\to 0$ as $n\\to\\infty$ — a fact already used implicitly in the Ratio Test of Module 4 ($n!$ eventually outgrows any fixed exponential base). So $R_n(x)\\to 0$ for **every** real $x$: the Maclaurin series for $e^x$ does not just share derivatives with $e^x$ at $0$, it genuinely **equals** $e^x$ everywhere — the fact silently relied on every time this course approximated $e^{0.5}$ or $e^{0.2}$ with a partial sum.',
-                id: 'Untuk $f(x)=e^x$, setiap turunannya adalah $e^x$ itu sendiri, dibatasi oleh $e^{|x|}$ pada interval mana pun yang memuat $0$ dan $x$. Jadi\n$$|R_n(x)| \\leq \\frac{e^{|x|}}{(n+1)!}|x|^{n+1}$$\nUntuk $x$ **tetap** mana pun, $e^{|x|}$ hanyalah konstanta, dan $\\dfrac{|x|^{n+1}}{(n+1)!}\\to 0$ ketika $n\\to\\infty$ — fakta yang sudah dipakai secara diam-diam pada Uji Rasio Modul 4 ($n!$ akhirnya melampaui basis eksponen tetap mana pun). Jadi $R_n(x)\\to 0$ untuk **setiap** $x$ real: deret Maclaurin untuk $e^x$ tak hanya berbagi turunan dengan $e^x$ di $0$, ia sungguh **sama** dengan $e^x$ di mana-mana — fakta yang diam-diam disandari setiap kali kursus ini menghampiri $e^{0.5}$ atau $e^{0.2}$ dengan jumlah parsial.',
+                id: 'Untuk $f(x)=e^x$, setiap turunannya adalah $e^x$ itu sendiri, dibatasi oleh $e^{|x|}$ pada interval mana pun yang memuat $0$ dan $x$. Jadi\n$$|R_n(x)| \\leq \\frac{e^{|x|}}{(n+1)!}|x|^{n+1}$$\nUntuk $x$ **tetap** mana pun, $e^{|x|}$ hanyalah konstanta, dan $\\dfrac{|x|^{n+1}}{(n+1)!}\\to 0$ ketika $n\\to\\infty$ — fakta yang sudah dipakai secara diam-diam pada Uji Rasio Modul 4 ($n!$ akhirnya melampaui basis eksponen tetap mana pun). Jadi $R_n(x)\\to 0$ untuk **setiap** $x$ real: deret Maclaurin untuk $e^x$ tak hanya berbagi turunan dengan $e^x$ di $0$, ia sungguh **sama** dengan $e^x$ di mana-mana — fakta yang diam-diam disandari setiap kali kursus ini menghampiri $e^{0{,}5}$ atau $e^{0{,}2}$ dengan jumlah parsial.',
               },
               figure: {
                 dim: 2,
@@ -160,7 +160,7 @@ export const module5: Module = {
               title: { en: 'A guaranteed ceiling, not just an observed error', id: 'Plafon terjamin, bukan sekadar galat teramati' },
               body: {
                 en: 'The remainder bound is worth the most precisely when the true value is unknown — the entire reason for approximating in the first place. Bounding $\\sin x$\'s derivatives by $|f^{(n+1)}(c)|\\leq 1$ **always**, for **every** $n$ and $c$ (every derivative of $\\sin x$ is $\\pm\\sin$ or $\\pm\\cos$, each capped at $1$):\n$$|R_n(x)| \\leq \\frac{|x|^{n+1}}{(n+1)!}$$\nFor $x=1$, $n=4$ (approximating $\\sin(1)$ with the degree-4 polynomial, which for the odd series is really only 3 nonzero terms): $|R_4(1)| \\leq \\dfrac{1}{5!}=\\dfrac{1}{120}\\approx 0.0083$ — a guaranteed ceiling, found without ever knowing $\\sin(1)$\'s actual value.',
-                id: 'Batas suku sisanya paling berharga justru ketika nilai sebenarnya tak diketahui — seluruh alasan menghampiri sejak awal. Membatasi turunan $\\sin x$ dengan $|f^{(n+1)}(c)|\\leq 1$ **selalu**, untuk **setiap** $n$ dan $c$ (setiap turunan $\\sin x$ adalah $\\pm\\sin$ atau $\\pm\\cos$, masing-masing dibatasi $1$):\n$$|R_n(x)| \\leq \\frac{|x|^{n+1}}{(n+1)!}$$\nUntuk $x=1$, $n=4$ (menghampiri $\\sin(1)$ dengan polinom derajat-4, yang untuk deret ganjilnya sebenarnya hanya 3 suku tak nol): $|R_4(1)| \\leq \\dfrac{1}{5!}=\\dfrac{1}{120}\\approx 0.0083$ — plafon terjamin, ditemukan tanpa pernah tahu nilai sebenarnya $\\sin(1)$.',
+                id: 'Batas suku sisanya paling berharga justru ketika nilai sebenarnya tak diketahui — seluruh alasan menghampiri sejak awal. Membatasi turunan $\\sin x$ dengan $|f^{(n+1)}(c)|\\leq 1$ **selalu**, untuk **setiap** $n$ dan $c$ (setiap turunan $\\sin x$ adalah $\\pm\\sin$ atau $\\pm\\cos$, masing-masing dibatasi $1$):\n$$|R_n(x)| \\leq \\frac{|x|^{n+1}}{(n+1)!}$$\nUntuk $x=1$, $n=4$ (menghampiri $\\sin(1)$ dengan polinom derajat-4, yang untuk deret ganjilnya sebenarnya hanya 3 suku tak nol): $|R_4(1)| \\leq \\dfrac{1}{5!}=\\dfrac{1}{120}\\approx 0{,}0083$ — plafon terjamin, ditemukan tanpa pernah tahu nilai sebenarnya $\\sin(1)$.',
               },
               figure: {
                 dim: 2,
@@ -183,7 +183,7 @@ export const module5: Module = {
               title: { en: 'Solving backward for a required degree', id: 'Menyelesaikan mundur untuk derajat yang diperlukan' },
               body: {
                 en: 'Exactly like the Alternating Series Estimation Theorem in Module 3, the bound runs equally well in reverse: to guarantee $|R_n(1)|<0.0001$ for $\\sin(1)$, it suffices that $\\dfrac{1}{(n+1)!}<0.0001$, i.e. $(n+1)!>10000$. Since $7!=5040$ and $8!=40320$, the smallest working $n+1$ is $8$, so $n=7$ — using terms through the $x^7$ term guarantees four-decimal accuracy, without computing a single actual value of $\\sin x$ to check it against.',
-                id: 'Persis seperti Teorema Taksiran Deret Berselang pada Modul 3, batasnya berjalan sama baiknya secara terbalik: untuk menjamin $|R_n(1)|<0.0001$ untuk $\\sin(1)$, cukup $\\dfrac{1}{(n+1)!}<0.0001$, yaitu $(n+1)!>10000$. Karena $7!=5040$ dan $8!=40320$, $n+1$ terkecil yang berhasil adalah $8$, sehingga $n=7$ — memakai suku sampai suku $x^7$ menjamin akurasi empat desimal, tanpa menghitung satu pun nilai sebenarnya $\\sin x$ untuk memeriksanya.',
+                id: 'Persis seperti Teorema Taksiran Deret Berselang pada Modul 3, batasnya berjalan sama baiknya secara terbalik: untuk menjamin $|R_n(1)|<0{,}0001$ untuk $\\sin(1)$, cukup $\\dfrac{1}{(n+1)!}<0{,}0001$, yaitu $(n+1)!>10000$. Karena $7!=5040$ dan $8!=40320$, $n+1$ terkecil yang berhasil adalah $8$, sehingga $n=7$ — memakai suku sampai suku $x^7$ menjamin akurasi empat desimal, tanpa menghitung satu pun nilai sebenarnya $\\sin x$ untuk memeriksanya.',
               },
               figure: {
                 dim: 2,
@@ -236,13 +236,20 @@ export const module5: Module = {
               math: true,
               prompt: {
                 en: 'Order the steps that find the smallest n guaranteeing $|R_n(1)|<0.001$ for cos(1).',
-                id: 'Susun langkah yang mencari n terkecil yang menjamin $|R_n(1)|<0.001$ untuk cos(1).',
+                id: 'Susun langkah yang mencari n terkecil yang menjamin $|R_n(1)|<0{,}001$ untuk cos(1).',
               },
-              lines: [
-                '|R_n(1)| \\leq \\dfrac{1}{(n+1)!} \\quad (\\text{every derivative of cos bounded by } 1)',
-                '\\text{Need } (n+1)! > 1000',
-                '6! = 720, \\ 7! = 5040 \\Rightarrow n+1 = 7 \\Rightarrow n = 6',
-              ],
+              lines: {
+                en: [
+                  '|R_n(1)| \\leq \\dfrac{1}{(n+1)!} \\quad (\\text{every derivative of cos bounded by } 1)',
+                  '\\text{Need } (n+1)! > 1000',
+                  '6! = 720, \\ 7! = 5040 \\Rightarrow n+1 = 7 \\Rightarrow n = 6',
+                ],
+                id: [
+                  '|R_n(1)| \\leq \\dfrac{1}{(n+1)!} \\quad (\\text{setiap turunan cos dibatasi oleh } 1)',
+                  '\\text{Perlu } (n+1)! > 1000',
+                  '6! = 720, \\ 7! = 5040 \\Rightarrow n+1 = 7 \\Rightarrow n = 6',
+                ],
+              },
               explain: {
                 en: 'Write the general bound first, then translate the target accuracy into a factorial inequality, then find the smallest factorial that actually clears it.',
                 id: 'Tulis batas umumnya lebih dahulu, lalu terjemahkan akurasi target menjadi pertidaksamaan faktorial, lalu cari faktorial terkecil yang benar-benar melewatinya.',
@@ -285,19 +292,28 @@ export const module5: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'For $\\cos x$ at $x=0.5$, bound $|R_3(0.5)|$ using $|f^{(4)}(c)|\\leq 1$. (Round to four decimal places.)', id: 'Untuk $\\cos x$ di $x=0.5$, batasi $|R_3(0.5)|$ memakai $|f^{(4)}(c)|\\leq 1$. (Bulatkan ke empat desimal.)' },
+            prompt: { en: 'For $\\cos x$ at $x=0.5$, bound $|R_3(0.5)|$ using $|f^{(4)}(c)|\\leq 1$. (Round to four decimal places.)', id: 'Untuk $\\cos x$ di $x=0{,}5$, batasi $|R_3(0{,}5)|$ memakai $|f^{(4)}(c)|\\leq 1$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 0.5 ** 4 / 24, tol: 0.0005 }],
-            solution: ['|R_3(0.5)| \\leq \\dfrac{0.5^4}{4!} = \\dfrac{0.0625}{24} \\approx 0{,}0026'],
+            solution: {
+              en: ['|R_3(0.5)| \\leq \\dfrac{0.5^4}{4!} = \\dfrac{0.0625}{24} \\approx 0.0026'],
+              id: ['|R_3(0{,}5)| \\leq \\dfrac{0{,}5^4}{4!} = \\dfrac{0{,}0625}{24} \\approx 0{,}0026'],
+            },
           },
           {
             prompt: { en: 'For $\\sin x$ at $x=2$, bound $|R_5(2)|$ using $|f^{(6)}(c)|\\leq 1$. (Round to four decimal places.)', id: 'Untuk $\\sin x$ di $x=2$, batasi $|R_5(2)|$ memakai $|f^{(6)}(c)|\\leq 1$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 2 ** 6 / 720, tol: 0.001 }],
-            solution: ['|R_5(2)| \\leq \\dfrac{2^6}{6!} = \\dfrac{64}{720} \\approx 0{,}0889'],
+            solution: {
+              en: ['|R_5(2)| \\leq \\dfrac{2^6}{6!} = \\dfrac{64}{720} \\approx 0.0889'],
+              id: ['|R_5(2)| \\leq \\dfrac{2^6}{6!} = \\dfrac{64}{720} \\approx 0{,}0889'],
+            },
           },
           {
-            prompt: { en: 'Find the smallest n guaranteeing $|R_n(1)| < 0.0001$ for $e^x$ at $x=1$, using $|f^{(n+1)}(c)|\\leq e \\approx 2.72$.', id: 'Cari n terkecil yang menjamin $|R_n(1)| < 0.0001$ untuk $e^x$ di $x=1$, memakai $|f^{(n+1)}(c)|\\leq e \\approx 2.72$.' },
+            prompt: { en: 'Find the smallest n guaranteeing $|R_n(1)| < 0.0001$ for $e^x$ at $x=1$, using $|f^{(n+1)}(c)|\\leq e \\approx 2.72$.', id: 'Cari n terkecil yang menjamin $|R_n(1)| < 0{,}0001$ untuk $e^x$ di $x=1$, memakai $|f^{(n+1)}(c)|\\leq e \\approx 2{,}72$.' },
             blanks: [{ answer: 7 }],
-            solution: ['\\dfrac{2{,}72}{(n+1)!}<0.0001 \\Rightarrow (n+1)!>27200; \\ 7!=5040, \\ 8!=40320 \\Rightarrow n+1=8 \\Rightarrow n=7'],
+            solution: {
+              en: ['\\dfrac{2.72}{(n+1)!}<0.0001 \\Rightarrow (n+1)!>27200; \\ 7!=5040, \\ 8!=40320 \\Rightarrow n+1=8 \\Rightarrow n=7'],
+              id: ['\\dfrac{2{,}72}{(n+1)!}<0{,}0001 \\Rightarrow (n+1)!>27200; \\ 7!=5040, \\ 8!=40320 \\Rightarrow n+1=8 \\Rightarrow n=7'],
+            },
           },
         ],
         hints: [
@@ -359,8 +375,8 @@ export const module5: Module = {
               template: '\\dfrac{m(m-1)}{2!} = \\dfrac{\\frac12\\left(-\\frac12\\right)}{2} = ___',
               blanks: ['-1/8'],
               explain: {
-                en: '$\\frac12\\cdot\\left(-\\frac12\\right) = -\\frac14$, divided by $2! = 2$ gives $-\\frac18$ — matching the coefficient in the series shown above.',
-                id: '$\\frac12\\cdot\\left(-\\frac12\\right) = -\\frac14$, dibagi $2! = 2$ memberi $-\\frac18$ — cocok dengan koefisien pada deret yang ditunjukkan di atas.',
+                en: '$\\frac12\\cdot\\left(-\\frac12\\right) = -\\frac14$, divided by $2! = 2$ gives $-\\frac18$ — matching the coefficient in the series shown earlier.',
+                id: '$\\frac12\\cdot\\left(-\\frac12\\right) = -\\frac14$, dibagi $2! = 2$ memberi $-\\frac18$ — cocok dengan koefisien pada deret yang ditunjukkan sebelumnya.',
               },
               hint: {
                 en: 'Multiply $m=\\frac12$ by $m-1=-\\frac12$ first, then divide by $2!=2$.',
@@ -396,7 +412,7 @@ export const module5: Module = {
               title: { en: 'Four terms, and a guaranteed error already tiny', id: 'Empat suku, dan galat terjamin yang sudah kecil' },
               body: {
                 en: 'Summing the first four terms: $1-\\tfrac13+\\tfrac{1}{10}-\\tfrac{1}{42} = 1-0.3333+0.1-0.0238=0.7429$. By the Alternating Series Estimation Theorem (Module 3), the error is bounded by the next term, $\\dfrac{1}{4!\\cdot 9}=\\dfrac{1}{216}\\approx 0.0046$ — already accurate to two decimal places from just four terms, each one nothing harder than the power rule. This is the entire point of building Taylor series: **a function with no closed-form integral is integrated exactly anyway**, by trading one hard problem (an impossible antiderivative) for an easy one repeated many times (integrating a polynomial term).',
-                id: 'Menjumlahkan empat suku pertama: $1-\\tfrac13+\\tfrac{1}{10}-\\tfrac{1}{42} = 1-0.3333+0.1-0.0238=0.7429$. Menurut Teorema Taksiran Deret Berselang (Modul 3), galatnya dibatasi oleh suku berikutnya, $\\dfrac{1}{4!\\cdot 9}=\\dfrac{1}{216}\\approx 0.0046$ — sudah akurat sampai dua desimal hanya dari empat suku, masing-masing tak lebih sulit dari aturan pangkat. Inilah seluruh maksud membangun deret Taylor: **fungsi tanpa integral bentuk tertutup tetap diintegralkan secara eksak**, dengan menukar satu soal sulit (antiturunan yang mustahil) dengan soal mudah yang diulang berkali-kali (mengintegralkan suku polinom).',
+                id: 'Menjumlahkan empat suku pertama: $1-\\tfrac13+\\tfrac{1}{10}-\\tfrac{1}{42} = 1-0{,}3333+0{,}1-0{,}0238=0{,}7429$. Menurut Teorema Taksiran Deret Berselang (Modul 3), galatnya dibatasi oleh suku berikutnya, $\\dfrac{1}{4!\\cdot 9}=\\dfrac{1}{216}\\approx 0{,}0046$ — sudah akurat sampai dua desimal hanya dari empat suku, masing-masing tak lebih sulit dari aturan pangkat. Inilah seluruh maksud membangun deret Taylor: **fungsi tanpa integral bentuk tertutup tetap diintegralkan secara eksak**, dengan menukar satu soal sulit (antiturunan yang mustahil) dengan soal mudah yang diulang berkali-kali (mengintegralkan suku polinom).',
               },
               figure: {
                 dim: 2,
@@ -471,7 +487,7 @@ export const module5: Module = {
               ],
               explain: {
                 en: '$1-0.3333+0.1=0.7667$ — already within about $0.02$ of the true value $0.7468$, matching the guaranteed bound from the next omitted term.',
-                id: '$1-0.3333+0.1=0.7667$ — sudah dalam sekitar $0{,}02$ dari nilai sebenarnya $0{,}7468$, cocok dengan batas terjamin dari suku berikutnya yang dihilangkan.',
+                id: '$1-0{,}3333+0{,}1=0{,}7667$ — sudah dalam sekitar $0{,}02$ dari nilai sebenarnya $0{,}7468$, cocok dengan batas terjamin dari suku berikutnya yang dihilangkan.',
               },
             },
           ],
@@ -614,14 +630,20 @@ export const module5: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'Using the first 3 terms of the binomial series with $m=\\frac13$, approximate $\\sqrt[3]{1.1}$. (Round to four decimal places.)', id: 'Memakai 3 suku pertama deret binomial dengan $m=\\frac13$, hampiri $\\sqrt[3]{1.1}$. (Bulatkan ke empat desimal.)' },
+            prompt: { en: 'Using the first 3 terms of the binomial series with $m=\\frac13$, approximate $\\sqrt[3]{1.1}$. (Round to four decimal places.)', id: 'Memakai 3 suku pertama deret binomial dengan $m=\\frac13$, hampiri $\\sqrt[3]{1{,}1}$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 1 + 0.1 / 3 - 0.01 / 9, tol: 0.001 }],
-            solution: ['(1+0.1)^{1/3} \\approx 1+\\tfrac13(0.1)-\\tfrac19(0.1)^2 = 1+0{,}0333-0{,}0011 = 1{,}0322'],
+            solution: {
+              en: ['(1+0.1)^{1/3} \\approx 1+\\tfrac13(0.1)-\\tfrac19(0.1)^2 = 1+0.0333-0.0011 = 1.0322'],
+              id: ['(1+0{,}1)^{1/3} \\approx 1+\\tfrac13(0{,}1)-\\tfrac19(0{,}1)^2 = 1+0{,}0333-0{,}0011 = 1{,}0322'],
+            },
           },
           {
             prompt: { en: 'Using the first 3 terms of the series for $\\sin x$, approximate $\\int_0^1 \\dfrac{\\sin x}{x}\\,dx$ (with the integrand defined as $1$ at $x=0$). (Round to four decimal places.)', id: 'Memakai 3 suku pertama deret $\\sin x$, hampiri $\\int_0^1 \\dfrac{\\sin x}{x}\\,dx$ (dengan integrand didefinisikan $1$ di $x=0$). (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 1 - 1 / 18 + 1 / 600, tol: 0.001 }],
-            solution: ["\\dfrac{\\sin x}{x} = 1-\\dfrac{x^2}{6}+\\dfrac{x^4}{120}, \\quad \\int_0^1 = 1-\\dfrac{1}{18}+\\dfrac{1}{600} \\approx 0{,}9461"],
+            solution: {
+              en: ["\\dfrac{\\sin x}{x} = 1-\\dfrac{x^2}{6}+\\dfrac{x^4}{120}, \\quad \\int_0^1 = 1-\\dfrac{1}{18}+\\dfrac{1}{600} \\approx 0.9461"],
+              id: ["\\dfrac{\\sin x}{x} = 1-\\dfrac{x^2}{6}+\\dfrac{x^4}{120}, \\quad \\int_0^1 = 1-\\dfrac{1}{18}+\\dfrac{1}{600} \\approx 0{,}9461"],
+            },
           },
           {
             prompt: { en: 'Find $L = \\lim_{x\\to 0}\\dfrac{\\tan x - x}{x^3}$, using $\\tan x \\approx x + \\dfrac{x^3}{3}$ for small x.', id: 'Cari $L = \\lim_{x\\to 0}\\dfrac{\\tan x - x}{x^3}$, memakai $\\tan x \\approx x + \\dfrac{x^3}{3}$ untuk x kecil.' },

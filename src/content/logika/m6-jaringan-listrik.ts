@@ -231,8 +231,8 @@ export const module6: Module = {
               id: 'c2',
               title: { en: 'The same job, fewer switches', id: 'Pekerjaan yang sama, saklar lebih sedikit' },
               body: {
-                en: 'A logical equivalence lets a circuit be redesigned without changing what it does. The **distributive law**\n$$(p \\land q) \\lor (p \\land r) \\equiv p \\land (q \\lor r)$$\nreads, on the left, as **four** switches — two copies of $p$, one $q$, one $r$, wired as two series branches in parallel. The right side is the very circuit drawn above: only **three** switches, one copy of $p$ each. Since the two sides are logically equivalent, the smaller circuit lights the lamp under exactly the same conditions as the larger one — proving an equivalence is exactly proving a circuit can be simplified without changing its behavior.',
-                id: 'Sebuah ekivalensi logis memungkinkan sebuah rangkaian dirancang ulang tanpa mengubah kerjanya. **Hukum distributif**\n$$(p \\land q) \\lor (p \\land r) \\equiv p \\land (q \\lor r)$$\npada ruas kiri terbaca sebagai **empat** saklar — dua salinan $p$, satu $q$, satu $r$, dikawatkan sebagai dua cabang seri yang diparalel. Ruas kanan adalah persis rangkaian yang digambar di atas: hanya **tiga** saklar, satu salinan $p$ saja. Karena kedua ruasnya ekivalen secara logis, rangkaian yang lebih kecil menyalakan lampu pada kondisi yang persis sama dengan yang lebih besar — membuktikan sebuah ekivalensi persis membuktikan sebuah rangkaian bisa disederhanakan tanpa mengubah perilakunya.',
+                en: 'A logical equivalence lets a circuit be redesigned without changing what it does. The **distributive law**\n$$(p \\land q) \\lor (p \\land r) \\equiv p \\land (q \\lor r)$$\nreads, on the left, as **four** switches — two copies of $p$, one $q$, one $r$, wired as two series branches in parallel. The right side is the very circuit drawn in the previous step: only **three** switches, one copy of $p$ each. Since the two sides are logically equivalent, the smaller circuit lights the lamp under exactly the same conditions as the larger one — proving an equivalence is exactly proving a circuit can be simplified without changing its behavior.',
+                id: 'Sebuah ekivalensi logis memungkinkan sebuah rangkaian dirancang ulang tanpa mengubah kerjanya. **Hukum distributif**\n$$(p \\land q) \\lor (p \\land r) \\equiv p \\land (q \\lor r)$$\npada ruas kiri terbaca sebagai **empat** saklar — dua salinan $p$, satu $q$, satu $r$, dikawatkan sebagai dua cabang seri yang diparalel. Ruas kanan adalah persis rangkaian yang digambar pada langkah sebelumnya: hanya **tiga** saklar, satu salinan $p$ saja. Karena kedua ruasnya ekivalen secara logis, rangkaian yang lebih kecil menyalakan lampu pada kondisi yang persis sama dengan yang lebih besar — membuktikan sebuah ekivalensi persis membuktikan sebuah rangkaian bisa disederhanakan tanpa mengubah perilakunya.',
               },
             },
             {
@@ -348,7 +348,18 @@ export const module6: Module = {
               id: 'Sebuah rangkaian dikawatkan sebagai $p \\land (q \\lor r)$. Beri nomor kedelapan kombinasi saklar $(p, q, r)$ ini dari $1$ sampai $8$: 1. (tertutup,tertutup,tertutup) 2. (tertutup,tertutup,terbuka) 3. (tertutup,terbuka,tertutup) 4. (tertutup,terbuka,terbuka) 5. (terbuka,tertutup,tertutup) 6. (terbuka,tertutup,terbuka) 7. (terbuka,terbuka,tertutup) 8. (terbuka,terbuka,terbuka). Berapa jumlah nomor kombinasi yang menyalakan lampunya?',
             },
             blanks: [{ answer: 6 }],
-            solution: ['p\\text{ harus tertutup agar lampunya bisa menyala sama sekali — hanya kombinasi 1, 2, 3, 4 yang mungkin.}', '1. (B,B,B): q \\lor r = B — \\text{menyala. } 2. (B,B,S): q \\lor r = B — \\text{menyala. } 3. (B,S,B): q \\lor r = B — \\text{menyala. } 4. (B,S,S): q \\lor r = S — \\text{tak menyala.}', '1+2+3 = 6.'],
+            solution: {
+              en: [
+                'p\\text{ must be closed for the lamp to light at all — only combinations 1, 2, 3, 4 are possible.}',
+                '1. (T,T,T): q \\lor r = T — \\text{lit. } 2. (T,T,F): q \\lor r = T — \\text{lit. } 3. (T,F,T): q \\lor r = T — \\text{lit. } 4. (T,F,F): q \\lor r = F — \\text{not lit.}',
+                '1+2+3 = 6.',
+              ],
+              id: [
+                'p\\text{ harus tertutup agar lampunya bisa menyala sama sekali — hanya kombinasi 1, 2, 3, 4 yang mungkin.}',
+                '1. (B,B,B): q \\lor r = B — \\text{menyala. } 2. (B,B,S): q \\lor r = B — \\text{menyala. } 3. (B,S,B): q \\lor r = B — \\text{menyala. } 4. (B,S,S): q \\lor r = S — \\text{tak menyala.}',
+                '1+2+3 = 6.',
+              ],
+            },
           },
           {
             prompt: {
@@ -356,7 +367,18 @@ export const module6: Module = {
               id: 'Sebuah rangkaian dikawatkan sebagai $(p \\lor q) \\land r$. Dengan skema penomoran yang sama seperti di atas (kombinasi $1$–$8$ dari $(p, q, r)$), berapa jumlah nomor kombinasi yang menyalakan lampunya?',
             },
             blanks: [{ answer: 9 }],
-            solution: ['r\\text{ harus tertutup agar lampunya bisa menyala sama sekali — hanya kombinasi bernomor ganjil (1, 3, 5, 7) yang punya }r\\text{ tertutup.}', '1. (B,B,B): p \\lor q = B — \\text{menyala. } 3. (B,S,B): p \\lor q = B — \\text{menyala. } 5. (S,B,B): p \\lor q = B — \\text{menyala. } 7. (S,S,B): p \\lor q = S — \\text{tak menyala.}', '1+3+5 = 9.'],
+            solution: {
+              en: [
+                'r\\text{ must be closed for the lamp to light at all — only the odd-numbered combinations (1, 3, 5, 7) have }r\\text{ closed.}',
+                '1. (T,T,T): p \\lor q = T — \\text{lit. } 3. (T,F,T): p \\lor q = T — \\text{lit. } 5. (F,T,T): p \\lor q = T — \\text{lit. } 7. (F,F,T): p \\lor q = F — \\text{not lit.}',
+                '1+3+5 = 9.',
+              ],
+              id: [
+                'r\\text{ harus tertutup agar lampunya bisa menyala sama sekali — hanya kombinasi bernomor ganjil (1, 3, 5, 7) yang punya }r\\text{ tertutup.}',
+                '1. (B,B,B): p \\lor q = B — \\text{menyala. } 3. (B,S,B): p \\lor q = B — \\text{menyala. } 5. (S,B,B): p \\lor q = B — \\text{menyala. } 7. (S,S,B): p \\lor q = S — \\text{tak menyala.}',
+                '1+3+5 = 9.',
+              ],
+            },
           },
           {
             prompt: {
@@ -364,7 +386,10 @@ export const module6: Module = {
               id: 'Rangkaian untuk $(p \\land r) \\lor (q \\land r)$ memakai 4 saklar sebagaimana ditulis. Bentuk ekivalennya $(p \\lor q) \\land r$ butuh berapa saklar?',
             },
             blanks: [{ answer: 3 }],
-            solution: ['\\text{Bentuk ekivalennya hanya butuh satu }p\\text{, satu }q\\text{, satu }r\\text{ — tiga saklar.}'],
+            solution: {
+              en: ['\\text{The equivalent form needs only one }p\\text{, one }q\\text{, one }r\\text{ — three switches.}'],
+              id: ['\\text{Bentuk ekivalennya hanya butuh satu }p\\text{, satu }q\\text{, satu }r\\text{ — tiga saklar.}'],
+            },
           },
         ],
         hints: [

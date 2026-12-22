@@ -339,12 +339,20 @@ export const module3: Module = {
               { label: '\\cos\\theta =', answer: 11 / 15 },
               { label: '\\theta =', answer: 42.83, tol: 0.05, after: '^\\circ' },
             ],
-            solution: [
-              '\\vec{a} \\cdot \\vec{b} = 3 + 0 + 8 = 11',
-              '|\\vec{a}| = 3, \\qquad |\\vec{b}| = 5',
-              '\\cos\\theta = \\tfrac{11}{15} \\approx 0{,}7333',
-              '\\theta \\approx 42{,}83^\\circ',
-            ],
+            solution: {
+              en: [
+                '\\vec{a} \\cdot \\vec{b} = 3 + 0 + 8 = 11',
+                '|\\vec{a}| = 3, \\qquad |\\vec{b}| = 5',
+                '\\cos\\theta = \\tfrac{11}{15} \\approx 0.7333',
+                '\\theta \\approx 42.83^\\circ',
+              ],
+              id: [
+                '\\vec{a} \\cdot \\vec{b} = 3 + 0 + 8 = 11',
+                '|\\vec{a}| = 3, \\qquad |\\vec{b}| = 5',
+                '\\cos\\theta = \\tfrac{11}{15} \\approx 0{,}7333',
+                '\\theta \\approx 42{,}83^\\circ',
+              ],
+            },
           },
           {
             prompt: {
@@ -355,12 +363,20 @@ export const module3: Module = {
               { label: '\\vec{a} \\cdot \\vec{b} =', answer: 2 },
               { label: '\\theta =', answer: 83.79, tol: 0.06, after: '^\\circ' },
             ],
-            solution: [
-              '\\vec{a} \\cdot \\vec{b} = 10 - 6 - 2 = 2',
-              '|\\vec{a}| = 3, \\qquad |\\vec{b}| = \\sqrt{38} \\approx 6{,}164',
-              '\\cos\\theta = \\frac{2}{3\\sqrt{38}} \\approx 0{,}1081',
-              '\\theta \\approx 83{,}79^\\circ',
-            ],
+            solution: {
+              en: [
+                '\\vec{a} \\cdot \\vec{b} = 10 - 6 - 2 = 2',
+                '|\\vec{a}| = 3, \\qquad |\\vec{b}| = \\sqrt{38} \\approx 6.164',
+                '\\cos\\theta = \\frac{2}{3\\sqrt{38}} \\approx 0.1081',
+                '\\theta \\approx 83.79^\\circ',
+              ],
+              id: [
+                '\\vec{a} \\cdot \\vec{b} = 10 - 6 - 2 = 2',
+                '|\\vec{a}| = 3, \\qquad |\\vec{b}| = \\sqrt{38} \\approx 6{,}164',
+                '\\cos\\theta = \\frac{2}{3\\sqrt{38}} \\approx 0{,}1081',
+                '\\theta \\approx 83{,}79^\\circ',
+              ],
+            },
           },
         ],
         hints: [
@@ -614,8 +630,8 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: "The marked shadow sits at $x = -2$, on the opposite side of the origin from where $\\vec{b}$ points — exactly the obtuse-angle case from the concept above, so $\\text{comp}_{\\vec{b}}\\,\\vec{a}$ is negative.",
-                id: 'Bayangan yang ditandai berada di $x = -2$, di seberang titik asal dari arah $\\vec{b}$ — persis kasus sudut tumpul pada konsep di atas, jadi $\\text{comp}_{\\vec{b}}\\,\\vec{a}$ negatif.',
+                en: "The marked shadow sits at $x = -2$, on the opposite side of the origin from where $\\vec{b}$ points — exactly the obtuse-angle case from the concept step, so $\\text{comp}_{\\vec{b}}\\,\\vec{a}$ is negative.",
+                id: 'Bayangan yang ditandai berada di $x = -2$, di seberang titik asal dari arah $\\vec{b}$ — persis kasus sudut tumpul pada konsep sebelumnya, jadi $\\text{comp}_{\\vec{b}}\\,\\vec{a}$ negatif.',
               },
               hint: {
                 en: 'Look at which side of the origin the marked shadow point falls on, compared with the direction $\\vec{b}$ itself points — the same side, or the opposite one?',
@@ -785,7 +801,7 @@ export const module3: Module = {
                 id: 'Sebuah gaya 20 N bekerja membentuk sudut 60° terhadap perpindahan sejauh 6 m. Tentukan usaha yang dilakukan.',
               },
               blanks: [{ label: 'W =', answer: 60, after: '\\text{ J}' }],
-              hints: [{ en: 'Here the components are not given, so use $W = |\\vec{F}||\\vec{d}|\\cos\\theta$ with $\\cos 60° = 0{,}5$.', id: 'Di sini komponennya tidak diberikan, jadi pakai $W = |\\vec{F}||\\vec{d}|\\cos\\theta$ dengan $\\cos 60° = 0{,}5$.' }],
+              hints: [{ en: 'Here the components are not given, so use $W = |\\vec{F}||\\vec{d}|\\cos\\theta$ with $\\cos 60° = 0.5$.', id: 'Di sini komponennya tidak diberikan, jadi pakai $W = |\\vec{F}||\\vec{d}|\\cos\\theta$ dengan $\\cos 60° = 0{,}5$.' }],
               solution: ['W = (20)(6)\\cos 60^\\circ = 120 \\cdot \\tfrac{1}{2} = 60 \\text{ J}'],
               explain: {
                 en: '$120 \\cdot 0.5 = 60$ J. Half the force is doing nothing at all — it points across the motion.',
@@ -814,11 +830,18 @@ export const module3: Module = {
               id: 'Dengan $\\vec{a} = (5, -2)$ dan $\\vec{b} = (3, 4)$, tentukan $\\text{comp}_{\\vec{b}}\\,\\vec{a}$.',
             },
             blanks: [{ answer: 1.4 }],
-            solution: [
-              '\\vec{a} \\cdot \\vec{b} = 15 - 8 = 7',
-              '|\\vec{b}| = 5',
-              '\\text{comp}_{\\vec{b}}\\,\\vec{a} = \\tfrac{7}{5} = 1{,}4',
-            ],
+            solution: {
+              en: [
+                '\\vec{a} \\cdot \\vec{b} = 15 - 8 = 7',
+                '|\\vec{b}| = 5',
+                '\\text{comp}_{\\vec{b}}\\,\\vec{a} = \\tfrac{7}{5} = 1.4',
+              ],
+              id: [
+                '\\vec{a} \\cdot \\vec{b} = 15 - 8 = 7',
+                '|\\vec{b}| = 5',
+                '\\text{comp}_{\\vec{b}}\\,\\vec{a} = \\tfrac{7}{5} = 1{,}4',
+              ],
+            },
           },
           {
             prompt: {

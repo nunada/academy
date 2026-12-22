@@ -1645,7 +1645,18 @@ export const module1: Module = {
                 en: '$1\\,250 \\div 48 = 26$ remainder 2, because $48 \\times 26 = 1\\,248$. The 2 students left still need a seat, so one more bus: 27 buses.',
                 id: '$1\\,250 \\div 48 = 26$ sisa 2, karena $48 \\times 26 = 1\\,248$. Dua siswa yang tersisa tetap butuh tempat duduk, jadi ditambah satu bus: 27 bus.',
               },
-              solution: ['1\\,250 \\div 48 = 26 \\text{ r } 2', '48 \\times 26 + 2 = 1\\,250', '26 + 1 = 27'],
+              solution: {
+                en: [
+                  '1\\,250 \\div 48 = 26 \\text{ r } 2',
+                  '48 \\times 26 + 2 = 1\\,250',
+                  '26 + 1 = 27',
+                ],
+                id: [
+                  '1\\,250 \\div 48 = 26 \\text{ sisa } 2',
+                  '48 \\times 26 + 2 = 1\\,250',
+                  '26 + 1 = 27',
+                ],
+              },
             },
           ],
         },
@@ -1672,7 +1683,22 @@ export const module1: Module = {
           {
             prompt: { en: 'Calculate $2\\,832 \\div 8$.', id: 'Hitunglah $2\\,832 \\div 8$.' },
             blanks: [{ answer: 354 }],
-            solution: ['28 \\div 8 = 3 \\text{ r } 4', '43 \\div 8 = 5 \\text{ r } 3', '32 \\div 8 = 4', '2\\,832 \\div 8 = 354', '354 \\times 8 = 2\\,832'],
+            solution: {
+              en: [
+                '28 \\div 8 = 3 \\text{ r } 4',
+                '43 \\div 8 = 5 \\text{ r } 3',
+                '32 \\div 8 = 4',
+                '2\\,832 \\div 8 = 354',
+                '354 \\times 8 = 2\\,832',
+              ],
+              id: [
+                '28 \\div 8 = 3 \\text{ sisa } 4',
+                '43 \\div 8 = 5 \\text{ sisa } 3',
+                '32 \\div 8 = 4',
+                '2\\,832 \\div 8 = 354',
+                '354 \\times 8 = 2\\,832',
+              ],
+            },
           },
           {
             prompt: {
@@ -1688,7 +1714,18 @@ export const module1: Module = {
               id: 'Sebuah sekolah punya 8 kelas dengan 36 siswa di setiap kelas. Semua siswa dibagi ke dalam tim yang masing-masing terdiri dari paling banyak 7 siswa. Paling sedikit dibutuhkan berapa tim?',
             },
             blanks: [{ answer: 42, after: { en: '\\text{ teams}', id: '\\text{ tim}' } }],
-            solution: ['8 \\times 36 = 288', '288 \\div 7 = 41 \\text{ r } 1', '41 + 1 = 42'],
+            solution: {
+              en: [
+                '8 \\times 36 = 288',
+                '288 \\div 7 = 41 \\text{ r } 1',
+                '41 + 1 = 42',
+              ],
+              id: [
+                '8 \\times 36 = 288',
+                '288 \\div 7 = 41 \\text{ sisa } 1',
+                '41 + 1 = 42',
+              ],
+            },
           },
         ],
         hints: [
@@ -2166,7 +2203,18 @@ export const module1: Module = {
               },
             },
             blanks: [{ answer: 13, after: { en: '\\text{ weeks}', id: '\\text{ pekan}' } }],
-            solution: ['900\\,000 - 350\\,000 = 550\\,000', '550\\,000 \\div 45\\,000 = 12 \\text{ r } 10\\,000', '12 + 1 = 13'],
+            solution: {
+              en: [
+                '900\\,000 - 350\\,000 = 550\\,000',
+                '550\\,000 \\div 45\\,000 = 12 \\text{ r } 10\\,000',
+                '12 + 1 = 13',
+              ],
+              id: [
+                '900\\,000 - 350\\,000 = 550\\,000',
+                '550\\,000 \\div 45\\,000 = 12 \\text{ sisa } 10\\,000',
+                '12 + 1 = 13',
+              ],
+            },
           },
         ],
         hints: [

@@ -76,8 +76,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'The argument above ("All birds can fly...") reaches a false conclusion, since penguins cannot fly. What does this show?',
-                id: 'Argumen di atas ("Semua burung bisa terbang...") mencapai konklusi yang salah, karena penguin tak bisa terbang. Apa yang ditunjukkan hal ini?',
+                en: 'The argument "All birds can fly. A penguin is a bird. Therefore, a penguin can fly." reaches a false conclusion, since penguins cannot fly. What does this show?',
+                id: 'Argumen "Semua burung bisa terbang. Penguin adalah burung. Jadi, penguin bisa terbang." mencapai konklusi yang salah, karena penguin tak bisa terbang. Apa yang ditunjukkan hal ini?',
               },
               options: [
                 { en: 'The argument form itself is invalid.', id: 'Bentuk argumennya sendiri tidak sah.' },
@@ -340,9 +340,9 @@ export const module5: Module = {
               },
               lines: {
                 en: [
-                  'p \\Rightarrow q = B \\; (p = B, q = B)',
-                  'q \\Rightarrow r = S \\; (q = B, r = S)',
-                  '\\text{Premis } q \\Rightarrow r \\text{ sudah salah, jadi baris ini bukan contoh penyangkal}',
+                  'p \\Rightarrow q = T \\; (p = T, q = T)',
+                  'q \\Rightarrow r = F \\; (q = T, r = F)',
+                  '\\text{Premise } q \\Rightarrow r \\text{ is already false, so this row is not a counterexample}',
                 ],
                 id: [
                   'p \\Rightarrow q = B \\; (p = B, q = B)',
@@ -398,7 +398,18 @@ export const module5: Module = {
               id: 'Dengan "jika $n$ kelipatan 15, maka $n$ kelipatan 5", Modus Tollens berlaku untuk suatu nilai $n$ tepat ketika $n$ bukan kelipatan 5. Berapa jumlah semua $n$ dalam $\\{6, 8, 9, 10, 12, 14, 15, 20, 21, 25\\}$ yang membuat Modus Tollens berlaku?',
             },
             blanks: [{ answer: 70 }],
-            solution: ['\\text{Kelipatan 5 di dalam himpunan itu adalah }10, 15, 20, 25\\text{ — Modus Tollens tidak berlaku untuk keempatnya.}', '\\text{Sisanya membuatnya berlaku: }6, 8, 9, 12, 14, 21.', '6+8+9+12+14+21 = 70.'],
+            solution: {
+              en: [
+                '\\text{The multiples of 5 in that set are }10, 15, 20, 25\\text{ — Modus Tollens does not apply to any of the four.}',
+                '\\text{The rest make it apply: }6, 8, 9, 12, 14, 21.',
+                '6+8+9+12+14+21 = 70.',
+              ],
+              id: [
+                '\\text{Kelipatan 5 di dalam himpunan itu adalah }10, 15, 20, 25\\text{ — Modus Tollens tidak berlaku untuk keempatnya.}',
+                '\\text{Sisanya membuatnya berlaku: }6, 8, 9, 12, 14, 21.',
+                '6+8+9+12+14+21 = 70.',
+              ],
+            },
           },
           {
             prompt: {
@@ -406,7 +417,18 @@ export const module5: Module = {
               id: 'Beri nomor keempat baris $p$ dan $q$ sebagai: baris $1$ = ($p$ benar, $q$ benar), baris $2$ = ($p$ benar, $q$ salah), baris $3$ = ($p$ salah, $q$ benar), baris $4$ = ($p$ salah, $q$ salah). Dengan menguji bentuk yang tidak sah "$p \\Rightarrow q$, $\\neg p$, $\\therefore \\neg q$" (mengingkar antesenden), berapa jumlah nomor baris yang kedua premisnya ($p \\Rightarrow q$ dan $\\neg p$) benar?',
             },
             blanks: [{ answer: 7 }],
-            solution: ['\\text{Baris 1 dan 2 punya }p\\text{ benar, jadi }\\neg p\\text{ salah — gugur.}', '\\text{Baris 3 (}p=S,q=B\\text{) dan baris 4 (}p=S,q=S\\text{): }p \\Rightarrow q\\text{ benar secara hampa, dan }\\neg p\\text{ benar — kedua premis benar pada keduanya.}', '3+4 = 7.'],
+            solution: {
+              en: [
+                '\\text{Rows 1 and 2 have }p\\text{ true, so }\\neg p\\text{ is false — ruled out.}',
+                '\\text{Row 3 (}p=F,q=T\\text{) and row 4 (}p=F,q=F\\text{): }p \\Rightarrow q\\text{ is vacuously true, and }\\neg p\\text{ is true — both premises are true in both rows.}',
+                '3+4 = 7.',
+              ],
+              id: [
+                '\\text{Baris 1 dan 2 punya }p\\text{ benar, jadi }\\neg p\\text{ salah — gugur.}',
+                '\\text{Baris 3 (}p=S,q=B\\text{) dan baris 4 (}p=S,q=S\\text{): }p \\Rightarrow q\\text{ benar secara hampa, dan }\\neg p\\text{ benar — kedua premis benar pada keduanya.}',
+                '3+4 = 7.',
+              ],
+            },
           },
           {
             prompt: {
@@ -414,7 +436,18 @@ export const module5: Module = {
               id: 'Dengan penomoran baris yang sama seperti di atas, nomor baris manakah (dari dua yang ditemukan di atas) yang benar-benar contoh penyangkal — yakni, konklusi $\\neg q$-nya bernilai salah?',
             },
             blanks: [{ answer: 3 }],
-            solution: ['\\text{Baris 3 (}p=S,q=B\\text{): }q\\text{ benar, jadi }\\neg q\\text{ salah — ini contoh penyangkal.}', '\\text{Baris 4 (}p=S,q=S\\text{): }q\\text{ salah, jadi }\\neg q\\text{ benar — bukan contoh penyangkal.}', '\\text{Jadi baris 3 adalah contoh penyangkalnya — satu saja sudah cukup membuat bentuk argumennya tidak sah.}'],
+            solution: {
+              en: [
+                '\\text{Row 3 (}p=F,q=T\\text{): }q\\text{ true, so }\\neg q\\text{ is false — this is a counterexample.}',
+                '\\text{Row 4 (}p=F,q=F\\text{): }q\\text{ is false, so }\\neg q\\text{ is true — not a counterexample.}',
+                '\\text{So row 3 is the counterexample — one is enough to make the argument form invalid.}',
+              ],
+              id: [
+                '\\text{Baris 3 (}p=S,q=B\\text{): }q\\text{ benar, jadi }\\neg q\\text{ salah — ini contoh penyangkal.}',
+                '\\text{Baris 4 (}p=S,q=S\\text{): }q\\text{ salah, jadi }\\neg q\\text{ benar — bukan contoh penyangkal.}',
+                '\\text{Jadi baris 3 adalah contoh penyangkalnya — satu saja sudah cukup membuat bentuk argumennya tidak sah.}',
+              ],
+            },
           },
         ],
         hints: [
@@ -667,7 +700,10 @@ export const module5: Module = {
               id: 'Untuk membuktikan "jika $3n + 1$ genap, maka $n$ ganjil" lewat kontraposisi, kamu justru membuktikan "jika $n$ genap, maka $3n+1$ ganjil". Periksa untuk $n = 4$: berapakah $3n + 1$?',
             },
             blanks: [{ label: '3n + 1 =', answer: 13 }],
-            solution: ['3(4) + 1 = 13\\text{, yang ganjil — konsisten dengan kontraposisinya.}'],
+            solution: {
+              en: ['3(4) + 1 = 13\\text{, which is odd — consistent with the contrapositive.}'],
+              id: ['3(4) + 1 = 13\\text{, yang ganjil — konsisten dengan kontraposisinya.}'],
+            },
           },
           {
             prompt: {
@@ -675,7 +711,10 @@ export const module5: Module = {
               id: 'Dari "$\\forall x \\in \\mathbb{Z}, \\; x^3 \\text{ bertanda sama dengan } x$" dan $x = -2$, instansiasi universal memberi klaim tentang $(-2)^3$. Berapakah $(-2)^3$?',
             },
             blanks: [{ label: '(-2)^3 =', answer: -8 }],
-            solution: ['(-2)^3 = -8\\text{, negatif seperti }-2\\text{ sendiri — sesuai dengan yang diklaim.}'],
+            solution: {
+              en: ['(-2)^3 = -8\\text{, negative like }-2\\text{ itself — as claimed.}'],
+              id: ['(-2)^3 = -8\\text{, negatif seperti }-2\\text{ sendiri — sesuai dengan yang diklaim.}'],
+            },
           },
           {
             prompt: {
@@ -683,7 +722,10 @@ export const module5: Module = {
               id: 'Pembuktian dengan kontradiksi untuk "$\\sqrt{3}$ irasional" mengandaikan $\\sqrt{3} = \\frac{a}{b}$ dalam bentuk paling sederhana, dan menurunkan bahwa $3$ membagi $a$, jadi $a = 3k$. Disubstitusi, $3b^2 = 9k^2$, jadi $b^2 = 3k^2$ — berarti $3$ juga membagi $b$. Ini bertentangan dengan "bentuk paling sederhana" karena $a$ dan $b$ akan berbagi faktor persekutuan apa?',
             },
             blanks: [{ answer: 3 }],
-            solution: ['\\text{Keduanya habis dibagi 3, bertentangan dengan pengandaian bahwa }a/b\\text{ sudah paling sederhana.}'],
+            solution: {
+              en: ['\\text{Both are divisible by 3, contradicting the assumption that }a/b\\text{ is in lowest terms.}'],
+              id: ['\\text{Keduanya habis dibagi 3, bertentangan dengan pengandaian bahwa }a/b\\text{ sudah paling sederhana.}'],
+            },
           },
         ],
         hints: [
@@ -961,7 +1003,10 @@ export const module5: Module = {
               id: 'Untuk $P(n)$: "$1 + 3 + 5 + \\cdots + (2n-1) = n^2$", periksa basis induksi $n=1$: ruas kirinya $1$. Berapakah $n^2$ untuk $n=1$?',
             },
             blanks: [{ answer: 1 }],
-            solution: ['1^2 = 1\\text{, cocok dengan ruas kiri.}'],
+            solution: {
+              en: ['1^2 = 1\\text{, matching the left side.}'],
+              id: ['1^2 = 1\\text{, cocok dengan ruas kiri.}'],
+            },
           },
           {
             prompt: {
@@ -977,7 +1022,10 @@ export const module5: Module = {
               id: 'Untuk $P(n)$: "$4^n - 1$ habis dibagi $3$", periksa basis induksinya: berapakah $4^1 - 1$?',
             },
             blanks: [{ answer: 3 }],
-            solution: ['4^1 - 1 = 3\\text{, habis dibagi 3 — basis induksinya berlaku.}'],
+            solution: {
+              en: ['4^1 - 1 = 3\\text{, divisible by 3 — the base case holds.}'],
+              id: ['4^1 - 1 = 3\\text{, habis dibagi 3 — basis induksinya berlaku.}'],
+            },
           },
         ],
         hints: [

@@ -698,8 +698,8 @@ export const module5: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'Neither arrow is a scalar multiple of the other, so the planes are not parallel; and they do not meet at a right angle either. These are the same two normals from the worked example above, $\\vec{n_1} \\cdot \\vec{n_2} = 4 \\neq 0$, giving an angle of about $63{,}6°$ — neither special case.',
-                id: 'Tak satu pun anak panah merupakan kelipatan skalar dari yang lain, jadi bidangnya tidak sejajar; keduanya juga tidak bertemu pada sudut siku-siku. Inilah dua normal yang sama dari contoh yang dikerjakan di atas, $\\vec{n_1} \\cdot \\vec{n_2} = 4 \\neq 0$, memberi sudut sekitar $63{,}6°$ — bukan salah satu kasus khusus.',
+                en: 'Neither arrow is a scalar multiple of the other, so the planes are not parallel; and they do not meet at a right angle either. These are the same two normals from the earlier worked example, $\\vec{n_1} \\cdot \\vec{n_2} = 4 \\neq 0$, giving an angle of about $63.6°$ — neither special case.',
+                id: 'Tak satu pun anak panah merupakan kelipatan skalar dari yang lain, jadi bidangnya tidak sejajar; keduanya juga tidak bertemu pada sudut siku-siku. Inilah dua normal yang sama dari contoh yang dikerjakan sebelumnya, $\\vec{n_1} \\cdot \\vec{n_2} = 4 \\neq 0$, memberi sudut sekitar $63{,}6°$ — bukan salah satu kasus khusus.',
               },
               hint: {
                 en: 'Test both special cases explicitly on the components shown: is one vector a multiple of the other, and separately, does their dot product come out to zero?',
@@ -714,12 +714,20 @@ export const module5: Module = {
                 en: 'Order the working for the distance from $(1, 2, 3)$ to the plane $2x - y + 2z = 1$.',
                 id: 'Susun langkah penyelesaian jarak dari $(1, 2, 3)$ ke bidang $2x - y + 2z = 1$.',
               },
-              lines: [
-                '\\vec{n} = (2, -1, 2), \\qquad |\\vec{n}| = \\sqrt{4 + 1 + 4} = 3',
-                '2(1) - (2) + 2(3) = 2 - 2 + 6 = 6',
-                'D = \\frac{|6 - 1|}{3}',
-                'D = \\tfrac{5}{3} \\approx 1{,}67',
-              ],
+              lines: {
+                en: [
+                  '\\vec{n} = (2, -1, 2), \\qquad |\\vec{n}| = \\sqrt{4 + 1 + 4} = 3',
+                  '2(1) - (2) + 2(3) = 2 - 2 + 6 = 6',
+                  'D = \\frac{|6 - 1|}{3}',
+                  'D = \\tfrac{5}{3} \\approx 1.67',
+                ],
+                id: [
+                  '\\vec{n} = (2, -1, 2), \\qquad |\\vec{n}| = \\sqrt{4 + 1 + 4} = 3',
+                  '2(1) - (2) + 2(3) = 2 - 2 + 6 = 6',
+                  'D = \\frac{|6 - 1|}{3}',
+                  'D = \\tfrac{5}{3} \\approx 1{,}67',
+                ],
+              },
               explain: {
                 en: 'Read the normal off the coefficients, substitute the point into the left-hand side, subtract the constant, divide by $|\\vec{n}|$. Forgetting to subtract $d$ is the usual slip.',
                 id: 'Baca normalnya dari koefisiennya, substitusikan titiknya ke ruas kiri, kurangi konstantanya, lalu bagi dengan $|\\vec{n}|$. Lupa mengurangi $d$ adalah kekeliruan yang lazim.',
@@ -785,11 +793,18 @@ export const module5: Module = {
               id: 'Tentukan jarak dari $(4, -1, 2)$ ke bidang $x + 2y - 2z = 5$.',
             },
             blanks: [{ label: 'D =', answer: 7 / 3 }],
-            solution: [
-              '|\\vec{n}| = \\sqrt{1 + 4 + 4} = 3',
-              '4 + 2(-1) - 2(2) = 4 - 2 - 4 = -2',
-              'D = \\frac{|-2 - 5|}{3} = \\tfrac{7}{3} \\approx 2{,}33',
-            ],
+            solution: {
+              en: [
+                '|\\vec{n}| = \\sqrt{1 + 4 + 4} = 3',
+                '4 + 2(-1) - 2(2) = 4 - 2 - 4 = -2',
+                'D = \\frac{|-2 - 5|}{3} = \\tfrac{7}{3} \\approx 2.33',
+              ],
+              id: [
+                '|\\vec{n}| = \\sqrt{1 + 4 + 4} = 3',
+                '4 + 2(-1) - 2(2) = 4 - 2 - 4 = -2',
+                'D = \\frac{|-2 - 5|}{3} = \\tfrac{7}{3} \\approx 2{,}33',
+              ],
+            },
           },
           {
             prompt: {
@@ -800,12 +815,20 @@ export const module5: Module = {
               { label: '\\cos\\theta =', answer: 4 / 9 },
               { label: '\\theta =', answer: 63.61, tol: 0.06, after: '^\\circ' },
             ],
-            solution: [
-              '\\vec{n_1} = (2, -1, 2), \\qquad \\vec{n_2} = (1, 2, 2)',
-              '\\vec{n_1} \\cdot \\vec{n_2} = 2 - 2 + 4 = 4',
-              '|\\vec{n_1}| = |\\vec{n_2}| = 3',
-              '\\cos\\theta = \\tfrac{4}{9} \\approx 0{,}4444 \\Rightarrow \\theta \\approx 63{,}61^\\circ',
-            ],
+            solution: {
+              en: [
+                '\\vec{n_1} = (2, -1, 2), \\qquad \\vec{n_2} = (1, 2, 2)',
+                '\\vec{n_1} \\cdot \\vec{n_2} = 2 - 2 + 4 = 4',
+                '|\\vec{n_1}| = |\\vec{n_2}| = 3',
+                '\\cos\\theta = \\tfrac{4}{9} \\approx 0.4444 \\Rightarrow \\theta \\approx 63.61^\\circ',
+              ],
+              id: [
+                '\\vec{n_1} = (2, -1, 2), \\qquad \\vec{n_2} = (1, 2, 2)',
+                '\\vec{n_1} \\cdot \\vec{n_2} = 2 - 2 + 4 = 4',
+                '|\\vec{n_1}| = |\\vec{n_2}| = 3',
+                '\\cos\\theta = \\tfrac{4}{9} \\approx 0{,}4444 \\Rightarrow \\theta \\approx 63{,}61^\\circ',
+              ],
+            },
           },
         ],
         hints: [

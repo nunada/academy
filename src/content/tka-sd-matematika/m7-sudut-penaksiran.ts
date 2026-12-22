@@ -986,7 +986,7 @@ export const module7: Module = {
                 'Try it together: estimate $698-302$. Round each number to the nearest hundred.',
                 'Coba bersama: taksirlah $698-302$. Bulatkan tiap bilangan ke ratusan terdekat.',
               ),
-              template: '698 \\approx ___ \\quad 302 \\approx ___ \\quad \\text{so } 698 - 302 \\approx 400',
+              template: { en: '698 \\approx ___ \\quad 302 \\approx ___ \\quad \\text{so } 698 - 302 \\approx 400', id: '698 \\approx ___ \\quad 302 \\approx ___ \\quad \\text{jadi } 698 - 302 \\approx 400' },
               blanks: ['700', '300'],
               explain: L(
                 '698 is close to 700 and 302 is close to 300, so $700-300=400$. The exact answer is 396, which is very close.',

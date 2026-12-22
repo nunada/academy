@@ -103,8 +103,8 @@ export const module1: Module = {
               ],
               answer: 1,
               explain: {
-                en: '$f(4) = 4^2 - 3(4) = 16 - 12 = 4$, the same worked example as above. Forgetting the $-3x$ term gives 16 instead.',
-                id: '$f(4) = 4^2 - 3(4) = 16 - 12 = 4$, contoh yang sama seperti di atas. Melupakan suku $-3x$ memberi 16.',
+                en: '$f(4) = 4^2 - 3(4) = 16 - 12 = 4$, the same example as earlier in this lesson. Forgetting the $-3x$ term gives 16 instead.',
+                id: '$f(4) = 4^2 - 3(4) = 16 - 12 = 4$, contoh yang sama seperti sebelumnya. Melupakan suku $-3x$ memberi 16.',
               },
               hint: {
                 en: 'The dot on the graph sits at the marked height directly above $x = 4$ — but check that against the formula itself: square the input first, then subtract three times it.',
@@ -304,12 +304,18 @@ export const module1: Module = {
               hints: [
                 { en: 'Set the denominator to zero for the first; set the inside of the root to zero for the second.', id: 'Nolkan penyebutnya untuk yang pertama; nolkan isi akarnya untuk yang kedua.' },
               ],
-              solution: [
-                '2x - 7 = 0 \\Rightarrow x = \\tfrac{7}{2} = 3{,}5',
-                '3x - 12 \\geq 0 \\Rightarrow x \\geq 4',
-              ],
+              solution: {
+                en: [
+                  '2x - 7 = 0 \\Rightarrow x = \\tfrac{7}{2} = 3.5',
+                  '3x - 12 \\geq 0 \\Rightarrow x \\geq 4',
+                ],
+                id: [
+                  '2x - 7 = 0 \\Rightarrow x = \\tfrac{7}{2} = 3{,}5',
+                  '3x - 12 \\geq 0 \\Rightarrow x \\geq 4',
+                ],
+              },
               explain: {
-                en: 'The first has domain $(-\\infty, 3{,}5) \\cup (3{,}5, \\infty)$; the second $[4, \\infty)$. One value is removed from the middle, the other is where everything starts.',
+                en: 'The first has domain $(-\\infty, 3.5) \\cup (3.5, \\infty)$; the second $[4, \\infty)$. One value is removed from the middle, the other is where everything starts.',
                 id: 'Yang pertama berdomain $(-\\infty; 3{,}5) \\cup (3{,}5; \\infty)$; yang kedua $[4, \\infty)$. Yang satu membuang satu nilai di tengah, yang lain menjadi tempat semuanya bermula.',
               },
             },
@@ -641,8 +647,20 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'With $f$ as in the figure above, what is $f(1)$?',
-                id: 'Dengan $f$ seperti pada gambar di atas, berapakah $f(1)$?',
+                en: 'With $f$ as in the figure below, what is $f(1)$?',
+                id: 'Dengan $f$ seperti pada gambar di bawah, berapakah $f(1)$?',
+              },
+              figure: {
+                dim: 2,
+                xSpan: [-4, 4],
+                ySpan: [-3, 5],
+                ticks: true,
+                items: [
+                  { t: 'curve', f: '-x', from: -4, to: 1, color: 'a' },
+                  { t: 'curve', f: 'x^2', from: 1, to: 2.2, color: 'b' },
+                  { t: 'dot', x: 1, y: -1, open: true, color: 'a' },
+                  { t: 'dot', x: 1, y: 1, color: 'b' },
+                ],
               },
               options: [
                 { en: '$-1$', id: '$-1$' },
@@ -997,7 +1015,7 @@ export const module1: Module = {
               title: { en: 'The largest integer that still fits', id: 'Bilangan bulat terbesar yang masih muat' },
               body: {
                 en: 'The **floor function**, written $\\lfloor x \\rfloor$, gives the largest integer less than or equal to $x$ — rounding down, always, never toward zero.\n\nFor a positive number this matches intuition: $\\lfloor 2.7 \\rfloor = 2$, and an integer is already its own floor: $\\lfloor 5 \\rfloor = 5$.\n\nFor a **negative** number, rounding down means moving further from zero, not closer to it: $\\lfloor -1.3 \\rfloor = -2$, since $-2$ is the largest integer that is still $\\leq -1.3$ — not $-1$, which is bigger than $-1.3$ and so does not qualify at all.',
-                id: '**Fungsi lantai**, ditulis $\\lfloor x \\rfloor$, memberi bilangan bulat terbesar yang kurang dari atau sama dengan $x$ — membulatkan ke bawah, selalu, tak pernah ke arah nol.\n\nUntuk bilangan positif ini sesuai intuisi: $\\lfloor 2.7 \\rfloor = 2$, dan bilangan bulat sudah menjadi lantainya sendiri: $\\lfloor 5 \\rfloor = 5$.\n\nUntuk bilangan **negatif**, membulatkan ke bawah berarti menjauh dari nol, bukan mendekatinya: $\\lfloor -1.3 \\rfloor = -2$, sebab $-2$ adalah bilangan bulat terbesar yang masih $\\leq -1.3$ — bukan $-1$, yang lebih besar dari $-1.3$ dan sama sekali tak memenuhi syarat.',
+                id: '**Fungsi lantai**, ditulis $\\lfloor x \\rfloor$, memberi bilangan bulat terbesar yang kurang dari atau sama dengan $x$ — membulatkan ke bawah, selalu, tak pernah ke arah nol.\n\nUntuk bilangan positif ini sesuai intuisi: $\\lfloor 2{,}7 \\rfloor = 2$, dan bilangan bulat sudah menjadi lantainya sendiri: $\\lfloor 5 \\rfloor = 5$.\n\nUntuk bilangan **negatif**, membulatkan ke bawah berarti menjauh dari nol, bukan mendekatinya: $\\lfloor -1{,}3 \\rfloor = -2$, sebab $-2$ adalah bilangan bulat terbesar yang masih $\\leq -1{,}3$ — bukan $-1$, yang lebih besar dari $-1{,}3$ dan sama sekali tak memenuhi syarat.',
               },
             },
             {
@@ -1041,7 +1059,7 @@ export const module1: Module = {
               id: 'q1',
               prompt: {
                 en: 'What is $\\lfloor -2.3 \\rfloor$?',
-                id: 'Berapakah $\\lfloor -2.3 \\rfloor$?',
+                id: 'Berapakah $\\lfloor -2{,}3 \\rfloor$?',
               },
               options: [
                 { en: '$-2$', id: '$-2$' },
@@ -1052,7 +1070,7 @@ export const module1: Module = {
               answer: 1,
               explain: {
                 en: 'Rounding down for a negative number moves further from zero. $-3 \\leq -2.3$, but $-2 > -2.3$, so $-2$ fails to qualify at all — the floor is $-3$.',
-                id: 'Membulatkan ke bawah untuk bilangan negatif berarti menjauh dari nol. $-3 \\leq -2.3$, tetapi $-2 > -2.3$, sehingga $-2$ sama sekali tak memenuhi syarat — lantainya adalah $-3$.',
+                id: 'Membulatkan ke bawah untuk bilangan negatif berarti menjauh dari nol. $-3 \\leq -2{,}3$, tetapi $-2 > -2{,}3$, sehingga $-2$ sama sekali tak memenuhi syarat — lantainya adalah $-3$.',
               },
               hint: {
                 en: 'List the two integers that sit just above and just below $-2.3$ on the number line, then ask which of those two is still less than or equal to $-2.3$.',
@@ -1063,8 +1081,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the step graph above, what is $\\lfloor -0.5 \\rfloor$?',
-                id: 'Dengan membaca grafik tangga di atas, berapakah $\\lfloor -0.5 \\rfloor$?',
+                en: 'Reading the step graph below, what is $\\lfloor -0.5 \\rfloor$?',
+                id: 'Dengan membaca grafik tangga di bawah, berapakah $\\lfloor -0{,}5 \\rfloor$?',
               },
               figure: {
                 dim: 2,
@@ -1092,7 +1110,7 @@ export const module1: Module = {
               answer: 1,
               explain: {
                 en: '$-0.5$ sits in the interval $[-1, 0)$, where the graph is flat at height $-1$ — the step has not reached $0$ yet, since that jump only happens exactly at $x = 0$.',
-                id: '$-0.5$ berada pada selang $[-1, 0)$, tempat grafiknya datar pada ketinggian $-1$ — tangganya belum mencapai $0$, sebab lompatan itu hanya terjadi tepat di $x = 0$.',
+                id: '$-0{,}5$ berada pada selang $[-1, 0)$, tempat grafiknya datar pada ketinggian $-1$ — tangganya belum mencapai $0$, sebab lompatan itu hanya terjadi tepat di $x = 0$.',
               },
               hint: {
                 en: 'Find which flat step of the staircase covers $x = -0.5$, remembering that each step runs from an integer $k$ up to, but not including, $k+1$.',
@@ -1107,11 +1125,11 @@ export const module1: Module = {
                 en: 'Complete both evaluations.',
                 id: 'Lengkapi kedua penghitungan ini.',
               },
-              template: '\\lfloor 6.999 \\rfloor = ___ \\qquad \\lfloor -3 \\rfloor = ___',
+              template: { en: '\\lfloor 6.999 \\rfloor = ___ \\qquad \\lfloor -3 \\rfloor = ___', id: '\\lfloor 6{,}999 \\rfloor = ___ \\qquad \\lfloor -3 \\rfloor = ___' },
               blanks: ['6', '-3'],
               explain: {
                 en: '$6.999$ has not reached $7$, so its floor is still $6$. And $-3$ is already an integer, so it is its own floor — nothing to round.',
-                id: '$6.999$ belum mencapai $7$, jadi lantainya masih $6$. Dan $-3$ sudah bilangan bulat, jadi ia menjadi lantainya sendiri — tak ada yang perlu dibulatkan.',
+                id: '$6{,}999$ belum mencapai $7$, jadi lantainya masih $6$. Dan $-3$ sudah bilangan bulat, jadi ia menjadi lantainya sendiri — tak ada yang perlu dibulatkan.',
               },
               hint: {
                 en: '$6.999$ is sitting just under the next whole number — which integer is it still trapped below? And a number that is already an integer needs no rounding at all.',
@@ -1134,11 +1152,18 @@ export const module1: Module = {
                 { en: 'For a negative non-integer, the floor is one **less** than truncating toward zero would give.', id: 'Untuk pecahan negatif, lantainya satu **lebih kecil** daripada memotong ke arah nol.' },
                 { en: 'An integer needs no rounding at all — it is already its own floor.', id: 'Bilangan bulat sama sekali tak perlu dibulatkan — ia sudah menjadi lantainya sendiri.' },
               ],
-              solution: [
-                '\\lfloor 4.8 \\rfloor = 4',
-                '\\lfloor -0.5 \\rfloor = -1',
-                '\\lfloor -3 \\rfloor = -3',
-              ],
+              solution: {
+                en: [
+                  '\\lfloor 4.8 \\rfloor = 4',
+                  '\\lfloor -0.5 \\rfloor = -1',
+                  '\\lfloor -3 \\rfloor = -3',
+                ],
+                id: [
+                  '\\lfloor 4{,}8 \\rfloor = 4',
+                  '\\lfloor -0{,}5 \\rfloor = -1',
+                  '\\lfloor -3 \\rfloor = -3',
+                ],
+              },
               explain: {
                 en: 'Three different behaviors in one problem: rounding down normally, rounding down across zero, and an integer that needs no rounding at all.',
                 id: 'Tiga perilaku berbeda dalam satu soal: pembulatan ke bawah biasa, pembulatan ke bawah yang melintasi nol, dan bilangan bulat yang sama sekali tak perlu dibulatkan.',
@@ -1196,11 +1221,20 @@ export const module1: Module = {
           {
             prompt: {
               en: 'For $h(x) = \\lfloor x \\rfloor$, evaluate $h(-1.2)$ and $h(2.9)$.',
-              id: 'Untuk $h(x) = \\lfloor x \\rfloor$, hitung $h(-1.2)$ dan $h(2.9)$.',
+              id: 'Untuk $h(x) = \\lfloor x \\rfloor$, hitung $h(-1{,}2)$ dan $h(2{,}9)$.',
             },
             inline: true,
             blanks: [{ answer: -2 }, { answer: 2 }],
-            solution: ['h(-1.2) = -2 \\quad (\\text{largest integer} \\leq -1.2)', 'h(2.9) = 2'],
+            solution: {
+              en: [
+                'h(-1.2) = -2 \\quad (\\text{largest integer} \\leq -1.2)',
+                'h(2.9) = 2',
+              ],
+              id: [
+                'h(-1{,}2) = -2 \\quad (\\text{bilangan bulat terbesar} \\leq -1{,}2)',
+                'h(2{,}9) = 2',
+              ],
+            },
           },
         ],
         hints: [
@@ -1317,8 +1351,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $D(x)=x^4-x^2+1$, near what $x$-value does it reach its minimum?',
-                id: 'Dengan membaca grafik di atas dari $D(x)=x^4-x^2+1$, di sekitar nilai $x$ berapa ia mencapai minimumnya?',
+                en: 'Reading the graph below of $D(x)=x^4-x^2+1$, near what $x$-value does it reach its minimum?',
+                id: 'Dengan membaca grafik di bawah dari $D(x)=x^4-x^2+1$, di sekitar nilai $x$ berapa ia mencapai minimumnya?',
               },
               figure: {
                 dim: 2,
@@ -1359,12 +1393,20 @@ export const module1: Module = {
                 { en: 'Expanding gives $D = u^2+9u+16$ where $u=x^2$.', id: 'Menjabarkan memberi $D = u^2+9u+16$ dengan $u=x^2$.' },
                 { en: 'The vertex of $u^2+9u+16$ sits at $u=-4.5$ — but $u=x^2$ can never be negative, so the smallest $u$ actually allowed is $0$.', id: 'Titik balik $u^2+9u+16$ berada di $u=-4{,}5$ — tetapi $u=x^2$ tak pernah bisa negatif, jadi $u$ terkecil yang benar-benar diizinkan adalah $0$.' },
               ],
-              solution: [
-                'D(u) = u^2+9u+16, \\quad u = x^2 \\geq 0',
-                '\\text{vertex at } u=-4.5 \\text{ is outside the allowed domain}',
-                '\\text{on } u\\geq 0, D \\text{ is increasing, so the minimum is at } u=0',
-                'D(0) = 16 \\Rightarrow d = \\sqrt{16} = 4',
-              ],
+              solution: {
+                en: [
+                  'D(u) = u^2+9u+16, \\quad u = x^2 \\geq 0',
+                  '\\text{vertex at } u=-4.5 \\text{ is outside the allowed domain}',
+                  '\\text{on } u\\geq 0, D \\text{ is increasing, so the minimum is at } u=0',
+                  'D(0) = 16 \\Rightarrow d = \\sqrt{16} = 4',
+                ],
+                id: [
+                  'D(u) = u^2+9u+16, \\quad u = x^2 \\geq 0',
+                  '\\text{titik puncak di } u=-4{,}5 \\text{ berada di luar domain yang diizinkan}',
+                  '\\text{pada } u\\geq 0, D \\text{ naik, jadi minimumnya di } u=0',
+                  'D(0) = 16 \\Rightarrow d = \\sqrt{16} = 4',
+                ],
+              },
               explain: {
                 en: 'The vertex formula wants $u=-4.5$, which is impossible since $u=x^2$. Because $D=u^2+9u+16$ is increasing for every $u \\geq 0$, the smallest value on the allowed domain sits right at its edge, $u=0$ — giving $D=16$ and $d=4$, exactly the curve\'s own lowest point, $(0,4)$.',
                 id: 'Rumus titik balik menginginkan $u=-4{,}5$, yang mustahil sebab $u=x^2$. Karena $D=u^2+9u+16$ naik untuk setiap $u \\geq 0$, nilai terkecil pada domain yang diizinkan berada tepat di tepinya, $u=0$ — memberi $D=16$ dan $d=4$, persis titik terendah kurvanya sendiri, $(0,4)$.',
@@ -1440,8 +1482,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, what happens to the rectangle\'s area as $x \\to 5$?',
-                id: 'Dengan membaca gambar di atas, apa yang terjadi pada luas persegi panjangnya saat $x \\to 5$?',
+                en: 'Reading the figure below, what happens to the rectangle\'s area as $x \\to 5$?',
+                id: 'Dengan membaca gambar di bawah, apa yang terjadi pada luas persegi panjangnya saat $x \\to 5$?',
               },
               figure: {
                 dim: 2,
@@ -1516,7 +1558,10 @@ export const module1: Module = {
             },
             inline: true,
             blanks: [{ answer: 0 }, { answer: 3 }],
-            solution: ['\\text{A rectangle needs } x>0 \\text{ and } y>0, \\text{ so } 0 < x < 3'],
+            solution: {
+              en: ['\\text{A rectangle needs } x>0 \\text{ and } y>0, \\text{ so } 0 < x < 3'],
+              id: ['\\text{Persegi panjang memerlukan } x>0 \\text{ dan } y>0, \\text{ jadi } 0 < x < 3'],
+            },
           },
           {
             prompt: {
@@ -1524,10 +1569,16 @@ export const module1: Module = {
               id: 'Untuk persegi panjang yang sama di bawah $y=\\sqrt{9-x^2}$, cari luas maksimum eksaknya.',
             },
             blanks: [{ answer: 9 }],
-            solution: [
-              'A^2 = -4u^2+36u, \\quad u=x^2, \\quad \\text{vertex at } u=\\dfrac{36}{8}=4.5',
-              'A^2 = -4(4.5)^2+36(4.5) = 81 \\Rightarrow A_{max} = 9',
-            ],
+            solution: {
+              en: [
+                'A^2 = -4u^2+36u, \\quad u=x^2, \\quad \\text{vertex at } u=\\dfrac{36}{8}=4.5',
+                'A^2 = -4(4.5)^2+36(4.5) = 81 \\Rightarrow A_{max} = 9',
+              ],
+              id: [
+                'A^2 = -4u^2+36u, \\quad u=x^2, \\quad \\text{titik puncak di } u=\\dfrac{36}{8}=4{,}5',
+                'A^2 = -4(4{,}5)^2+36(4{,}5) = 81 \\Rightarrow A_{max} = 9',
+              ],
+            },
           },
         ],
         hints: [

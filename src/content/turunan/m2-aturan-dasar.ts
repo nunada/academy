@@ -93,8 +93,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graphs above of $f(x)=x^3$ and $f\'(x)=3x^2$, what is the slope of the tangent to $y=x^3$ at $x=-1$?',
-                id: 'Dengan membaca grafik $f(x)=x^3$ dan $f\'(x)=3x^2$ di atas, berapa kemiringan garis singgung $y=x^3$ di $x=-1$?',
+                en: 'Reading the graphs below of $f(x)=x^3$ and $f\'(x)=3x^2$, what is the slope of the tangent to $y=x^3$ at $x=-1$?',
+                id: 'Dengan membaca grafik $f(x)=x^3$ dan $f\'(x)=3x^2$ di bawah, berapa kemiringan garis singgung $y=x^3$ di $x=-1$?',
               },
               figure: {
                 dim: 2,
@@ -216,8 +216,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graphs above of $f(x)=x^3-3x^2$ and $f\'(x)=3x^2-6x$, on which interval is $f$ sloping downward?',
-                id: 'Dengan membaca grafik $f(x)=x^3-3x^2$ dan $f\'(x)=3x^2-6x$ di atas, pada selang mana $f$ melandai turun?',
+                en: 'Reading the graphs below of $f(x)=x^3-3x^2$ and $f\'(x)=3x^2-6x$, on which interval is $f$ sloping downward?',
+                id: 'Dengan membaca grafik $f(x)=x^3-3x^2$ dan $f\'(x)=3x^2-6x$ di bawah, pada selang mana $f$ melandai turun?',
               },
               figure: {
                 dim: 2,
@@ -402,7 +402,7 @@ export const module2: Module = {
                 { label: "y'(1) =", answer: 10 },
               ],
               hints: [
-                { en: 'This is the worked example from the concept above — check your setup against it.', id: 'Ini contoh yang sudah dikerjakan di atas — cocokkan susunanmu dengannya.' },
+                { en: 'This is the worked example from the concept step — check your setup against it.', id: 'Ini contoh yang sudah dikerjakan sebelumnya — cocokkan susunanmu dengannya.' },
               ],
               explain: {
                 en: '$y\' = 3x^2+6x+1$, and $y\'(1) = 3+6+1 = 10$.',
@@ -496,10 +496,10 @@ export const module2: Module = {
                 { label: "y'(1) =", answer: 0.75 },
               ],
               hints: [
-                { en: 'This matches the worked example above.', id: 'Ini cocok dengan contoh yang dikerjakan di atas.' },
+                { en: 'This matches the worked example from earlier.', id: 'Ini cocok dengan contoh yang dikerjakan sebelumnya.' },
               ],
               explain: {
-                en: '$y\' = \\dfrac{x^2+2x}{(x+1)^2}$, and $y\'(1) = \\dfrac{1+2}{4} = \\dfrac{3}{4} = 0{,}75$.',
+                en: '$y\' = \\dfrac{x^2+2x}{(x+1)^2}$, and $y\'(1) = \\dfrac{1+2}{4} = \\dfrac{3}{4} = 0.75$.',
                 id: '$y\' = \\dfrac{x^2+2x}{(x+1)^2}$, dan $y\'(1) = \\dfrac{1+2}{4} = \\dfrac{3}{4} = 0{,}75$.',
               },
             },
@@ -544,10 +544,16 @@ export const module2: Module = {
               { label: 'y\' =', formula: '1-1/x^2', domain: [1, 3] },
               { label: "y'(2) =", answer: 0.75 },
             ],
-            solution: [
-              'y\' = \\dfrac{(2x)(x) - (x^2+1)(1)}{x^2} = \\dfrac{x^2-1}{x^2} = 1 - \\dfrac{1}{x^2}',
-              'y\'(2) = 1 - \\tfrac{1}{4} = 0{,}75',
-            ],
+            solution: {
+              en: [
+                'y\' = \\dfrac{(2x)(x) - (x^2+1)(1)}{x^2} = \\dfrac{x^2-1}{x^2} = 1 - \\dfrac{1}{x^2}',
+                'y\'(2) = 1 - \\tfrac{1}{4} = 0.75',
+              ],
+              id: [
+                'y\' = \\dfrac{(2x)(x) - (x^2+1)(1)}{x^2} = \\dfrac{x^2-1}{x^2} = 1 - \\dfrac{1}{x^2}',
+                'y\'(2) = 1 - \\tfrac{1}{4} = 0{,}75',
+              ],
+            },
           },
         ],
         hints: [

@@ -89,8 +89,8 @@ export const moduleDef: Module = {
                 id: 'Satu pasangan epsilon-delta yang berhasil hanya menjawab satu tantangan. Definisinya menuntut sebuah metode yang menghasilkan delta yang berhasil untuk epsilon apa pun — universalitas itulah yang menutup setiap kemungkinan keberatan sekaligus.',
               },
               hint: {
-                en: 'Re-read the "for every epsilon" phrase in the definition above — what would be missing if it instead said "for epsilon equal to 1"?',
-                id: 'Baca ulang frasa "untuk setiap epsilon" pada definisi di atas — apa yang akan hilang bila dikatakan "untuk epsilon sama dengan 1"?',
+                en: 'Re-read the "for every epsilon" phrase in the definition given earlier — what would be missing if it instead said "for epsilon equal to 1"?',
+                id: 'Baca ulang frasa "untuk setiap epsilon" pada definisi sebelumnya — apa yang akan hilang bila dikatakan "untuk epsilon sama dengan 1"?',
               },
             },
             {
@@ -117,7 +117,7 @@ export const moduleDef: Module = {
               id: 'm1',
               prompt: {
                 en: 'For the limit of $(4x - 5)$ as $x$ approaches $2$ (which equals $3$), find the $\\delta$ that works for $\\varepsilon = 0.02$.',
-                id: 'Untuk limit dari $(4x - 5)$ saat $x$ mendekati $2$ (yang sama dengan $3$), cari $\\delta$ yang berhasil untuk $\\varepsilon = 0.02$.',
+                id: 'Untuk limit dari $(4x - 5)$ saat $x$ mendekati $2$ (yang sama dengan $3$), cari $\\delta$ yang berhasil untuk $\\varepsilon = 0{,}02$.',
               },
               blanks: [{ answer: 0.005 }],
               hints: [
@@ -125,7 +125,7 @@ export const moduleDef: Module = {
               ],
               explain: {
                 en: '$\\delta = 0.02/4 = 0.005$.',
-                id: '$\\delta = 0.02/4 = 0.005$.',
+                id: '$\\delta = 0{,}02/4 = 0{,}005$.',
               },
             },
           ],
@@ -173,7 +173,7 @@ export const moduleDef: Module = {
               title: { en: 'Taking the nearer edge, to be safe on both sides', id: 'Mengambil tepi yang lebih dekat, agar aman di kedua sisi' },
               body: {
                 en: 'Since the interval $\\left(\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}\\right)$ is not centered at $3$, a symmetric window $(3-\\delta, 3+\\delta)$ can only be guaranteed to sit fully inside it if $\\delta$ is the **smaller** of the two distances to the edges:\n$$\\delta = \\min\\left\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\right\\}$$\nTaking the smaller distance is what keeps **both** sides safe — using the larger one would let the window poke out past the nearer edge. For a concrete check, $\\varepsilon = 0.5$: $\\sqrt{8.5}\\approx 2.9155$ and $\\sqrt{9.5}\\approx 3.0822$, so the two candidate distances are $3-2.9155=0.0845$ and $3.0822-3=0.0822$; the smaller, $\\delta\\approx 0.0822$, is the one that works.',
-                id: 'Karena interval $\\left(\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}\\right)$ tak berpusat di $3$, jendela simetris $(3-\\delta, 3+\\delta)$ hanya bisa dijamin duduk sepenuhnya di dalamnya bila $\\delta$ adalah yang **lebih kecil** dari kedua jarak ke tepinya:\n$$\\delta = \\min\\left\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\right\\}$$\nMengambil jarak yang lebih kecil itulah yang menjaga **kedua** sisi tetap aman — memakai yang lebih besar akan membiarkan jendelanya menyembul melewati tepi yang lebih dekat. Untuk pemeriksaan konkret, $\\varepsilon = 0.5$: $\\sqrt{8.5}\\approx 2.9155$ dan $\\sqrt{9.5}\\approx 3.0822$, sehingga kedua jarak kandidatnya adalah $3-2.9155=0.0845$ dan $3.0822-3=0.0822$; yang lebih kecil, $\\delta\\approx 0.0822$, itulah yang berhasil.',
+                id: 'Karena interval $\\left(\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}\\right)$ tak berpusat di $3$, jendela simetris $(3-\\delta, 3+\\delta)$ hanya bisa dijamin duduk sepenuhnya di dalamnya bila $\\delta$ adalah yang **lebih kecil** dari kedua jarak ke tepinya:\n$$\\delta = \\min\\left\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\right\\}$$\nMengambil jarak yang lebih kecil itulah yang menjaga **kedua** sisi tetap aman — memakai yang lebih besar akan membiarkan jendelanya menyembul melewati tepi yang lebih dekat. Untuk pemeriksaan konkret, $\\varepsilon = 0{,}5$: $\\sqrt{8{,}5}\\approx 2{,}9155$ dan $\\sqrt{9{,}5}\\approx 3{,}0822$, sehingga kedua jarak kandidatnya adalah $3-2{,}9155=0{,}0845$ dan $3{,}0822-3=0{,}0822$; yang lebih kecil, $\\delta\\approx 0{,}0822$, itulah yang berhasil.',
               },
             },
             {
@@ -207,12 +207,20 @@ export const moduleDef: Module = {
                 en: 'Order the two-step method as applied to proving $\\lim_{x\\to 3} x^2 = 9$, for a given $\\varepsilon$.',
                 id: 'Susun metode dua langkah yang diterapkan untuk membuktikan $\\lim_{x\\to 3} x^2 = 9$, untuk $\\varepsilon$ tertentu.',
               },
-              lines: [
-                '\\text{Solve } |x^2-9|<\\varepsilon \\text{ for an interval of } x',
-                '\\sqrt{9-\\varepsilon} < x < \\sqrt{9+\\varepsilon}',
-                '\\text{Find the distance from } x=3 \\text{ to each edge}',
-                '\\delta = \\min\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\}',
-              ],
+              lines: {
+                en: [
+                  '\\text{Solve } |x^2-9|<\\varepsilon \\text{ for an interval of } x',
+                  '\\sqrt{9-\\varepsilon} < x < \\sqrt{9+\\varepsilon}',
+                  '\\text{Find the distance from } x=3 \\text{ to each edge}',
+                  '\\delta = \\min\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\}',
+                ],
+                id: [
+                  '\\text{Selesaikan } |x^2-9|<\\varepsilon \\text{ untuk memperoleh selang } x',
+                  '\\sqrt{9-\\varepsilon} < x < \\sqrt{9+\\varepsilon}',
+                  '\\text{Cari jarak dari } x=3 \\text{ ke masing-masing ujung}',
+                  '\\delta = \\min\\{3-\\sqrt{9-\\varepsilon},\\ \\sqrt{9+\\varepsilon}-3\\}',
+                ],
+              },
               explain: {
                 en: 'Solve the epsilon-inequality for an interval first, then measure from c to each edge, then take the smaller distance as delta.',
                 id: 'Selesaikan pertidaksamaan epsilonnya untuk sebuah interval lebih dahulu, lalu ukur dari c ke tiap tepinya, baru ambil jarak yang lebih kecil sebagai delta.',
@@ -227,15 +235,15 @@ export const moduleDef: Module = {
               id: 'm1',
               prompt: {
                 en: 'For the limit of $x^2$ as $x$ approaches $2$ (which equals $4$), with $\\varepsilon = 0.5$, find the two candidate distances and report the smaller one as $\\delta$. (Round to 4 decimal places.)',
-                id: 'Untuk limit dari $x^2$ saat $x$ mendekati $2$ (yang sama dengan $4$), dengan $\\varepsilon = 0.5$, cari kedua jarak kandidatnya dan laporkan yang lebih kecil sebagai $\\delta$. (Bulatkan ke 4 desimal.)',
+                id: 'Untuk limit dari $x^2$ saat $x$ mendekati $2$ (yang sama dengan $4$), dengan $\\varepsilon = 0{,}5$, cari kedua jarak kandidatnya dan laporkan yang lebih kecil sebagai $\\delta$. (Bulatkan ke 4 desimal.)',
               },
               blanks: [{ answer: 0.1213, tol: 0.001 }],
               hints: [
-                { en: '$\\sqrt{3.5} \\approx 1.8708$ and $\\sqrt{4.5} \\approx 2.1213$.', id: '$\\sqrt{3.5} \\approx 1.8708$ dan $\\sqrt{4.5} \\approx 2.1213$.' },
+                { en: '$\\sqrt{3.5} \\approx 1.8708$ and $\\sqrt{4.5} \\approx 2.1213$.', id: '$\\sqrt{3{,}5} \\approx 1{,}8708$ dan $\\sqrt{4{,}5} \\approx 2{,}1213$.' },
               ],
               explain: {
                 en: 'Distances: $2 - 1.8708 = 0.1292$, and $2.1213 - 2 = 0.1213$. The smaller of the two, $0.1213$, is $\\delta$.',
-                id: 'Jarak: $2 - 1.8708 = 0.1292$, dan $2.1213 - 2 = 0.1213$. Yang lebih kecil dari keduanya, $0.1213$, itulah $\\delta$.',
+                id: 'Jarak: $2 - 1{,}8708 = 0{,}1292$, dan $2{,}1213 - 2 = 0{,}1213$. Yang lebih kecil dari keduanya, $0{,}1213$, itulah $\\delta$.',
               },
             },
           ],
@@ -255,19 +263,36 @@ export const moduleDef: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'For the limit of $(5x + 2)$ as $x$ approaches $1$ (which equals $7$), find $\\delta$ for $\\varepsilon = 0.1$.', id: 'Untuk limit dari $(5x + 2)$ saat $x$ mendekati $1$ (yang sama dengan $7$), cari $\\delta$ untuk $\\varepsilon = 0.1$.' },
+            prompt: { en: 'For the limit of $(5x + 2)$ as $x$ approaches $1$ (which equals $7$), find $\\delta$ for $\\varepsilon = 0.1$.', id: 'Untuk limit dari $(5x + 2)$ saat $x$ mendekati $1$ (yang sama dengan $7$), cari $\\delta$ untuk $\\varepsilon = 0{,}1$.' },
             blanks: [{ answer: 0.02 }],
-            solution: ['|(5x+2)-7| = 5|x-1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/5 = 0{,}02'],
+            solution: {
+              en: ['|(5x+2)-7| = 5|x-1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/5 = 0.02'],
+              id: ['|(5x+2)-7| = 5|x-1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/5 = 0{,}02'],
+            },
           },
           {
-            prompt: { en: 'For the limit of $(-2x + 3)$ as $x$ approaches $-1$ (which equals $5$), find $\\delta$ for $\\varepsilon = 0.06$.', id: 'Untuk limit dari $(-2x + 3)$ saat $x$ mendekati $-1$ (yang sama dengan $5$), cari $\\delta$ untuk $\\varepsilon = 0.06$.' },
+            prompt: { en: 'For the limit of $(-2x + 3)$ as $x$ approaches $-1$ (which equals $5$), find $\\delta$ for $\\varepsilon = 0.06$.', id: 'Untuk limit dari $(-2x + 3)$ saat $x$ mendekati $-1$ (yang sama dengan $5$), cari $\\delta$ untuk $\\varepsilon = 0{,}06$.' },
             blanks: [{ answer: 0.03 }],
-            solution: ['|(-2x+3)-5| = 2|x+1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/2 = 0{,}03'],
+            solution: {
+              en: ['|(-2x+3)-5| = 2|x+1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/2 = 0.03'],
+              id: ['|(-2x+3)-5| = 2|x+1| < \\varepsilon \\Rightarrow \\delta = \\varepsilon/2 = 0{,}03'],
+            },
           },
           {
             prompt: { en: 'For the limit of $x^2$ as $x$ approaches $4$ (which equals $16$), with $\\varepsilon = 1$, find the two candidate distances and report the smaller as $\\delta$. (Round to 4 decimal places.)', id: 'Untuk limit dari $x^2$ saat $x$ mendekati $4$ (yang sama dengan $16$), dengan $\\varepsilon = 1$, cari kedua jarak kandidatnya dan laporkan yang lebih kecil sebagai $\\delta$. (Bulatkan ke 4 desimal.)' },
             blanks: [{ answer: 0.1231, tol: 0.001 }],
-            solution: ['\\sqrt{15}\\approx 3{,}8730, \\quad \\sqrt{17}\\approx 4{,}1231', '4-3{,}8730 = 0{,}1270, \\quad 4{,}1231-4 = 0{,}1231', '\\delta = \\min\\{0{,}1270,\\ 0{,}1231\\} = 0{,}1231'],
+            solution: {
+              en: [
+                '\\sqrt{15}\\approx 3.8730, \\quad \\sqrt{17}\\approx 4.1231',
+                '4-3.8730 = 0.1270, \\quad 4.1231-4 = 0.1231',
+                '\\delta = \\min\\{0.1270,\\ 0.1231\\} = 0.1231',
+              ],
+              id: [
+                '\\sqrt{15}\\approx 3{,}8730, \\quad \\sqrt{17}\\approx 4{,}1231',
+                '4-3{,}8730 = 0{,}1270, \\quad 4{,}1231-4 = 0{,}1231',
+                '\\delta = \\min\\{0{,}1270;\\ 0{,}1231\\} = 0{,}1231',
+              ],
+            },
           },
         ],
         hints: [
@@ -298,7 +323,7 @@ export const moduleDef: Module = {
             {
               kind: 'concept',
               id: 'c1',
-              title: { en: 'What Module 2 assumed, this definition can finally prove', id: 'Yang diasumsikan Modul 2, definisi ini akhirnya bisa membuktikan' },
+              title: { en: 'What Module 3 assumed, this definition can finally prove', id: 'Yang diasumsikan Modul 3, definisi ini akhirnya bisa membuktikan' },
               body: {
                 en: 'The Sum Law — $\\lim_{x\\to c}\\big(f(x)+g(x)\\big) = \\lim_{x\\to c}f(x) + \\lim_{x\\to c}g(x)$ — was simply stated and used. The epsilon-delta definition is what actually proves it. Suppose $\\lim_{x\\to c}f(x)=L$ and $\\lim_{x\\to c}g(x)=M$. Given any $\\varepsilon>0$, the goal is a $\\delta>0$ with $\\big|(f(x)+g(x))-(L+M)\\big|<\\varepsilon$ whenever $0<|x-c|<\\delta$.\n\nRegroup the target expression around the two known limits:\n$$\\big|(f(x)+g(x))-(L+M)\\big| = \\big|(f(x)-L)+(g(x)-M)\\big| \\leq |f(x)-L| + |g(x)-M|$$\nusing the **triangle inequality**, $|a+b|\\leq |a|+|b|$ — the total error is at most the sum of the two separate errors.',
                 id: 'Hukum Jumlah — $\\lim_{x\\to c}\\big(f(x)+g(x)\\big) = \\lim_{x\\to c}f(x) + \\lim_{x\\to c}g(x)$ — sekadar dinyatakan dan dipakai. Definisi epsilon-delta inilah yang sungguh membuktikannya. Misalkan $\\lim_{x\\to c}f(x)=L$ dan $\\lim_{x\\to c}g(x)=M$. Diberikan $\\varepsilon>0$ mana pun, tujuannya adalah sebuah $\\delta>0$ dengan $\\big|(f(x)+g(x))-(L+M)\\big|<\\varepsilon$ setiap kali $0<|x-c|<\\delta$.\n\nKelompokkan ulang ekspresi tujuannya di sekitar kedua limit yang diketahui:\n$$\\big|(f(x)+g(x))-(L+M)\\big| = \\big|(f(x)-L)+(g(x)-M)\\big| \\leq |f(x)-L| + |g(x)-M|$$\nmemakai **pertidaksamaan segitiga**, $|a+b|\\leq |a|+|b|$ — total galatnya paling banyak adalah jumlah kedua galat terpisahnya.',
@@ -351,8 +376,8 @@ export const moduleDef: Module = {
                 id: 'Tiap bagian dijaga di bawah $\\varepsilon/2$ menurut konstruksinya, dan kedua setengahnya bergabung kembali menjadi tepat $\\varepsilon$.',
               },
               hint: {
-                en: 'Each of $|f(x)-L|$ and $|g(x)-M|$ was arranged in the concept above to be held under the same fraction of $\\varepsilon$ — what fraction, and what do two of them add up to?',
-                id: 'Baik $|f(x)-L|$ maupun $|g(x)-M|$ diatur pada konsep di atas agar dijaga di bawah pecahan yang sama dari $\\varepsilon$ — pecahan berapa, dan berapa jumlah keduanya?',
+                en: 'Each of $|f(x)-L|$ and $|g(x)-M|$ was arranged in the concept step to be held under the same fraction of $\\varepsilon$ — what fraction, and what do two of them add up to?',
+                id: 'Baik $|f(x)-L|$ maupun $|g(x)-M|$ diatur pada konsep sebelumnya agar dijaga di bawah pecahan yang sama dari $\\varepsilon$ — pecahan berapa, dan berapa jumlah keduanya?',
               },
             },
             {
@@ -360,7 +385,7 @@ export const moduleDef: Module = {
               id: 'm1',
               prompt: {
                 en: 'In the sum rule proof, if $\\delta_1 = 0.03$ and $\\delta_2 = 0.05$ for a given $\\varepsilon$, what value must the final $\\delta$ be?',
-                id: 'Dalam bukti hukum jumlah, jika $\\delta_1 = 0.03$ dan $\\delta_2 = 0.05$ untuk $\\varepsilon$ tertentu, berapa nilai $\\delta$ akhir yang harus dipakai?',
+                id: 'Dalam bukti hukum jumlah, jika $\\delta_1 = 0{,}03$ dan $\\delta_2 = 0{,}05$ untuk $\\varepsilon$ tertentu, berapa nilai $\\delta$ akhir yang harus dipakai?',
               },
               blanks: [{ answer: 0.03 }],
               hints: [
@@ -368,7 +393,7 @@ export const moduleDef: Module = {
               ],
               explain: {
                 en: 'The smaller of the two, $0.03$, is the only value guaranteed to satisfy both conditions at once.',
-                id: 'Yang lebih kecil dari keduanya, $0.03$, adalah satu-satunya nilai yang dijamin memenuhi kedua syaratnya sekaligus.',
+                id: 'Yang lebih kecil dari keduanya, $0{,}03$, adalah satu-satunya nilai yang dijamin memenuhi kedua syaratnya sekaligus.',
               },
             },
           ],
@@ -388,7 +413,7 @@ export const moduleDef: Module = {
               title: { en: 'Disproving needs only one epsilon that defeats every delta', id: 'Menyangkal hanya perlu satu epsilon yang mengalahkan setiap delta' },
               body: {
                 en: 'Proving a limit needs a working $\\delta$ for **every** $\\varepsilon$. Disproving one is the logical opposite, and therefore easier: find just **one** $\\varepsilon>0$ for which **no** $\\delta>0$ works — meaning for every candidate $\\delta$, some $x$ within $\\delta$ of $c$ still lands outside $\\varepsilon$ of the proposed $L$.\n\nLet $f(x)=2x$ for $x<1$ and $f(x)=2x+1$ for $x\\geq 1$ — a jump of size $1$ at $x=1$. Someone claims $\\lim_{x\\to 1}f(x)=2$. Take $\\varepsilon = 0.4$. No matter how small $\\delta$ is chosen, the interval $(1,1+\\delta)$ contains points where $f(x)=2x+1$ is just above $3$ — and $|3-2|=1 > 0.4$. So $\\delta$ can never keep every nearby $f(x)$ within $0.4$ of $2$: the claim fails.',
-                id: 'Membuktikan limit memerlukan $\\delta$ yang berhasil untuk **setiap** $\\varepsilon$. Menyangkalnya adalah kebalikan logisnya, dan karenanya lebih mudah: cari hanya **satu** $\\varepsilon>0$ yang untuknya **tak ada** $\\delta>0$ yang berhasil — artinya untuk setiap $\\delta$ kandidat, ada $x$ dalam jarak $\\delta$ dari $c$ yang tetap mendarat di luar jarak $\\varepsilon$ dari $L$ yang diusulkan.\n\nMisalkan $f(x)=2x$ untuk $x<1$ dan $f(x)=2x+1$ untuk $x\\geq 1$ — sebuah lompatan sebesar $1$ di $x=1$. Seseorang mengklaim $\\lim_{x\\to 1}f(x)=2$. Ambil $\\varepsilon = 0.4$. Tak peduli seberapa kecil $\\delta$ dipilih, interval $(1,1+\\delta)$ memuat titik-titik tempat $f(x)=2x+1$ sedikit di atas $3$ — dan $|3-2|=1 > 0.4$. Jadi $\\delta$ tak pernah bisa menjaga setiap $f(x)$ di dekatnya dalam jarak $0.4$ dari $2$: klaimnya gagal.',
+                id: 'Membuktikan limit memerlukan $\\delta$ yang berhasil untuk **setiap** $\\varepsilon$. Menyangkalnya adalah kebalikan logisnya, dan karenanya lebih mudah: cari hanya **satu** $\\varepsilon>0$ yang untuknya **tak ada** $\\delta>0$ yang berhasil — artinya untuk setiap $\\delta$ kandidat, ada $x$ dalam jarak $\\delta$ dari $c$ yang tetap mendarat di luar jarak $\\varepsilon$ dari $L$ yang diusulkan.\n\nMisalkan $f(x)=2x$ untuk $x<1$ dan $f(x)=2x+1$ untuk $x\\geq 1$ — sebuah lompatan sebesar $1$ di $x=1$. Seseorang mengklaim $\\lim_{x\\to 1}f(x)=2$. Ambil $\\varepsilon = 0{,}4$. Tak peduli seberapa kecil $\\delta$ dipilih, interval $(1,1+\\delta)$ memuat titik-titik tempat $f(x)=2x+1$ sedikit di atas $3$ — dan $|3-2|=1 > 0{,}4$. Jadi $\\delta$ tak pernah bisa menjaga setiap $f(x)$ di dekatnya dalam jarak $0{,}4$ dari $2$: klaimnya gagal.',
               },
               figure: {
                 dim: 2,
@@ -408,7 +433,7 @@ export const moduleDef: Module = {
                 ],
                 caption: {
                   en: 'Shrink $\\delta$ as far as you like — the window it opens around $x=1$ always keeps points just to its right where $f(x)$ sits near $3$, permanently outside the band $(1.6, 2.4)$ around the claimed limit $2$.',
-                  id: 'Kecilkan $\\delta$ sekecil apa pun — jendela yang dibukanya di sekitar $x=1$ selalu memuat titik tepat di kanannya tempat $f(x)$ berada dekat $3$, tetap di luar pita $(1.6, 2.4)$ di sekitar limit yang diklaim, $2$.',
+                  id: 'Kecilkan $\\delta$ sekecil apa pun — jendela yang dibukanya di sekitar $x=1$ selalu memuat titik tepat di kanannya tempat $f(x)$ berada dekat $3$, tetap di luar pita $(1{,}6;\\ 2{,}4)$ di sekitar limit yang diklaim, $2$.',
                 },
               },
             },
@@ -418,7 +443,7 @@ export const moduleDef: Module = {
               title: { en: 'The true limit does not even exist here', id: 'Limit sebenarnya bahkan tak ada di sini' },
               body: {
                 en: 'The same jump defeats **any** proposed value of $L$, not just $2$ — an $\\varepsilon$ smaller than half the jump size ($0.5$ here) always traps either the left-hand values near $2$ or the right-hand values near $3$ outside of it, whichever $L$ is claimed. This matches Module 1\'s informal observation that a jump discontinuity has no two-sided limit — the epsilon-delta definition now makes that claim airtight rather than visual. Disproving a specific wrong guess and disproving **every possible** guess are different tasks, but the same single counterexample often settles both at once.',
-                id: 'Lompatan yang sama mengalahkan nilai $L$ yang diusulkan **mana pun**, bukan hanya $2$ — sebuah $\\varepsilon$ yang lebih kecil dari setengah besar lompatannya ($0.5$ di sini) selalu menjebak entah nilai kiri di dekat $2$ atau nilai kanan di dekat $3$ di luar jangkauannya, $L$ mana pun yang diklaim. Ini cocok dengan pengamatan informal Modul 1 bahwa diskontinuitas lompat tak punya limit dua sisi — definisi epsilon-delta kini membuat klaim itu kokoh, bukan sekadar visual. Menyangkal satu tebakan salah tertentu dan menyangkal **setiap kemungkinan** tebakan adalah tugas yang berbeda, tetapi contoh penyangkal tunggal yang sama sering menuntaskan keduanya sekaligus.',
+                id: 'Lompatan yang sama mengalahkan nilai $L$ yang diusulkan **mana pun**, bukan hanya $2$ — sebuah $\\varepsilon$ yang lebih kecil dari setengah besar lompatannya ($0{,}5$ di sini) selalu menjebak entah nilai kiri di dekat $2$ atau nilai kanan di dekat $3$ di luar jangkauannya, $L$ mana pun yang diklaim. Ini cocok dengan pengamatan informal Modul 1 bahwa diskontinuitas lompat tak punya limit dua sisi — definisi epsilon-delta kini membuat klaim itu kokoh, bukan sekadar visual. Menyangkal satu tebakan salah tertentu dan menyangkal **setiap kemungkinan** tebakan adalah tugas yang berbeda, tetapi contoh penyangkal tunggal yang sama sering menuntaskan keduanya sekaligus.',
               },
             },
             {
@@ -448,8 +473,8 @@ export const moduleDef: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why does $\\varepsilon = 0.4$ defeat the claim that the limit at $x = 1$ is $2$?',
-                id: 'Dengan membaca gambar di atas, mengapa $\\varepsilon = 0.4$ mengalahkan klaim bahwa limit di $x = 1$ adalah $2$?',
+                en: 'Reading the figure below, why does $\\varepsilon = 0.4$ defeat the claim that the limit at $x = 1$ is $2$?',
+                id: 'Dengan membaca gambar di bawah, mengapa $\\varepsilon = 0{,}4$ mengalahkan klaim bahwa limit di $x = 1$ adalah $2$?',
               },
               figure: {
                 dim: 2,
@@ -464,19 +489,19 @@ export const moduleDef: Module = {
                 ],
               },
               options: [
-                { en: 'Points just to the right of $x = 1$ sit near $y = 3$, which is farther than $0.4$ from the claimed limit $2$', id: 'Titik tepat di kanan $x = 1$ duduk dekat $y = 3$, yang lebih jauh dari $0.4$ dari limit yang diklaim, $2$' },
+                { en: 'Points just to the right of $x = 1$ sit near $y = 3$, which is farther than $0.4$ from the claimed limit $2$', id: 'Titik tepat di kanan $x = 1$ duduk dekat $y = 3$, yang lebih jauh dari $0{,}4$ dari limit yang diklaim, $2$' },
                 { en: 'The function is undefined at $x = 1$', id: 'Fungsinya tak terdefinisi di $x = 1$' },
                 { en: 'The curve is a straight line with no jump at all', id: 'Kurvanya garis lurus tanpa lompatan sama sekali' },
-                { en: '$\\varepsilon = 0.4$ is larger than the jump itself', id: '$\\varepsilon = 0.4$ lebih besar dari lompatannya sendiri' },
+                { en: '$\\varepsilon = 0.4$ is larger than the jump itself', id: '$\\varepsilon = 0{,}4$ lebih besar dari lompatannya sendiri' },
               ],
               answer: 0,
               explain: {
                 en: 'No matter how small a $\\delta$-window is drawn around $x = 1$, it always contains points just to the right where $f(x)$ is near $3$ — a distance of about $1$ from the claimed limit of $2$, which is well outside the $0.4$ tolerance.',
-                id: 'Tak peduli seberapa kecil jendela-$\\delta$ digambar di sekitar $x = 1$, ia selalu memuat titik tepat di kanan tempat $f(x)$ dekat $3$ — berjarak sekitar $1$ dari limit yang diklaim, $2$, yang jauh di luar toleransi $0.4$.',
+                id: 'Tak peduli seberapa kecil jendela-$\\delta$ digambar di sekitar $x = 1$, ia selalu memuat titik tepat di kanan tempat $f(x)$ dekat $3$ — berjarak sekitar $1$ dari limit yang diklaim, $2$, yang jauh di luar toleransi $0{,}4$.',
               },
               hint: {
                 en: 'Look at what height the right-hand branch sits at just past $x = 1$, and measure how far that height is from the claimed limit of $2$ — compare that distance to $0.4$.',
-                id: 'Perhatikan ketinggian tempat cabang kanan berada tepat setelah $x = 1$, dan ukur seberapa jauh ketinggian itu dari limit yang diklaim, $2$ — bandingkan jarak itu dengan $0.4$.',
+                id: 'Perhatikan ketinggian tempat cabang kanan berada tepat setelah $x = 1$, dan ukur seberapa jauh ketinggian itu dari limit yang diklaim, $2$ — bandingkan jarak itu dengan $0{,}4$.',
               },
             },
             {
@@ -492,7 +517,7 @@ export const moduleDef: Module = {
               ],
               explain: {
                 en: 'Half of $3$ is $1.5$ — any $\\varepsilon$ up to this size is small enough that no single $L$ can keep both sides of the jump within $\\varepsilon$ of it.',
-                id: 'Setengah dari $3$ adalah $1.5$ — $\\varepsilon$ berapa pun hingga besar ini cukup kecil sehingga tak ada satu $L$ pun yang bisa menjaga kedua sisi lompatannya dalam jarak $\\varepsilon$ darinya.',
+                id: 'Setengah dari $3$ adalah $1{,}5$ — $\\varepsilon$ berapa pun hingga besar ini cukup kecil sehingga tak ada satu $L$ pun yang bisa menjaga kedua sisi lompatannya dalam jarak $\\varepsilon$ darinya.',
               },
             },
           ],
@@ -512,19 +537,28 @@ export const moduleDef: Module = {
         ],
         tasks: [
           {
-            prompt: { en: 'In a sum rule proof, $\\delta_1 = 0.12$ and $\\delta_2 = 0.07$ for a given $\\varepsilon$. What is the final $\\delta$?', id: 'Dalam bukti hukum jumlah, $\\delta_1 = 0.12$ dan $\\delta_2 = 0.07$ untuk $\\varepsilon$ tertentu. Berapa $\\delta$ akhirnya?' },
+            prompt: { en: 'In a sum rule proof, $\\delta_1 = 0.12$ and $\\delta_2 = 0.07$ for a given $\\varepsilon$. What is the final $\\delta$?', id: 'Dalam bukti hukum jumlah, $\\delta_1 = 0{,}12$ dan $\\delta_2 = 0{,}07$ untuk $\\varepsilon$ tertentu. Berapa $\\delta$ akhirnya?' },
             blanks: [{ answer: 0.07 }],
-            solution: ['\\delta = \\min\\{0{,}12,\\ 0{,}07\\} = 0{,}07'],
+            solution: {
+              en: ['\\delta = \\min\\{0.12,\\ 0.07\\} = 0.07'],
+              id: ['\\delta = \\min\\{0{,}12;\\ 0{,}07\\} = 0{,}07'],
+            },
           },
           {
             prompt: { en: 'A function jumps from 10 to 16 at $x = 5$. What is the largest $\\varepsilon$ guaranteed to defeat any claimed limit at $x = 5$?', id: 'Sebuah fungsi melompat dari 10 ke 16 di $x = 5$. Berapa $\\varepsilon$ terbesar yang dijamin mengalahkan limit yang diklaim di $x = 5$?' },
             blanks: [{ answer: 3 }],
-            solution: ['\\text{jump} = 16-10 = 6, \\quad \\varepsilon = 6/2 = 3'],
+            solution: {
+              en: ['\\text{jump} = 16-10 = 6, \\quad \\varepsilon = 6/2 = 3'],
+              id: ['\\text{lompatan} = 16-10 = 6, \\quad \\varepsilon = 6/2 = 3'],
+            },
           },
           {
             prompt: { en: 'A function jumps from -2 to 3 at $x = 0$. What is the largest $\\varepsilon$ guaranteed to defeat any claimed limit at $x = 0$?', id: 'Sebuah fungsi melompat dari -2 ke 3 di $x = 0$. Berapa $\\varepsilon$ terbesar yang dijamin mengalahkan limit yang diklaim di $x = 0$?' },
             blanks: [{ answer: 2.5 }],
-            solution: ['\\text{jump} = 3-(-2) = 5, \\quad \\varepsilon = 5/2 = 2{,}5'],
+            solution: {
+              en: ['\\text{jump} = 3-(-2) = 5, \\quad \\varepsilon = 5/2 = 2.5'],
+              id: ['\\text{lompatan} = 3-(-2) = 5, \\quad \\varepsilon = 5/2 = 2{,}5'],
+            },
           },
         ],
         hints: [

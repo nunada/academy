@@ -127,7 +127,7 @@ export const module1: Module = {
                 en: 'Of these five sentences, how many are genuine statements?\n1. "$9$ is an even number."\n2. "Turn off the lights."\n3. "Semarang is a city."\n4. "$\\pi$ is greater than $3$."\n5. "Do you like mathematics?"',
                 id: 'Dari lima kalimat ini, berapa banyak yang merupakan pernyataan sejati?\n1. "$9$ adalah bilangan genap."\n2. "Matikan lampunya."\n3. "Semarang adalah sebuah kota."\n4. "$\\pi$ lebih besar dari $3$."\n5. "Apakah kamu suka matematika?"',
               },
-              blanks: [{ label: '\\text{Banyaknya pernyataan} =', answer: 3 }],
+              blanks: [{ label: { en: '\\text{Number of statements} =', id: '\\text{Banyaknya pernyataan} =' }, answer: 3 }],
               hints: [
                 { en: 'Rule out the command and the question first — neither is even a declarative sentence.', id: 'Singkirkan dulu perintah dan pertanyaannya — keduanya bahkan bukan kalimat berita.' },
                 { en: 'Every one of the three remaining sentences already has a definite truth value.', id: 'Ketiga kalimat yang tersisa masing-masing sudah punya nilai kebenaran yang pasti.' },
@@ -380,10 +380,16 @@ export const module1: Module = {
               id: 'Dari enam kalimat bernomor ini, berapa jumlah nomor-nomor dari kalimat yang merupakan pernyataan sejati?\n1. "$2$ adalah bilangan prima."\n2. "$y - 3 = 10$."\n3. "Silakan berdiri."\n4. "Bumi memiliki satu bulan."\n5. "Apakah air itu basah?"\n6. "$\\pi$ irasional."',
             },
             blanks: [{ answer: 11 }],
-            solution: [
-              '\\text{Pernyataan sejati: nomor 1, 4, dan 6 (ketiganya benar); nomor 2 kalimat terbuka, nomor 3 perintah, nomor 5 pertanyaan.}',
-              '1 + 4 + 6 = 11.',
-            ],
+            solution: {
+              en: [
+                '\\text{Statements: numbers 1, 4 and 6 (all three true); number 2 is an open sentence, number 3 a command, number 5 a question.}',
+                '1 + 4 + 6 = 11.',
+              ],
+              id: [
+                '\\text{Pernyataan sejati: nomor 1, 4, dan 6 (ketiganya benar); nomor 2 kalimat terbuka, nomor 3 perintah, nomor 5 pertanyaan.}',
+                '1 + 4 + 6 = 11.',
+              ],
+            },
           },
           {
             prompt: {
@@ -391,7 +397,10 @@ export const module1: Module = {
               id: 'Berapa banyak parameter yang muncul seluruhnya pada ketiga persamaan ini: $ax + b = 0$, $x^2 + px + q = 0$, dan $mx + c = 5$ (carilah $x$ pada masing-masing)?',
             },
             blanks: [{ answer: 6 }],
-            solution: ['\\text{Setiap persamaan punya dua parameter (tetap untuk satu persamaan, berbeda dari persamaan lain): }a,b\\text{; }p,q\\text{; }m,c\\text{ — enam seluruhnya.}'],
+            solution: {
+              en: ['\\text{Each equation has two parameters (fixed within one equation, different from one equation to another): }a,b\\text{; }p,q\\text{; }m,c\\text{ — six in all.}'],
+              id: ['\\text{Setiap persamaan punya dua parameter (tetap untuk satu persamaan, berbeda dari persamaan lain): }a,b\\text{; }p,q\\text{; }m,c\\text{ — enam seluruhnya.}'],
+            },
           },
           {
             prompt: {
@@ -399,7 +408,16 @@ export const module1: Module = {
               id: 'Kalimat terbuka "$x$ faktor dari $18$" bersemesta $\\{1, 2, \\ldots, 9\\}$. Berapa jumlah anggota himpunan penyelesaiannya?',
             },
             blanks: [{ answer: 21 }],
-            solution: ['\\text{Faktor dari 18 yang berada di dalam semesta }\\{1,\\ldots,9\\}\\text{ adalah }1, 2, 3, 6, 9.', '1+2+3+6+9 = 21.'],
+            solution: {
+              en: [
+                '\\text{The factors of 18 inside the universe }\\{1,\\ldots,9\\}\\text{ are }1, 2, 3, 6, 9.',
+                '1+2+3+6+9 = 21.',
+              ],
+              id: [
+                '\\text{Faktor dari 18 yang berada di dalam semesta }\\{1,\\ldots,9\\}\\text{ adalah }1, 2, 3, 6, 9.',
+                '1+2+3+6+9 = 21.',
+              ],
+            },
           },
         ],
         hints: [
@@ -797,7 +815,18 @@ export const module1: Module = {
               id: 'Semesta $\\{20, 24, 30, 40, 45, 60, 80\\}$. Misalkan $p(x)$: "$x$ kelipatan $4$" dan $q(x)$: "$x$ kelipatan $5$". Berapa jumlah semua $x$ dalam semesta yang membuat $p(x) \\land q(x)$ benar?',
             },
             blanks: [{ answer: 200 }],
-            solution: ['p \\land q\\text{ benar tepat ketika }x\\text{ kelipatan }4\\text{ sekaligus kelipatan }5\\text{, yakni kelipatan }20.', '\\text{Anggota semesta yang kelipatan }20\\text{: }20, 40, 60, 80.', '20+40+60+80 = 200.'],
+            solution: {
+              en: [
+                'p \\land q\\text{ is true exactly when }x\\text{ is a multiple of }4\\text{ and also a multiple of }5\\text{, that is, a multiple of }20.',
+                '\\text{Members of the universe that are multiples of }20\\text{: }20, 40, 60, 80.',
+                '20+40+60+80 = 200.',
+              ],
+              id: [
+                'p \\land q\\text{ benar tepat ketika }x\\text{ kelipatan }4\\text{ sekaligus kelipatan }5\\text{, yakni kelipatan }20.',
+                '\\text{Anggota semesta yang kelipatan }20\\text{: }20, 40, 60, 80.',
+                '20+40+60+80 = 200.',
+              ],
+            },
           },
           {
             prompt: {
@@ -805,7 +834,10 @@ export const module1: Module = {
               id: 'Berapa banyak baris yang dibutuhkan tabel kebenaran untuk empat pernyataan sederhana?',
             },
             blanks: [{ answer: 16 }],
-            solution: ['\\text{Setiap pernyataan menggandakan banyaknya kombinasi: }2^4 = 16\\text{.}'],
+            solution: {
+              en: ['\\text{Each statement doubles the number of combinations: }2^4 = 16\\text{.}'],
+              id: ['\\text{Setiap pernyataan menggandakan banyaknya kombinasi: }2^4 = 16\\text{.}'],
+            },
           },
           {
             prompt: {
@@ -813,7 +845,18 @@ export const module1: Module = {
               id: 'Semesta $\\{6, 9, 14, 18, 21, 27, 36\\}$. Misalkan $r(x)$: "$x$ kelipatan $3$" dan $s(x)$: "$x$ genap". Berapa jumlah semua $x$ dalam semesta yang membuat $r(x) \\land \\neg s(x)$ benar?',
             },
             blanks: [{ answer: 57 }],
-            solution: ['r \\land \\neg s\\text{ benar tepat ketika }x\\text{ kelipatan }3\\text{ tetapi ganjil.}', '\\text{Anggota semesta yang kelipatan }3\\text{: }6, 9, 18, 21, 27, 36\\text{; yang ganjil di antaranya: }9, 21, 27.', '9+21+27 = 57.'],
+            solution: {
+              en: [
+                'r \\land \\neg s\\text{ is true exactly when }x\\text{ is a multiple of }3\\text{ but odd.}',
+                '\\text{Members of the universe that are multiples of }3\\text{: }6, 9, 18, 21, 27, 36\\text{; the odd ones among them: }9, 21, 27.',
+                '9+21+27 = 57.',
+              ],
+              id: [
+                'r \\land \\neg s\\text{ benar tepat ketika }x\\text{ kelipatan }3\\text{ tetapi ganjil.}',
+                '\\text{Anggota semesta yang kelipatan }3\\text{: }6, 9, 18, 21, 27, 36\\text{; yang ganjil di antaranya: }9, 21, 27.',
+                '9+21+27 = 57.',
+              ],
+            },
           },
         ],
         hints: [

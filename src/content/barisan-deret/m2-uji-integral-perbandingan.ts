@@ -112,7 +112,7 @@ export const module2: Module = {
                 en: 'Complete the convergence condition for the p-series.',
                 id: 'Lengkapi syarat konvergensi deret-p.',
               },
-              template: '\\sum \\dfrac{1}{n^p} \\text{ converges} \\iff p ___ 1',
+              template: { en: '\\sum \\dfrac{1}{n^p} \\text{ converges} \\iff p ___ 1', id: '\\sum \\dfrac{1}{n^p} \\text{ konvergen} \\iff p ___ 1' },
               blanks: ['>'],
               explain: {
                 en: 'The p-series converges exactly when $p>1$ — the same strict inequality already found for the matching improper integral.',
@@ -128,7 +128,7 @@ export const module2: Module = {
               id: 'm1',
               prompt: {
                 en: 'For which of these is the exponent $p$ in $\\sum \\frac{1}{n^p}$: for the series $\\sum \\frac{1}{n^{1.5}}$? (Just report $p$.)',
-                id: 'Berapa eksponen $p$ pada $\\sum \\frac{1}{n^p}$: untuk deret $\\sum \\frac{1}{n^{1.5}}$? (Cukup laporkan $p$.)',
+                id: 'Berapa eksponen $p$ pada $\\sum \\frac{1}{n^p}$: untuk deret $\\sum \\frac{1}{n^{1{,}5}}$? (Cukup laporkan $p$.)',
               },
               blanks: [{ answer: 1.5 }],
               hints: [
@@ -136,7 +136,7 @@ export const module2: Module = {
               ],
               explain: {
                 en: '$p=1.5>1$, so this p-series converges by the Integral Test.',
-                id: '$p=1.5>1$, sehingga deret-p ini konvergen menurut Uji Integral.',
+                id: '$p=1{,}5>1$, sehingga deret-p ini konvergen menurut Uji Integral.',
               },
             },
           ],
@@ -232,11 +232,18 @@ export const module2: Module = {
                 en: 'Order the steps of the Integral Test proof that the harmonic series diverges.',
                 id: 'Susun langkah bukti Uji Integral bahwa deret harmonik divergen.',
               },
-              lines: [
-                'f(x) = \\dfrac{1}{x} \\text{ is positive, continuous, and decreasing on } [1,\\infty)',
-                '\\int_1^\\infty \\frac{1}{x}\\,dx = \\lim_{t\\to\\infty}\\ln t = \\infty',
-                '\\text{By the Integral Test, } \\sum_{n=1}^\\infty \\frac1n \\text{ diverges}',
-              ],
+              lines: {
+                en: [
+                  'f(x) = \\dfrac{1}{x} \\text{ is positive, continuous, and decreasing on } [1,\\infty)',
+                  '\\int_1^\\infty \\frac{1}{x}\\,dx = \\lim_{t\\to\\infty}\\ln t = \\infty',
+                  '\\text{By the Integral Test, } \\sum_{n=1}^\\infty \\frac1n \\text{ diverges}',
+                ],
+                id: [
+                  'f(x) = \\dfrac{1}{x} \\text{ positif, kontinu, dan turun pada } [1,\\infty)',
+                  '\\int_1^\\infty \\frac{1}{x}\\,dx = \\lim_{t\\to\\infty}\\ln t = \\infty',
+                  '\\text{Menurut Uji Integral, } \\sum_{n=1}^\\infty \\frac1n \\text{ divergen}',
+                ],
+              },
               explain: {
                 en: 'Check the hypothesis of the Integral Test first, then evaluate the matching improper integral, then invoke the theorem to conclude about the series.',
                 id: 'Periksa hipotesis Uji Integral lebih dahulu, lalu evaluasi integral tak wajar yang sepadan, lalu panggil teoremanya untuk menyimpulkan tentang deretnya.',
@@ -251,15 +258,15 @@ export const module2: Module = {
               id: 'm1',
               prompt: {
                 en: 'Does $\\sum_{n=1}^{\\infty} \\dfrac{1}{n^{0.8}}$ converge or diverge? Type $1$ for converges, $0$ for diverges.',
-                id: 'Apakah $\\sum_{n=1}^{\\infty} \\dfrac{1}{n^{0.8}}$ konvergen atau divergen? Ketik $1$ untuk konvergen, $0$ untuk divergen.',
+                id: 'Apakah $\\sum_{n=1}^{\\infty} \\dfrac{1}{n^{0{,}8}}$ konvergen atau divergen? Ketik $1$ untuk konvergen, $0$ untuk divergen.',
               },
               blanks: [{ answer: 0 }],
               hints: [
-                { en: 'This is a p-series with $p=0.8$ — compare that to $1$.', id: 'Ini deret-p dengan $p=0.8$ — bandingkan itu dengan $1$.' },
+                { en: 'This is a p-series with $p=0.8$ — compare that to $1$.', id: 'Ini deret-p dengan $p=0{,}8$ — bandingkan itu dengan $1$.' },
               ],
               explain: {
                 en: '$p=0.8<1$, so this p-series diverges — even slower than the harmonic series, but still without bound.',
-                id: '$p=0.8<1$, sehingga deret-p ini divergen — bahkan lebih lambat dari deret harmonik, tetapi tetap tanpa batas.',
+                id: '$p=0{,}8<1$, sehingga deret-p ini divergen — bahkan lebih lambat dari deret harmonik, tetapi tetap tanpa batas.',
               },
             },
           ],
@@ -281,17 +288,26 @@ export const module2: Module = {
           {
             prompt: { en: 'Does $\\sum_{n=1}^{\\infty} \\dfrac{1}{n^3}$ converge or diverge? Type $1$ for converges, $0$ for diverges.', id: 'Apakah $\\sum_{n=1}^{\\infty} \\dfrac{1}{n^3}$ konvergen atau divergen? Ketik $1$ untuk konvergen, $0$ untuk divergen.' },
             blanks: [{ answer: 1 }],
-            solution: ['p=3>1 \\Rightarrow \\text{konvergen}'],
+            solution: {
+              en: ['p=3>1 \\Rightarrow \\text{converges}'],
+              id: ['p=3>1 \\Rightarrow \\text{konvergen}'],
+            },
           },
           {
             prompt: { en: 'Does $\\sum_{n=1}^{\\infty} \\dfrac{1}{\\sqrt{n}}$ converge or diverge? Type $1$ for converges, $0$ for diverges.', id: 'Apakah $\\sum_{n=1}^{\\infty} \\dfrac{1}{\\sqrt{n}}$ konvergen atau divergen? Ketik $1$ untuk konvergen, $0$ untuk divergen.' },
             blanks: [{ answer: 0 }],
-            solution: ['p=\\tfrac12<1 \\Rightarrow \\text{divergen}'],
+            solution: {
+              en: ['p=\\tfrac12<1 \\Rightarrow \\text{diverges}'],
+              id: ['p=\\tfrac12<1 \\Rightarrow \\text{divergen}'],
+            },
           },
           {
             prompt: { en: 'Using $\\int_1^\\infty \\dfrac{1}{x^2+1}\\,dx = \\dfrac{\\pi}{2} - \\arctan 1$, evaluate this integral. (Round to two decimal places.)', id: 'Memakai $\\int_1^\\infty \\dfrac{1}{x^2+1}\\,dx = \\dfrac{\\pi}{2} - \\arctan 1$, hitung integral ini. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: Math.PI / 2 - Math.atan(1), tol: 0.01 }],
-            solution: ['\\dfrac{\\pi}{2}-\\dfrac{\\pi}{4} = \\dfrac{\\pi}{4} \\approx 0{,}79 \\Rightarrow \\text{integral hingga} \\Rightarrow \\sum\\dfrac{1}{n^2+1} \\text{ konvergen (Uji Integral)}'],
+            solution: {
+              en: ['\\dfrac{\\pi}{2}-\\dfrac{\\pi}{4} = \\dfrac{\\pi}{4} \\approx 0.79 \\Rightarrow \\text{the integral is finite} \\Rightarrow \\sum\\dfrac{1}{n^2+1} \\text{ converges (Integral Test)}'],
+              id: ['\\dfrac{\\pi}{2}-\\dfrac{\\pi}{4} = \\dfrac{\\pi}{4} \\approx 0{,}79 \\Rightarrow \\text{integral hingga} \\Rightarrow \\sum\\dfrac{1}{n^2+1} \\text{ konvergen (Uji Integral)}'],
+            },
           },
         ],
         hints: [
@@ -520,11 +536,18 @@ export const module2: Module = {
                 en: 'Order the steps of the Limit Comparison Test applied to $\\sum \\dfrac{2n^2+1}{n^4+n}$.',
                 id: 'Susun langkah Uji Perbandingan Limit yang diterapkan pada $\\sum \\dfrac{2n^2+1}{n^4+n}$.',
               },
-              lines: [
-                'b_n = \\dfrac{2n^2}{n^4} = \\dfrac{2}{n^2} \\quad (\\text{dominant terms})',
-                '\\lim_{n\\to\\infty}\\dfrac{(2n^2+1)/(n^4+n)}{2/n^2} = \\lim_{n\\to\\infty}\\dfrac{2n^4+n^2}{2n^4+2n} = 1',
-                '\\sum \\dfrac{1}{n^2} \\text{ converges} \\ (p=2) \\Rightarrow \\sum \\dfrac{2n^2+1}{n^4+n} \\text{ converges}',
-              ],
+              lines: {
+                en: [
+                  'b_n = \\dfrac{2n^2}{n^4} = \\dfrac{2}{n^2} \\quad (\\text{dominant terms})',
+                  '\\lim_{n\\to\\infty}\\dfrac{(2n^2+1)/(n^4+n)}{2/n^2} = \\lim_{n\\to\\infty}\\dfrac{2n^4+n^2}{2n^4+2n} = 1',
+                  '\\sum \\dfrac{1}{n^2} \\text{ converges} \\ (p=2) \\Rightarrow \\sum \\dfrac{2n^2+1}{n^4+n} \\text{ converges}',
+                ],
+                id: [
+                  'b_n = \\dfrac{2n^2}{n^4} = \\dfrac{2}{n^2} \\quad (\\text{suku dominan})',
+                  '\\lim_{n\\to\\infty}\\dfrac{(2n^2+1)/(n^4+n)}{2/n^2} = \\lim_{n\\to\\infty}\\dfrac{2n^4+n^2}{2n^4+2n} = 1',
+                  '\\sum \\dfrac{1}{n^2} \\text{ konvergen} \\ (p=2) \\Rightarrow \\sum \\dfrac{2n^2+1}{n^4+n} \\text{ konvergen}',
+                ],
+              },
               explain: {
                 en: 'First choose the comparison series from the dominant terms, then compute the limit of the ratio, then invoke the theorem to conclude about the original series.',
                 id: 'Pertama pilih deret pembanding dari suku yang mendominasi, lalu hitung limit rasionya, lalu panggil teoremanya untuk menyimpulkan tentang deret aslinya.',
@@ -569,7 +592,10 @@ export const module2: Module = {
           {
             prompt: { en: 'Does $\\sum \\dfrac{1}{n^2+5n}$ converge or diverge, by direct comparison to $\\sum 1/n^2$? Type $1$ for converges, $0$ for diverges.', id: 'Apakah $\\sum \\dfrac{1}{n^2+5n}$ konvergen atau divergen, lewat perbandingan langsung terhadap $\\sum 1/n^2$? Ketik $1$ untuk konvergen, $0$ untuk divergen.' },
             blanks: [{ answer: 1 }],
-            solution: ['\\dfrac{1}{n^2+5n}<\\dfrac{1}{n^2}, \\ \\sum\\dfrac1{n^2} \\text{ konvergen} \\Rightarrow \\text{konvergen}'],
+            solution: {
+              en: ['\\dfrac{1}{n^2+5n}<\\dfrac{1}{n^2}, \\ \\sum\\dfrac1{n^2} \\text{ converges} \\Rightarrow \\text{converges}'],
+              id: ['\\dfrac{1}{n^2+5n}<\\dfrac{1}{n^2}, \\ \\sum\\dfrac1{n^2} \\text{ konvergen} \\Rightarrow \\text{konvergen}'],
+            },
           },
           {
             prompt: { en: 'For $\\sum \\dfrac{4n^2+1}{n^4+3}$ compared against $b_n=1/n^2$, find $L$.', id: 'Untuk $\\sum \\dfrac{4n^2+1}{n^4+3}$ dibandingkan terhadap $b_n=1/n^2$, cari $L$.' },
@@ -579,7 +605,10 @@ export const module2: Module = {
           {
             prompt: { en: 'Does $\\sum \\dfrac{n}{n^2+1}$ converge or diverge, by limit comparison to the harmonic series $\\sum 1/n$? Type $1$ for converges, $0$ for diverges.', id: 'Apakah $\\sum \\dfrac{n}{n^2+1}$ konvergen atau divergen, lewat perbandingan limit terhadap deret harmonik $\\sum 1/n$? Ketik $1$ untuk konvergen, $0$ untuk divergen.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\lim \\dfrac{n/(n^2+1)}{1/n} = \\lim\\dfrac{n^2}{n^2+1}=1, \\ \\sum\\tfrac1n \\text{ divergen} \\Rightarrow \\text{divergen}'],
+            solution: {
+              en: ['\\lim \\dfrac{n/(n^2+1)}{1/n} = \\lim\\dfrac{n^2}{n^2+1}=1, \\ \\sum\\tfrac1n \\text{ diverges} \\Rightarrow \\text{diverges}'],
+              id: ['\\lim \\dfrac{n/(n^2+1)}{1/n} = \\lim\\dfrac{n^2}{n^2+1}=1, \\ \\sum\\tfrac1n \\text{ divergen} \\Rightarrow \\text{divergen}'],
+            },
           },
         ],
         hints: [

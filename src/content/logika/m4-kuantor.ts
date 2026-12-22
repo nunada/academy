@@ -277,7 +277,16 @@ export const module4: Module = {
               id: 'Semesta $\\{3, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20\\}$. Berapa jumlah anggota yang membuat kalimat terbuka "$x$ genap" benar?',
             },
             blanks: [{ answer: 108 }],
-            solution: ['\\text{Semua anggotanya genap kecuali }3, 9, 15\\text{: yaitu }4, 6, 8, 10, 12, 14, 16, 18, 20.', '4+6+8+10+12+14+16+18+20 = 108.'],
+            solution: {
+              en: [
+                '\\text{Every member is even except }3, 9, 15\\text{: namely }4, 6, 8, 10, 12, 14, 16, 18, 20.',
+                '4+6+8+10+12+14+16+18+20 = 108.',
+              ],
+              id: [
+                '\\text{Semua anggotanya genap kecuali }3, 9, 15\\text{: yaitu }4, 6, 8, 10, 12, 14, 16, 18, 20.',
+                '4+6+8+10+12+14+16+18+20 = 108.',
+              ],
+            },
           },
           {
             prompt: {
@@ -285,7 +294,16 @@ export const module4: Module = {
               id: 'Semesta yang sama. Berapa jumlah anggota yang membuat kalimat terbuka "$x$ kelipatan $5$" benar?',
             },
             blanks: [{ answer: 45 }],
-            solution: ['\\text{Kelipatan 5 di dalam semesta itu adalah }10, 15, 20.', '10+15+20 = 45.'],
+            solution: {
+              en: [
+                '\\text{The multiples of 5 in that universe are }10, 15, 20.',
+                '10+15+20 = 45.',
+              ],
+              id: [
+                '\\text{Kelipatan 5 di dalam semesta itu adalah }10, 15, 20.',
+                '10+15+20 = 45.',
+              ],
+            },
           },
           {
             prompt: {
@@ -293,7 +311,16 @@ export const module4: Module = {
               id: 'Semesta yang sama. Berapa jumlah anggota yang menjadi saksi bagi negasi dari "$\\forall x, x < 15$"?',
             },
             blanks: [{ answer: 69 }],
-            solution: ['\\text{Negasinya adalah }\\exists x, x \\geq 15\\text{; anggota yang memenuhi adalah }15, 16, 18, 20.', '15+16+18+20 = 69.'],
+            solution: {
+              en: [
+                '\\text{The negation is }\\exists x, x \\geq 15\\text{; the members that satisfy it are }15, 16, 18, 20.',
+                '15+16+18+20 = 69.',
+              ],
+              id: [
+                '\\text{Negasinya adalah }\\exists x, x \\geq 15\\text{; anggota yang memenuhi adalah }15, 16, 18, 20.',
+                '15+16+18+20 = 69.',
+              ],
+            },
           },
         ],
         hints: [

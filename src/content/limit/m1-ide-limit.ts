@@ -214,8 +214,8 @@ export const module1: Module = {
                 id: 'Limit dua sisi memerlukan kedua limit sepihaknya sepakat. Keduanya tidak — $3 \\neq 5$ — jadi tak ada satu nilai pun yang didekati fungsinya, dan limitnya tidak ada. Ia tak pernah menjadi rata-rata keduanya.',
               },
               hint: {
-                en: 'Recall the exact condition stated in the concept above for when a two-sided limit exists — does it require the one-sided limits to agree, or just to both exist?',
-                id: 'Ingat kembali syarat persis yang dinyatakan pada konsep di atas untuk kapan limit dua sisi ada — apakah itu mensyaratkan kedua limit sepihaknya sepakat, atau sekadar keduanya ada?',
+                en: 'Recall the exact condition stated in the concept step for when a two-sided limit exists — does it require the one-sided limits to agree, or just to both exist?',
+                id: 'Ingat kembali syarat persis yang dinyatakan pada konsep sebelumnya untuk kapan limit dua sisi ada — apakah itu mensyaratkan kedua limit sepihaknya sepakat, atau sekadar keduanya ada?',
               },
             },
             {
@@ -313,7 +313,10 @@ export const module1: Module = {
               id: 'Sebuah grafik menunjukkan $f(x) = \\sqrt{x-1}$, bermula di titik $(1, 0)$ dan naik ke kanan. Berapakah $\\lim_{x \\to 1^+} f(x)$?',
             },
             blanks: [{ answer: 0 }],
-            solution: ['\\text{The curve starts exactly at } (1,0), \\text{ so } \\lim_{x \\to 1^+}\\sqrt{x-1} = 0'],
+            solution: {
+              en: ['\\text{The curve starts exactly at } (1,0), \\text{ so } \\lim_{x \\to 1^+}\\sqrt{x-1} = 0'],
+              id: ['\\text{Kurvanya mulai tepat di } (1,0), \\text{ jadi } \\lim_{x \\to 1^+}\\sqrt{x-1} = 0'],
+            },
           },
         ],
         hints: [
@@ -386,8 +389,8 @@ export const module1: Module = {
                 id: 'Ia terbatas (tak pernah keluar dari $[-1,1]$) dan limit sepihak bahkan tak relevan di sini — ia sekadar tak pernah merapat ke satu ketinggian. Itulah osilasi, cara yang ketiga.',
               },
               hint: {
-                en: 'This function never runs off to infinity, and the description says nothing about the two sides disagreeing — so which of the three named failures from the concept above is left?',
-                id: 'Fungsi ini tak pernah lari ke tak hingga, dan keterangannya tak menyebut kedua sisinya tidak sepakat — jadi dari tiga kegagalan yang disebutkan pada konsep di atas, mana yang tersisa?',
+                en: 'This function never runs off to infinity, and the description says nothing about the two sides disagreeing — so which of the three named failures from the concept step is left?',
+                id: 'Fungsi ini tak pernah lari ke tak hingga, dan keterangannya tak menyebut kedua sisinya tidak sepakat — jadi dari tiga kegagalan yang disebutkan pada konsep sebelumnya, mana yang tersisa?',
               },
             },
             {
@@ -432,8 +435,8 @@ export const module1: Module = {
                 { en: '$x^2 - 4x + 3 = (x-1)(x-3)$.', id: '$x^2 - 4x + 3 = (x-1)(x-3)$.' },
               ],
               explain: {
-                en: '$\\dfrac{(x-1)(x-3)}{x-3} = x - 1$ for $x \\neq 3$, and $x - 1 \\to 2$ as $x \\to 3$. Module 2 turns this factoring move into a full technique — most limits you will meet are exactly this well-behaved.',
-                id: '$\\dfrac{(x-1)(x-3)}{x-3} = x - 1$ untuk $x \\neq 3$, dan $x - 1 \\to 2$ saat $x \\to 3$. Modul 2 mengubah gerakan pemfaktoran ini menjadi teknik penuh — sebagian besar limit yang akan kamu temui memang sebaik ini.',
+                en: '$\\dfrac{(x-1)(x-3)}{x-3} = x - 1$ for $x \\neq 3$, and $x - 1 \\to 2$ as $x \\to 3$. Module 3 turns this factoring move into a full technique — most limits you will meet are exactly this well-behaved.',
+                id: '$\\dfrac{(x-1)(x-3)}{x-3} = x - 1$ untuk $x \\neq 3$, dan $x - 1 \\to 2$ saat $x \\to 3$. Modul 3 mengubah gerakan pemfaktoran ini menjadi teknik penuh — sebagian besar limit yang akan kamu temui memang sebaik ini.',
               },
             },
           ],
@@ -452,8 +455,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'Three relationships, all legal', id: 'Tiga hubungan, semuanya sah' },
               body: {
-                en: 'Because a limit only looks at points near $a$ and never at $a$ itself, $\\lim_{x \\to a} f(x)$ and $f(a)$ are free to relate in any of these ways:\n\n- **Both exist and agree.** The ordinary, well-behaved case — this is what Module 4 will name **continuous**.\n- **Both exist but disagree.** $f(a)$ was defined by hand to be something the surrounding values do not point to — a deliberately placed patch.\n- **The limit exists but $f(a)$ does not.** The hole from the last lesson: the formula simply has nothing to say at $a$, even though its neighbors all point the same way.\n\nWhat can **never** happen is the limit **depending** on $f(a)$ — changing $f(a)$, or even leaving it undefined, never changes what the function does next door.',
-                id: 'Karena limit hanya memandang titik-titik dekat $a$ dan tak pernah $a$ itu sendiri, $\\lim_{x \\to a} f(x)$ dan $f(a)$ bebas berhubungan dengan salah satu cara berikut:\n\n- **Keduanya ada dan sepakat.** Kasus biasa yang berperilaku baik — inilah yang akan dinamai **kontinu** pada Modul 4.\n- **Keduanya ada tetapi tidak sepakat.** $f(a)$ didefinisikan secara manual menjadi sesuatu yang tak ditunjuk oleh nilai-nilai di sekitarnya — sebuah tambalan yang sengaja ditaruh.\n- **Limitnya ada tetapi $f(a)$ tidak.** Lubang dari pelajaran sebelumnya: rumusnya sekadar tak punya apa-apa untuk dikatakan di $a$, meski semua tetangganya menunjuk arah yang sama.\n\nYang **tak pernah** bisa terjadi adalah limitnya **bergantung** pada $f(a)$ — mengubah $f(a)$, atau bahkan membiarkannya tak terdefinisi, tak pernah mengubah apa yang dilakukan fungsi itu di sebelahnya.',
+                en: 'Because a limit only looks at points near $a$ and never at $a$ itself, $\\lim_{x \\to a} f(x)$ and $f(a)$ are free to relate in any of these ways:\n\n- **Both exist and agree.** The ordinary, well-behaved case — this is what Module 5 will name **continuous**.\n- **Both exist but disagree.** $f(a)$ was defined by hand to be something the surrounding values do not point to — a deliberately placed patch.\n- **The limit exists but $f(a)$ does not.** The hole from the last lesson: the formula simply has nothing to say at $a$, even though its neighbors all point the same way.\n\nWhat can **never** happen is the limit **depending** on $f(a)$ — changing $f(a)$, or even leaving it undefined, never changes what the function does next door.',
+                id: 'Karena limit hanya memandang titik-titik dekat $a$ dan tak pernah $a$ itu sendiri, $\\lim_{x \\to a} f(x)$ dan $f(a)$ bebas berhubungan dengan salah satu cara berikut:\n\n- **Keduanya ada dan sepakat.** Kasus biasa yang berperilaku baik — inilah yang akan dinamai **kontinu** pada Modul 5.\n- **Keduanya ada tetapi tidak sepakat.** $f(a)$ didefinisikan secara manual menjadi sesuatu yang tak ditunjuk oleh nilai-nilai di sekitarnya — sebuah tambalan yang sengaja ditaruh.\n- **Limitnya ada tetapi $f(a)$ tidak.** Lubang dari pelajaran sebelumnya: rumusnya sekadar tak punya apa-apa untuk dikatakan di $a$, meski semua tetangganya menunjuk arah yang sama.\n\nYang **tak pernah** bisa terjadi adalah limitnya **bergantung** pada $f(a)$ — mengubah $f(a)$, atau bahkan membiarkannya tak terdefinisi, tak pernah mengubah apa yang dilakukan fungsi itu di sebelahnya.',
               },
               figure: {
                 dim: 2,
@@ -477,8 +480,21 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'For the function graphed above, what are $\\lim_{x \\to 1} f(x)$ and $f(1)$?',
-                id: 'Untuk fungsi yang digambar di atas, berapakah $\\lim_{x \\to 1} f(x)$ dan $f(1)$?',
+                en: 'For the function graphed below, what are $\\lim_{x \\to 1} f(x)$ and $f(1)$?',
+                id: 'Untuk fungsi yang digambar di bawah, berapakah $\\lim_{x \\to 1} f(x)$ dan $f(1)$?',
+              },
+              figure: {
+                dim: 2,
+                xSpan: [-2, 4],
+                ySpan: [-1, 6],
+                ticks: true,
+                params: [{ name: 'd', min: -1.5, max: 1.5, step: 0.05, value: 0.8, label: 'x−1' }],
+                items: [
+                  { t: 'curve', f: '(x^2-1)/(x-1)', color: 'a' },
+                  { t: 'dot', x: 1, y: 2, open: true, color: 'a' },
+                  { t: 'dot', x: 1, y: 5, color: 'b' },
+                  { t: 'dot', x: '1+d', y: '((1+d)^2-1)/((1+d)-1)', color: 'c', label: 'x' },
+                ],
               },
               options: [
                 { en: '$\\lim = 2$, $f(1) = 5$ — different, and both perfectly legal', id: '$\\lim = 2$, $f(1) = 5$ — berbeda, dan keduanya sah' },
@@ -585,10 +601,16 @@ export const module1: Module = {
               { label: '\\lim_{x \\to 5} g(x) =', answer: 4 },
               { label: 'g(5) =', answer: 0 },
             ],
-            solution: [
-              'x^2 - 6x + 5 = (x-1)(x-5) \\Rightarrow \\dfrac{(x-1)(x-5)}{x-5} = x - 1 \\to 4',
-              'g(5) = 0 \\text{ by separate declaration}',
-            ],
+            solution: {
+              en: [
+                'x^2 - 6x + 5 = (x-1)(x-5) \\Rightarrow \\dfrac{(x-1)(x-5)}{x-5} = x - 1 \\to 4',
+                'g(5) = 0 \\text{ by separate declaration}',
+              ],
+              id: [
+                'x^2 - 6x + 5 = (x-1)(x-5) \\Rightarrow \\dfrac{(x-1)(x-5)}{x-5} = x - 1 \\to 4',
+                'g(5) = 0 \\text{ karena dinyatakan terpisah}',
+              ],
+            },
           },
           {
             prompt: {
@@ -596,7 +618,10 @@ export const module1: Module = {
               id: 'Hitung $\\lim_{x \\to -2} \\frac{x^2 - 4}{x + 2}$.',
             },
             blanks: [{ answer: -4 }],
-            solution: ['\\dfrac{(x-2)(x+2)}{x+2} = x - 2 \\to -4 \\text{ as } x \\to -2'],
+            solution: {
+              en: ['\\dfrac{(x-2)(x+2)}{x+2} = x - 2 \\to -4 \\text{ as } x \\to -2'],
+              id: ['\\dfrac{(x-2)(x+2)}{x+2} = x - 2 \\to -4 \\text{ saat } x \\to -2'],
+            },
           },
         ],
         hints: [

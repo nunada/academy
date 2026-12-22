@@ -72,8 +72,8 @@ export const module4: Module = {
                 id: '$f(2)$ terdefinisi (syarat 1), limitnya ada (syarat 2), dan keduanya sepakat, sama-sama $5$ (syarat 3). Ketiganya berlaku, jadi $f$ kontinu di $2$ — tak ada yang lebih diperlukan.',
               },
               hint: {
-                en: 'Check the given facts against all three conditions in the concept above, one at a time — is there anything left over that hasn\'t already been stated?',
-                id: 'Periksa fakta yang diberikan terhadap ketiga syarat pada konsep di atas, satu per satu — apakah ada sesuatu yang tersisa yang belum dinyatakan?',
+                en: 'Check the given facts against all three conditions in the concept step, one at a time — is there anything left over that hasn\'t already been stated?',
+                id: 'Periksa fakta yang diberikan terhadap ketiga syarat pada konsep sebelumnya, satu per satu — apakah ada sesuatu yang tersisa yang belum dinyatakan?',
               },
             },
             {
@@ -230,12 +230,20 @@ export const module4: Module = {
                 en: 'Order the reasoning that classifies the discontinuity of $f(x) = \\dfrac{x^2-1}{x-1}$ at $x=1$ (with $f(1)$ left undefined).',
                 id: 'Susun penalaran yang menggolongkan diskontinuitas $f(x) = \\dfrac{x^2-1}{x-1}$ di $x=1$ (dengan $f(1)$ dibiarkan tak terdefinisi).',
               },
-              lines: [
-                '\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1}(x+1) = 2 \\text{ exists}',
-                'f(1) \\text{ is undefined, so condition 1 fails}',
-                '\\text{condition 2 holds, only condition 1 (or 3) fails}',
-                '\\text{this is a removable discontinuity}',
-              ],
+              lines: {
+                en: [
+                  '\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1}(x+1) = 2 \\text{ exists}',
+                  'f(1) \\text{ is undefined, so condition 1 fails}',
+                  '\\text{condition 2 holds, only condition 1 (or 3) fails}',
+                  '\\text{this is a removable discontinuity}',
+                ],
+                id: [
+                  '\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1}(x+1) = 2 \\text{ ada}',
+                  'f(1) \\text{ tak terdefinisi, jadi syarat 1 gagal}',
+                  '\\text{syarat 2 terpenuhi, hanya syarat 1 (atau 3) yang gagal}',
+                  '\\text{ini diskontinuitas yang dapat dihapus}',
+                ],
+              },
               explain: {
                 en: 'Check the limit first, then the value at the point, then decide which condition broke — the pattern that names every discontinuity in this lesson.',
                 id: 'Periksa limitnya dahulu, lalu nilai di titik itu, lalu putuskan syarat mana yang rusak — pola yang menamai setiap diskontinuitas dalam pelajaran ini.',
@@ -283,9 +291,12 @@ export const module4: Module = {
             blanks: [
               { label: '\\lim_{x \\to 2} f(x) =', answer: 5 },
               { label: 'f(2) =', answer: 5 },
-              { label: '\\text{continuous?} =', answer: 1 },
+              { label: { en: '\\text{continuous?} =', id: '\\text{kontinu?} =' }, answer: 1 },
             ],
-            solution: ['2^2+1 = 5 = f(2) \\Rightarrow \\text{all three conditions hold}'],
+            solution: {
+              en: ['2^2+1 = 5 = f(2) \\Rightarrow \\text{all three conditions hold}'],
+              id: ['2^2+1 = 5 = f(2) \\Rightarrow \\text{ketiga syarat terpenuhi}'],
+            },
           },
           {
             prompt: {
@@ -295,9 +306,12 @@ export const module4: Module = {
             blanks: [
               { label: '\\lim_{x \\to 1} g(x) =', answer: -2 },
               { label: 'g(1) =', answer: 0 },
-              { label: '\\text{continuous?} =', answer: 0 },
+              { label: { en: '\\text{continuous?} =', id: '\\text{kontinu?} =' }, answer: 0 },
             ],
-            solution: ['1-3 = -2 \\neq 0 = g(1) \\Rightarrow \\text{condition 3 fails, a removable discontinuity}'],
+            solution: {
+              en: ['1-3 = -2 \\neq 0 = g(1) \\Rightarrow \\text{condition 3 fails, a removable discontinuity}'],
+              id: ['1-3 = -2 \\neq 0 = g(1) \\Rightarrow \\text{syarat 3 gagal, diskontinuitas yang dapat dihapus}'],
+            },
           },
           {
             prompt: {
@@ -305,7 +319,10 @@ export const module4: Module = {
               id: 'Tentukan nilai yang perlu ditambalkan di $h(3)$ untuk menghapus diskontinuitas $h(x) = \\dfrac{x^2-9}{x-3}$.',
             },
             blanks: [{ answer: 6 }],
-            solution: ['\\dfrac{(x-3)(x+3)}{x-3} = x+3 \\to 6 \\text{ as } x \\to 3'],
+            solution: {
+              en: ['\\dfrac{(x-3)(x+3)}{x-3} = x+3 \\to 6 \\text{ as } x \\to 3'],
+              id: ['\\dfrac{(x-3)(x+3)}{x-3} = x+3 \\to 6 \\text{ saat } x \\to 3'],
+            },
           },
         ],
         hints: [
@@ -373,7 +390,7 @@ export const module4: Module = {
                 en: 'Complete the domain on which $g(x) = \\sqrt{x - 5}$ is continuous.',
                 id: 'Lengkapi domain tempat $g(x) = \\sqrt{x - 5}$ kontinu.',
               },
-              template: 'g \\text{ is continuous on } [___, \\infty)',
+              template: { en: 'g \\text{ is continuous on } [___, \\infty)', id: 'g \\text{ kontinu pada } [___, \\infty)' },
               blanks: ['5'],
               explain: {
                 en: 'A square root is continuous on its whole natural domain, which for $\\sqrt{x-5}$ starts at $x=5$.',
@@ -524,7 +541,10 @@ export const module4: Module = {
               id: 'Tentukan satu titik yang harus dikecualikan dari $R$ untuk menyatakan tempat $f(x) = \\dfrac{2x}{x+7}$ kontinu.',
             },
             blanks: [{ label: 'x =', answer: -7 }],
-            solution: ['\\text{denominator zero at } x=-7, \\text{ numerator there is } -14 \\neq 0'],
+            solution: {
+              en: ['\\text{denominator zero at } x=-7, \\text{ numerator there is } -14 \\neq 0'],
+              id: ['\\text{penyebut nol di } x=-7, \\text{ pembilang di situ bernilai } -14 \\neq 0'],
+            },
           },
           {
             prompt: {
@@ -543,7 +563,10 @@ export const module4: Module = {
               { label: 'h(2) =', answer: -1 },
               { label: 'h(3) =', answer: 14 },
             ],
-            solution: ['h(2) = 8-8-1=-1, \\quad h(3) = 27-12-1=14 \\Rightarrow \\text{opposite signs}'],
+            solution: {
+              en: ['h(2) = 8-8-1=-1, \\quad h(3) = 27-12-1=14 \\Rightarrow \\text{opposite signs}'],
+              id: ['h(2) = 8-8-1=-1, \\quad h(3) = 27-12-1=14 \\Rightarrow \\text{tandanya berlawanan}'],
+            },
           },
         ],
         hints: [

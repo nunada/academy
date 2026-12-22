@@ -442,7 +442,7 @@ export const module4: Module = {
                 { name: { en: 'n = 6 → 720', id: 'n = 6 → 720' }, stdin: ['6'], expectOutput: '720' },
               ],
               hints: [
-                { en: 'Exactly the definition from the concept steps above.', id: 'Persis definisi dari langkah konsep di atas.' },
+                { en: 'Exactly the definition from the earlier concept steps.', id: 'Persis definisi dari langkah konsep sebelumnya.' },
               ],
               solution: {
                 en: 'def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nn = int(input())\nprint(factorial(n))',

@@ -755,7 +755,7 @@ export const module1: Module = {
                   { t: 'seg', from: [2, 1.5, 0], to: [2, 1.5, 2], dashed: true },
                 ],
                 caption: {
-                  en: 'Drag to turn the scene. The three short arrows are $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$; the long one is $2\\hat{i} + 1{,}5\\hat{j} + 2\\hat{k}$, and the dashed path is how you would walk to its tip one axis at a time.',
+                  en: 'Drag to turn the scene. The three short arrows are $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$; the long one is $2\\hat{i} + 1.5\\hat{j} + 2\\hat{k}$, and the dashed path is how you would walk to its tip one axis at a time.',
                   id: 'Seret untuk memutar. Tiga anak panah pendek adalah $\\hat{i}$, $\\hat{j}$, dan $\\hat{k}$; yang panjang adalah $2\\hat{i} + 1{,}5\\hat{j} + 2\\hat{k}$, dan jalur putus-putusnya adalah cara berjalan menuju ujungnya satu sumbu setiap kali.',
                 },
               },
@@ -814,14 +814,14 @@ export const module1: Module = {
                 ],
               },
               options: [
-                { en: '$(1, 2, 1{,}5)$', id: '$(1, 2, 1{,}5)$' },
-                { en: '$(2, 1, 1{,}5)$', id: '$(2, 1, 1{,}5)$' },
-                { en: '$(1{,}5, 2, 1)$', id: '$(1{,}5, 2, 1)$' },
-                { en: '$(1, 1{,}5, 2)$', id: '$(1, 1{,}5, 2)$' },
+                { en: '$(1, 2, 1.5)$', id: '$(1, 2, 1{,}5)$' },
+                { en: '$(2, 1, 1.5)$', id: '$(2, 1, 1{,}5)$' },
+                { en: '$(1.5, 2, 1)$', id: '$(1{,}5, 2, 1)$' },
+                { en: '$(1, 1.5, 2)$', id: '$(1, 1{,}5, 2)$' },
               ],
               answer: 0,
               explain: {
-                en: 'The dashed path goes 1 across ($\\hat{i}$), 2 along ($\\hat{j}$), then $1{,}5$ up ($\\hat{k}$) — components $(1, 2, 1{,}5)$, that is $\\hat{i} + 2\\hat{j} + 1{,}5\\hat{k}$.',
+                en: 'The dashed path goes 1 across ($\\hat{i}$), 2 along ($\\hat{j}$), then $1.5$ up ($\\hat{k}$) — components $(1, 2, 1.5)$, that is $\\hat{i} + 2\\hat{j} + 1.5\\hat{k}$.',
                 id: 'Jalur putus-putusnya berjalan 1 mendatar ($\\hat{i}$), 2 memanjang ($\\hat{j}$), lalu $1{,}5$ ke atas ($\\hat{k}$) — komponennya $(1, 2, 1{,}5)$, yaitu $\\hat{i} + 2\\hat{j} + 1{,}5\\hat{k}$.',
               },
               hint: {

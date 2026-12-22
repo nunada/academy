@@ -242,11 +242,18 @@ export const module1: Module = {
                 en: 'Order the steps that find $\\lim_{n\\to\\infty}\\dfrac{n}{e^n}$.',
                 id: 'Susun langkah yang mencari $\\lim_{n\\to\\infty}\\dfrac{n}{e^n}$.',
               },
-              lines: [
-                '\\text{Treat } n \\text{ as a continuous variable } x: \\ \\lim_{x\\to\\infty}\\dfrac{x}{e^x}',
-                '= \\lim_{x\\to\\infty}\\dfrac{1}{e^x} \\quad (\\text{L\'Hôpital}, \\ \\infty/\\infty)',
-                '= 0',
-              ],
+              lines: {
+                en: [
+                  '\\text{Treat } n \\text{ as a continuous variable } x: \\ \\lim_{x\\to\\infty}\\dfrac{x}{e^x}',
+                  '= \\lim_{x\\to\\infty}\\dfrac{1}{e^x} \\quad (\\text{L\'Hôpital}, \\ \\infty/\\infty)',
+                  '= 0',
+                ],
+                id: [
+                  '\\text{Perlakukan } n \\text{ sebagai peubah sinambung } x: \\ \\lim_{x\\to\\infty}\\dfrac{x}{e^x}',
+                  '= \\lim_{x\\to\\infty}\\dfrac{1}{e^x} \\quad (\\text{L\'Hôpital}, \\ \\infty/\\infty)',
+                  '= 0',
+                ],
+              },
               explain: {
                 en: 'First swap in the continuous variable so L\'Hôpital can even be applied, then differentiate top and bottom, then read off the limit.',
                 id: 'Pertama gantikan dengan peubah sinambung agar L\'Hôpital bisa diterapkan, lalu turunkan atas dan bawah, lalu baca limitnya.',
@@ -296,12 +303,15 @@ export const module1: Module = {
           {
             prompt: { en: 'Find $L = \\lim_{n\\to\\infty}\\dfrac{\\cos n}{n^2}$.', id: 'Cari $L = \\lim_{n\\to\\infty}\\dfrac{\\cos n}{n^2}$.' },
             blanks: [{ answer: 0 }],
-            solution: ['-\\tfrac{1}{n^2}\\leq\\tfrac{\\cos n}{n^2}\\leq\\tfrac{1}{n^2}, \\text{ kedua ruas} \\to 0 \\Rightarrow L=0 \\text{ (Teorema Apit)}'],
+            solution: {
+              en: ['-\\tfrac{1}{n^2}\\leq\\tfrac{\\cos n}{n^2}\\leq\\tfrac{1}{n^2}, \\text{ both sides} \\to 0 \\Rightarrow L=0 \\text{ (Squeeze Theorem)}'],
+              id: ['-\\tfrac{1}{n^2}\\leq\\tfrac{\\cos n}{n^2}\\leq\\tfrac{1}{n^2}, \\text{ kedua ruas} \\to 0 \\Rightarrow L=0 \\text{ (Teorema Apit)}'],
+            },
           },
           {
             prompt: { en: 'Find $L = \\lim_{n\\to\\infty}\\dfrac{n^2}{e^n}$.', id: 'Cari $L = \\lim_{n\\to\\infty}\\dfrac{n^2}{e^n}$.' },
             blanks: [{ answer: 0 }],
-            solution: ["\\text{L'Hôpital dua kali (peubah sinambung): } \\dfrac{2x}{e^x}\\to\\dfrac{2}{e^x}\\to 0"],
+            solution: { en: ["\\text{L'Hôpital twice (continuous variable): } \\dfrac{2x}{e^x}\\to\\dfrac{2}{e^x}\\to 0"], id: ["\\text{L'Hôpital dua kali (peubah sinambung): } \\dfrac{2x}{e^x}\\to\\dfrac{2}{e^x}\\to 0"] },
           },
         ],
         hints: [
@@ -353,7 +363,7 @@ export const module1: Module = {
                 ],
                 caption: {
                   en: 'Partial sums $S_n$ of $3+1.5+0.75+\\cdots$ climb toward $6$ — the series\' sum is defined as exactly this limit, not the impossible idea of adding infinitely many terms one by one.',
-                  id: 'Jumlah parsial $S_n$ dari $3+1.5+0.75+\\cdots$ naik menuju $6$ — jumlah deretnya didefinisikan persis sebagai limit ini, bukan gagasan mustahil menjumlahkan tak hingga suku satu per satu.',
+                  id: 'Jumlah parsial $S_n$ dari $3+1{,}5+0{,}75+\\cdots$ naik menuju $6$ — jumlah deretnya didefinisikan persis sebagai limit ini, bukan gagasan mustahil menjumlahkan tak hingga suku satu per satu.',
                 },
               },
             },
@@ -362,8 +372,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'The one series summed in closed form: geometric', id: 'Satu-satunya deret yang dijumlahkan dalam bentuk tertutup: geometri' },
               body: {
-                en: 'A **geometric series** $\\sum_{n=0}^{\\infty} ar^n = a+ar+ar^2+\\cdots$ has a partial sum with a closed form, found by the classic trick of subtracting a shifted copy: $S_n=a\\dfrac{1-r^n}{1-r}$ for $r\\neq 1$. If $|r|<1$, then $r^n\\to 0$, so\n$$\\sum_{n=0}^{\\infty} ar^n = \\lim_{n\\to\\infty} S_n = \\frac{a}{1-r}$$\nIf $|r|\\geq 1$, $r^n$ does not go to $0$ and the series diverges. For $3+1.5+0.75+\\cdots$ ($a=3$, $r=\\tfrac12$): $\\dfrac{3}{1-\\frac12}=6$ — exactly the limit the figure above already showed the partial sums climbing toward.\n\nA repeating decimal is secretly this same series: $0.333\\ldots = \\dfrac{3}{10}+\\dfrac{3}{100}+\\cdots$, geometric with $a=0.3$, $r=0.1$, summing to $\\dfrac{0.3}{0.9}=\\dfrac13$ — the fraction it was always equal to.',
-                id: 'Sebuah **deret geometri** $\\sum_{n=0}^{\\infty} ar^n = a+ar+ar^2+\\cdots$ punya jumlah parsial dengan bentuk tertutup, ditemukan dengan trik klasik mengurangkan salinan yang digeser: $S_n=a\\dfrac{1-r^n}{1-r}$ untuk $r\\neq 1$. Jika $|r|<1$, maka $r^n\\to 0$, sehingga\n$$\\sum_{n=0}^{\\infty} ar^n = \\lim_{n\\to\\infty} S_n = \\frac{a}{1-r}$$\nJika $|r|\\geq 1$, $r^n$ tak menuju $0$ dan deretnya divergen. Untuk $3+1.5+0.75+\\cdots$ ($a=3$, $r=\\tfrac12$): $\\dfrac{3}{1-\\frac12}=6$ — persis limit yang sudah ditunjukkan jumlah parsialnya naik menuju pada gambar di atas.\n\nSebuah desimal berulang diam-diam adalah deret ini juga: $0.333\\ldots = \\dfrac{3}{10}+\\dfrac{3}{100}+\\cdots$, geometri dengan $a=0.3$, $r=0.1$, berjumlah $\\dfrac{0.3}{0.9}=\\dfrac13$ — pecahan yang selalu sama dengannya.',
+                en: 'A **geometric series** $\\sum_{n=0}^{\\infty} ar^n = a+ar+ar^2+\\cdots$ has a partial sum with a closed form, found by the classic trick of subtracting a shifted copy: $S_n=a\\dfrac{1-r^n}{1-r}$ for $r\\neq 1$. If $|r|<1$, then $r^n\\to 0$, so\n$$\\sum_{n=0}^{\\infty} ar^n = \\lim_{n\\to\\infty} S_n = \\frac{a}{1-r}$$\nIf $|r|\\geq 1$, $r^n$ does not go to $0$ and the series diverges. For $3+1.5+0.75+\\cdots$ ($a=3$, $r=\\tfrac12$): $\\dfrac{3}{1-\\frac12}=6$ — exactly the limit the figure in the previous step showed the partial sums climbing toward.\n\nA repeating decimal is secretly this same series: $0.333\\ldots = \\dfrac{3}{10}+\\dfrac{3}{100}+\\cdots$, geometric with $a=0.3$, $r=0.1$, summing to $\\dfrac{0.3}{0.9}=\\dfrac13$ — the fraction it was always equal to.',
+                id: 'Sebuah **deret geometri** $\\sum_{n=0}^{\\infty} ar^n = a+ar+ar^2+\\cdots$ punya jumlah parsial dengan bentuk tertutup, ditemukan dengan trik klasik mengurangkan salinan yang digeser: $S_n=a\\dfrac{1-r^n}{1-r}$ untuk $r\\neq 1$. Jika $|r|<1$, maka $r^n\\to 0$, sehingga\n$$\\sum_{n=0}^{\\infty} ar^n = \\lim_{n\\to\\infty} S_n = \\frac{a}{1-r}$$\nJika $|r|\\geq 1$, $r^n$ tak menuju $0$ dan deretnya divergen. Untuk $3+1{,}5+0{,}75+\\cdots$ ($a=3$, $r=\\tfrac12$): $\\dfrac{3}{1-\\frac12}=6$ — persis limit yang sudah ditunjukkan jumlah parsialnya naik menuju pada gambar di langkah sebelumnya.\n\nSebuah desimal berulang diam-diam adalah deret ini juga: $0{,}333\\ldots = \\dfrac{3}{10}+\\dfrac{3}{100}+\\cdots$, geometri dengan $a=0{,}3$, $r=0{,}1$, berjumlah $\\dfrac{0{,}3}{0{,}9}=\\dfrac13$ — pecahan yang selalu sama dengannya.',
               },
               figure: {
                 dim: 2,
@@ -428,15 +438,15 @@ export const module1: Module = {
               id: 'm1',
               prompt: {
                 en: 'Write $0.7222\\ldots = 0.7\\overline{2}$ as a fraction by summing $0.02+0.002+0.0002+\\cdots$ as a geometric series and adding it to $0.7$.',
-                id: 'Tuliskan $0.7222\\ldots = 0.7\\overline{2}$ sebagai pecahan dengan menjumlahkan $0.02+0.002+0.0002+\\cdots$ sebagai deret geometri dan menambahkannya ke $0.7$.',
+                id: 'Tuliskan $0{,}7222\\ldots = 0{,}7\\overline{2}$ sebagai pecahan dengan menjumlahkan $0{,}02+0{,}002+0{,}0002+\\cdots$ sebagai deret geometri dan menambahkannya ke $0{,}7$.',
               },
               blanks: [{ answer: 13 / 18, tol: 0.0005 }],
               hints: [
-                { en: 'The repeating part is geometric with $a=0.02$, $r=0.1$, summing to $0.02/0.9$.', id: 'Bagian berulangnya geometri dengan $a=0.02$, $r=0.1$, berjumlah $0.02/0.9$.' },
+                { en: 'The repeating part is geometric with $a=0.02$, $r=0.1$, summing to $0.02/0.9$.', id: 'Bagian berulangnya geometri dengan $a=0{,}02$, $r=0{,}1$, berjumlah $0{,}02/0{,}9$.' },
               ],
               explain: {
                 en: '$\\frac{0.02}{0.9}=\\frac{1}{45}$, plus $0.7=\\frac{7}{10}$: $\\frac{7}{10}+\\frac{1}{45} = \\frac{63}{90}+\\frac{2}{90}=\\frac{65}{90}=\\frac{13}{18}\\approx 0.7222$.',
-                id: '$\\frac{0.02}{0.9}=\\frac{1}{45}$, ditambah $0.7=\\frac{7}{10}$: $\\frac{7}{10}+\\frac{1}{45} = \\frac{63}{90}+\\frac{2}{90}=\\frac{65}{90}=\\frac{13}{18}\\approx 0{,}7222$.',
+                id: '$\\frac{0{,}02}{0{,}9}=\\frac{1}{45}$, ditambah $0{,}7=\\frac{7}{10}$: $\\frac{7}{10}+\\frac{1}{45} = \\frac{63}{90}+\\frac{2}{90}=\\frac{65}{90}=\\frac{13}{18}\\approx 0{,}7222$.',
               },
             },
           ],
@@ -536,11 +546,18 @@ export const module1: Module = {
                 en: 'Order the steps that sum the telescoping series $\\sum_{n=1}^{\\infty}\\left(\\dfrac{1}{n}-\\dfrac{1}{n+2}\\right)$.',
                 id: 'Susun langkah yang menjumlahkan deret teleskopik $\\sum_{n=1}^{\\infty}\\left(\\dfrac{1}{n}-\\dfrac{1}{n+2}\\right)$.',
               },
-              lines: [
-                'S_n = \\left(1+\\tfrac12-\\tfrac1{n+1}-\\tfrac1{n+2}\\right) \\quad (\\text{two terms survive the gap of 2})',
-                '\\lim_{n\\to\\infty}\\tfrac1{n+1}=0, \\quad \\lim_{n\\to\\infty}\\tfrac1{n+2}=0',
-                'S = 1+\\tfrac12-0-0 = \\tfrac32',
-              ],
+              lines: {
+                en: [
+                  'S_n = \\left(1+\\tfrac12-\\tfrac1{n+1}-\\tfrac1{n+2}\\right) \\quad (\\text{two terms survive the gap of 2})',
+                  '\\lim_{n\\to\\infty}\\tfrac1{n+1}=0, \\quad \\lim_{n\\to\\infty}\\tfrac1{n+2}=0',
+                  'S = 1+\\tfrac12-0-0 = \\tfrac32',
+                ],
+                id: [
+                  'S_n = \\left(1+\\tfrac12-\\tfrac1{n+1}-\\tfrac1{n+2}\\right) \\quad (\\text{dua suku bertahan karena selisihnya 2})',
+                  '\\lim_{n\\to\\infty}\\tfrac1{n+1}=0, \\quad \\lim_{n\\to\\infty}\\tfrac1{n+2}=0',
+                  'S = 1+\\tfrac12-0-0 = \\tfrac32',
+                ],
+              },
               explain: {
                 en: 'First identify which terms survive the cancellation (a gap of 2 leaves two terms at each end, not one), then take the limit of the vanishing terms, then combine everything into the final sum.',
                 id: 'Pertama kenali suku mana yang bertahan dari peniadaan (celah 2 menyisakan dua suku di tiap ujung, bukan satu), lalu ambil limit suku yang lenyap, lalu gabungkan semuanya menjadi jumlah akhir.',
@@ -585,12 +602,18 @@ export const module1: Module = {
           {
             prompt: { en: 'Sum $4 - 2 + 1 - \\dfrac12 + \\cdots$.', id: 'Jumlahkan $4 - 2 + 1 - \\dfrac12 + \\cdots$.' },
             blanks: [{ answer: 8 / 3, tol: 0.01 }],
-            solution: ['a=4, \\ r=-\\tfrac12, \\quad S=\\dfrac{4}{1-(-1/2)}=\\dfrac{4}{3/2}=\\dfrac83 \\approx 2{,}67'],
+            solution: {
+              en: ['a=4, \\ r=-\\tfrac12, \\quad S=\\dfrac{4}{1-(-1/2)}=\\dfrac{4}{3/2}=\\dfrac83 \\approx 2.67'],
+              id: ['a=4, \\ r=-\\tfrac12, \\quad S=\\dfrac{4}{1-(-1/2)}=\\dfrac{4}{3/2}=\\dfrac83 \\approx 2{,}67'],
+            },
           },
           {
             prompt: { en: 'Does $\\sum_{n=1}^{\\infty} \\dfrac{2n+1}{n+3}$ converge or diverge? Type $1$ for converges, $0$ for diverges.', id: 'Apakah $\\sum_{n=1}^{\\infty} \\dfrac{2n+1}{n+3}$ konvergen atau divergen? Ketik $1$ untuk konvergen, $0$ untuk divergen.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\lim_{n\\to\\infty}\\dfrac{2n+1}{n+3} = 2 \\neq 0 \\Rightarrow \\text{divergen (Uji Suku ke-n)}'],
+            solution: {
+              en: ['\\lim_{n\\to\\infty}\\dfrac{2n+1}{n+3} = 2 \\neq 0 \\Rightarrow \\text{diverges (nth-Term Test)}'],
+              id: ['\\lim_{n\\to\\infty}\\dfrac{2n+1}{n+3} = 2 \\neq 0 \\Rightarrow \\text{divergen (Uji Suku ke-n)}'],
+            },
           },
           {
             prompt: { en: 'Sum $\\sum_{n=1}^{\\infty}\\left(\\dfrac{1}{n}-\\dfrac{1}{n+1}\\right)$.', id: 'Jumlahkan $\\sum_{n=1}^{\\infty}\\left(\\dfrac{1}{n}-\\dfrac{1}{n+1}\\right)$.' },

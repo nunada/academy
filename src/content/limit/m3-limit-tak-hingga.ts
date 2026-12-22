@@ -75,8 +75,8 @@ export const module3: Module = {
                 id: '$\\infty$ bukan bilangan yang disamai limitnya — limitnya tetap gagal ada dalam pengertian biasa. Menulis $=\\infty$ adalah gambaran cara khusus ia gagal: pertumbuhan tak terbatas, bukan lompatan atau osilasi.',
               },
               hint: {
-                en: 'Re-read the concept above carefully — does it call $\\infty$ a value the limit reaches, or a description of a particular way the limit can fail to exist?',
-                id: 'Baca ulang konsep di atas dengan cermat — apakah ia menyebut $\\infty$ sebagai nilai yang dicapai limitnya, atau sebagai gambaran cara tertentu limitnya bisa gagal ada?',
+                en: 'Re-read the concept step carefully — does it call $\\infty$ a value the limit reaches, or a description of a particular way the limit can fail to exist?',
+                id: 'Baca ulang konsep sebelumnya dengan cermat — apakah ia menyebut $\\infty$ sebagai nilai yang dicapai limitnya, atau sebagai gambaran cara tertentu limitnya bisa gagal ada?',
               },
             },
             {
@@ -113,8 +113,8 @@ export const module3: Module = {
               kind: 'math',
               id: 'm1',
               prompt: {
-                en: 'Not every limit involves infinity. For contrast, evaluate $\\lim_{x \\to 5} \\frac{x^2-25}{x-5}$ — an ordinary finite limit, using Module 2\'s factoring technique.',
-                id: 'Tak semua limit melibatkan tak hingga. Sebagai perbandingan, hitung $\\lim_{x \\to 5} \\frac{x^2-25}{x-5}$ — limit berhingga biasa, dengan teknik pemfaktoran Modul 2.',
+                en: 'Not every limit involves infinity. For contrast, evaluate $\\lim_{x \\to 5} \\frac{x^2-25}{x-5}$ — an ordinary finite limit, using Module 3\'s factoring technique.',
+                id: 'Tak semua limit melibatkan tak hingga. Sebagai perbandingan, hitung $\\lim_{x \\to 5} \\frac{x^2-25}{x-5}$ — limit berhingga biasa, dengan teknik pemfaktoran Modul 3.',
               },
               blanks: [{ answer: 10 }],
               hints: [{ en: '$x^2-25 = (x-5)(x+5)$.', id: '$x^2-25 = (x-5)(x+5)$.' }],
@@ -139,8 +139,8 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'Where the denominator vanishes and the top does not', id: 'Tempat penyebut lenyap dan pembilang tidak' },
               body: {
-                en: 'For a rational function already in lowest terms — no common factor left to cancel — a **vertical asymptote** sits at every $x = a$ where the denominator is $0$ but the numerator is not. That is exactly the opposite of Module 2\'s $\\frac{0}{0}$ signal: here the top survives being nonzero, so there is nothing to factor away, and the fraction genuinely runs off to $\\pm\\infty$.\n\nTo read the sign on each side, check the sign of the whole fraction just to the left and just to the right of $a$ — a positive numerator over a denominator sliding through $0$ from the positive side gives $+\\infty$; from the negative side, $-\\infty$.',
-                id: 'Untuk fungsi rasional yang sudah dalam bentuk paling sederhana — tak ada lagi faktor sekutu untuk dicoret — sebuah **asimtot tegak** berada di setiap $x = a$ tempat penyebutnya $0$ tetapi pembilangnya tidak. Itu persis kebalikan dari sinyal $\\frac{0}{0}$ Modul 2: di sini pembilangnya selamat karena tak nol, jadi tak ada yang bisa dicoret, dan pecahannya sungguh-sungguh lari menuju $\\pm\\infty$.\n\nUntuk membaca tanda di tiap sisi, periksa tanda seluruh pecahannya tepat di kiri dan tepat di kanan $a$ — pembilang positif dibagi penyebut yang meluncur melewati $0$ dari sisi positif memberi $+\\infty$; dari sisi negatif, $-\\infty$.',
+                en: 'For a rational function already in lowest terms — no common factor left to cancel — a **vertical asymptote** sits at every $x = a$ where the denominator is $0$ but the numerator is not. That is exactly the opposite of Module 3\'s $\\frac{0}{0}$ signal: here the top survives being nonzero, so there is nothing to factor away, and the fraction genuinely runs off to $\\pm\\infty$.\n\nTo read the sign on each side, check the sign of the whole fraction just to the left and just to the right of $a$ — a positive numerator over a denominator sliding through $0$ from the positive side gives $+\\infty$; from the negative side, $-\\infty$.',
+                id: 'Untuk fungsi rasional yang sudah dalam bentuk paling sederhana — tak ada lagi faktor sekutu untuk dicoret — sebuah **asimtot tegak** berada di setiap $x = a$ tempat penyebutnya $0$ tetapi pembilangnya tidak. Itu persis kebalikan dari sinyal $\\frac{0}{0}$ Modul 3: di sini pembilangnya selamat karena tak nol, jadi tak ada yang bisa dicoret, dan pecahannya sungguh-sungguh lari menuju $\\pm\\infty$.\n\nUntuk membaca tanda di tiap sisi, periksa tanda seluruh pecahannya tepat di kiri dan tepat di kanan $a$ — pembilang positif dibagi penyebut yang meluncur melewati $0$ dari sisi positif memberi $+\\infty$; dari sisi negatif, $-\\infty$.',
               },
               figure: {
                 dim: 2,
@@ -254,7 +254,10 @@ export const module3: Module = {
               id: 'Tentukan asimtot tegak $f(x) = \\dfrac{x+2}{x^2-4}$ yang bertahan setelah disederhanakan.',
             },
             blanks: [{ label: 'x =', answer: 2 }],
-            solution: ['f(x) = \\dfrac{x+2}{(x-2)(x+2)} = \\dfrac{1}{x-2}: x=-2 \\text{ is a hole}; x=2 \\text{ is the asymptote}'],
+            solution: {
+              en: ['f(x) = \\dfrac{x+2}{(x-2)(x+2)} = \\dfrac{1}{x-2}: x=-2 \\text{ is a hole}; x=2 \\text{ is the asymptote}'],
+              id: ['f(x) = \\dfrac{x+2}{(x-2)(x+2)} = \\dfrac{1}{x-2}: x=-2 \\text{ adalah lubang}; x=2 \\text{ adalah asimtot}'],
+            },
           },
           {
             prompt: {
@@ -262,9 +265,10 @@ export const module3: Module = {
               id: 'Untuk $g(x) = \\dfrac{x^2-1}{x^2-3x+2}$, tentukan asimtot tegaknya (hanya ada satu, setelah satu lubang tercoret).',
             },
             blanks: [{ label: 'x =', answer: 2 }],
-            solution: [
-              'g(x) = \\dfrac{(x-1)(x+1)}{(x-1)(x-2)} = \\dfrac{x+1}{x-2}: x=1 \\text{ is a hole}; x=2 \\text{ is the asymptote}',
-            ],
+            solution: {
+              en: ['g(x) = \\dfrac{(x-1)(x+1)}{(x-1)(x-2)} = \\dfrac{x+1}{x-2}: x=1 \\text{ is a hole}; x=2 \\text{ is the asymptote}'],
+              id: ['g(x) = \\dfrac{(x-1)(x+1)}{(x-1)(x-2)} = \\dfrac{x+1}{x-2}: x=1 \\text{ adalah lubang}; x=2 \\text{ adalah asimtot}'],
+            },
           },
           {
             prompt: {
@@ -272,9 +276,10 @@ export const module3: Module = {
               id: 'Untuk $h(x) = \\dfrac{x+3}{x^2+x-6}$, tentukan asimtot tegak yang bertahan setelah satu lubang tercoret.',
             },
             blanks: [{ label: 'x =', answer: 2 }],
-            solution: [
-              'x^2+x-6 = (x-2)(x+3) \\Rightarrow h(x) = \\dfrac{1}{x-2} \\text{ for } x \\neq -3: x=-3 \\text{ is a hole}; x=2 \\text{ is the asymptote}',
-            ],
+            solution: {
+              en: ['x^2+x-6 = (x-2)(x+3) \\Rightarrow h(x) = \\dfrac{1}{x-2} \\text{ for } x \\neq -3: x=-3 \\text{ is a hole}; x=2 \\text{ is the asymptote}'],
+              id: ['x^2+x-6 = (x-2)(x+3) \\Rightarrow h(x) = \\dfrac{1}{x-2} \\text{ untuk } x \\neq -3: x=-3 \\text{ adalah lubang}; x=2 \\text{ adalah asimtot}'],
+            },
           },
         ],
         hints: [
@@ -438,8 +443,8 @@ export const module3: Module = {
                 id: 'Penyebutnya berderajat lebih tinggi ($3 > 2$), jadi ia tumbuh lebih cepat dan menggencet pecahannya menjadi $0$.',
               },
               hint: {
-                en: 'Compare the degree of the numerator against the degree of the denominator — the three-case rule from the concept above tells you exactly which of the three outcomes applies here.',
-                id: 'Bandingkan derajat pembilangnya dengan derajat penyebutnya — aturan tiga kasus dari konsep di atas memberi tahu persis hasil mana dari ketiganya yang berlaku di sini.',
+                en: 'Compare the degree of the numerator against the degree of the denominator — the three-case rule from the concept step tells you exactly which of the three outcomes applies here.',
+                id: 'Bandingkan derajat pembilangnya dengan derajat penyebutnya — aturan tiga kasus dari konsep sebelumnya memberi tahu persis hasil mana dari ketiganya yang berlaku di sini.',
               },
             },
             {
@@ -461,8 +466,8 @@ export const module3: Module = {
                 id: 'Pembilangnya berderajat lebih tinggi ($3 > 2$), jadi ia menang dan pecahannya melesat menuju tak hingga alih-alih mereda menuju garis datar mana pun.',
               },
               hint: {
-                en: 'Compare the degree of the numerator against the degree of the denominator here — which of the three cases from the concept above does this pairing fall into?',
-                id: 'Bandingkan derajat pembilangnya dengan derajat penyebutnya di sini — pasangan ini jatuh ke kasus mana dari ketiga kasus pada konsep di atas?',
+                en: 'Compare the degree of the numerator against the degree of the denominator here — which of the three cases from the concept step does this pairing fall into?',
+                id: 'Bandingkan derajat pembilangnya dengan derajat penyebutnya di sini — pasangan ini jatuh ke kasus mana dari ketiga kasus pada konsep sebelumnya?',
               },
             },
             {
@@ -500,20 +505,29 @@ export const module3: Module = {
           {
             prompt: { en: 'Evaluate $\\lim_{x \\to \\infty} \\dfrac{6x+1}{2x^2-3}$.', id: 'Hitung $\\lim_{x \\to \\infty} \\dfrac{6x+1}{2x^2-3}$.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\text{degree } 1 < \\text{degree } 2 \\Rightarrow \\text{limit} = 0'],
+            solution: {
+              en: ['\\text{degree } 1 < \\text{degree } 2 \\Rightarrow \\text{limit} = 0'],
+              id: ['\\text{derajat } 1 < \\text{derajat } 2 \\Rightarrow \\text{limit} = 0'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\lim_{x \\to \\infty} \\dfrac{-3x+2}{5x-1}$.', id: 'Hitung $\\lim_{x \\to \\infty} \\dfrac{-3x+2}{5x-1}$.' },
             blanks: [{ answer: -0.6 }],
-            solution: ['\\text{same degree} \\Rightarrow \\text{limit} = \\dfrac{-3}{5} = -0{,}6'],
+            solution: {
+              en: ['\\text{same degree} \\Rightarrow \\text{limit} = \\dfrac{-3}{5} = -0.6'],
+              id: ['\\text{derajat sama} \\Rightarrow \\text{limit} = \\dfrac{-3}{5} = -0{,}6'],
+            },
           },
           {
             prompt: {
               en: 'For $\\lim_{x \\to \\infty} \\dfrac{x^4-1}{x^2+1}$, the fraction runs off to infinity — but which sign? Give $+1$ or $-1$.',
               id: 'Untuk $\\lim_{x \\to \\infty} \\dfrac{x^4-1}{x^2+1}$, pecahannya lari menuju tak hingga — tetapi tanda mana? Sebutkan $+1$ atau $-1$.',
             },
-            blanks: [{ label: '\\text{sign} =', answer: 1 }],
-            solution: ['\\text{degree } 4 > \\text{degree } 2, \\text{ and both leading coefficients are positive} \\Rightarrow +\\infty'],
+            blanks: [{ label: { en: '\\text{sign} =', id: '\\text{tanda} =' }, answer: 1 }],
+            solution: {
+              en: ['\\text{degree } 4 > \\text{degree } 2, \\text{ and both leading coefficients are positive} \\Rightarrow +\\infty'],
+              id: ['\\text{derajat } 4 > \\text{derajat } 2, \\text{ dan kedua koefisien utamanya positif} \\Rightarrow +\\infty'],
+            },
           },
         ],
         hints: [

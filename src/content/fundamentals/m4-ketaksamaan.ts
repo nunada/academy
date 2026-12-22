@@ -114,8 +114,8 @@ export const module4: Module = {
                 id: 'Menambah $2$ lalu membagi dengan $3$ pada ketiga bagian memberi $2 \\leq x < 5$, yaitu $[2,5)$.',
               },
               hint: {
-                en: 'This is the exact compound inequality worked out in the concept above — apply the same two operations to all three parts.',
-                id: 'Ini persis pertidaksamaan gabungan yang dikerjakan pada konsep di atas — terapkan dua operasi yang sama pada ketiga bagiannya.',
+                en: 'This is the exact compound inequality worked out in the concept step — apply the same two operations to all three parts.',
+                id: 'Ini persis pertidaksamaan gabungan yang dikerjakan pada konsep sebelumnya — terapkan dua operasi yang sama pada ketiga bagiannya.',
               },
             },
             {
@@ -271,8 +271,8 @@ export const module4: Module = {
                 id: 'Memfaktorkan memberi $(x-6)(x+1)<0$, negatif persis di antara akar-akarnya: $(-1,6)$.',
               },
               hint: {
-                en: 'This is the exact inequality worked out in the two concepts above — the sign diagram there already tells you where the product is negative.',
-                id: 'Ini persis pertidaksamaan yang dikerjakan pada kedua konsep di atas — diagram tanda di situ sudah memberi tahu di mana hasil kalinya negatif.',
+                en: 'This is the exact inequality worked out in the two concept steps — the sign diagram there already tells you where the product is negative.',
+                id: 'Ini persis pertidaksamaan yang dikerjakan pada kedua konsep sebelumnya — diagram tanda di situ sudah memberi tahu di mana hasil kalinya negatif.',
               },
             },
             {
@@ -391,8 +391,8 @@ export const module4: Module = {
                 id: '$-2<x-5<2 \\Rightarrow 3<x<7$, yaitu $(3,7)$.',
               },
               hint: {
-                en: 'This is the exact example worked out in the concept above — rewrite $|x-5|<2$ as a compound inequality first.',
-                id: 'Ini persis contoh yang dikerjakan pada konsep di atas — tulis ulang $|x-5|<2$ sebagai pertidaksamaan gabungan dulu.',
+                en: 'This is the exact example worked out in the concept step — rewrite $|x-5|<2$ as a compound inequality first.',
+                id: 'Ini persis contoh yang dikerjakan pada konsep sebelumnya — tulis ulang $|x-5|<2$ sebagai pertidaksamaan gabungan dulu.',
               },
             },
             {
@@ -434,7 +434,10 @@ export const module4: Module = {
           {
             prompt: { en: 'Solve $x^2 > 3x + 10$. Give the larger endpoint (or boundary) of the solution.', id: 'Selesaikan $x^2 > 3x + 10$. Berikan titik ujung (atau batas) yang lebih besar dari solusinya.' },
             blanks: [{ answer: 5 }],
-            solution: ['x^2-3x-10>0 \\Rightarrow (x-5)(x+2)>0 \\Rightarrow x<-2 \\text{ or } x>5'],
+            solution: {
+              en: ['x^2-3x-10>0 \\Rightarrow (x-5)(x+2)>0 \\Rightarrow x<-2 \\text{ or } x>5'],
+              id: ['x^2-3x-10>0 \\Rightarrow (x-5)(x+2)>0 \\Rightarrow x<-2 \\text{ atau } x>5'],
+            },
           },
           {
             prompt: { en: 'Company E: ﹩15/day + ﹩0.45/mile. Company F: ﹩45/day + ﹩0.20/mile. Beyond how many miles is F cheaper for a one-day rental?', id: 'Perusahaan E: Rp150.000/hari + Rp4.500/km. Perusahaan F: Rp450.000/hari + Rp2.000/km. Lewat berapa km F lebih murah untuk sewa satu hari?' },

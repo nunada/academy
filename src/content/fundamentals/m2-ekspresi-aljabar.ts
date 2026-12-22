@@ -260,8 +260,8 @@ export const module2: Module = {
                 id: 'Mencoba pasangan faktor dari $6$ dan $-5$ yang memberi suku tengah $7x$ menghasilkan $(3x+5)(2x-1)$ — periksa: $6x^2-3x+10x-5=6x^2+7x-5$.',
               },
               hint: {
-                en: 'This is the exact trinomial worked out in the concept above — the same factor pairs of $6$ and $-5$ apply here.',
-                id: 'Ini persis trinomial yang dikerjakan pada konsep di atas — pasangan faktor $6$ dan $-5$ yang sama berlaku di sini.',
+                en: 'This is the exact trinomial worked out in the concept step — the same factor pairs of $6$ and $-5$ apply here.',
+                id: 'Ini persis trinomial yang dikerjakan pada konsep sebelumnya — pasangan faktor $6$ dan $-5$ yang sama berlaku di sini.',
               },
             },
             {
@@ -436,12 +436,12 @@ export const module2: Module = {
               template: '\\dfrac{x^2-1}{x^2+x-2} = ___',
               blanks: ['(x+1)/(x+2)'],
               explain: {
-                en: 'As worked out above, this simplifies to $\\dfrac{x+1}{x+2}$.',
-                id: 'Seperti dikerjakan di atas, ini menyederhana menjadi $\\dfrac{x+1}{x+2}$.',
+                en: 'As worked out earlier, this simplifies to $\\dfrac{x+1}{x+2}$.',
+                id: 'Seperti dikerjakan sebelumnya, ini menyederhana menjadi $\\dfrac{x+1}{x+2}$.',
               },
               hint: {
-                en: 'This is the exact expression factored in the concept above and in the quiz just before — the same cancellation applies.',
-                id: 'Ini persis bentuk yang difaktorkan pada konsep di atas dan pada kuis sebelumnya — pencoretan yang sama berlaku.',
+                en: 'This is the exact expression factored in the concept step and in the quiz just before — the same cancellation applies.',
+                id: 'Ini persis bentuk yang difaktorkan pada konsep sebelumnya dan pada kuis sebelumnya — pencoretan yang sama berlaku.',
               },
             },
             {
@@ -523,12 +523,12 @@ export const module2: Module = {
               template: '\\dfrac{1}{x-1} + \\dfrac{1}{x+1} = ___',
               blanks: ['2x/(x^2-1)'],
               explain: {
-                en: 'As shown above, the combined fraction is $\\dfrac{2x}{x^2-1}$.',
-                id: 'Seperti ditunjukkan di atas, pecahan gabungannya adalah $\\dfrac{2x}{x^2-1}$.',
+                en: 'As shown earlier, the combined fraction is $\\dfrac{2x}{x^2-1}$.',
+                id: 'Seperti ditunjukkan sebelumnya, pecahan gabungannya adalah $\\dfrac{2x}{x^2-1}$.',
               },
               hint: {
-                en: 'This is the exact pair of fractions just combined in the quiz above — the same LCD applies here.',
-                id: 'Ini persis pasangan pecahan yang baru saja digabungkan pada kuis di atas — KPK yang sama berlaku di sini.',
+                en: 'This is the exact pair of fractions just combined in the earlier quiz — the same LCD applies here.',
+                id: 'Ini persis pasangan pecahan yang baru saja digabungkan pada kuis sebelumnya — KPK yang sama berlaku di sini.',
               },
             },
             {
@@ -570,12 +570,18 @@ export const module2: Module = {
           {
             prompt: { en: 'Evaluate $\\dfrac{x^2 - 4}{x^2 - x - 2}$ at $x = 6$.', id: 'Hitung $\\dfrac{x^2 - 4}{x^2 - x - 2}$ di $x = 6$.' },
             blanks: [{ answer: 8 / 7, tol: 0.01 }],
-            solution: ['\\dfrac{6+2}{6+1} = \\dfrac{8}{7} \\approx 1{,}14'],
+            solution: {
+              en: ['\\dfrac{6+2}{6+1} = \\dfrac{8}{7} \\approx 1.14'],
+              id: ['\\dfrac{6+2}{6+1} = \\dfrac{8}{7} \\approx 1{,}14'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\dfrac{1}{x-1} + \\dfrac{1}{x+1}$ at $x = 4$.', id: 'Hitung $\\dfrac{1}{x-1} + \\dfrac{1}{x+1}$ di $x = 4$.' },
             blanks: [{ answer: 8 / 15, tol: 0.01 }],
-            solution: ['\\dfrac{2(4)}{4^2-1} = \\dfrac{8}{15} \\approx 0{,}53'],
+            solution: {
+              en: ['\\dfrac{2(4)}{4^2-1} = \\dfrac{8}{15} \\approx 0.53'],
+              id: ['\\dfrac{2(4)}{4^2-1} = \\dfrac{8}{15} \\approx 0{,}53'],
+            },
           },
         ],
         hints: [

@@ -150,8 +150,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'Taking the log first, exactly like logarithmic differentiation', id: 'Mengambil log lebih dahulu, persis seperti turunan logaritmik' },
               body: {
-                en: 'The indeterminate powers $0^0$, $\\infty^0$, and $1^\\infty$ resist L\'Hôpital\'s Rule directly, since it is built for quotients, not exponents. The fix reuses Module 2\'s logarithmic differentiation trick: take $\\ln$ of the expression first, turning a power into a product.\n\nEvaluate $\\lim_{x\\to 0^+} x^x$ (a $0^0$ form). Let $y=x^x$, so $\\ln y = x\\ln x$ — exactly the $0\\cdot\\infty$ limit just found: $\\lim_{x\\to 0^+}\\ln y = 0$. Since $\\ln y\\to 0$ means $y\\to e^0=1$:\n$$\\lim_{x\\to 0^+} x^x = 1$$\nA genuinely strange-looking result — a positive number raised to its own vanishing power settles on $1$ — confirmed rigorously, not just suspected.',
-                id: 'Pangkat tak tentu $0^0$, $\\infty^0$, dan $1^\\infty$ menolak Aturan L\'Hôpital secara langsung, sebab dibangun untuk hasil bagi, bukan pangkat. Perbaikannya memakai ulang trik turunan logaritmik Modul 2: ambil $\\ln$ dari ekspresinya lebih dahulu, mengubah pangkat menjadi hasil kali.\n\nHitung $\\lim_{x\\to 0^+} x^x$ (bentuk $0^0$). Misalkan $y=x^x$, sehingga $\\ln y = x\\ln x$ — persis limit $0\\cdot\\infty$ yang baru saja ditemukan: $\\lim_{x\\to 0^+}\\ln y = 0$. Karena $\\ln y\\to 0$ berarti $y\\to e^0=1$:\n$$\\lim_{x\\to 0^+} x^x = 1$$\nHasil yang sungguh terlihat aneh — bilangan positif dipangkatkan dengan pangkatnya sendiri yang lenyap mengendap pada $1$ — dikonfirmasi secara ketat, bukan sekadar diduga.',
+                en: 'The indeterminate powers $0^0$, $\\infty^0$, and $1^\\infty$ resist L\'Hôpital\'s Rule directly, since it is built for quotients, not exponents. The fix reuses the logarithmic differentiation trick from the Derivatives course: take $\\ln$ of the expression first, turning a power into a product.\n\nEvaluate $\\lim_{x\\to 0^+} x^x$ (a $0^0$ form). Let $y=x^x$, so $\\ln y = x\\ln x$ — exactly the $0\\cdot\\infty$ limit just found: $\\lim_{x\\to 0^+}\\ln y = 0$. Since $\\ln y\\to 0$ means $y\\to e^0=1$:\n$$\\lim_{x\\to 0^+} x^x = 1$$\nA genuinely strange-looking result — a positive number raised to its own vanishing power settles on $1$ — confirmed rigorously, not just suspected.',
+                id: 'Pangkat tak tentu $0^0$, $\\infty^0$, dan $1^\\infty$ menolak Aturan L\'Hôpital secara langsung, sebab dibangun untuk hasil bagi, bukan pangkat. Perbaikannya memakai ulang trik turunan logaritmik dari kursus Turunan: ambil $\\ln$ dari ekspresinya lebih dahulu, mengubah pangkat menjadi hasil kali.\n\nHitung $\\lim_{x\\to 0^+} x^x$ (bentuk $0^0$). Misalkan $y=x^x$, sehingga $\\ln y = x\\ln x$ — persis limit $0\\cdot\\infty$ yang baru saja ditemukan: $\\lim_{x\\to 0^+}\\ln y = 0$. Karena $\\ln y\\to 0$ berarti $y\\to e^0=1$:\n$$\\lim_{x\\to 0^+} x^x = 1$$\nHasil yang sungguh terlihat aneh — bilangan positif dipangkatkan dengan pangkatnya sendiri yang lenyap mengendap pada $1$ — dikonfirmasi secara ketat, bukan sekadar diduga.',
               },
               figure: {
                 dim: 2,
@@ -196,8 +196,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y = x^x$, what does the curve appear to approach as $x$ shrinks toward $0$ from the right?',
-                id: 'Dengan membaca grafik $y = x^x$ di atas, apa yang tampak didekati kurvanya saat $x$ menyusut menuju $0$ dari kanan?',
+                en: 'Reading the graph below of $y = x^x$, what does the curve appear to approach as $x$ shrinks toward $0$ from the right?',
+                id: 'Dengan membaca grafik $y = x^x$ di bawah, apa yang tampak didekati kurvanya saat $x$ menyusut menuju $0$ dari kanan?',
               },
               figure: {
                 dim: 2,
@@ -267,7 +267,10 @@ export const module2: Module = {
           {
             prompt: { en: 'Evaluate $\\lim_{x\\to\\infty} \\left(x\\cdot e^{1/x} - x\\right)$. (This is an $\\infty \\cdot 0$ form after rewriting; round to two decimal places.)', id: 'Hitung $\\lim_{x\\to\\infty} \\left(x\\cdot e^{1/x} - x\\right)$. (Ini bentuk $\\infty \\cdot 0$ setelah ditulis ulang; bulatkan ke dua desimal.)' },
             blanks: [{ answer: 1 }],
-            solution: ["x(e^{1/x}-1) = \\dfrac{e^{1/x}-1}{1/x}, \\text{ let } t=1/x\\to 0: \\lim_{t\\to0}\\dfrac{e^t-1}{t} = 1"],
+            solution: {
+              en: ["x(e^{1/x}-1) = \\dfrac{e^{1/x}-1}{1/x}, \\text{ let } t=1/x\\to 0: \\lim_{t\\to0}\\dfrac{e^t-1}{t} = 1"],
+              id: ["x(e^{1/x}-1) = \\dfrac{e^{1/x}-1}{1/x}, \\text{ misalkan } t=1/x\\to 0: \\lim_{t\\to0}\\dfrac{e^t-1}{t} = 1"],
+            },
           },
         ],
         hints: [
@@ -309,8 +312,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'The closed interval method finishes the job', id: 'Metode selang tertutup menuntaskan pekerjaannya' },
               body: {
-                en: 'With $A(x)=100x-2x^2$ on $[0,50]$, apply Module 6\'s Closed Interval Method directly: $A\'(x)=100-4x=0$ gives $x=25$, the only critical point, inside the interval. Evaluating all three candidates: $A(0)=0$, $A(25)=25(50)=1250$, $A(50)=0$. The maximum area is $1250\\text{ m}^2$, at $x=25$, $y=100-50=50$.\n\nEvery applied optimization problem follows this same shape: (1) identify the quantity to optimize and any constraint, (2) reduce to one variable and state the domain, (3) apply the closed interval method exactly as before. Nothing new is needed past Module 6 — only the translation step is new.',
-                id: 'Dengan $A(x)=100x-2x^2$ pada $[0,50]$, terapkan Metode Selang Tertutup Modul 6 secara langsung: $A\'(x)=100-4x=0$ memberi $x=25$, satu-satunya titik kritis, di dalam interval. Mengevaluasi ketiga kandidatnya: $A(0)=0$, $A(25)=25(50)=1250$, $A(50)=0$. Luas maksimumnya adalah $1250\\text{ m}^2$, di $x=25$, $y=100-50=50$.\n\nSetiap soal optimisasi terapan mengikuti bentuk yang sama ini: (1) kenali besaran yang dioptimalkan dan kendala apa pun, (2) reduksi menjadi satu peubah dan nyatakan domainnya, (3) terapkan metode selang tertutup persis seperti sebelumnya. Tak ada yang baru diperlukan melampaui Modul 6 — hanya langkah penerjemahannya yang baru.',
+                en: 'With $A(x)=100x-2x^2$ on $[0,50]$, apply Module 1\'s Closed Interval Method directly: $A\'(x)=100-4x=0$ gives $x=25$, the only critical point, inside the interval. Evaluating all three candidates: $A(0)=0$, $A(25)=25(50)=1250$, $A(50)=0$. The maximum area is $1250\\text{ m}^2$, at $x=25$, $y=100-50=50$.\n\nEvery applied optimization problem follows this same shape: (1) identify the quantity to optimize and any constraint, (2) reduce to one variable and state the domain, (3) apply the closed interval method exactly as before. Nothing new is needed past Module 1 — only the translation step is new.',
+                id: 'Dengan $A(x)=100x-2x^2$ pada $[0,50]$, terapkan Metode Selang Tertutup Modul 1 secara langsung: $A\'(x)=100-4x=0$ memberi $x=25$, satu-satunya titik kritis, di dalam interval. Mengevaluasi ketiga kandidatnya: $A(0)=0$, $A(25)=25(50)=1250$, $A(50)=0$. Luas maksimumnya adalah $1250\\text{ m}^2$, di $x=25$, $y=100-50=50$.\n\nSetiap soal optimisasi terapan mengikuti bentuk yang sama ini: (1) kenali besaran yang dioptimalkan dan kendala apa pun, (2) reduksi menjadi satu peubah dan nyatakan domainnya, (3) terapkan metode selang tertutup persis seperti sebelumnya. Tak ada yang baru diperlukan melampaui Modul 1 — hanya langkah penerjemahannya yang baru.',
               },
               figure: {
                 dim: 2,
@@ -348,16 +351,16 @@ export const module2: Module = {
                 id: 'Setiap soal optimisasi dimulai sebagai soal cerita dengan lebih dari satu besaran yang tak diketahui. Memakai kendala yang diberikan untuk mengeliminasi satu peubah itulah yang mengubahnya menjadi sesuatu yang benar-benar bisa diterapkan metode selang tertutup.',
               },
               hint: {
-                en: 'A word problem like this one usually names more than one unknown quantity. What has to happen to that situation before Module 6\'s single-variable closed interval method can even be applied?',
-                id: 'Soal cerita seperti ini biasanya menyebut lebih dari satu besaran yang tak diketahui. Apa yang harus terjadi pada situasi itu sebelum metode selang tertutup satu peubah Modul 6 bahkan bisa diterapkan?',
+                en: 'A word problem like this one usually names more than one unknown quantity. What has to happen to that situation before Module 1\'s single-variable closed interval method can even be applied?',
+                id: 'Soal cerita seperti ini biasanya menyebut lebih dari satu besaran yang tak diketahui. Apa yang harus terjadi pada situasi itu sebelum metode selang tertutup satu peubah Modul 1 bahkan bisa diterapkan?',
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, why does $A(x)$ return to $0$ at both $x = 0$ and $x = 50$?',
-                id: 'Dengan membaca grafik di atas, mengapa $A(x)$ kembali ke $0$ di $x = 0$ maupun $x = 50$?',
+                en: 'Reading the graph below, why does $A(x)$ return to $0$ at both $x = 0$ and $x = 50$?',
+                id: 'Dengan membaca grafik di bawah, mengapa $A(x)$ kembali ke $0$ di $x = 0$ maupun $x = 50$?',
               },
               figure: {
                 dim: 2,
@@ -417,8 +420,8 @@ export const module2: Module = {
               id: 'c1',
               title: { en: 'Following the tangent line down to the axis', id: 'Mengikuti garis singgung turun ke sumbu' },
               body: {
-                en: 'Some equations, like $x^2-2=0$, have roots with no exact decimal form. **Newton\'s Method** approximates a root of $f(x)=0$ by repeatedly following the tangent line at a current guess $x_n$ down to where **it** crosses the axis, and using that crossing as the next, better guess $x_{n+1}$:\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}$$\nEach step is a linear approximation — Module 5\'s tangent-line idea, aimed specifically at hunting down a zero instead of estimating a nearby function value.\n\nApproximate $\\sqrt{2}$ as the positive root of $f(x)=x^2-2$, $f\'(x)=2x$, starting at $x_0=1$:\n$$x_1 = 1-\\frac{1-2}{2} = 1.5, \\qquad x_2 = 1.5-\\frac{2.25-2}{3} \\approx 1.41667, \\qquad x_3 \\approx 1.41422$$',
-                id: 'Beberapa persamaan, seperti $x^2-2=0$, punya akar yang tak punya bentuk desimal eksak. **Metode Newton** menghampiri akar dari $f(x)=0$ dengan berulang kali mengikuti garis singgung pada tebakan saat ini $x_n$ turun ke tempat garis **itu** memotong sumbunya, dan memakai titik potong itu sebagai tebakan berikutnya yang lebih baik, $x_{n+1}$:\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}$$\nTiap langkah adalah hampiran linear — gagasan garis singgung Modul 5, diarahkan secara khusus untuk memburu sebuah nol alih-alih menaksir nilai fungsi di dekatnya.\n\nHampiri $\\sqrt{2}$ sebagai akar positif dari $f(x)=x^2-2$, $f\'(x)=2x$, mulai dari $x_0=1$:\n$$x_1 = 1-\\frac{1-2}{2} = 1.5, \\qquad x_2 = 1.5-\\frac{2.25-2}{3} \\approx 1.41667, \\qquad x_3 \\approx 1.41422$$',
+                en: 'Some equations, like $x^2-2=0$, have roots with no exact decimal form. **Newton\'s Method** approximates a root of $f(x)=0$ by repeatedly following the tangent line at a current guess $x_n$ down to where **it** crosses the axis, and using that crossing as the next, better guess $x_{n+1}$:\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}$$\nEach step is a linear approximation — the tangent-line idea from the Derivatives course, aimed specifically at hunting down a zero instead of estimating a nearby function value.\n\nApproximate $\\sqrt{2}$ as the positive root of $f(x)=x^2-2$, $f\'(x)=2x$, starting at $x_0=1$:\n$$x_1 = 1-\\frac{1-2}{2} = 1.5, \\qquad x_2 = 1.5-\\frac{2.25-2}{3} \\approx 1.41667, \\qquad x_3 \\approx 1.41422$$',
+                id: 'Beberapa persamaan, seperti $x^2-2=0$, punya akar yang tak punya bentuk desimal eksak. **Metode Newton** menghampiri akar dari $f(x)=0$ dengan berulang kali mengikuti garis singgung pada tebakan saat ini $x_n$ turun ke tempat garis **itu** memotong sumbunya, dan memakai titik potong itu sebagai tebakan berikutnya yang lebih baik, $x_{n+1}$:\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f\'(x_n)}$$\nTiap langkah adalah hampiran linear — gagasan garis singgung dari kursus Turunan, diarahkan secara khusus untuk memburu sebuah nol alih-alih menaksir nilai fungsi di dekatnya.\n\nHampiri $\\sqrt{2}$ sebagai akar positif dari $f(x)=x^2-2$, $f\'(x)=2x$, mulai dari $x_0=1$:\n$$x_1 = 1-\\frac{1-2}{2} = 1{,}5, \\qquad x_2 = 1{,}5-\\frac{2{,}25-2}{3} \\approx 1{,}41667, \\qquad x_3 \\approx 1{,}41422$$',
               },
               figure: {
                 dim: 2,
@@ -444,7 +447,7 @@ export const module2: Module = {
               title: { en: 'Doubling correct digits, and where it can go wrong', id: 'Menggandakan digit yang benar, dan tempat ia bisa keliru' },
               body: {
                 en: 'By $x_3\\approx 1.41422$, already four decimal digits agree with $\\sqrt{2}\\approx 1.41421356$ — this rapid, roughly digit-doubling convergence is typical of Newton\'s Method near a root where $f\'\\neq 0$. It is not infallible, though:\n\n- If $f\'(x_n)=0$ at some step, the formula divides by zero and breaks down entirely.\n- A poorly chosen starting guess can send the iteration far from the intended root, or toward a different one altogether.\n\nThe method trades the certainty of an exact algebraic formula for speed — and needs a reasonable starting guess to pay off.',
-                id: 'Pada $x_3\\approx 1.41422$, sudah empat digit desimal yang cocok dengan $\\sqrt{2}\\approx 1.41421356$ — konvergensi yang cepat, kurang lebih menggandakan digit ini khas Metode Newton di dekat akar tempat $f\'\\neq 0$. Meski begitu, tak selalu berhasil:\n\n- Jika $f\'(x_n)=0$ pada suatu langkah, rumusnya membagi dengan nol dan gagal sepenuhnya.\n- Tebakan awal yang dipilih dengan buruk bisa mengirim iterasinya jauh dari akar yang dituju, atau menuju akar yang sama sekali berbeda.\n\nMetodenya menukar kepastian rumus aljabar eksak dengan kecepatan — dan memerlukan tebakan awal yang wajar agar berhasil.',
+                id: 'Pada $x_3\\approx 1{,}41422$, sudah empat digit desimal yang cocok dengan $\\sqrt{2}\\approx 1{,}41421356$ — konvergensi yang cepat, kurang lebih menggandakan digit ini khas Metode Newton di dekat akar tempat $f\'\\neq 0$. Meski begitu, tak selalu berhasil:\n\n- Jika $f\'(x_n)=0$ pada suatu langkah, rumusnya membagi dengan nol dan gagal sepenuhnya.\n- Tebakan awal yang dipilih dengan buruk bisa mengirim iterasinya jauh dari akar yang dituju, atau menuju akar yang sama sekali berbeda.\n\nMetodenya menukar kepastian rumus aljabar eksak dengan kecepatan — dan memerlukan tebakan awal yang wajar agar berhasil.',
               },
             },
             {
@@ -466,16 +469,16 @@ export const module2: Module = {
                 id: "Rumus $x_n - f(x_n)/f'(x_n)$ persis titik potong sumbu-$x$ dari garis singgung di $(x_n, f(x_n))$ — nol garis itu sendiri menggantikan nol kurva yang lebih sulit dicari.",
               },
               hint: {
-                en: "Write out the tangent line's own equation at $(x_n, f(x_n))$ and set it equal to zero to solve for where it crosses the axis — compare what you get to the formula given in the concept above.",
-                id: "Tuliskan persamaan garis singgung sendiri di $(x_n, f(x_n))$ dan samakan dengan nol untuk mencari tempat ia memotong sumbu — bandingkan hasilnya dengan rumus yang diberikan pada konsep di atas.",
+                en: "Write out the tangent line's own equation at $(x_n, f(x_n))$ and set it equal to zero to solve for where it crosses the axis — compare what you get to the formula given in the concept step.",
+                id: "Tuliskan persamaan garis singgung sendiri di $(x_n, f(x_n))$ dan samakan dengan nol untuk mencari tempat ia memotong sumbu — bandingkan hasilnya dengan rumus yang diberikan pada konsep sebelumnya.",
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: "Reading the figure above, what does $x_1 = 1.5$ represent in Newton's Method?",
-                id: 'Dengan membaca gambar di atas, apa yang direpresentasikan $x_1 = 1.5$ dalam Metode Newton?',
+                en: "Reading the figure below, what does $x_1 = 1.5$ represent in Newton's Method?",
+                id: 'Dengan membaca gambar di bawah, apa yang direpresentasikan $x_1 = 1{,}5$ dalam Metode Newton?',
               },
               figure: {
                 dim: 2,
@@ -498,7 +501,7 @@ export const module2: Module = {
               answer: 0,
               explain: {
                 en: 'The dashed tangent line at $(1, -1)$ crosses the $x$-axis at $x = 1.5$ — not the true root itself, but a step closer to it, ready to become the next tangent point.',
-                id: 'Garis singgung putus-putus di $(1, -1)$ memotong sumbu-$x$ di $x = 1.5$ — bukan akar sebenarnya, tetapi selangkah lebih dekat ke situ, siap menjadi titik singgung berikutnya.',
+                id: 'Garis singgung putus-putus di $(1, -1)$ memotong sumbu-$x$ di $x = 1{,}5$ — bukan akar sebenarnya, tetapi selangkah lebih dekat ke situ, siap menjadi titik singgung berikutnya.',
               },
               hint: {
                 en: 'Follow the dashed tangent line from where it starts, at the point above $x_0=1$, down to wherever it meets the horizontal axis — that meeting point is what $x_1$ names.',
@@ -545,12 +548,18 @@ export const module2: Module = {
           {
             prompt: { en: 'Use one step of Newton\'s Method on $f(x) = x^2 - 10$, starting at $x_0 = 3$, to find $x_1$.', id: 'Pakai satu langkah Metode Newton pada $f(x) = x^2 - 10$, mulai dari $x_0 = 3$, untuk mencari $x_1$.' },
             blanks: [{ answer: 19 / 6, tol: 0.001 }],
-            solution: ["x_1 = 3 - \\dfrac{9-10}{6} = 3+\\dfrac{1}{6} = \\dfrac{19}{6} \\approx 3{,}1667"],
+            solution: {
+              en: ["x_1 = 3 - \\dfrac{9-10}{6} = 3+\\dfrac{1}{6} = \\dfrac{19}{6} \\approx 3.1667"],
+              id: ["x_1 = 3 - \\dfrac{9-10}{6} = 3+\\dfrac{1}{6} = \\dfrac{19}{6} \\approx 3{,}1667"],
+            },
           },
           {
             prompt: { en: 'Continuing from $x_1 = 19/6$, use one more step of Newton\'s Method on the same $f(x) = x^2 - 10$ to find $x_2$. (Round to four decimal places.)', id: 'Melanjutkan dari $x_1 = 19/6$, pakai satu langkah lagi Metode Newton pada $f(x) = x^2 - 10$ yang sama untuk mencari $x_2$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 3.1623, tol: 0.001 }],
-            solution: ["x_2 = 3{,}1667 - \\dfrac{3{,}1667^2-10}{2(3{,}1667)} \\approx 3{,}1623, \\text{ matching } \\sqrt{10}\\approx 3{,}16228"],
+            solution: {
+              en: ["x_2 = 3.1667 - \\dfrac{3.1667^2-10}{2(3.1667)} \\approx 3.1623, \\text{ matching } \\sqrt{10}\\approx 3.16228"],
+              id: ["x_2 = 3{,}1667 - \\dfrac{3{,}1667^2-10}{2(3{,}1667)} \\approx 3{,}1623, \\text{ cocok dengan } \\sqrt{10}\\approx 3{,}16228"],
+            },
           },
         ],
         hints: [

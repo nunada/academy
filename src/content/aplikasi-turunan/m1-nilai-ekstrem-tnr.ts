@@ -39,8 +39,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'Biggest nearby, versus biggest anywhere', id: 'Terbesar di sekitarnya, berbanding terbesar di mana pun' },
               body: {
-                en: 'Module 5 used "local maximum" and "local minimum" informally: a point where $f$ turns from increasing to decreasing, or back. Formally:\n\n| Kind | Condition | Compared against |\n|---|---|---|\n| **Local maximum** at $c$ | $f(c) \\geq f(x)$ | every $x$ near $c$ |\n| **Local minimum** at $c$ | $f(c) \\leq f(x)$ | every $x$ near $c$ |\n| **Absolute maximum** | $f(c) \\geq f(x)$ | **every** $x$ in the entire interval |\n\nA local claim says nothing about points far away; an absolute one is stronger. A function can have several local maxima with different heights — only the tallest one is also an absolute maximum, and on a closed interval the absolute extremum might not be a local one at all: it can sit right at an endpoint, where the function does not turn, it simply stops.',
-                id: 'Modul 5 memakai "maksimum lokal" dan "minimum lokal" secara informal: titik tempat $f$ berbalik dari naik menjadi turun, atau sebaliknya. Secara formal:\n\n| Jenis | Syarat | Dibandingkan dengan |\n|---|---|---|\n| **Maksimum lokal** di $c$ | $f(c) \\geq f(x)$ | setiap $x$ di dekat $c$ |\n| **Minimum lokal** di $c$ | $f(c) \\leq f(x)$ | setiap $x$ di dekat $c$ |\n| **Maksimum mutlak** | $f(c) \\geq f(x)$ | **setiap** $x$ di seluruh interval |\n\nKlaim lokal tak mengatakan apa pun tentang titik yang jauh; klaim mutlak lebih kuat. Sebuah fungsi bisa punya beberapa maksimum lokal dengan tinggi berbeda-beda — hanya yang tertinggi yang juga maksimum mutlak, dan pada interval tertutup ekstrem mutlaknya mungkin bukan ekstrem lokal sama sekali: ia bisa duduk tepat di titik ujung, tempat fungsinya tak berbalik, ia sekadar berhenti.',
+                en: 'The Derivatives course used "local maximum" and "local minimum" informally: a point where $f$ turns from increasing to decreasing, or back. Formally:\n\n| Kind | Condition | Compared against |\n|---|---|---|\n| **Local maximum** at $c$ | $f(c) \\geq f(x)$ | every $x$ near $c$ |\n| **Local minimum** at $c$ | $f(c) \\leq f(x)$ | every $x$ near $c$ |\n| **Absolute maximum** | $f(c) \\geq f(x)$ | **every** $x$ in the entire interval |\n\nA local claim says nothing about points far away; an absolute one is stronger. A function can have several local maxima with different heights — only the tallest one is also an absolute maximum, and on a closed interval the absolute extremum might not be a local one at all: it can sit right at an endpoint, where the function does not turn, it simply stops.',
+                id: 'Kursus Turunan memakai "maksimum lokal" dan "minimum lokal" secara informal: titik tempat $f$ berbalik dari naik menjadi turun, atau sebaliknya. Secara formal:\n\n| Jenis | Syarat | Dibandingkan dengan |\n|---|---|---|\n| **Maksimum lokal** di $c$ | $f(c) \\geq f(x)$ | setiap $x$ di dekat $c$ |\n| **Minimum lokal** di $c$ | $f(c) \\leq f(x)$ | setiap $x$ di dekat $c$ |\n| **Maksimum mutlak** | $f(c) \\geq f(x)$ | **setiap** $x$ di seluruh interval |\n\nKlaim lokal tak mengatakan apa pun tentang titik yang jauh; klaim mutlak lebih kuat. Sebuah fungsi bisa punya beberapa maksimum lokal dengan tinggi berbeda-beda — hanya yang tertinggi yang juga maksimum mutlak, dan pada interval tertutup ekstrem mutlaknya mungkin bukan ekstrem lokal sama sekali: ia bisa duduk tepat di titik ujung, tempat fungsinya tak berbalik, ia sekadar berhenti.',
               },
               figure: {
                 dim: 2,
@@ -63,8 +63,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'Why the search can stop at critical points', id: 'Mengapa pencariannya bisa berhenti di titik kritis' },
               body: {
-                en: '**Fermat\'s Theorem**: if $f$ has a local extremum at an interior point $c$ and $f\'(c)$ exists, then $f\'(c)=0$. Sketch: if $f$ has a local max at $c$, then for small $h>0$, $f(c+h)\\leq f(c)$, so $\\frac{f(c+h)-f(c)}{h}\\leq 0$; taking $h\\to 0^+$ gives $f\'(c)\\leq 0$. For small $h<0$, the same quotient is $\\geq 0$, giving $f\'(c)\\geq 0$ as $h\\to 0^-$. Both must hold, forcing $f\'(c)=0$.\n\nThis is **why** Module 5\'s tests only ever checked **critical points** — places where $f\'=0$ or $f\'$ is undefined: Fermat\'s theorem guarantees no local extremum can hide anywhere else at an interior point. The converse is false, though — $f(x)=x^3$ has $f\'(0)=0$ but no extremum there at all, only a flattened inflection point. A critical point is a candidate, never a guarantee.',
-                id: '**Teorema Fermat**: jika $f$ punya ekstrem lokal di titik dalam $c$ dan $f\'(c)$ ada, maka $f\'(c)=0$. Sketsa buktinya: jika $f$ punya maksimum lokal di $c$, maka untuk $h>0$ kecil, $f(c+h)\\leq f(c)$, sehingga $\\frac{f(c+h)-f(c)}{h}\\leq 0$; mengambil $h\\to 0^+$ memberi $f\'(c)\\leq 0$. Untuk $h<0$ kecil, hasil bagi yang sama adalah $\\geq 0$, memberi $f\'(c)\\geq 0$ ketika $h\\to 0^-$. Keduanya harus berlaku, memaksa $f\'(c)=0$.\n\nInilah **sebabnya** uji-uji Modul 5 hanya pernah memeriksa **titik kritis** — tempat $f\'=0$ atau $f\'$ tak terdefinisi: teorema Fermat menjamin tak ada ekstrem lokal yang bisa bersembunyi di tempat lain mana pun pada titik dalam. Kebalikannya salah, meski begitu — $f(x)=x^3$ punya $f\'(0)=0$ tetapi sama sekali tak punya ekstrem di situ, hanya titik belok yang memipih. Titik kritis adalah kandidat, tak pernah jaminan.',
+                en: '**Fermat\'s Theorem**: if $f$ has a local extremum at an interior point $c$ and $f\'(c)$ exists, then $f\'(c)=0$. Sketch: if $f$ has a local max at $c$, then for small $h>0$, $f(c+h)\\leq f(c)$, so $\\frac{f(c+h)-f(c)}{h}\\leq 0$; taking $h\\to 0^+$ gives $f\'(c)\\leq 0$. For small $h<0$, the same quotient is $\\geq 0$, giving $f\'(c)\\geq 0$ as $h\\to 0^-$. Both must hold, forcing $f\'(c)=0$.\n\nThis is **why** the Derivatives course\'s tests only ever checked **critical points** — places where $f\'=0$ or $f\'$ is undefined: Fermat\'s theorem guarantees no local extremum can hide anywhere else at an interior point. The converse is false, though — $f(x)=x^3$ has $f\'(0)=0$ but no extremum there at all, only a flattened inflection point. A critical point is a candidate, never a guarantee.',
+                id: '**Teorema Fermat**: jika $f$ punya ekstrem lokal di titik dalam $c$ dan $f\'(c)$ ada, maka $f\'(c)=0$. Sketsa buktinya: jika $f$ punya maksimum lokal di $c$, maka untuk $h>0$ kecil, $f(c+h)\\leq f(c)$, sehingga $\\frac{f(c+h)-f(c)}{h}\\leq 0$; mengambil $h\\to 0^+$ memberi $f\'(c)\\leq 0$. Untuk $h<0$ kecil, hasil bagi yang sama adalah $\\geq 0$, memberi $f\'(c)\\geq 0$ ketika $h\\to 0^-$. Keduanya harus berlaku, memaksa $f\'(c)=0$.\n\nInilah **sebabnya** uji-uji di kursus Turunan hanya pernah memeriksa **titik kritis** — tempat $f\'=0$ atau $f\'$ tak terdefinisi: teorema Fermat menjamin tak ada ekstrem lokal yang bisa bersembunyi di tempat lain mana pun pada titik dalam. Kebalikannya salah, meski begitu — $f(x)=x^3$ punya $f\'(0)=0$ tetapi sama sekali tak punya ekstrem di situ, hanya titik belok yang memipih. Titik kritis adalah kandidat, tak pernah jaminan.',
               },
             },
             {
@@ -94,8 +94,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, why is the point $(3, 18)$ an absolute maximum but not a local one?',
-                id: 'Dengan membaca gambar di atas, mengapa titik $(3, 18)$ adalah maksimum mutlak tetapi bukan maksimum lokal?',
+                en: 'Reading the figure below, why is the point $(3, 18)$ an absolute maximum but not a local one?',
+                id: 'Dengan membaca gambar di bawah, mengapa titik $(3, 18)$ adalah maksimum mutlak tetapi bukan maksimum lokal?',
               },
               figure: {
                 dim: 2,
@@ -207,8 +207,8 @@ export const module1: Module = {
                 id: 'Seluruh keamanan metode ini berasal dari memeriksa setiap kandidat. Melewatkan titik ujung dengan asumsi ia "tak mungkin menang" persis jenis tebakan yang ditunjukkan tak dapat diandalkan oleh contoh kedua — x = 0 terlihat seperti kandidat yang masuk akal tetapi maksimum sebenarnya ada di x = 5.',
               },
               hint: {
-                en: 'Recall the second worked example above, where one endpoint looked unlikely to be the winner. What actually happened when both endpoints were evaluated anyway?',
-                id: 'Ingat contoh kedua yang dikerjakan di atas, tempat satu titik ujung tampak tak mungkin menang. Apa yang sebenarnya terjadi ketika kedua titik ujung tetap dievaluasi?',
+                en: 'Recall the second worked example earlier in this lesson, where one endpoint looked unlikely to be the winner. What actually happened when both endpoints were evaluated anyway?',
+                id: 'Ingat contoh kedua yang dikerjakan sebelumnya, tempat satu titik ujung tampak tak mungkin menang. Apa yang sebenarnya terjadi ketika kedua titik ujung tetap dievaluasi?',
               },
             },
             {
@@ -219,11 +219,18 @@ export const module1: Module = {
                 en: 'Order the Closed Interval Method as applied to $f(x) = x^2 - 2x$ on $[0, 4]$.',
                 id: 'Susun Metode Selang Tertutup yang diterapkan pada $f(x) = x^2 - 2x$ pada $[0, 4]$.',
               },
-              lines: [
-                "f'(x) = 2x - 2 = 0 \\Rightarrow x = 1",
-                'f(0) = 0, \\quad f(1) = -1, \\quad f(4) = 8',
-                '\\text{Absolute maximum: } 8 \\text{ at } x=4, \\quad \\text{absolute minimum: } -1 \\text{ at } x=1',
-              ],
+              lines: {
+                en: [
+                  "f'(x) = 2x - 2 = 0 \\Rightarrow x = 1",
+                  'f(0) = 0, \\quad f(1) = -1, \\quad f(4) = 8',
+                  '\\text{Absolute maximum: } 8 \\text{ at } x=4, \\quad \\text{absolute minimum: } -1 \\text{ at } x=1',
+                ],
+                id: [
+                  "f'(x) = 2x - 2 = 0 \\Rightarrow x = 1",
+                  'f(0) = 0, \\quad f(1) = -1, \\quad f(4) = 8',
+                  '\\text{Maksimum mutlak: } 8 \\text{ di } x=4, \\quad \\text{minimum mutlak: } -1 \\text{ di } x=1',
+                ],
+              },
               explain: {
                 en: 'Find the critical point first, then evaluate f at that point and at both endpoints, then compare all three values to name the winners.',
                 id: 'Cari titik kritisnya lebih dahulu, lalu evaluasi f di titik itu dan di kedua titik ujungnya, baru bandingkan ketiga nilainya untuk menyebutkan pemenangnya.',
@@ -274,12 +281,18 @@ export const module1: Module = {
           {
             prompt: { en: 'Find the absolute maximum of $f(x) = x^3 - 3x^2$ on $[-1, 3]$.', id: 'Cari maksimum mutlak dari $f(x) = x^3 - 3x^2$ pada $[-1, 3]$.' },
             blanks: [{ answer: 0 }],
-            solution: ["f'(x)=3x^2-6x=0 \\Rightarrow x=0,2, \\quad f(-1)=-4,\\ f(0)=0,\\ f(2)=-4,\\ f(3)=0 \\Rightarrow \\text{max} = 0"],
+            solution: {
+              en: ["f'(x)=3x^2-6x=0 \\Rightarrow x=0,2, \\quad f(-1)=-4,\\ f(0)=0,\\ f(2)=-4,\\ f(3)=0 \\Rightarrow \\text{max} = 0"],
+              id: ["f'(x)=3x^2-6x=0 \\Rightarrow x=0,2, \\quad f(-1)=-4,\\ f(0)=0,\\ f(2)=-4,\\ f(3)=0 \\Rightarrow \\text{maks} = 0"],
+            },
           },
           {
             prompt: { en: 'For $f(x) = |x|$ on $[-2, 2]$, $f$ has a local (and absolute) minimum at $x = 0$, but $f\'(0)$ does not exist. Does this contradict Fermat\'s Theorem? Type 1 for yes, 0 for no.', id: 'Untuk $f(x) = |x|$ pada $[-2, 2]$, $f$ punya minimum lokal (dan mutlak) di $x = 0$, tetapi $f\'(0)$ tak ada. Apakah ini bertentangan dengan Teorema Fermat? Ketik 1 untuk ya, 0 untuk tidak.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\text{Fermat requires } f\'(c) \\text{ to exist; it says nothing when the derivative is undefined, so there is no contradiction}'],
+            solution: {
+              en: ['\\text{Fermat requires } f\'(c) \\text{ to exist; it says nothing when the derivative is undefined, so there is no contradiction}'],
+              id: ['\\text{Fermat mensyaratkan } f\'(c) \\text{ ada; ia tidak mengatakan apa pun ketika turunannya tak terdefinisi, jadi tak ada kontradiksi}'],
+            },
           },
         ],
         hints: [
@@ -368,8 +381,8 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the figure above, what two facts together guarantee the dashed horizontal tangent exists somewhere in $(1, 3)$?',
-                id: 'Dengan membaca gambar di atas, dua fakta apa yang bersama-sama menjamin garis singgung mendatar putus-putus itu ada di suatu tempat dalam $(1, 3)$?',
+                en: 'Reading the figure below, what two facts together guarantee the dashed horizontal tangent exists somewhere in $(1, 3)$?',
+                id: 'Dengan membaca gambar di bawah, dua fakta apa yang bersama-sama menjamin garis singgung mendatar putus-putus itu ada di suatu tempat dalam $(1, 3)$?',
               },
               figure: {
                 dim: 2,
@@ -430,7 +443,7 @@ export const module1: Module = {
               title: { en: 'Tilting Rolle\'s Theorem to allow different heights', id: 'Memiringkan Teorema Rolle agar mengizinkan ketinggian berbeda' },
               body: {
                 en: 'Rolle\'s Theorem required $f(a)=f(b)$ — a flat secant line. The **Mean Value Theorem** drops that restriction: if $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then for **some** $c$ in $(a,b)$,\n$$f\'(c) = \\frac{f(b)-f(a)}{b-a}$$\nGeometrically, the tangent at $c$ is parallel to the secant line through the endpoints — somewhere, the instantaneous rate of change must equal the average rate of change over the whole interval. Rolle\'s Theorem is the special case where that average happens to be zero.\n\nFor $f(x)=x^3$ on $[0,2]$: average rate $= \\frac{f(2)-f(0)}{2-0} = \\frac{8-0}{2} = 4$. Setting $f\'(c)=3c^2=4$ gives $c = \\sqrt{4/3} \\approx 1.1547$, which lies inside $(0,2)$.',
-                id: 'Teorema Rolle mensyaratkan $f(a)=f(b)$ — garis tali busur yang datar. **Teorema Nilai Rata-rata** melepaskan batasan itu: jika $f$ kontinu pada $[a,b]$ dan terdiferensialkan pada $(a,b)$, maka untuk **suatu** $c$ di $(a,b)$,\n$$f\'(c) = \\frac{f(b)-f(a)}{b-a}$$\nSecara geometris, garis singgung di $c$ sejajar dengan garis tali busur melalui titik ujungnya — di suatu tempat, laju perubahan sesaat harus sama dengan laju perubahan rata-rata pada seluruh interval. Teorema Rolle adalah kasus khusus tempat rata-rata itu kebetulan nol.\n\nUntuk $f(x)=x^3$ pada $[0,2]$: laju rata-rata $= \\frac{f(2)-f(0)}{2-0} = \\frac{8-0}{2} = 4$. Menetapkan $f\'(c)=3c^2=4$ memberi $c = \\sqrt{4/3} \\approx 1.1547$, yang berada di dalam $(0,2)$.',
+                id: 'Teorema Rolle mensyaratkan $f(a)=f(b)$ — garis tali busur yang datar. **Teorema Nilai Rata-rata** melepaskan batasan itu: jika $f$ kontinu pada $[a,b]$ dan terdiferensialkan pada $(a,b)$, maka untuk **suatu** $c$ di $(a,b)$,\n$$f\'(c) = \\frac{f(b)-f(a)}{b-a}$$\nSecara geometris, garis singgung di $c$ sejajar dengan garis tali busur melalui titik ujungnya — di suatu tempat, laju perubahan sesaat harus sama dengan laju perubahan rata-rata pada seluruh interval. Teorema Rolle adalah kasus khusus tempat rata-rata itu kebetulan nol.\n\nUntuk $f(x)=x^3$ pada $[0,2]$: laju rata-rata $= \\frac{f(2)-f(0)}{2-0} = \\frac{8-0}{2} = 4$. Menetapkan $f\'(c)=3c^2=4$ memberi $c = \\sqrt{4/3} \\approx 1{,}1547$, yang berada di dalam $(0,2)$.',
               },
               figure: {
                 dim: 2,
@@ -541,12 +554,18 @@ export const module1: Module = {
           {
             prompt: { en: 'For $f(x) = x^3$ on $[0, 3]$, find the value of $c$ guaranteed by the Mean Value Theorem. (Round to two decimal places.)', id: 'Untuk $f(x) = x^3$ pada $[0, 3]$, cari nilai $c$ yang dijamin Teorema Nilai Rata-rata. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: 1.73 }],
-            solution: ["\\text{avg rate} = 27/3 = 9, \\quad 3c^2=9 \\Rightarrow c=\\sqrt3 \\approx 1{,}73"],
+            solution: {
+              en: ["\\text{avg rate} = 27/3 = 9, \\quad 3c^2=9 \\Rightarrow c=\\sqrt3 \\approx 1.73"],
+              id: ["\\text{laju rata-rata} = 27/3 = 9, \\quad 3c^2=9 \\Rightarrow c=\\sqrt3 \\approx 1{,}73"],
+            },
           },
           {
             prompt: { en: 'For $f(x) = 1/x$ on $[1, 4]$, find the value of $c$ guaranteed by the Mean Value Theorem.', id: 'Untuk $f(x) = 1/x$ pada $[1, 4]$, cari nilai $c$ yang dijamin Teorema Nilai Rata-rata.' },
             blanks: [{ answer: 2 }],
-            solution: ["\\text{avg rate} = \\dfrac{1/4 - 1}{3} = -\\dfrac{1}{4}, \\quad -\\dfrac{1}{c^2} = -\\dfrac{1}{4} \\Rightarrow c^2=4 \\Rightarrow c=2"],
+            solution: {
+              en: ["\\text{avg rate} = \\dfrac{1/4 - 1}{3} = -\\dfrac{1}{4}, \\quad -\\dfrac{1}{c^2} = -\\dfrac{1}{4} \\Rightarrow c^2=4 \\Rightarrow c=2"],
+              id: ["\\text{laju rata-rata} = \\dfrac{1/4 - 1}{3} = -\\dfrac{1}{4}, \\quad -\\dfrac{1}{c^2} = -\\dfrac{1}{4} \\Rightarrow c^2=4 \\Rightarrow c=2"],
+            },
           },
         ],
         hints: [

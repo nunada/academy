@@ -659,12 +659,20 @@ export const module11: Module = {
                 'Part one: 30 km at 30 km/h takes 1 hour. Part two: 60 km at 40 km/h takes 1.5 hours. In all 2.5 hours, which is 150 minutes.',
                 'Bagian pertama: 30 km dengan 30 km/jam memerlukan 1 jam. Bagian kedua: 60 km dengan 40 km/jam memerlukan 1,5 jam. Seluruhnya 2,5 jam, yaitu 150 menit.',
               ),
-              solution: [
-                '\\frac{1}{3} \\times 90 = 30 \\text{ km},\\quad 90 - 30 = 60 \\text{ km}',
-                '30 \\div 30 = 1 \\text{ h},\\quad 60 \\div 40 = \\frac{3}{2} \\text{ h}',
-                '1 + \\frac{3}{2} = \\frac{5}{2} \\text{ h}',
-                '\\frac{5}{2} \\times 60 = 150 \\text{ min}',
-              ],
+              solution: {
+                en: [
+                  '\\frac{1}{3} \\times 90 = 30 \\text{ km},\\quad 90 - 30 = 60 \\text{ km}',
+                  '30 \\div 30 = 1 \\text{ h},\\quad 60 \\div 40 = \\frac{3}{2} \\text{ h}',
+                  '1 + \\frac{3}{2} = \\frac{5}{2} \\text{ h}',
+                  '\\frac{5}{2} \\times 60 = 150 \\text{ min}',
+                ],
+                id: [
+                  '\\frac{1}{3} \\times 90 = 30 \\text{ km},\\quad 90 - 30 = 60 \\text{ km}',
+                  '30 \\div 30 = 1 \\text{ jam},\\quad 60 \\div 40 = \\frac{3}{2} \\text{ jam}',
+                  '1 + \\frac{3}{2} = \\frac{5}{2} \\text{ jam}',
+                  '\\frac{5}{2} \\times 60 = 150 \\text{ menit}',
+                ],
+              },
             },
           ],
         },
@@ -2210,11 +2218,18 @@ export const module11: Module = {
               'Sebuah sepeda motor melaju dengan kecepatan 45 km/jam selama 2 jam 20 menit. Berapa kilometer yang ia tempuh?',
             ),
             blanks: [{ answer: 105, after: '\\text{ km}' }],
-            solution: [
-              '20 \\text{ min} = \\frac{1}{3} \\text{ h}',
-              '45 \\times 2 = 90 \\text{ km},\\quad 45 \\div 3 = 15 \\text{ km}',
-              '90 + 15 = 105 \\text{ km}',
-            ],
+            solution: {
+              en: [
+                '20 \\text{ min} = \\frac{1}{3} \\text{ h}',
+                '45 \\times 2 = 90 \\text{ km},\\quad 45 \\div 3 = 15 \\text{ km}',
+                '90 + 15 = 105 \\text{ km}',
+              ],
+              id: [
+                '20 \\text{ menit} = \\frac{1}{3} \\text{ jam}',
+                '45 \\times 2 = 90 \\text{ km},\\quad 45 \\div 3 = 15 \\text{ km}',
+                '90 + 15 = 105 \\text{ km}',
+              ],
+            },
           },
           {
             prompt: L(
@@ -2222,12 +2237,20 @@ export const module11: Module = {
               'Sebuah kemeja harganya Rp120.000 dengan diskon 25%. Sebuah celana harganya Rp80.000 dengan diskon 10%. Bu Dewi membeli keduanya dan membayar dengan Rp200.000. Berapa uang kembaliannya?',
             ),
             blanks: [{ label: RP, answer: 38000 }],
-            solution: [
-              '25\\% \\text{ of } 120\\,000 = 30\\,000 \\rightarrow 120\\,000 - 30\\,000 = 90\\,000',
-              '10\\% \\text{ of } 80\\,000 = 8\\,000 \\rightarrow 80\\,000 - 8\\,000 = 72\\,000',
-              '90\\,000 + 72\\,000 = 162\\,000',
-              '200\\,000 - 162\\,000 = 38\\,000',
-            ],
+            solution: {
+              en: [
+                '25\\% \\text{ of } 120\\,000 = 30\\,000 \\rightarrow 120\\,000 - 30\\,000 = 90\\,000',
+                '10\\% \\text{ of } 80\\,000 = 8\\,000 \\rightarrow 80\\,000 - 8\\,000 = 72\\,000',
+                '90\\,000 + 72\\,000 = 162\\,000',
+                '200\\,000 - 162\\,000 = 38\\,000',
+              ],
+              id: [
+                '25\\% \\text{ dari } 120\\,000 = 30\\,000 \\rightarrow 120\\,000 - 30\\,000 = 90\\,000',
+                '10\\% \\text{ dari } 80\\,000 = 8\\,000 \\rightarrow 80\\,000 - 8\\,000 = 72\\,000',
+                '90\\,000 + 72\\,000 = 162\\,000',
+                '200\\,000 - 162\\,000 = 38\\,000',
+              ],
+            },
           },
           {
             prompt: L(

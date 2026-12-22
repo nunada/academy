@@ -224,11 +224,18 @@ export const module4: Module = {
                 en: 'Order the steps that build a series for $\\arctan x$ by integrating $\\dfrac{1}{1+x^2}$.',
                 id: 'Susun langkah yang membangun deret untuk $\\arctan x$ dengan mengintegralkan $\\dfrac{1}{1+x^2}$.',
               },
-              lines: [
-                '\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n} \\quad (\\text{geometric, ratio } -t^2)',
-                '\\int_0^x \\frac{1}{1+t^2}\\,dt = \\sum_{n=0}^\\infty (-1)^n \\int_0^x t^{2n}\\,dt',
-                '\\arctan x = \\sum_{n=0}^\\infty \\frac{(-1)^n x^{2n+1}}{2n+1}',
-              ],
+              lines: {
+                en: [
+                  '\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n} \\quad (\\text{geometric, ratio } -t^2)',
+                  '\\int_0^x \\frac{1}{1+t^2}\\,dt = \\sum_{n=0}^\\infty (-1)^n \\int_0^x t^{2n}\\,dt',
+                  '\\arctan x = \\sum_{n=0}^\\infty \\frac{(-1)^n x^{2n+1}}{2n+1}',
+                ],
+                id: [
+                  '\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n} \\quad (\\text{geometri, rasio } -t^2)',
+                  '\\int_0^x \\frac{1}{1+t^2}\\,dt = \\sum_{n=0}^\\infty (-1)^n \\int_0^x t^{2n}\\,dt',
+                  '\\arctan x = \\sum_{n=0}^\\infty \\frac{(-1)^n x^{2n+1}}{2n+1}',
+                ],
+              },
               explain: {
                 en: 'Write the integrand as a geometric series first, then integrate both sides term by term, then simplify the left side to arctan x using the Derivatives course\'s own formula for its derivative.',
                 id: 'Tulis integrand-nya sebagai deret geometri lebih dahulu, lalu integralkan kedua ruas suku demi suku, lalu sederhanakan ruas kiri menjadi arctan x memakai rumus turunannya sendiri dari kursus Turunan.',
@@ -243,15 +250,15 @@ export const module4: Module = {
               id: 'm1',
               prompt: {
                 en: 'Using $-\\ln(1-x) = \\sum \\dfrac{x^n}{n}$, approximate $\\ln(1.1)$ using the first two terms with $x=-0.1$ (so the series gives $\\ln(1-x)=\\ln(1.1)$). (Round to four decimal places.)',
-                id: 'Memakai $-\\ln(1-x) = \\sum \\dfrac{x^n}{n}$, hampiri $\\ln(1.1)$ memakai dua suku pertama dengan $x=-0.1$ (sehingga deretnya memberi $\\ln(1-x)=\\ln(1.1)$). (Bulatkan ke empat desimal.)',
+                id: 'Memakai $-\\ln(1-x) = \\sum \\dfrac{x^n}{n}$, hampiri $\\ln(1{,}1)$ memakai dua suku pertama dengan $x=-0{,}1$ (sehingga deretnya memberi $\\ln(1-x)=\\ln(1{,}1)$). (Bulatkan ke empat desimal.)',
               },
               blanks: [{ answer: 0.095, tol: 0.001 }],
               hints: [
-                { en: '$-\\ln(1-(-0.1)) = -0.1 + \\dfrac{(-0.1)^2}{2} \\Rightarrow \\ln(1.1) \\approx 0.1 - 0.005$.', id: '$-\\ln(1-(-0.1)) = -0.1 + \\dfrac{(-0.1)^2}{2} \\Rightarrow \\ln(1.1) \\approx 0.1 - 0.005$.' },
+                { en: '$-\\ln(1-(-0.1)) = -0.1 + \\dfrac{(-0.1)^2}{2} \\Rightarrow \\ln(1.1) \\approx 0.1 - 0.005$.', id: '$-\\ln(1-(-0{,}1)) = -0{,}1 + \\dfrac{(-0{,}1)^2}{2} \\Rightarrow \\ln(1{,}1) \\approx 0{,}1 - 0{,}005$.' },
               ],
               explain: {
                 en: 'With $x=-0.1$: $-\\ln(1.1) \\approx -0.1+0.005=-0.095$, so $\\ln(1.1)\\approx 0.095$ — close to the true value $0.0953$.',
-                id: 'Dengan $x=-0.1$: $-\\ln(1.1) \\approx -0.1+0.005=-0.095$, sehingga $\\ln(1.1)\\approx 0.095$ — dekat dengan nilai sebenarnya $0.0953$.',
+                id: 'Dengan $x=-0{,}1$: $-\\ln(1{,}1) \\approx -0{,}1+0{,}005=-0{,}095$, sehingga $\\ln(1{,}1)\\approx 0{,}095$ — dekat dengan nilai sebenarnya $0{,}0953$.',
               },
             },
           ],
@@ -283,7 +290,10 @@ export const module4: Module = {
           {
             prompt: { en: 'Differentiate $\\dfrac{1}{1-x}=\\sum x^n$ term by term to find the coefficient of $x^3$ in the series for $\\dfrac{1}{(1-x)^2}$.', id: 'Turunkan $\\dfrac{1}{1-x}=\\sum x^n$ suku demi suku untuk mencari koefisien $x^3$ pada deret $\\dfrac{1}{(1-x)^2}$.' },
             blanks: [{ answer: 4 }],
-            solution: ['\\dfrac{1}{(1-x)^2}=\\sum n x^{n-1}, \\text{ koefisien } x^3 \\text{ datang dari } n-1=3 \\Rightarrow n=4'],
+            solution: {
+              en: ['\\dfrac{1}{(1-x)^2}=\\sum n x^{n-1}, \\text{ the coefficient of } x^3 \\text{ comes from } n-1=3 \\Rightarrow n=4'],
+              id: ['\\dfrac{1}{(1-x)^2}=\\sum n x^{n-1}, \\text{ koefisien } x^3 \\text{ datang dari } n-1=3 \\Rightarrow n=4'],
+            },
           },
         ],
         hints: [
@@ -405,15 +415,15 @@ export const module4: Module = {
               id: 'm1',
               prompt: {
                 en: 'Using the first 4 terms of $e^x=\\sum x^n/n!$, approximate $e^{0.5}$. (Round to four decimal places.)',
-                id: 'Memakai 4 suku pertama dari $e^x=\\sum x^n/n!$, hampiri $e^{0.5}$. (Bulatkan ke empat desimal.)',
+                id: 'Memakai 4 suku pertama dari $e^x=\\sum x^n/n!$, hampiri $e^{0{,}5}$. (Bulatkan ke empat desimal.)',
               },
               blanks: [{ answer: 1 + 0.5 + 0.125 + 0.5 ** 3 / 6, tol: 0.001 }],
               hints: [
-                { en: '$1 + 0.5 + \\dfrac{0.5^2}{2} + \\dfrac{0.5^3}{6}$.', id: '$1 + 0.5 + \\dfrac{0.5^2}{2} + \\dfrac{0.5^3}{6}$.' },
+                { en: '$1 + 0.5 + \\dfrac{0.5^2}{2} + \\dfrac{0.5^3}{6}$.', id: '$1 + 0{,}5 + \\dfrac{0{,}5^2}{2} + \\dfrac{0{,}5^3}{6}$.' },
               ],
               explain: {
                 en: '$1+0.5+0.125+0.0208=1.6458$ — close to the true value $e^{0.5}\\approx 1.6487$.',
-                id: '$1+0.5+0.125+0.0208=1.6458$ — dekat dengan nilai sebenarnya $e^{0.5}\\approx 1.6487$.',
+                id: '$1+0{,}5+0{,}125+0{,}0208=1{,}6458$ — dekat dengan nilai sebenarnya $e^{0{,}5}\\approx 1{,}6487$.',
               },
             },
           ],
@@ -504,11 +514,18 @@ export const module4: Module = {
                 en: 'Order the steps that build the Maclaurin series for $\\cos(2x)$ by substitution.',
                 id: 'Susun langkah yang membangun deret Maclaurin untuk $\\cos(2x)$ lewat substitusi.',
               },
-              lines: [
-                '\\cos x = \\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!} \\quad (\\text{known series})',
-                '\\text{Replace } x \\text{ with } 2x: \\quad \\cos(2x) = \\sum_{n=0}^\\infty \\dfrac{(-1)^n (2x)^{2n}}{(2n)!}',
-                '= \\sum_{n=0}^\\infty \\dfrac{(-1)^n 4^n x^{2n}}{(2n)!}',
-              ],
+              lines: {
+                en: [
+                  '\\cos x = \\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!} \\quad (\\text{known series})',
+                  '\\text{Replace } x \\text{ with } 2x: \\quad \\cos(2x) = \\sum_{n=0}^\\infty \\dfrac{(-1)^n (2x)^{2n}}{(2n)!}',
+                  '= \\sum_{n=0}^\\infty \\dfrac{(-1)^n 4^n x^{2n}}{(2n)!}',
+                ],
+                id: [
+                  '\\cos x = \\sum_{n=0}^\\infty \\dfrac{(-1)^n x^{2n}}{(2n)!} \\quad (\\text{deret yang sudah dikenal})',
+                  '\\text{Ganti } x \\text{ dengan } 2x: \\quad \\cos(2x) = \\sum_{n=0}^\\infty \\dfrac{(-1)^n (2x)^{2n}}{(2n)!}',
+                  '= \\sum_{n=0}^\\infty \\dfrac{(-1)^n 4^n x^{2n}}{(2n)!}',
+                ],
+              },
               explain: {
                 en: 'Start from the already-known cosine series, substitute $2x$ for $x$ everywhere it appears, then simplify $(2x)^{2n}$ into $4^n x^{2n}$.',
                 id: 'Mulai dari deret cosinus yang sudah diketahui, substitusikan $2x$ untuk $x$ di setiap tempat ia muncul, lalu sederhanakan $(2x)^{2n}$ menjadi $4^n x^{2n}$.',
@@ -523,15 +540,15 @@ export const module4: Module = {
               id: 'm1',
               prompt: {
                 en: 'Using the first 3 terms of the series for $\\sin x$, approximate $\\sin(0.5)$. (Round to four decimal places.)',
-                id: 'Memakai 3 suku pertama deret $\\sin x$, hampiri $\\sin(0.5)$. (Bulatkan ke empat desimal.)',
+                id: 'Memakai 3 suku pertama deret $\\sin x$, hampiri $\\sin(0{,}5)$. (Bulatkan ke empat desimal.)',
               },
               blanks: [{ answer: 0.5 - 0.5 ** 3 / 6 + 0.5 ** 5 / 120, tol: 0.0005 }],
               hints: [
-                { en: '$0.5 - \\dfrac{0.5^3}{6} + \\dfrac{0.5^5}{120}$.', id: '$0.5 - \\dfrac{0.5^3}{6} + \\dfrac{0.5^5}{120}$.' },
+                { en: '$0.5 - \\dfrac{0.5^3}{6} + \\dfrac{0.5^5}{120}$.', id: '$0{,}5 - \\dfrac{0{,}5^3}{6} + \\dfrac{0{,}5^5}{120}$.' },
               ],
               explain: {
                 en: '$0.5-0.02083+0.00026=0.47943$ — matching the true value $\\sin(0.5)\\approx 0.4794$ to four decimal places.',
-                id: '$0.5-0.02083+0.00026=0.47943$ — cocok dengan nilai sebenarnya $\\sin(0.5)\\approx 0.4794$ sampai empat desimal.',
+                id: '$0{,}5-0{,}02083+0{,}00026=0{,}47943$ — cocok dengan nilai sebenarnya $\\sin(0{,}5)\\approx 0{,}4794$ sampai empat desimal.',
               },
             },
           ],
@@ -558,12 +575,18 @@ export const module4: Module = {
           {
             prompt: { en: 'Using $e^x=\\sum x^n/n!$, substitute to find the coefficient of $x^2$ in the series for $e^{3x}$.', id: 'Memakai $e^x=\\sum x^n/n!$, substitusikan untuk mencari koefisien $x^2$ pada deret $e^{3x}$.' },
             blanks: [{ answer: 4.5 }],
-            solution: ['e^{3x}=\\sum \\dfrac{(3x)^n}{n!}, \\text{ koefisien } x^2: \\dfrac{3^2}{2!}=\\dfrac{9}{2}=4{,}5'],
+            solution: {
+              en: ['e^{3x}=\\sum \\dfrac{(3x)^n}{n!}, \\text{ the coefficient of } x^2: \\dfrac{3^2}{2!}=\\dfrac{9}{2}=4.5'],
+              id: ['e^{3x}=\\sum \\dfrac{(3x)^n}{n!}, \\text{ koefisien } x^2: \\dfrac{3^2}{2!}=\\dfrac{9}{2}=4{,}5'],
+            },
           },
           {
-            prompt: { en: 'Using the first 3 terms of $e^x=\\sum x^n/n!$, approximate $e^{0.2}$. (Round to four decimal places.)', id: 'Memakai 3 suku pertama $e^x=\\sum x^n/n!$, hampiri $e^{0.2}$. (Bulatkan ke empat desimal.)' },
+            prompt: { en: 'Using the first 3 terms of $e^x=\\sum x^n/n!$, approximate $e^{0.2}$. (Round to four decimal places.)', id: 'Memakai 3 suku pertama $e^x=\\sum x^n/n!$, hampiri $e^{0{,}2}$. (Bulatkan ke empat desimal.)' },
             blanks: [{ answer: 1 + 0.2 + 0.02, tol: 0.001 }],
-            solution: ['1+0.2+\\dfrac{0.2^2}{2} = 1{,}22 \\ (\\text{sebenarnya } e^{0.2}\\approx 1{,}2214)'],
+            solution: {
+              en: ['1+0.2+\\dfrac{0.2^2}{2} = 1.22 \\ (\\text{actual value } e^{0.2}\\approx 1.2214)'],
+              id: ['1+0{,}2+\\dfrac{0{,}2^2}{2} = 1{,}22 \\ (\\text{sebenarnya } e^{0{,}2}\\approx 1{,}2214)'],
+            },
           },
         ],
         hints: [

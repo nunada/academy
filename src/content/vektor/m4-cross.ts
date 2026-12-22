@@ -279,12 +279,20 @@ export const module4: Module = {
                 en: 'Order the working for $|\\vec{a} \\times \\vec{b}|$ with $\\vec{a} = (2, 0, -1)$ and $\\vec{b} = (1, 3, 0)$.',
                 id: 'Susun langkah penyelesaian $|\\vec{a} \\times \\vec{b}|$ dengan $\\vec{a} = (2, 0, -1)$ dan $\\vec{b} = (1, 3, 0)$.',
               },
-              lines: [
-                '\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 0 & -1 \\\\ 1 & 3 & 0 \\end{vmatrix}',
-                '\\vec{a} \\times \\vec{b} = (3,\\ -1,\\ 6)',
-                '|\\vec{a} \\times \\vec{b}| = \\sqrt{9 + 1 + 36}',
-                '|\\vec{a} \\times \\vec{b}| = \\sqrt{46} \\approx 6{,}78',
-              ],
+              lines: {
+                en: [
+                  '\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 0 & -1 \\\\ 1 & 3 & 0 \\end{vmatrix}',
+                  '\\vec{a} \\times \\vec{b} = (3,\\ -1,\\ 6)',
+                  '|\\vec{a} \\times \\vec{b}| = \\sqrt{9 + 1 + 36}',
+                  '|\\vec{a} \\times \\vec{b}| = \\sqrt{46} \\approx 6.78',
+                ],
+                id: [
+                  '\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 0 & -1 \\\\ 1 & 3 & 0 \\end{vmatrix}',
+                  '\\vec{a} \\times \\vec{b} = (3,\\ -1,\\ 6)',
+                  '|\\vec{a} \\times \\vec{b}| = \\sqrt{9 + 1 + 36}',
+                  '|\\vec{a} \\times \\vec{b}| = \\sqrt{46} \\approx 6{,}78',
+                ],
+              },
               explain: {
                 en: 'Set up the determinant, expand it, then take the magnitude of the vector you got. The length comes last — there is no shortcut that skips the components.',
                 id: 'Susun determinannya, jabarkan, lalu ambil besar dari vektor yang diperoleh. Panjangnya datang terakhir — tak ada jalan pintas yang melewati komponennya.',
@@ -355,11 +363,18 @@ export const module4: Module = {
               { answer: 1 / Math.sqrt(6) },
               { answer: 2 / Math.sqrt(6) },
             ],
-            solution: [
-              '\\vec{a} \\times \\vec{b} = (-7,\\ 7,\\ 14) = 7(-1,\\ 1,\\ 2)',
-              '|\\vec{a} \\times \\vec{b}| = 7\\sqrt{6} \\approx 17{,}15',
-              '\\hat{n} = \\tfrac{1}{\\sqrt{6}}(-1,\\ 1,\\ 2) \\approx (-0{,}41,\\ 0{,}41,\\ 0{,}82)',
-            ],
+            solution: {
+              en: [
+                '\\vec{a} \\times \\vec{b} = (-7,\\ 7,\\ 14) = 7(-1,\\ 1,\\ 2)',
+                '|\\vec{a} \\times \\vec{b}| = 7\\sqrt{6} \\approx 17.15',
+                '\\hat{n} = \\tfrac{1}{\\sqrt{6}}(-1,\\ 1,\\ 2) \\approx (-0.41,\\ 0.41,\\ 0.82)',
+              ],
+              id: [
+                '\\vec{a} \\times \\vec{b} = (-7,\\ 7,\\ 14) = 7(-1,\\ 1,\\ 2)',
+                '|\\vec{a} \\times \\vec{b}| = 7\\sqrt{6} \\approx 17{,}15',
+                '\\hat{n} = \\tfrac{1}{\\sqrt{6}}(-1,\\ 1,\\ 2) \\approx (-0{,}41;\\ 0{,}41;\\ 0{,}82)',
+              ],
+            },
           },
           {
             prompt: {
@@ -452,8 +467,8 @@ export const module4: Module = {
                 id: 'Kedua vektornya harus berangkat dari titik sudut yang **sama**, agar keduanya menjadi dua sisi segitiga yang bertemu di situ. (Kebetulan $\\vec{AB} \\times \\vec{BC}$ memberi besar yang sama, tetapi alasannya lebih sulit dilihat.) Pembagian dua itulah yang mengubah jajargenjang menjadi segitiga.',
               },
               hint: {
-                en: 'Picture the parallelogram construction from the concept above: both edge vectors leave the same starting point. Which pair of options shares a common tail at one vertex?',
-                id: 'Bayangkan susunan jajargenjang dari konsep di atas: kedua vektor sisinya berangkat dari titik awal yang sama. Pasangan pilihan mana yang berpangkal sama di satu titik sudut?',
+                en: 'Picture the parallelogram construction from the concept step: both edge vectors leave the same starting point. Which pair of options shares a common tail at one vertex?',
+                id: 'Bayangkan susunan jajargenjang dari konsep sebelumnya: kedua vektor sisinya berangkat dari titik awal yang sama. Pasangan pilihan mana yang berpangkal sama di satu titik sudut?',
               },
             },
             {
@@ -539,11 +554,18 @@ export const module4: Module = {
                 { en: '$\\vec{AB} = (2, 1, 1)$ and $\\vec{AC} = (1, 3, 2)$.', id: '$\\vec{AB} = (2, 1, 1)$ dan $\\vec{AC} = (1, 3, 2)$.' },
                 { en: 'Their cross product is $(-1, -3, 5)$. Now take half its length.', id: 'Perkalian silangnya $(-1, -3, 5)$. Sekarang ambil separuh panjangnya.' },
               ],
-              solution: [
-                '\\vec{AB} = (2, 1, 1), \\qquad \\vec{AC} = (1, 3, 2)',
-                '\\vec{AB} \\times \\vec{AC} = (2 - 3,\\ 1 - 4,\\ 6 - 1) = (-1,\\ -3,\\ 5)',
-                'L = \\tfrac{1}{2}\\sqrt{1 + 9 + 25} = \\tfrac{1}{2}\\sqrt{35} \\approx 2{,}96',
-              ],
+              solution: {
+                en: [
+                  '\\vec{AB} = (2, 1, 1), \\qquad \\vec{AC} = (1, 3, 2)',
+                  '\\vec{AB} \\times \\vec{AC} = (2 - 3,\\ 1 - 4,\\ 6 - 1) = (-1,\\ -3,\\ 5)',
+                  'L = \\tfrac{1}{2}\\sqrt{1 + 9 + 25} = \\tfrac{1}{2}\\sqrt{35} \\approx 2.96',
+                ],
+                id: [
+                  '\\vec{AB} = (2, 1, 1), \\qquad \\vec{AC} = (1, 3, 2)',
+                  '\\vec{AB} \\times \\vec{AC} = (2 - 3,\\ 1 - 4,\\ 6 - 1) = (-1,\\ -3,\\ 5)',
+                  'L = \\tfrac{1}{2}\\sqrt{1 + 9 + 25} = \\tfrac{1}{2}\\sqrt{35} \\approx 2{,}96',
+                ],
+              },
               explain: {
                 en: '$\\tfrac{1}{2}\\sqrt{35} \\approx 2.96$. Three steps every time: two vectors from one corner, cross, halve the length.',
                 id: '$\\tfrac{1}{2}\\sqrt{35} \\approx 2{,}96$. Selalu tiga langkah: dua vektor dari satu titik sudut, silangkan, lalu ambil separuh panjangnya.',
@@ -657,8 +679,8 @@ export const module4: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'All three vectors have a zero $z$-component, so they all lie in the same plane and the "box" they span is flat: zero volume, and $\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = 0$ — the coplanarity test from the concept above, seen directly in a picture.',
-                id: 'Ketiga vektornya sama-sama berkomponen $z$ nol, jadi ketiganya berada pada bidang yang sama dan "balok" yang dibentangkannya gepeng: volumenya nol, dan $\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = 0$ — uji kesebidangan dari konsep di atas, terlihat langsung pada gambar.',
+                en: 'All three vectors have a zero $z$-component, so they all lie in the same plane and the "box" they span is flat: zero volume, and $\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = 0$ — the coplanarity test from the concept step, seen directly in a picture.',
+                id: 'Ketiga vektornya sama-sama berkomponen $z$ nol, jadi ketiganya berada pada bidang yang sama dan "balok" yang dibentangkannya gepeng: volumenya nol, dan $\\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = 0$ — uji kesebidangan dari konsep sebelumnya, terlihat langsung pada gambar.',
               },
               hint: {
                 en: 'The prompt already tells you the three vectors lie flat in one plane. What must that force the volume of the box they span to be?',
@@ -724,10 +746,16 @@ export const module4: Module = {
               id: 'Tentukan luas jajargenjang dengan sisi $\\vec{u} = (2, -1, 3)$ dan $\\vec{v} = (1, 4, -2)$.',
             },
             blanks: [{ label: 'L =', answer: Math.sqrt(230) }],
-            solution: [
-              '\\vec{u} \\times \\vec{v} = (2 - 12,\\ 3 + 4,\\ 8 + 1) = (-10,\\ 7,\\ 9)',
-              'L = \\sqrt{100 + 49 + 81} = \\sqrt{230} \\approx 15{,}17',
-            ],
+            solution: {
+              en: [
+                '\\vec{u} \\times \\vec{v} = (2 - 12,\\ 3 + 4,\\ 8 + 1) = (-10,\\ 7,\\ 9)',
+                'L = \\sqrt{100 + 49 + 81} = \\sqrt{230} \\approx 15.17',
+              ],
+              id: [
+                '\\vec{u} \\times \\vec{v} = (2 - 12,\\ 3 + 4,\\ 8 + 1) = (-10,\\ 7,\\ 9)',
+                'L = \\sqrt{100 + 49 + 81} = \\sqrt{230} \\approx 15{,}17',
+              ],
+            },
           },
           {
             prompt: {
@@ -735,11 +763,18 @@ export const module4: Module = {
               id: 'Tentukan luas segitiga $PQR$ dengan $P(1, 0, 1)$, $Q(2, 3, 0)$, dan $R(0, 1, 4)$.',
             },
             blanks: [{ label: 'L =', answer: Math.sqrt(120) / 2 }],
-            solution: [
-              '\\vec{PQ} = (1, 3, -1), \\qquad \\vec{PR} = (-1, 1, 3)',
-              '\\vec{PQ} \\times \\vec{PR} = (9 + 1,\\ 1 - 3,\\ 1 + 3) = (10,\\ -2,\\ 4)',
-              'L = \\tfrac{1}{2}\\sqrt{100 + 4 + 16} = \\tfrac{1}{2}\\sqrt{120} \\approx 5{,}48',
-            ],
+            solution: {
+              en: [
+                '\\vec{PQ} = (1, 3, -1), \\qquad \\vec{PR} = (-1, 1, 3)',
+                '\\vec{PQ} \\times \\vec{PR} = (9 + 1,\\ 1 - 3,\\ 1 + 3) = (10,\\ -2,\\ 4)',
+                'L = \\tfrac{1}{2}\\sqrt{100 + 4 + 16} = \\tfrac{1}{2}\\sqrt{120} \\approx 5.48',
+              ],
+              id: [
+                '\\vec{PQ} = (1, 3, -1), \\qquad \\vec{PR} = (-1, 1, 3)',
+                '\\vec{PQ} \\times \\vec{PR} = (9 + 1,\\ 1 - 3,\\ 1 + 3) = (10,\\ -2,\\ 4)',
+                'L = \\tfrac{1}{2}\\sqrt{100 + 4 + 16} = \\tfrac{1}{2}\\sqrt{120} \\approx 5{,}48',
+              ],
+            },
           },
           {
             prompt: {

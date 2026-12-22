@@ -140,7 +140,7 @@ export const module1: Module = {
                 en: 'Write the terminating decimal $0.375$ as a fraction in lowest terms.',
                 id: 'Tulis desimal berhenti $0.375$ sebagai pecahan dalam bentuk paling sederhana.',
               },
-              template: '0.375 = ___ / ___',
+              template: { en: '0.375 = ___ / ___', id: '0{,}375 = ___ / ___' },
               blanks: ['3', '8'],
               explain: {
                 en: '$0.375 = \\frac{375}{1000}$, and dividing top and bottom by $125$ gives $\\frac{3}{8}$ — a terminating decimal is always rational for exactly this reason.',
@@ -235,12 +235,12 @@ export const module1: Module = {
               template: '\\dfrac{5}{36} + \\dfrac{7}{120} = ___',
               blanks: ['71/360'],
               explain: {
-                en: 'The LCD of $36$ and $120$ is $360$; rewriting gives $\\frac{50}{360}+\\frac{21}{360}=\\frac{71}{360}$, exactly as worked out above.',
-                id: 'KPK dari $36$ dan $120$ adalah $360$; menulis ulang memberi $\\frac{50}{360}+\\frac{21}{360}=\\frac{71}{360}$, persis seperti yang dikerjakan di atas.',
+                en: 'The LCD of $36$ and $120$ is $360$; rewriting gives $\\frac{50}{360}+\\frac{21}{360}=\\frac{71}{360}$, exactly as worked out earlier.',
+                id: 'KPK dari $36$ dan $120$ adalah $360$; menulis ulang memberi $\\frac{50}{360}+\\frac{21}{360}=\\frac{71}{360}$, persis seperti yang dikerjakan sebelumnya.',
               },
               hint: {
-                en: 'This is the exact pair of denominators worked out in the concept above — factor both into primes and find the LCD the same way.',
-                id: 'Ini persis pasangan penyebut yang dikerjakan pada konsep di atas — faktorkan keduanya menjadi bilangan prima dan cari KPK-nya dengan cara yang sama.',
+                en: 'This is the exact pair of denominators worked out in the concept step — factor both into primes and find the LCD the same way.',
+                id: 'Ini persis pasangan penyebut yang dikerjakan pada konsep sebelumnya — faktorkan keduanya menjadi bilangan prima dan cari KPK-nya dengan cara yang sama.',
               },
             },
             {
@@ -461,7 +461,10 @@ export const module1: Module = {
               id: 'Pakai KPK untuk menggabungkan $\\dfrac{3}{8} + \\dfrac{5}{12}$.',
             },
             blanks: [{ answer: 19 / 24 }],
-            solution: ['\\text{LCD}(8,12) = 24, \\quad \\dfrac{9}{24}+\\dfrac{10}{24} = \\dfrac{19}{24}'],
+            solution: {
+              en: ['\\text{LCD}(8,12) = 24, \\quad \\dfrac{9}{24}+\\dfrac{10}{24} = \\dfrac{19}{24}'],
+              id: ['\\text{KPK}(8,12) = 24, \\quad \\dfrac{9}{24}+\\dfrac{10}{24} = \\dfrac{19}{24}'],
+            },
           },
           {
             prompt: {
@@ -472,7 +475,10 @@ export const module1: Module = {
               { label: 'a =', answer: 1 },
               { label: 'b =', answer: 6 },
             ],
-            solution: ['\\text{Overlap of } -2 < x \\leq 6 \\text{ and } 1 \\leq x < 9 \\text{ is } 1 \\leq x \\leq 6, \\text{ i.e. } [1,6]'],
+            solution: {
+              en: ['\\text{Overlap of } -2 < x \\leq 6 \\text{ and } 1 \\leq x < 9 \\text{ is } 1 \\leq x \\leq 6, \\text{ i.e. } [1,6]'],
+              id: ['\\text{Irisan dari } -2 < x \\leq 6 \\text{ dan } 1 \\leq x < 9 \\text{ adalah } 1 \\leq x \\leq 6, \\text{ i.e. } [1,6]'],
+            },
           },
           {
             prompt: {
@@ -580,7 +586,7 @@ export const module1: Module = {
                 en: 'Simplify $a^4b^2 \\cdot a^{-1}b^3$, writing it as $a^3b^5$, by finding the exponent on each base.',
                 id: 'Sederhanakan $a^4b^2 \\cdot a^{-1}b^3$, ditulis sebagai $a^3b^5$, dengan mencari eksponen tiap basisnya.',
               },
-              template: 'a^4b^2 \\cdot a^{-1}b^3 = a^3b^5, \\quad \\text{exponent on } a = ___, \\ \\text{exponent on } b = ___',
+              template: { en: 'a^4b^2 \\cdot a^{-1}b^3 = a^3b^5, \\quad \\text{exponent on } a = ___, \\ \\text{exponent on } b = ___', id: 'a^4b^2 \\cdot a^{-1}b^3 = a^3b^5, \\quad \\text{pangkat dari } a = ___, \\ \\text{pangkat dari } b = ___' },
               blanks: ['3', '5'],
               explain: {
                 en: 'Adding exponents of matching bases: $4+(-1)=3$ for $a$, and $2+3=5$ for $b$.',
@@ -667,7 +673,7 @@ export const module1: Module = {
                 en: 'Write $56{,}920$ in scientific notation $5.692 \\times 10^n$, and find $n$.',
                 id: 'Tulis $56{.}920$ dalam notasi ilmiah $5.692 \\times 10^n$, dan cari $n$.',
               },
-              template: '56{,}920 = 5.692 \\times 10^n, \\quad n = ___',
+              template: { en: '56{,}920 = 5.692 \\times 10^n, \\quad n = ___', id: '56{.}920 = 5{,}692 \\times 10^n, \\quad n = ___' },
               blanks: ['4'],
               explain: {
                 en: 'Moving the decimal point from $56920.$ to between $5$ and $6$ takes $4$ places, so $n=4$.',
@@ -837,7 +843,10 @@ export const module1: Module = {
           {
             prompt: { en: 'Find $(3 \\times 10^4)(2 \\times 10^{-6})$.', id: 'Cari $(3 \\times 10^4)(2 \\times 10^{-6})$.' },
             blanks: [{ answer: 0.06 }],
-            solution: ['(3 \\times 10^4)(2 \\times 10^{-6}) = 6 \\times 10^{-2} = 0.06'],
+            solution: {
+              en: ['(3 \\times 10^4)(2 \\times 10^{-6}) = 6 \\times 10^{-2} = 0.06'],
+              id: ['(3 \\times 10^4)(2 \\times 10^{-6}) = 6 \\times 10^{-2} = 0{,}06'],
+            },
           },
           {
             prompt: { en: 'Evaluate $16^{3/4}$.', id: 'Hitung $16^{3/4}$.' },

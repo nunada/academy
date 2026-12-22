@@ -634,7 +634,18 @@ export const module3: Module = {
             prompt: L('Write $\\frac{24}{36}$ in its simplest form.', 'Tulis $\\frac{24}{36}$ dalam bentuk paling sederhana.'),
             inline: true,
             blanks: numDen(2, 3),
-            solution: ['\\text{GCF}(24,36)=12', '24 \\div 12 = 2 \\quad 36 \\div 12 = 3', '\\frac{24}{36}=\\frac{2}{3}'],
+            solution: {
+              en: [
+                '\\text{GCF}(24,36)=12',
+                '24 \\div 12 = 2 \\quad 36 \\div 12 = 3',
+                '\\frac{24}{36}=\\frac{2}{3}',
+              ],
+              id: [
+                '\\text{FPB}(24,36)=12',
+                '24 \\div 12 = 2 \\quad 36 \\div 12 = 3',
+                '\\frac{24}{36}=\\frac{2}{3}',
+              ],
+            },
           },
           {
             prompt: L(
@@ -670,7 +681,18 @@ export const module3: Module = {
               { label: { en: '\\text{smallest } a =', id: '\\text{terkecil } a =' }, answer: 7 },
               { label: { en: '\\text{biggest } a =', id: '\\text{terbesar } a =' }, answer: 8 },
             ],
-            solution: ['\\frac{1}{2}=\\frac{6}{12} \\quad \\frac{3}{4}=\\frac{9}{12}', '6 < a < 9 \\Rightarrow a = 7 \\text{ or } 8', 'a = 7 \\quad a = 8'],
+            solution: {
+              en: [
+                '\\frac{1}{2}=\\frac{6}{12} \\quad \\frac{3}{4}=\\frac{9}{12}',
+                '6 < a < 9 \\Rightarrow a = 7 \\text{ or } 8',
+                'a = 7 \\quad a = 8',
+              ],
+              id: [
+                '\\frac{1}{2}=\\frac{6}{12} \\quad \\frac{3}{4}=\\frac{9}{12}',
+                '6 < a < 9 \\Rightarrow a = 7 \\text{ atau } 8',
+                'a = 7 \\quad a = 8',
+              ],
+            },
           },
         ],
       },
@@ -1183,7 +1205,18 @@ export const module3: Module = {
             given: '\\frac{5}{6}-\\frac{3}{8}',
             inline: true,
             blanks: numDen(11, 24),
-            solution: ['\\text{LCM}(6,8)=24', '\\frac{5}{6}=\\frac{20}{24} \\quad \\frac{3}{8}=\\frac{9}{24}', '\\frac{20}{24}-\\frac{9}{24}=\\frac{11}{24}'],
+            solution: {
+              en: [
+                '\\text{LCM}(6,8)=24',
+                '\\frac{5}{6}=\\frac{20}{24} \\quad \\frac{3}{8}=\\frac{9}{24}',
+                '\\frac{20}{24}-\\frac{9}{24}=\\frac{11}{24}',
+              ],
+              id: [
+                '\\text{KPK}(6,8)=24',
+                '\\frac{5}{6}=\\frac{20}{24} \\quad \\frac{3}{8}=\\frac{9}{24}',
+                '\\frac{20}{24}-\\frac{9}{24}=\\frac{11}{24}',
+              ],
+            },
           },
           {
             prompt: L(

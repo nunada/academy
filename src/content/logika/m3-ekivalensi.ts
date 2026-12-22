@@ -287,7 +287,24 @@ export const module3: Module = {
               id: 'Tabel kebenaran $(p \\land r) \\lor (\\neg q \\land \\neg r)$ punya $8$ baris, satu untuk tiap kombinasi $p$, $q$, dan $r$. Berapa banyak dari baris itu yang bernilai benar?',
             },
             blanks: [{ answer: 4 }],
-            solution: ['\\text{Baris yang bernilai benar: }(B,B,B), (B,S,B), (B,S,S), (S,S,S).', '(p,q,r)=(B,B,B): p \\land r = B.', '(p,q,r)=(B,S,B): p \\land r = B.', '(p,q,r)=(B,S,S): \\neg q \\land \\neg r = B \\land B = B.', '(p,q,r)=(S,S,S): \\neg q \\land \\neg r = B \\land B = B.', '\\text{Empat dari delapan baris benar.}'],
+            solution: {
+              en: [
+                '\\text{The true rows: }(T,T,T), (T,F,T), (T,F,F), (F,F,F).',
+                '(p,q,r)=(T,T,T): p \\land r = T.',
+                '(p,q,r)=(T,F,T): p \\land r = T.',
+                '(p,q,r)=(T,F,F): \\neg q \\land \\neg r = T \\land T = T.',
+                '(p,q,r)=(F,F,F): \\neg q \\land \\neg r = T \\land T = T.',
+                '\\text{Four of the eight rows are true.}',
+              ],
+              id: [
+                '\\text{Baris yang bernilai benar: }(B,B,B), (B,S,B), (B,S,S), (S,S,S).',
+                '(p,q,r)=(B,B,B): p \\land r = B.',
+                '(p,q,r)=(B,S,B): p \\land r = B.',
+                '(p,q,r)=(B,S,S): \\neg q \\land \\neg r = B \\land B = B.',
+                '(p,q,r)=(S,S,S): \\neg q \\land \\neg r = B \\land B = B.',
+                '\\text{Empat dari delapan baris benar.}',
+              ],
+            },
           },
           {
             prompt: {
@@ -295,7 +312,20 @@ export const module3: Module = {
               id: 'Tabel kebenaran $(p \\Rightarrow q) \\land (p \\Rightarrow \\neg q) \\land (q \\lor r)$ punya $8$ baris. Berapa banyak dari baris itu yang bernilai benar?',
             },
             blanks: [{ answer: 3 }],
-            solution: ['p=B: (p \\Rightarrow q) \\land (p \\Rightarrow \\neg q) \\equiv q \\land \\neg q, \\text{ selalu salah — keempat baris }p=B\\text{ salah.}', 'p=S: \\text{ kedua kondisional benar secara hampa, jadi bergantung hanya pada }q \\lor r.', '(S,B,B): q \\lor r = B.\\quad (S,B,S): q \\lor r = B.\\quad (S,S,B): q \\lor r = B.\\quad (S,S,S): q \\lor r = S.', '\\text{Tiga dari delapan baris benar.}'],
+            solution: {
+              en: [
+                'p=T: (p \\Rightarrow q) \\land (p \\Rightarrow \\neg q) \\equiv q \\land \\neg q, \\text{ is always false — all four rows with }p=T\\text{ are false.}',
+                'p=F: \\text{ both conditionals are vacuously true, so it depends only on }q \\lor r.',
+                '(F,T,T): q \\lor r = T.\\quad (F,T,F): q \\lor r = T.\\quad (F,F,T): q \\lor r = T.\\quad (F,F,F): q \\lor r = F.',
+                '\\text{Three of the eight rows are true.}',
+              ],
+              id: [
+                'p=B: (p \\Rightarrow q) \\land (p \\Rightarrow \\neg q) \\equiv q \\land \\neg q, \\text{ selalu salah — keempat baris }p=B\\text{ salah.}',
+                'p=S: \\text{ kedua kondisional benar secara hampa, jadi bergantung hanya pada }q \\lor r.',
+                '(S,B,B): q \\lor r = B.\\quad (S,B,S): q \\lor r = B.\\quad (S,S,B): q \\lor r = B.\\quad (S,S,S): q \\lor r = S.',
+                '\\text{Tiga dari delapan baris benar.}',
+              ],
+            },
           },
           {
             prompt: {
@@ -303,7 +333,16 @@ export const module3: Module = {
               id: '$p \\land (q \\lor r)$ dan $(p \\land q) \\lor (p \\land r)$ diklaim ekivalen secara logis (hukum distributif). Dengan membangun kedua tabel kebenarannya pada kedelapan baris, pada berapa banyak baris keduanya sepakat?',
             },
             blanks: [{ answer: 8 }],
-            solution: ['\\text{Keduanya adalah bentuk yang sama menurut hukum distributif, jadi keduanya bernilai sama pada setiap kombinasi }p, q, r.', '\\text{Delapan dari delapan baris sepakat.}'],
+            solution: {
+              en: [
+                '\\text{By the distributive law the two are the same form, so they agree on every combination of }p, q, r.',
+                '\\text{All eight rows agree.}',
+              ],
+              id: [
+                '\\text{Keduanya adalah bentuk yang sama menurut hukum distributif, jadi keduanya bernilai sama pada setiap kombinasi }p, q, r.',
+                '\\text{Delapan dari delapan baris sepakat.}',
+              ],
+            },
           },
         ],
         hints: [

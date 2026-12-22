@@ -240,8 +240,8 @@ export const module2: Module = {
                 id: ['y = 15', 'if y > 0:', '    print("Positif")', 'elif y < 0:', '    print("Negatif")', 'else:', '    print("Nol")'],
               },
               explain: {
-                en: 'Same shape as the concept above, with y in place of x.',
-                id: 'Bentuknya sama seperti pada konsep di atas, dengan y menggantikan x.',
+                en: 'Same shape as the concept step, with y in place of x.',
+                id: 'Bentuknya sama seperti pada konsep sebelumnya, dengan y menggantikan x.',
               },
               hint: {
                 en: 'y needs a value before any condition can test it, and each `elif`/`else` only makes sense right after the `if` chain it belongs to — think about the structure, not which branch wins.',
@@ -271,7 +271,7 @@ export const module2: Module = {
                 ],
               },
               hints: [
-                { en: 'The same n % 2 == 0 check as the lesson above.', id: 'Pemeriksaan n % 2 == 0 yang sama seperti pada pelajaran di atas.' },
+                { en: 'The same n % 2 == 0 check as the earlier lesson step.', id: 'Pemeriksaan n % 2 == 0 yang sama seperti pada langkah sebelumnya.' },
               ],
               solution: {
                 en: 'n = int(input())\nif n % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
@@ -564,8 +564,8 @@ export const module2: Module = {
                 id: 'Batasnya sama seperti pada contoh: kurang dari 5 secara tegas untuk cabang tengah.',
               },
               hint: {
-                en: 'Look back at the worked example just above — the middle branch\'s boundary condition takes the same shape here.',
-                id: 'Lihat kembali contoh yang baru dikerjakan di atas — kondisi batas cabang tengahnya berbentuk sama di sini.',
+                en: 'Look back at the worked example earlier in this lesson — the middle branch\'s boundary condition takes the same shape here.',
+                id: 'Lihat kembali contoh yang baru dikerjakan sebelumnya — kondisi batas cabang tengahnya berbentuk sama di sini.',
               },
             },
             {
@@ -626,7 +626,7 @@ export const module2: Module = {
                 { name: { en: '0 → 0', id: '0 → 0' }, stdin: ['0'], expectOutput: '0' },
               ],
               hints: [
-                { en: 'Exactly the three branches from the concept steps above.', id: 'Persis tiga cabang dari langkah konsep di atas.' },
+                { en: 'Exactly the three branches from the earlier concept steps.', id: 'Persis tiga cabang dari langkah konsep sebelumnya.' },
               ],
               solution: {
                 en: 'x = int(input())\nif x < 0:\n    result = -x\nelif x < 5:\n    result = x ** 2\nelse:\n    result = 25\nprint(result)',

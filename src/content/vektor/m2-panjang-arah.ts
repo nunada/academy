@@ -179,10 +179,16 @@ export const module2: Module = {
                 { en: 'Square, add, take the root. $4 + 9 + 36$ is a perfect square.', id: 'Kuadratkan, jumlahkan, akarkan. $4 + 9 + 36$ adalah kuadrat sempurna.' },
                 { en: 'The second one is not a whole number — `sqrt(3)` or `1.73` are both accepted.', id: 'Yang kedua bukan bilangan bulat — `sqrt(3)` maupun `1,73` sama-sama diterima.' },
               ],
-              solution: [
-                '|(2, -3, 6)| = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7',
-                '|(1, 1, 1)| = \\sqrt{1 + 1 + 1} = \\sqrt{3} \\approx 1{,}73',
-              ],
+              solution: {
+                en: [
+                  '|(2, -3, 6)| = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7',
+                  '|(1, 1, 1)| = \\sqrt{1 + 1 + 1} = \\sqrt{3} \\approx 1.73',
+                ],
+                id: [
+                  '|(2, -3, 6)| = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7',
+                  '|(1, 1, 1)| = \\sqrt{1 + 1 + 1} = \\sqrt{3} \\approx 1{,}73',
+                ],
+              },
               explain: {
                 en: 'The first is a perfect square and comes out whole; the second does not, and $\\sqrt{3}$ is the exact answer. Leaving a root in the answer is normal, not unfinished.',
                 id: 'Yang pertama kuadrat sempurna sehingga hasilnya bulat; yang kedua tidak, dan $\\sqrt{3}$ adalah jawaban eksaknya. Meninggalkan bentuk akar pada jawaban itu wajar, bukan berarti belum selesai.',
@@ -750,10 +756,16 @@ export const module2: Module = {
             },
             inline: true,
             blanks: [{ answer: -0.8 }, { answer: 0.6 }],
-            solution: [
-              '|(-8, 6)| = \\sqrt{64 + 36} = 10',
-              '\\hat{a} = \\tfrac{1}{10}(-8, 6) = (-0{,}8,\\ 0{,}6)',
-            ],
+            solution: {
+              en: [
+                '|(-8, 6)| = \\sqrt{64 + 36} = 10',
+                '\\hat{a} = \\tfrac{1}{10}(-8, 6) = (-0.8,\\ 0.6)',
+              ],
+              id: [
+                '|(-8, 6)| = \\sqrt{64 + 36} = 10',
+                '\\hat{a} = \\tfrac{1}{10}(-8, 6) = (-0{,}8;\\ 0{,}6)',
+              ],
+            },
           },
           {
             prompt: {
@@ -776,10 +788,16 @@ export const module2: Module = {
               { label: '\\cos\\alpha =', answer: 0.8 },
               { label: '\\cos\\gamma =', answer: -0.6 },
             ],
-            solution: [
-              '|\\vec{a}| = \\sqrt{16 + 0 + 9} = 5',
-              '\\cos\\alpha = \\tfrac{4}{5} = 0{,}8, \\qquad \\cos\\gamma = \\tfrac{-3}{5} = -0{,}6',
-            ],
+            solution: {
+              en: [
+                '|\\vec{a}| = \\sqrt{16 + 0 + 9} = 5',
+                '\\cos\\alpha = \\tfrac{4}{5} = 0.8, \\qquad \\cos\\gamma = \\tfrac{-3}{5} = -0.6',
+              ],
+              id: [
+                '|\\vec{a}| = \\sqrt{16 + 0 + 9} = 5',
+                '\\cos\\alpha = \\tfrac{4}{5} = 0{,}8, \\qquad \\cos\\gamma = \\tfrac{-3}{5} = -0{,}6',
+              ],
+            },
           },
         ],
         hints: [

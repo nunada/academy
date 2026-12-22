@@ -139,12 +139,20 @@ export const module4: Module = {
                 { en: 'Add the exponents for a product, multiply them for a power of a power.', id: 'Jumlahkan pangkatnya untuk hasil kali, kalikan untuk pangkat dari pangkat.' },
                 { en: '$8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2$.', id: '$8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2$.' },
               ],
-              solution: [
-                '2^3 \\cdot 2^4 = 2^7 = 128',
-                '(3^2)^3 = 3^6 = 729',
-                '8^{2/3} = (8^{1/3})^2 = 2^2 = 4',
-                '2^{-3} = \\tfrac{1}{8} = 0{,}125',
-              ],
+              solution: {
+                en: [
+                  '2^3 \\cdot 2^4 = 2^7 = 128',
+                  '(3^2)^3 = 3^6 = 729',
+                  '8^{2/3} = (8^{1/3})^2 = 2^2 = 4',
+                  '2^{-3} = \\tfrac{1}{8} = 0.125',
+                ],
+                id: [
+                  '2^3 \\cdot 2^4 = 2^7 = 128',
+                  '(3^2)^3 = 3^6 = 729',
+                  '8^{2/3} = (8^{1/3})^2 = 2^2 = 4',
+                  '2^{-3} = \\tfrac{1}{8} = 0{,}125',
+                ],
+              },
               explain: {
                 en: 'Taking the root first in the third one keeps the numbers small: $\\sqrt[3]{64}$ is the same answer but much harder to see.',
                 id: 'Mengambil akarnya lebih dulu pada soal ketiga menjaga bilangannya tetap kecil: $\\sqrt[3]{64}$ memberi jawaban yang sama tetapi jauh lebih sulit dilihat.',
@@ -166,7 +174,7 @@ export const module4: Module = {
               id: 'c1',
               title: { en: 'Equal ratios in equal times', id: 'Perbandingan sama dalam waktu yang sama' },
               body: {
-                en: 'A linear model adds the same amount each step. An exponential model **multiplies by the same factor** each step — and that single sentence is the whole of this lesson.\n\nIf a quantity starts at $y_0$ and multiplies by $a$ every $T$ units of time,\n$$y(t) = y_0\\,a^{t/T}$$\nThe $t/T$ is the number of periods that have gone by, and it need not be a whole number. Two common cases:\n\n- **Doubling time $T$**: $y = y_0 \\cdot 2^{t/T}$\n- **Half-life $T$**: $y = y_0 \\cdot \\left(\\tfrac{1}{2}\\right)^{t/T}$\n\nThe factor is what stays fixed, not the increase. A population growing 8% a year multiplies by $1{,}08$ every year, so $y = y_0(1{,}08)^t$ — the **number** added gets bigger every year even though the rate never changes.',
+                en: 'A linear model adds the same amount each step. An exponential model **multiplies by the same factor** each step — and that single sentence is the whole of this lesson.\n\nIf a quantity starts at $y_0$ and multiplies by $a$ every $T$ units of time,\n$$y(t) = y_0\\,a^{t/T}$$\nThe $t/T$ is the number of periods that have gone by, and it need not be a whole number. Two common cases:\n\n- **Doubling time $T$**: $y = y_0 \\cdot 2^{t/T}$\n- **Half-life $T$**: $y = y_0 \\cdot \\left(\\tfrac{1}{2}\\right)^{t/T}$\n\nThe factor is what stays fixed, not the increase. A population growing 8% a year multiplies by $1.08$ every year, so $y = y_0(1.08)^t$ — the **number** added gets bigger every year even though the rate never changes.',
                 id: 'Model linear menambahkan besaran yang sama tiap langkah. Model eksponen **mengalikan dengan faktor yang sama** tiap langkah — dan satu kalimat itulah seluruh isi pelajaran ini.\n\nBila suatu besaran bermula di $y_0$ dan dikalikan $a$ setiap $T$ satuan waktu,\n$$y(t) = y_0\\,a^{t/T}$$\nBagian $t/T$ adalah banyaknya periode yang sudah berlalu, dan ia tak harus bilangan bulat. Dua kasus yang lazim:\n\n- **Waktu penggandaan $T$**: $y = y_0 \\cdot 2^{t/T}$\n- **Waktu paruh $T$**: $y = y_0 \\cdot \\left(\\tfrac{1}{2}\\right)^{t/T}$\n\nYang tetap adalah faktornya, bukan penambahannya. Populasi yang tumbuh 8% setahun dikalikan $1{,}08$ tiap tahun, jadi $y = y_0(1{,}08)^t$ — **banyaknya** tambahan makin besar tiap tahun meski lajunya tak pernah berubah.',
               },
               figure: {
@@ -197,7 +205,7 @@ export const module4: Module = {
                 en: 'A culture of 500 doubles every 3 hours. Complete the value at $t = 12$.',
                 id: 'Sebuah biakan berjumlah 500 berlipat dua tiap 3 jam. Lengkapi nilainya pada $t = 12$.',
               },
-              template: 'y(12) = 500\\cdot 2^{12/3}, \\quad \\text{exponent} = ___, \\quad y(12) = ___',
+              template: { en: 'y(12) = 500\\cdot 2^{12/3}, \\quad \\text{exponent} = ___, \\quad y(12) = ___', id: 'y(12) = 500\\cdot 2^{12/3}, \\quad \\text{pangkat} = ___, \\quad y(12) = ___' },
               blanks: ['4', '8000'],
               explain: {
                 en: 'Twelve hours is four doubling periods, and four doublings multiply by 16. The exponent counts periods, not hours.',
@@ -268,7 +276,7 @@ export const module4: Module = {
               kind: 'math',
               id: 'm1',
               prompt: {
-                en: 'A town of 12000 people grows 3% a year, so $P(t) = 12000(1{,}03)^t$.',
+                en: 'A town of 12000 people grows 3% a year, so $P(t) = 12000(1.03)^t$.',
                 id: 'Sebuah kota berpenduduk 12000 tumbuh 3% setahun, sehingga $P(t) = 12000(1{,}03)^t$.',
               },
               blanks: [
@@ -280,11 +288,18 @@ export const module4: Module = {
                 { en: 'Anything to the power 0 is 1.', id: 'Apa pun berpangkat 0 bernilai 1.' },
                 { en: 'You may type `12000*1.03^10` straight into the box.', id: 'Kamu boleh mengetik `12000*1.03^10` langsung ke kotaknya.' },
               ],
-              solution: [
-                'P(0) = 12000',
-                'P(10) = 12000(1{,}03)^{10} \\approx 16127',
-                'P(25) = 12000(1{,}03)^{25} \\approx 25125',
-              ],
+              solution: {
+                en: [
+                  'P(0) = 12000',
+                  'P(10) = 12000(1.03)^{10} \\approx 16127',
+                  'P(25) = 12000(1.03)^{25} \\approx 25125',
+                ],
+                id: [
+                  'P(0) = 12000',
+                  'P(10) = 12000(1{,}03)^{10} \\approx 16127',
+                  'P(25) = 12000(1{,}03)^{25} \\approx 25125',
+                ],
+              },
               explain: {
                 en: 'The first decade adds about 4100 people; the following fifteen years add about 9000. Same 3%, larger increases — that is what a constant ratio does.',
                 id: 'Dasawarsa pertama menambah sekitar 4100 orang; lima belas tahun berikutnya menambah sekitar 9000. Persentasenya sama 3%, tambahannya lebih besar — begitulah perilaku perbandingan yang tetap.',
@@ -306,7 +321,7 @@ export const module4: Module = {
               id: 'c1',
               title: { en: 'What interest compounded forever gives you', id: 'Yang diberikan bunga yang dimajemukkan tanpa henti' },
               body: {
-                en: 'Invest 1 for a year at 100% interest, compounded $n$ times. You end with $\\left(1 + \\tfrac{1}{n}\\right)^n$. Compounding more often helps — but less and less:\n$$n = 1: \\ 2 \\qquad n = 12: \\ 2{,}613 \\qquad n = 365: \\ 2{,}715 \\qquad n = 10^6: \\ 2{,}71828$$\nIt settles on a number, and that number is\n$$e = \\lim_{n \\to \\infty}\\left(1 + \\frac{1}{n}\\right)^n \\approx 2{,}718281828$$\nLike $\\pi$, it is irrational — the digits never repeat, and the pleasant $1828$ twice over is a coincidence that stops immediately.\n\n$e$ sits between 2 and 3, so the graph of $e^x$ sits between $2^x$ and $3^x$. Nothing about the shape is special. What is special comes in the next course: $e^x$ is the one exponential whose rate of change at every point equals its own value there, and that is why every formula in calculus is written in base $e$.',
+                en: 'Invest 1 for a year at 100% interest, compounded $n$ times. You end with $\\left(1 + \\tfrac{1}{n}\\right)^n$. Compounding more often helps — but less and less:\n$$n = 1: \\ 2 \\qquad n = 12: \\ 2.613 \\qquad n = 365: \\ 2.715 \\qquad n = 10^6: \\ 2.71828$$\nIt settles on a number, and that number is\n$$e = \\lim_{n \\to \\infty}\\left(1 + \\frac{1}{n}\\right)^n \\approx 2.718281828$$\nLike $\\pi$, it is irrational — the digits never repeat, and the pleasant $1828$ twice over is a coincidence that stops immediately.\n\n$e$ sits between 2 and 3, so the graph of $e^x$ sits between $2^x$ and $3^x$. Nothing about the shape is special. What is special comes in the next course: $e^x$ is the one exponential whose rate of change at every point equals its own value there, and that is why every formula in calculus is written in base $e$.',
                 id: 'Investasikan 1 selama setahun dengan bunga 100%, dimajemukkan $n$ kali. Kamu berakhir dengan $\\left(1 + \\tfrac{1}{n}\\right)^n$. Memajemukkan lebih sering memang membantu — tetapi makin lama makin sedikit:\n$$n = 1: \\ 2 \\qquad n = 12: \\ 2{,}613 \\qquad n = 365: \\ 2{,}715 \\qquad n = 10^6: \\ 2{,}71828$$\nIa mengendap pada satu bilangan, dan bilangan itu adalah\n$$e = \\lim_{n \\to \\infty}\\left(1 + \\frac{1}{n}\\right)^n \\approx 2{,}718281828$$\nSeperti $\\pi$, ia irasional — angkanya tak pernah berulang, dan $1828$ yang muncul dua kali itu kebetulan yang langsung berhenti setelahnya.\n\n$e$ terletak antara 2 dan 3, jadi grafik $e^x$ terletak di antara $2^x$ dan $3^x$. Tak ada yang istimewa dari bentuknya. Yang istimewa datang pada kursus berikutnya: $e^x$ adalah satu-satunya fungsi eksponen yang laju perubahannya di setiap titik sama dengan nilainya sendiri di titik itu, dan itulah sebabnya setiap rumus dalam kalkulus ditulis dengan basis $e$.',
               },
               figure: {
@@ -321,7 +336,7 @@ export const module4: Module = {
                   { t: 'dot', x: 1, y: Math.E, label: 'e' },
                 ],
                 caption: {
-                  en: 'Three graphs of the same shape, and $e^x$ is simply the one in the middle. At $x = 1$ they read $2$, $2{,}718$ and $3$.',
+                  en: 'Three graphs of the same shape, and $e^x$ is simply the one in the middle. At $x = 1$ they read $2$, $2.718$ and $3$.',
                   id: 'Tiga grafik dengan bentuk yang sama, dan $e^x$ sekadar yang berada di tengah. Pada $x = 1$ ketiganya bernilai $2$, $2{,}718$, dan $3$.',
                 },
               },
@@ -379,7 +394,7 @@ export const module4: Module = {
                 id: 'Karena $2 < e < 3$, grafik $e^x$ selalu berada di antara $2^x$ dan $3^x$ untuk $x > 0$ — kurva B, yang di tengah.',
               },
               hint: {
-                en: 'Where does $e \\approx 2{,}718$ sit compared to 2 and 3? A larger base makes a steeper curve for $x > 0$.',
+                en: 'Where does $e \\approx 2.718$ sit compared to 2 and 3? A larger base makes a steeper curve for $x > 0$.',
                 id: 'Di mana posisi $e \\approx 2{,}718$ dibandingkan dengan 2 dan 3? Basis yang lebih besar membuat kurva yang lebih curam untuk $x > 0$.',
               },
             },
@@ -399,12 +414,18 @@ export const module4: Module = {
               hints: [
                 { en: 'You may type `e` and `e^2` — the box knows the constant.', id: 'Kamu boleh mengetik `e` dan `e^2` — kotaknya mengenali konstantanya.' },
               ],
-              solution: [
-                'e^0 = 1, \\qquad e^1 \\approx 2{,}72',
-                'e^2 \\approx 7{,}39, \\qquad e^{-1} = \\tfrac{1}{e} \\approx 0{,}37',
-              ],
+              solution: {
+                en: [
+                  'e^0 = 1, \\qquad e^1 \\approx 2.72',
+                  'e^2 \\approx 7.39, \\qquad e^{-1} = \\tfrac{1}{e} \\approx 0.37',
+                ],
+                id: [
+                  'e^0 = 1, \\qquad e^1 \\approx 2{,}72',
+                  'e^2 \\approx 7{,}39, \\qquad e^{-1} = \\tfrac{1}{e} \\approx 0{,}37',
+                ],
+              },
               explain: {
-                en: '$e^{-1}$ is about $0{,}37$ — a reciprocal, still positive, exactly as the asymptote demands.',
+                en: '$e^{-1}$ is about $0.37$ — a reciprocal, still positive, exactly as the asymptote demands.',
                 id: '$e^{-1}$ sekitar $0{,}37$ — sebuah kebalikan, tetap positif, persis seperti yang dituntut asimtotnya.',
               },
             },
@@ -455,10 +476,16 @@ export const module4: Module = {
               { label: 'y(18) =', answer: 10 },
               { label: 'y(3) =', answer: 80 / Math.SQRT2, tol: 0.05 },
             ],
-            solution: [
-              'y(18) = 80\\left(\\tfrac{1}{2}\\right)^{3} = 10',
-              'y(3) = 80\\left(\\tfrac{1}{2}\\right)^{1/2} = \\tfrac{80}{\\sqrt2} \\approx 56{,}57',
-            ],
+            solution: {
+              en: [
+                'y(18) = 80\\left(\\tfrac{1}{2}\\right)^{3} = 10',
+                'y(3) = 80\\left(\\tfrac{1}{2}\\right)^{1/2} = \\tfrac{80}{\\sqrt2} \\approx 56.57',
+              ],
+              id: [
+                'y(18) = 80\\left(\\tfrac{1}{2}\\right)^{3} = 10',
+                'y(3) = 80\\left(\\tfrac{1}{2}\\right)^{1/2} = \\tfrac{80}{\\sqrt2} \\approx 56{,}57',
+              ],
+            },
           },
         ],
         hints: [
@@ -467,7 +494,7 @@ export const module4: Module = {
             id: 'Pada butir 3, tiga jam adalah setengah waktu paruh, jadi pangkatnya $\\tfrac{1}{2}$ — bukan bilangan bulat, dan itu tidak masalah.',
           },
           {
-            en: 'Halving by a fractional power divides by $\\sqrt{2}$, which is about $1{,}41$ — not by 2.',
+            en: 'Halving by a fractional power divides by $\\sqrt{2}$, which is about $1.41$ — not by 2.',
             id: 'Membagi dua dengan pangkat pecahan berarti membagi dengan $\\sqrt{2}$, sekitar $1{,}41$ — bukan dengan 2.',
           },
         ],
@@ -537,8 +564,8 @@ export const module4: Module = {
                 id: 'Tiap pembagian tambahan menyumbang lebih sedikit daripada sebelumnya, dan totalnya mengendap pada $Pe^{rt}$. Pemajemukan sinambung adalah langit-langit, bukan jalan keluar.',
               },
               hint: {
-                en: 'Recall how $\\left(1+\\tfrac{1}{n}\\right)^n$ behaved as $n$ grew in the concept above — it kept climbing, but the gains shrank and it settled on one particular number.',
-                id: 'Ingat bagaimana $\\left(1+\\tfrac{1}{n}\\right)^n$ berperilaku saat $n$ membesar pada konsep di atas — ia terus naik, tetapi kenaikannya menyusut dan mengendap pada satu bilangan tertentu.',
+                en: 'Recall how $\\left(1+\\tfrac{1}{n}\\right)^n$ behaved as $n$ grew in the concept step — it kept climbing, but the gains shrank and it settled on one particular number.',
+                id: 'Ingat bagaimana $\\left(1+\\tfrac{1}{n}\\right)^n$ berperilaku saat $n$ membesar pada konsep sebelumnya — ia terus naik, tetapi kenaikannya menyusut dan mengendap pada satu bilangan tertentu.',
               },
             },
             {
@@ -586,13 +613,19 @@ export const module4: Module = {
                 { label: { en: '\\text{continuous} =', id: '\\text{sinambung} =' }, answer: 1000 * Math.exp(0.3), tol: 0.5 },
               ],
               hints: [
-                { en: 'Monthly: $1000(1 + 0{,}06/12)^{12 \\cdot 5}$, so 60 periods of $0{,}5\\%$.', id: 'Bulanan: $1000(1 + 0{,}06/12)^{12 \\cdot 5}$, jadi 60 periode masing-masing $0{,}5\\%$.' },
+                { en: 'Monthly: $1000(1 + 0.06/12)^{12 \\cdot 5}$, so 60 periods of $0.5\\%$.', id: 'Bulanan: $1000(1 + 0{,}06/12)^{12 \\cdot 5}$, jadi 60 periode masing-masing $0{,}5\\%$.' },
                 { en: 'You may type `1000*1.005^60` and `1000*e^0.3`.', id: 'Kamu boleh mengetik `1000*1.005^60` dan `1000*e^0.3`.' },
               ],
-              solution: [
-                'A = 1000(1{,}005)^{60} \\approx 1348{,}85',
-                'A = 1000e^{0{,}3} \\approx 1349{,}86',
-              ],
+              solution: {
+                en: [
+                  'A = 1000(1.005)^{60} \\approx 1348.85',
+                  'A = 1000e^{0.3} \\approx 1349.86',
+                ],
+                id: [
+                  'A = 1000(1{,}005)^{60} \\approx 1348{,}85',
+                  'A = 1000e^{0{,}3} \\approx 1349{,}86',
+                ],
+              },
               explain: {
                 en: 'About one currency unit apart after five years. All that extra compounding buys almost nothing — which is why the continuous formula is used for its simplicity, not its size.',
                 id: 'Selisihnya sekitar satu satuan mata uang setelah lima tahun. Semua pemajemukan tambahan itu hampir tak membeli apa-apa — dan itulah sebabnya rumus sinambung dipakai karena kesederhanaannya, bukan karena besarnya.',
@@ -708,11 +741,18 @@ export const module4: Module = {
                 { en: 'The first two are whole numbers of half-lives.', id: 'Dua yang pertama adalah kelipatan bulat waktu paruh.' },
                 { en: 'For the third, type `0.5^(2000/5730)`.', id: 'Untuk yang ketiga, ketik `0.5^(2000/5730)`.' },
               ],
-              solution: [
-                '\\left(\\tfrac{1}{2}\\right)^{5730/5730} = \\tfrac{1}{2}',
-                '\\left(\\tfrac{1}{2}\\right)^{2} = \\tfrac{1}{4}',
-                '\\left(\\tfrac{1}{2}\\right)^{2000/5730} \\approx 0{,}785',
-              ],
+              solution: {
+                en: [
+                  '\\left(\\tfrac{1}{2}\\right)^{5730/5730} = \\tfrac{1}{2}',
+                  '\\left(\\tfrac{1}{2}\\right)^{2} = \\tfrac{1}{4}',
+                  '\\left(\\tfrac{1}{2}\\right)^{2000/5730} \\approx 0.785',
+                ],
+                id: [
+                  '\\left(\\tfrac{1}{2}\\right)^{5730/5730} = \\tfrac{1}{2}',
+                  '\\left(\\tfrac{1}{2}\\right)^{2} = \\tfrac{1}{4}',
+                  '\\left(\\tfrac{1}{2}\\right)^{2000/5730} \\approx 0{,}785',
+                ],
+              },
               explain: {
                 en: 'About 78,5% left after 2000 years — a third of a half-life removes only a fifth of the material, because the exponent is what is scaled, not the amount.',
                 id: 'Sekitar 78,5% tersisa setelah 2000 tahun — sepertiga waktu paruh hanya membuang seperlima bahannya, sebab yang diskalakan adalah pangkatnya, bukan jumlahnya.',
@@ -740,9 +780,10 @@ export const module4: Module = {
               id: 'Investasikan 2500 dengan bunga 4% setahun selama 8 tahun, dimajemukkan tiap triwulan.',
             },
             blanks: [{ label: 'A =', answer: 2500 * Math.pow(1.01, 32), tol: 0.5 }],
-            solution: [
-              'A = 2500\\left(1 + \\tfrac{0{,}04}{4}\\right)^{4 \\cdot 8} = 2500(1{,}01)^{32} \\approx 3437{,}37',
-            ],
+            solution: {
+              en: ['A = 2500\\left(1 + \\tfrac{0.04}{4}\\right)^{4 \\cdot 8} = 2500(1.01)^{32} \\approx 3437.35'],
+              id: ['A = 2500\\left(1 + \\tfrac{0{,}04}{4}\\right)^{4 \\cdot 8} = 2500(1{,}01)^{32} \\approx 3437{,}35'],
+            },
           },
           {
             prompt: {
@@ -750,7 +791,10 @@ export const module4: Module = {
               id: 'Dengan 2500 dan 4% yang sama, tetapi dimajemukkan sinambung selama 8 tahun.',
             },
             blanks: [{ label: 'A =', answer: 2500 * Math.exp(0.32), tol: 0.5 }],
-            solution: ['A = 2500e^{0{,}04 \\cdot 8} = 2500e^{0{,}32} \\approx 3442{,}82'],
+            solution: {
+              en: ['A = 2500e^{0.04 \\cdot 8} = 2500e^{0.32} \\approx 3442.82'],
+              id: ['A = 2500e^{0{,}04 \\cdot 8} = 2500e^{0{,}32} \\approx 3442{,}82'],
+            },
           },
           {
             prompt: {
@@ -758,16 +802,19 @@ export const module4: Module = {
               id: 'Sebuah sampel 200 mg mempunyai waktu paruh 4 hari. Berapa yang tersisa setelah 10 hari?',
             },
             blanks: [{ label: 'Q =', answer: 200 * Math.pow(0.5, 2.5), tol: 0.1 }],
-            solution: ['Q = 200\\left(\\tfrac{1}{2}\\right)^{10/4} = 200(0{,}5)^{2{,}5} \\approx 35{,}36'],
+            solution: {
+              en: ['Q = 200\\left(\\tfrac{1}{2}\\right)^{10/4} = 200(0.5)^{2.5} \\approx 35.36'],
+              id: ['Q = 200\\left(\\tfrac{1}{2}\\right)^{10/4} = 200(0{,}5)^{2{,}5} \\approx 35{,}36'],
+            },
           },
         ],
         hints: [
           {
-            en: 'Quarterly means $n = 4$: the rate per period is $0{,}01$ and there are 32 periods.',
+            en: 'Quarterly means $n = 4$: the rate per period is $0.01$ and there are 32 periods.',
             id: 'Triwulanan berarti $n = 4$: laju per periodenya $0{,}01$ dan ada 32 periode.',
           },
           {
-            en: 'Ten days is two and a half half-lives, so the exponent is $2{,}5$.',
+            en: 'Ten days is two and a half half-lives, so the exponent is $2.5$.',
             id: 'Sepuluh hari adalah dua setengah waktu paruh, jadi pangkatnya $2{,}5$.',
           },
         ],

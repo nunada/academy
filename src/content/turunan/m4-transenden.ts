@@ -93,8 +93,8 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y=\\sin x$ with its tangent at $x=0$, what is $\\frac{d}{dx}(\\sin x)$ at $x=0$?',
-                id: 'Dengan membaca grafik $y=\\sin x$ di atas beserta garis singgungnya di $x=0$, berapakah $\\frac{d}{dx}(\\sin x)$ di $x=0$?',
+                en: 'Reading the graph below of $y=\\sin x$ with its tangent at $x=0$, what is $\\frac{d}{dx}(\\sin x)$ at $x=0$?',
+                id: 'Dengan membaca grafik $y=\\sin x$ di bawah beserta garis singgungnya di $x=0$, berapakah $\\frac{d}{dx}(\\sin x)$ di $x=0$?',
               },
               figure: {
                 dim: 2,
@@ -138,7 +138,7 @@ export const module4: Module = {
                 { en: '$\\frac{d}{dx}(\\cos x) = -\\sin x$, and $\\sin(\\pi/3) = \\sqrt3/2$.', id: '$\\frac{d}{dx}(\\cos x) = -\\sin x$, dan $\\sin(\\pi/3) = \\sqrt3/2$.' },
               ],
               explain: {
-                en: '$\\cos(\\pi/2)=0$, and $-\\sin(\\pi/3) = -\\dfrac{\\sqrt3}{2} \\approx -0{,}87$.',
+                en: '$\\cos(\\pi/2)=0$, and $-\\sin(\\pi/3) = -\\dfrac{\\sqrt3}{2} \\approx -0.87$.',
                 id: '$\\cos(\\pi/2)=0$, dan $-\\sin(\\pi/3) = -\\dfrac{\\sqrt3}{2} \\approx -0{,}87$.',
               },
             },
@@ -214,8 +214,8 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y=e^x$ with its tangent at $x=0$, what is $\\frac{d}{dx}(e^x)$ at $x=0$?',
-                id: 'Dengan membaca grafik $y=e^x$ di atas beserta garis singgungnya di $x=0$, berapakah $\\frac{d}{dx}(e^x)$ di $x=0$?',
+                en: 'Reading the graph below of $y=e^x$ with its tangent at $x=0$, what is $\\frac{d}{dx}(e^x)$ at $x=0$?',
+                id: 'Dengan membaca grafik $y=e^x$ di bawah beserta garis singgungnya di $x=0$, berapakah $\\frac{d}{dx}(e^x)$ di $x=0$?',
               },
               figure: {
                 dim: 2,
@@ -259,7 +259,7 @@ export const module4: Module = {
                 { en: 'You may type `ln(2)` and `e^2` directly.', id: 'Kamu boleh mengetik `ln(2)` dan `e^2` langsung.' },
               ],
               explain: {
-                en: '$2^0\\ln 2 = \\ln 2 \\approx 0{,}69$, and $\\dfrac{d}{dx}(e^x)\\big|_{x=2} = e^2 \\approx 7{,}39$ — the function\'s own value, since it is its own derivative.',
+                en: '$2^0\\ln 2 = \\ln 2 \\approx 0.69$, and $\\dfrac{d}{dx}(e^x)\\big|_{x=2} = e^2 \\approx 7.39$ — the function\'s own value, since it is its own derivative.',
                 id: '$2^0\\ln 2 = \\ln 2 \\approx 0{,}69$, dan $\\dfrac{d}{dx}(e^x)\\big|_{x=2} = e^2 \\approx 7{,}39$ — nilai fungsinya sendiri, sebab ia menjadi turunannya sendiri.',
               },
             },
@@ -292,7 +292,10 @@ export const module4: Module = {
           {
             prompt: { en: 'Evaluate $\\frac{d}{dx}(5^x)$ at $x=1$.', id: 'Hitung $\\frac{d}{dx}(5^x)$ di $x=1$.' },
             blanks: [{ answer: 5 * Math.log(5) }],
-            solution: ['5^1\\ln 5 = 5\\ln 5 \\approx 8{,}05'],
+            solution: {
+              en: ['5^1\\ln 5 = 5\\ln 5 \\approx 8.05'],
+              id: ['5^1\\ln 5 = 5\\ln 5 \\approx 8{,}05'],
+            },
           },
         ],
         hints: [
@@ -381,8 +384,8 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y=\\ln x$ with its tangent at $x=1$, what is $\\frac{d}{dx}(\\ln x)$ at $x=1$?',
-                id: 'Dengan membaca grafik $y=\\ln x$ di atas beserta garis singgungnya di $x=1$, berapakah $\\frac{d}{dx}(\\ln x)$ di $x=1$?',
+                en: 'Reading the graph below of $y=\\ln x$ with its tangent at $x=1$, what is $\\frac{d}{dx}(\\ln x)$ at $x=1$?',
+                id: 'Dengan membaca grafik $y=\\ln x$ di bawah beserta garis singgungnya di $x=1$, berapakah $\\frac{d}{dx}(\\ln x)$ di $x=1$?',
               },
               figure: {
                 dim: 2,
@@ -501,8 +504,8 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y=x^x$ with its tangent at $x=1$, what is $y\'$ at $x=1$?',
-                id: 'Dengan membaca grafik $y=x^x$ di atas beserta garis singgungnya di $x=1$, berapakah $y\'$ di $x=1$?',
+                en: 'Reading the graph below of $y=x^x$ with its tangent at $x=1$, what is $y\'$ at $x=1$?',
+                id: 'Dengan membaca grafik $y=x^x$ di bawah beserta garis singgungnya di $x=1$, berapakah $y\'$ di $x=1$?',
               },
               figure: {
                 dim: 2,
@@ -544,7 +547,7 @@ export const module4: Module = {
               ],
               explain: {
                 en: '$y\' = y\\left(\\dfrac2x+\\dfrac3{x+1}\\right) = 8(2+1.5) = 8(3.5) = 28$ — the same answer the product and chain rules would give directly, a useful cross-check.',
-                id: '$y\' = y\\left(\\dfrac2x+\\dfrac3{x+1}\\right) = 8(2+1.5) = 8(3.5) = 28$ — jawaban yang sama seperti yang akan diberikan aturan hasil kali dan rantai langsung, pemeriksaan silang yang berguna.',
+                id: '$y\' = y\\left(\\dfrac2x+\\dfrac3{x+1}\\right) = 8(2+1{,}5) = 8(3{,}5) = 28$ — jawaban yang sama seperti yang akan diberikan aturan hasil kali dan rantai langsung, pemeriksaan silang yang berguna.',
               },
             },
           ],
@@ -572,18 +575,27 @@ export const module4: Module = {
               { label: 'y\' =', formula: '3/(3*x+5)', domain: [0, 3] },
               { label: "y'(1) =", answer: 0.375 },
             ],
-            solution: ['y\' = \\dfrac{3}{3x+5} \\Rightarrow y\'(1) = \\dfrac{3}{8} = 0{,}375'],
+            solution: {
+              en: ['y\' = \\dfrac{3}{3x+5} \\Rightarrow y\'(1) = \\dfrac{3}{8} = 0.375'],
+              id: ['y\' = \\dfrac{3}{3x+5} \\Rightarrow y\'(1) = \\dfrac{3}{8} = 0{,}375'],
+            },
           },
           {
             prompt: {
               en: 'Use logarithmic differentiation to find $y\'(2)$ for $y = x^{3}(x-1)^{2}$.',
               id: 'Pakai turunan logaritmik untuk mencari $y\'(2)$ dari $y = x^{3}(x-1)^{2}$.',
             },
-            blanks: [{ answer: 32 }],
-            solution: [
-              '\\ln y = 3\\ln x + 2\\ln(x-1) \\Rightarrow \\dfrac{y\'}{y} = \\dfrac3x+\\dfrac2{x-1}',
-              'y(2)=8, \\quad y\'(2) = 8(1.5+2) = 28... ',
-            ],
+            blanks: [{ answer: 28 }],
+            solution: {
+              en: [
+                '\\ln y = 3\\ln x + 2\\ln(x-1) \\Rightarrow \\dfrac{y\'}{y} = \\dfrac3x+\\dfrac2{x-1}',
+                'y(2)=8, \\quad y\'(2) = 8(1.5+2) = 28',
+              ],
+              id: [
+                '\\ln y = 3\\ln x + 2\\ln(x-1) \\Rightarrow \\dfrac{y\'}{y} = \\dfrac3x+\\dfrac2{x-1}',
+                'y(2)=8, \\quad y\'(2) = 8(1{,}5+2) = 28',
+              ],
+            },
           },
           {
             prompt: {
@@ -627,8 +639,8 @@ export const module4: Module = {
               id: 'c1',
               title: { en: 'Same technique that produced 1/x for ln x', id: 'Teknik yang sama yang menghasilkan 1/x untuk ln x' },
               body: {
-                en: 'Module 4.2 differentiated $\\ln x$ by writing $e^y=x$ and differentiating implicitly. $\\arcsin x$ inverts $\\sin$ the same way $\\ln x$ inverts $e^x$, so the same technique applies. Let $y=\\arcsin x$ for $x\\in[-1,1]$, so $\\sin y = x$ with $y\\in[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$. Differentiate both sides with respect to $x$:\n$$\\cos y \\cdot \\frac{dy}{dx} = 1 \\ \\Rightarrow \\ \\frac{dy}{dx} = \\frac{1}{\\cos y}$$\nThis needs to be rewritten in terms of $x$ alone. Since $\\cos y \\geq 0$ on $[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$, $\\cos y = \\sqrt{1-\\sin^2 y} = \\sqrt{1-x^2}$. So:\n$$\\frac{d}{dx}(\\arcsin x) = \\frac{1}{\\sqrt{1-x^2}}$$',
-                id: 'Modul 4.2 menurunkan $\\ln x$ dengan menulis $e^y=x$ dan menurunkannya secara implisit. $\\arcsin x$ membalik $\\sin$ dengan cara yang sama seperti $\\ln x$ membalik $e^x$, sehingga teknik yang sama berlaku. Misalkan $y=\\arcsin x$ untuk $x\\in[-1,1]$, sehingga $\\sin y = x$ dengan $y\\in[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$. Turunkan kedua ruas terhadap $x$:\n$$\\cos y \\cdot \\frac{dy}{dx} = 1 \\ \\Rightarrow \\ \\frac{dy}{dx} = \\frac{1}{\\cos y}$$\nIni perlu ditulis ulang dalam bentuk $x$ saja. Karena $\\cos y \\geq 0$ pada $[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$, $\\cos y = \\sqrt{1-\\sin^2 y} = \\sqrt{1-x^2}$. Jadi:\n$$\\frac{d}{dx}(\\arcsin x) = \\frac{1}{\\sqrt{1-x^2}}$$',
+                en: 'Earlier in this module we differentiated $\\ln x$ by writing $e^y=x$ and differentiating implicitly. $\\arcsin x$ inverts $\\sin$ the same way $\\ln x$ inverts $e^x$, so the same technique applies. Let $y=\\arcsin x$ for $x\\in[-1,1]$, so $\\sin y = x$ with $y\\in[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$. Differentiate both sides with respect to $x$:\n$$\\cos y \\cdot \\frac{dy}{dx} = 1 \\ \\Rightarrow \\ \\frac{dy}{dx} = \\frac{1}{\\cos y}$$\nThis needs to be rewritten in terms of $x$ alone. Since $\\cos y \\geq 0$ on $[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$, $\\cos y = \\sqrt{1-\\sin^2 y} = \\sqrt{1-x^2}$. So:\n$$\\frac{d}{dx}(\\arcsin x) = \\frac{1}{\\sqrt{1-x^2}}$$',
+                id: 'Sebelumnya di modul ini kita menurunkan $\\ln x$ dengan menulis $e^y=x$ dan menurunkannya secara implisit. $\\arcsin x$ membalik $\\sin$ dengan cara yang sama seperti $\\ln x$ membalik $e^x$, sehingga teknik yang sama berlaku. Misalkan $y=\\arcsin x$ untuk $x\\in[-1,1]$, sehingga $\\sin y = x$ dengan $y\\in[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$. Turunkan kedua ruas terhadap $x$:\n$$\\cos y \\cdot \\frac{dy}{dx} = 1 \\ \\Rightarrow \\ \\frac{dy}{dx} = \\frac{1}{\\cos y}$$\nIni perlu ditulis ulang dalam bentuk $x$ saja. Karena $\\cos y \\geq 0$ pada $[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}]$, $\\cos y = \\sqrt{1-\\sin^2 y} = \\sqrt{1-x^2}$. Jadi:\n$$\\frac{d}{dx}(\\arcsin x) = \\frac{1}{\\sqrt{1-x^2}}$$',
               },
               figure: {
                 dim: 2,
@@ -683,8 +695,8 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y = \\arcsin x$ with its tangent at $x = 0$, what is $\\dfrac{d}{dx}(\\arcsin x)$ at $x = 0$?',
-                id: 'Dengan membaca grafik $y = \\arcsin x$ di atas beserta garis singgungnya di $x = 0$, berapakah $\\dfrac{d}{dx}(\\arcsin x)$ di $x = 0$?',
+                en: 'Reading the graph below of $y = \\arcsin x$ with its tangent at $x = 0$, what is $\\dfrac{d}{dx}(\\arcsin x)$ at $x = 0$?',
+                id: 'Dengan membaca grafik $y = \\arcsin x$ di bawah beserta garis singgungnya di $x = 0$, berapakah $\\dfrac{d}{dx}(\\arcsin x)$ di $x = 0$?',
               },
               figure: {
                 dim: 2,
@@ -717,18 +729,18 @@ export const module4: Module = {
               id: 'm1',
               prompt: {
                 en: 'Evaluate both derivatives at $x = 0.5$.',
-                id: 'Hitung kedua turunan di $x = 0.5$.',
+                id: 'Hitung kedua turunan di $x = 0{,}5$.',
               },
               blanks: [
                 { label: '\\tfrac{d}{dx}(\\arcsin x)\\Big|_{x=0.5} =', answer: 1 / Math.sqrt(0.75) },
                 { label: '\\tfrac{d}{dx}(\\arccos x)\\Big|_{x=0.5} =', answer: -1 / Math.sqrt(0.75) },
               ],
               hints: [
-                { en: '$1 - 0.5^2 = 0.75$.', id: '$1 - 0.5^2 = 0.75$.' },
+                { en: '$1 - 0.5^2 = 0.75$.', id: '$1 - 0{,}5^2 = 0{,}75$.' },
               ],
               explain: {
                 en: '$1/\\sqrt{0.75} \\approx 1.1547$, and the arccos derivative is exactly its negative.',
-                id: '$1/\\sqrt{0.75} \\approx 1{,}1547$, dan turunan arccos adalah negatifnya persis.',
+                id: '$1/\\sqrt{0{,}75} \\approx 1{,}1547$, dan turunan arccos adalah negatifnya persis.',
               },
             },
           ],
@@ -858,12 +870,18 @@ export const module4: Module = {
           {
             prompt: { en: 'Evaluate $\\dfrac{d}{dx}(\\arctan x)$ at $x = 2$.', id: 'Hitung $\\dfrac{d}{dx}(\\arctan x)$ di $x = 2$.' },
             blanks: [{ answer: 0.2 }],
-            solution: ['\\tfrac{1}{1+2^2} = \\tfrac{1}{5} = 0{,}2'],
+            solution: {
+              en: ['\\tfrac{1}{1+2^2} = \\tfrac{1}{5} = 0.2'],
+              id: ['\\tfrac{1}{1+2^2} = \\tfrac{1}{5} = 0{,}2'],
+            },
           },
           {
-            prompt: { en: 'Differentiate $y = \\arctan(2x)$, then evaluate $y\'$ at $x = 0.5$.', id: 'Turunkan $y = \\arctan(2x)$, lalu hitung $y\'$ di $x = 0.5$.' },
+            prompt: { en: 'Differentiate $y = \\arctan(2x)$, then evaluate $y\'$ at $x = 0.5$.', id: 'Turunkan $y = \\arctan(2x)$, lalu hitung $y\'$ di $x = 0{,}5$.' },
             blanks: [{ answer: 1 }],
-            solution: ["y' = \\dfrac{2}{1+(2x)^2}, \\quad y'(0{,}5) = \\dfrac{2}{1+1} = 1"],
+            solution: {
+              en: ["y' = \\dfrac{2}{1+(2x)^2}, \\quad y'(0.5) = \\dfrac{2}{1+1} = 1"],
+              id: ["y' = \\dfrac{2}{1+(2x)^2}, \\quad y'(0{,}5) = \\dfrac{2}{1+1} = 1"],
+            },
           },
         ],
         hints: [

@@ -296,7 +296,16 @@ export const module2: Module = {
           {
             prompt: { en: 'For $h(x) = 2x$ on $[0, 4]$ with $n = 4$ strips, compute the right sum $R_4$.', id: 'Untuk $h(x) = 2x$ pada $[0, 4]$ dengan $n = 4$ jalur, hitung jumlah kanan $R_4$.' },
             blanks: [{ answer: 20 }],
-            solution: ['\\Delta x = 1, \\text{ right heights at } x=1,2,3,4: 2,4,6,8', 'R_4 = 1(2+4+6+8) = 20'],
+            solution: {
+              en: [
+                '\\Delta x = 1, \\text{ right heights at } x=1,2,3,4: 2,4,6,8',
+                'R_4 = 1(2+4+6+8) = 20',
+              ],
+              id: [
+                '\\Delta x = 1, \\text{ tinggi kanan di } x=1,2,3,4: 2,4,6,8',
+                'R_4 = 1(2+4+6+8) = 20',
+              ],
+            },
           },
           {
             prompt: { en: 'Given $\\int_2^8 f(x)\\,dx = 30$ and $\\int_2^5 f(x)\\,dx = 11$, find $\\int_5^8 f(x)\\,dx$.', id: 'Diberikan $\\int_2^8 f(x)\\,dx = 30$ dan $\\int_2^5 f(x)\\,dx = 11$, cari $\\int_5^8 f(x)\\,dx$.' },
@@ -306,7 +315,10 @@ export const module2: Module = {
           {
             prompt: { en: 'A region below the x-axis has raw area $7$. What is the value of the definite integral over that region?', id: 'Sebuah daerah di bawah sumbu-x punya luas mentah $7$. Berapa nilai integral tentu pada daerah itu?' },
             blanks: [{ answer: -7 }],
-            solution: ['\\text{signed area} = -(\\text{raw area}) = -7'],
+            solution: {
+              en: ['\\text{signed area} = -(\\text{raw area}) = -7'],
+              id: ['\\text{luas bertanda} = -(\\text{luas sebenarnya}) = -7'],
+            },
           },
         ],
         hints: [

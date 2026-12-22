@@ -407,8 +407,22 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'Why does class X-C not appear in the query above?',
-                id: 'Mengapa kelas X-C tidak muncul di kueri di atas?',
+                en: 'Why does class X-C not appear in the query below?',
+                id: 'Mengapa kelas X-C tidak muncul di kueri di bawah?',
+              },
+              code: {
+                en:
+                  'SELECT k.name AS class, COUNT(*) AS grade_count\n' +
+                  'FROM grade n\n' +
+                  'JOIN student s ON s.id = n.student_id\n' +
+                  'JOIN class k ON k.id = s.class_id\n' +
+                  'GROUP BY k.name;',
+                id:
+                  'SELECT k.nama AS kelas, COUNT(*) AS banyak_nilai\n' +
+                  'FROM nilai n\n' +
+                  'JOIN siswa s ON s.id = n.siswa_id\n' +
+                  'JOIN kelas k ON k.id = s.kelas_id\n' +
+                  'GROUP BY k.nama;',
               },
               options: [
                 { en: 'It has no students, so no score row ever reaches it', id: 'Ia tak punya siswa, jadi tak ada baris nilai yang sampai kepadanya' },

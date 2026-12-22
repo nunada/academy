@@ -316,8 +316,8 @@ export const m1s2: Submodule = {
           kind: 'math',
           id: 'm1',
           prompt: L(
-            `With $A$ and $A^{-1}$ as above, solve $A\\mathbf{x}=${pm([1], [4], [10])}$. Find the third component $z$.`,
-            `Dengan $A$ dan $A^{-1}$ di atas, selesaikan $A\\mathbf{x}=${pm([1], [4], [10])}$. Cari komponen ketiga $z$.`,
+            `Let $A=${pm([1, 0, 0], [2, 1, 0], [0, 3, 1])}$ with $A^{-1}=${pm([1, 0, 0], [-2, 1, 0], [6, -3, 1])}$. Solve $A\\mathbf{x}=${pm([1], [4], [10])}$. Find the third component $z$.`,
+            `Misalkan $A=${pm([1, 0, 0], [2, 1, 0], [0, 3, 1])}$ dengan $A^{-1}=${pm([1, 0, 0], [-2, 1, 0], [6, -3, 1])}$. Selesaikan $A\\mathbf{x}=${pm([1], [4], [10])}$. Cari komponen ketiga $z$.`,
           ),
           blanks: [{ label: 'z =', answer: 4 }],
           hints: [

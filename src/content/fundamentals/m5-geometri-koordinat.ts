@@ -145,8 +145,8 @@ export const module5: Module = {
                 id: 'Merata-ratakan tiap koordinat memberi $M=(2,6)$.',
               },
               hint: {
-                en: 'This is the exact pair of points worked out in the concept above — just carry out the two averages shown in the template.',
-                id: 'Ini persis pasangan titik yang dikerjakan pada konsep di atas — tinggal kerjakan dua rata-rata yang ditunjukkan pada template.',
+                en: 'This is the exact pair of points worked out in the concept step — just carry out the two averages shown in the template.',
+                id: 'Ini persis pasangan titik yang dikerjakan pada konsep sebelumnya — tinggal kerjakan dua rata-rata yang ditunjukkan pada template.',
               },
             },
             {
@@ -304,7 +304,7 @@ export const module5: Module = {
                 { en: 'Set $y=0$ and solve for $x$.', id: 'Nolkan $y$ dan selesaikan untuk $x$.' },
               ],
               explain: {
-                en: '$x^2=7 \\Rightarrow x=\\sqrt7\\approx2{,}65$.',
+                en: '$x^2=7 \\Rightarrow x=\\sqrt7\\approx2.65$.',
                 id: '$x^2=7 \\Rightarrow x=\\sqrt7\\approx2{,}65$.',
               },
             },
@@ -405,8 +405,8 @@ export const module5: Module = {
                 id: 'Melengkapkan kuadrat memberi $(x-3)^2+(y+2)^2=16=4^2$, sehingga $r=4$.',
               },
               hint: {
-                en: 'This is the exact circle worked out in the concept above — the template already gives you the standard form; $r^2$ is the number on the right.',
-                id: 'Ini persis lingkaran yang dikerjakan pada konsep di atas — templatenya sudah memberi bentuk bakunya; $r^2$ adalah bilangan di ruas kanan.',
+                en: 'This is the exact circle worked out in the concept step — the template already gives you the standard form; $r^2$ is the number on the right.',
+                id: 'Ini persis lingkaran yang dikerjakan pada konsep sebelumnya — templatenya sudah memberi bentuk bakunya; $r^2$ adalah bilangan di ruas kanan.',
               },
             },
             {
@@ -453,7 +453,10 @@ export const module5: Module = {
           {
             prompt: { en: 'Find the positive $x$-intercept of $y = x^2 - 12$.', id: 'Cari perpotongan-$x$ positif dari $y = x^2 - 12$.' },
             blanks: [{ answer: 2 * Math.sqrt(3), tol: 0.01 }],
-            solution: ['x^2=12 \\Rightarrow x=\\sqrt{12}=2\\sqrt3 \\approx 3{,}46'],
+            solution: {
+              en: ['x^2=12 \\Rightarrow x=\\sqrt{12}=2\\sqrt3 \\approx 3.46'],
+              id: ['x^2=12 \\Rightarrow x=\\sqrt{12}=2\\sqrt3 \\approx 3{,}46'],
+            },
           },
         ],
         hints: [
@@ -558,8 +561,19 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'In the figure above, as $m$ increases from $0$ toward large positive values, the line:',
-                id: 'Pada gambar di atas, saat $m$ bertambah dari $0$ ke nilai positif yang besar, garisnya:',
+                en: 'In the figure below, as $m$ increases from $0$ toward large positive values, the line:',
+                id: 'Pada gambar di bawah, saat $m$ bertambah dari $0$ ke nilai positif yang besar, garisnya:',
+              },
+              figure: {
+                dim: 2,
+                xSpan: [-4, 6],
+                ySpan: [-6, 10],
+                ticks: true,
+                params: [{ name: 'm', min: -3, max: 3, step: 0.25, value: 1, label: 'm' }],
+                items: [
+                  { t: 'curve', f: 'm*(x-1)+2', color: 'a' },
+                  { t: 'dot', x: 1, y: 2, color: 'result' },
+                ],
               },
               options: [
                 { en: 'Pivots around $(1,2)$, swinging closer to vertical', id: 'Berputar mengelilingi $(1,2)$, berayun mendekati tegak' },
@@ -592,8 +606,8 @@ export const module5: Module = {
                 id: 'Mengalikan dengan $2$ dan menata ulang: $2y-6=-(x-1) \\Rightarrow x+2y-7=0$.',
               },
               hint: {
-                en: 'This is the exact line worked out in the concept above — clear the fraction by multiplying through by $2$, then move everything to one side.',
-                id: 'Ini persis garis yang dikerjakan pada konsep di atas — hilangkan pecahannya dengan mengalikan semua dengan $2$, lalu pindahkan semuanya ke satu ruas.',
+                en: 'This is the exact line worked out in the concept step — clear the fraction by multiplying through by $2$, then move everything to one side.',
+                id: 'Ini persis garis yang dikerjakan pada konsep sebelumnya — hilangkan pecahannya dengan mengalikan semua dengan $2$, lalu pindahkan semuanya ke satu ruas.',
               },
             },
             {
@@ -733,8 +747,8 @@ export const module5: Module = {
                 id: 'Menyelesaikan untuk $y$: $4y=-2x+8 \\Rightarrow y=-\\frac{1}{2}x+2$, sehingga perpotongan-$y$-nya $2$.',
               },
               hint: {
-                en: 'This is the exact equation worked out in the concept above — isolate $y$ by moving everything else to the right side and dividing by $4$.',
-                id: 'Ini persis persamaan yang dikerjakan pada konsep di atas — isolasi $y$ dengan memindahkan semua yang lain ke ruas kanan dan membagi dengan $4$.',
+                en: 'This is the exact equation worked out in the concept step — isolate $y$ by moving everything else to the right side and dividing by $4$.',
+                id: 'Ini persis persamaan yang dikerjakan pada konsep sebelumnya — isolasi $y$ dengan memindahkan semua yang lain ke ruas kanan dan membagi dengan $4$.',
               },
             },
             {
@@ -776,12 +790,18 @@ export const module5: Module = {
           {
             prompt: { en: 'Find the $y$-intercept of the line through $(2, 1)$ parallel to $y = 3x - 5$.', id: 'Cari perpotongan-$y$ dari garis melalui $(2, 1)$ sejajar dengan $y = 3x - 5$.' },
             blanks: [{ answer: -5 }],
-            solution: ['y-1=3(x-2) \\Rightarrow y=3x-5, \\text{ y-intercept } -5'],
+            solution: {
+              en: ['y-1=3(x-2) \\Rightarrow y=3x-5, \\text{ y-intercept } -5'],
+              id: ['y-1=3(x-2) \\Rightarrow y=3x-5, \\text{ perpotongan sumbu-y } -5'],
+            },
           },
           {
             prompt: { en: 'Find the $y$-intercept of the line through $(6, 2)$ perpendicular to $y = -3x + 1$.', id: 'Cari perpotongan-$y$ dari garis melalui $(6, 2)$ tegak lurus dengan $y = -3x + 1$.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\text{perpendicular slope } = \\tfrac{1}{3}; \\ y-2=\\tfrac{1}{3}(x-6) \\Rightarrow y=\\tfrac{1}{3}x, \\text{ y-intercept } 0'],
+            solution: {
+              en: ['\\text{perpendicular slope } = \\tfrac{1}{3}; \\ y-2=\\tfrac{1}{3}(x-6) \\Rightarrow y=\\tfrac{1}{3}x, \\text{ y-intercept } 0'],
+              id: ['\\text{kemiringan garis tegak lurus } = \\tfrac{1}{3}; \\ y-2=\\tfrac{1}{3}(x-6) \\Rightarrow y=\\tfrac{1}{3}x, \\text{ perpotongan sumbu-y } 0'],
+            },
           },
         ],
         hints: [

@@ -267,8 +267,8 @@ export const module4: Module = {
               kind: 'game',
               id: 'k1',
               prompt: {
-                en: 'The state holds `numerator` and `denominator`. Write `start()` returning `{"numerator": 1, "denominator": 4}`. Write `draw` drawing `denominator` segments exactly as the concept above. Write `update` returning the state unchanged.',
-                id: 'Keadaannya menyimpan `numerator` dan `denominator`. Tulis `start()` yang mengembalikan `{"numerator": 1, "denominator": 4}`. Tulis `draw` yang menggambar `denominator` segmen persis seperti konsep di atas. Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
+                en: 'The state holds `numerator` and `denominator`. Write `start()` returning `{"numerator": 1, "denominator": 4}`. Write `draw` drawing `denominator` segments exactly as the concept step. Write `update` returning the state unchanged.',
+                id: 'Keadaannya menyimpan `numerator` dan `denominator`. Tulis `start()` yang mengembalikan `{"numerator": 1, "denominator": 4}`. Tulis `draw` yang menggambar `denominator` segmen persis seperti konsep sebelumnya. Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
               },
               starter:
                 'def start():\n    return {}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    return []\n',
@@ -483,8 +483,8 @@ export const module4: Module = {
               kind: 'game',
               id: 'k1',
               prompt: {
-                en: 'The state holds `m` and `c`. Write `start()` returning `{"m": 1, "c": 0}`. Write `draw` drawing the two connected line segments exactly as the concept above (sampling x = -3, 0, 3). Write `update` returning the state unchanged.',
-                id: 'Keadaannya menyimpan `m` dan `c`. Tulis `start()` yang mengembalikan `{"m": 1, "c": 0}`. Tulis `draw` yang menggambar dua ruas garis tersambung persis seperti konsep di atas (mencuplik x = -3, 0, 3). Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
+                en: 'The state holds `m` and `c`. Write `start()` returning `{"m": 1, "c": 0}`. Write `draw` drawing the two connected line segments exactly as the concept step (sampling x = -3, 0, 3). Write `update` returning the state unchanged.',
+                id: 'Keadaannya menyimpan `m` dan `c`. Tulis `start()` yang mengembalikan `{"m": 1, "c": 0}`. Tulis `draw` yang menggambar dua ruas garis tersambung persis seperti konsep sebelumnya (mencuplik x = -3, 0, 3). Tulis `update` yang mengembalikan keadaannya tanpa perubahan.',
               },
               starter:
                 'def start():\n    return {}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    return []\n',
@@ -649,7 +649,7 @@ export const module4: Module = {
                 },
               ],
               hints: [
-                { en: 'Two independent if-checks, exactly like the concept steps above.', id: 'Dua pemeriksaan if independen, persis seperti langkah konsep di atas.' },
+                { en: 'Two independent if-checks, exactly like the earlier concept steps.', id: 'Dua pemeriksaan if independen, persis seperti langkah konsep sebelumnya.' },
               ],
               solution:
                 'def start():\n    return {"m": 1, "c": 0}\n\ndef update(state, keys, dt):\n    state = dict(state)\n    if "right" in keys:\n        state["m"] += 0.5\n    if "left" in keys:\n        state["m"] -= 0.5\n    return state\n\ndef draw(state):\n    m, c = state["m"], state["c"]\n    points_x = [-3, 0, 3]\n    points = []\n    for x in points_x:\n        y = m * x + c\n        points.append((160 + x * 20, 120 - y * 20))\n    commands = []\n    for i in range(len(points) - 1):\n        x1, y1 = points[i]\n        x2, y2 = points[i + 1]\n        commands.append({"shape": "line", "x1": x1, "y1": y1, "x2": x2, "y2": y2, "thickness": 2})\n    return commands',

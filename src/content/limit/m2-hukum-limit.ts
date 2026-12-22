@@ -162,8 +162,8 @@ export const module2: Module = {
                 id: 'Hukum hasil bagi secara tegas memerlukan $M \\neq 0$. Dengan $M = 0$ ia sekadar tak berlaku — jawaban sebenarnya bisa berupa bilangan berhingga, limit tak hingga, atau tak ada limit sama sekali, dan mengetahuinya memerlukan teknik yang berbeda, bukan hukum ini.',
               },
               hint: {
-                en: 'Re-read the proviso attached to the quotient law in the concept above — what exactly does it require of $M$, and is that requirement met here?',
-                id: 'Baca ulang syarat yang menyertai hukum hasil bagi pada konsep di atas — apa persisnya yang disyaratkan untuk $M$, dan apakah syarat itu terpenuhi di sini?',
+                en: 'Re-read the proviso attached to the quotient law in the concept step — what exactly does it require of $M$, and is that requirement met here?',
+                id: 'Baca ulang syarat yang menyertai hukum hasil bagi pada konsep sebelumnya — apa persisnya yang disyaratkan untuk $M$, dan apakah syarat itu terpenuhi di sini?',
               },
             },
             {
@@ -313,8 +313,8 @@ export const module2: Module = {
                 id: '$\\frac{0}{0}$ adalah sinyal untuk memfaktorkan, bukan jawaban akhir. $x^2 - 16 = (x-4)(x+4)$, dan $(x-4)$ yang sama tercoret, menampakkan $x + 4 \\to 8$.',
               },
               hint: {
-                en: 'A $\\frac{0}{0}$ result at $x = 4$ means $(x - 4)$ is a hidden common factor in both the numerator and the denominator — what does the concept above say to do once you\'ve found one?',
-                id: 'Hasil $\\frac{0}{0}$ di $x = 4$ berarti $(x - 4)$ adalah faktor sekutu tersembunyi baik di pembilang maupun penyebut — apa kata konsep di atas untuk dilakukan setelah kamu menemukannya?',
+                en: 'A $\\frac{0}{0}$ result at $x = 4$ means $(x - 4)$ is a hidden common factor in both the numerator and the denominator — what does the concept step say to do once you\'ve found one?',
+                id: 'Hasil $\\frac{0}{0}$ di $x = 4$ berarti $(x - 4)$ adalah faktor sekutu tersembunyi baik di pembilang maupun penyebut — apa kata konsep sebelumnya untuk dilakukan setelah kamu menemukannya?',
               },
             },
             {
@@ -434,12 +434,20 @@ export const module2: Module = {
                 en: 'Order the working for $\\lim_{x \\to 0} \\dfrac{\\sqrt{x+9}-3}{x}$.',
                 id: 'Susun langkah untuk $\\lim_{x \\to 0} \\dfrac{\\sqrt{x+9}-3}{x}$.',
               },
-              lines: [
-                '\\frac{\\sqrt{x+9}-3}{x} \\cdot \\frac{\\sqrt{x+9}+3}{\\sqrt{x+9}+3} = \\frac{(x+9)-9}{x(\\sqrt{x+9}+3)}',
-                '= \\frac{x}{x(\\sqrt{x+9}+3)}',
-                '= \\frac{1}{\\sqrt{x+9}+3}',
-                '\\to \\frac{1}{\\sqrt{9}+3} = \\frac{1}{6} \\text{ as } x \\to 0',
-              ],
+              lines: {
+                en: [
+                  '\\frac{\\sqrt{x+9}-3}{x} \\cdot \\frac{\\sqrt{x+9}+3}{\\sqrt{x+9}+3} = \\frac{(x+9)-9}{x(\\sqrt{x+9}+3)}',
+                  '= \\frac{x}{x(\\sqrt{x+9}+3)}',
+                  '= \\frac{1}{\\sqrt{x+9}+3}',
+                  '\\to \\frac{1}{\\sqrt{9}+3} = \\frac{1}{6} \\text{ as } x \\to 0',
+                ],
+                id: [
+                  '\\frac{\\sqrt{x+9}-3}{x} \\cdot \\frac{\\sqrt{x+9}+3}{\\sqrt{x+9}+3} = \\frac{(x+9)-9}{x(\\sqrt{x+9}+3)}',
+                  '= \\frac{x}{x(\\sqrt{x+9}+3)}',
+                  '= \\frac{1}{\\sqrt{x+9}+3}',
+                  '\\to \\frac{1}{\\sqrt{9}+3} = \\frac{1}{6} \\text{ saat } x \\to 0',
+                ],
+              },
               explain: {
                 en: 'Multiply by the conjugate, simplify the numerator to a plain $x$, cancel it against the $x$ already downstairs, then substitute into what remains — the root has done its damage and gone.',
                 id: 'Kalikan dengan sekawan, sederhanakan pembilangnya menjadi $x$ biasa, coret dengan $x$ yang sudah ada di bawah, lalu substitusikan ke sisanya — akarnya sudah selesai bekerja dan lenyap.',
@@ -458,11 +466,11 @@ export const module2: Module = {
               },
               blanks: [{ answer: 1 / 6 }],
               hints: [
-                { en: 'Multiply by the conjugate $\\sqrt{x+9}+3$ over itself, as in the order-the-steps exercise above.', id: 'Kalikan dengan sekawan $\\sqrt{x+9}+3$ atas dirinya sendiri, seperti pada latihan menyusun langkah di atas.' },
+                { en: 'Multiply by the conjugate $\\sqrt{x+9}+3$ over itself, as in the earlier order-the-steps exercise.', id: 'Kalikan dengan sekawan $\\sqrt{x+9}+3$ atas dirinya sendiri, seperti pada latihan menyusun langkah sebelumnya.' },
               ],
               explain: {
-                en: 'The working above gives $\\frac{1}{\\sqrt{x+9}+3} \\to \\frac{1}{6}$ as $x \\to 0$.',
-                id: 'Penyelesaian di atas memberi $\\frac{1}{\\sqrt{x+9}+3} \\to \\frac{1}{6}$ saat $x \\to 0$.',
+                en: 'The earlier working gives $\\frac{1}{\\sqrt{x+9}+3} \\to \\frac{1}{6}$ as $x \\to 0$.',
+                id: 'Penyelesaian sebelumnya memberi $\\frac{1}{\\sqrt{x+9}+3} \\to \\frac{1}{6}$ saat $x \\to 0$.',
               },
             },
           ],
@@ -505,9 +513,10 @@ export const module2: Module = {
               id: 'Hitung $\\lim_{x \\to 3} \\frac{x^2 - 9}{x^2 - x - 6}$.',
             },
             blanks: [{ answer: 1.2 }],
-            solution: [
-              '\\frac{(x-3)(x+3)}{(x-3)(x+2)} = \\frac{x+3}{x+2} \\to \\frac{6}{5} = 1{,}2 \\text{ as } x \\to 3',
-            ],
+            solution: {
+              en: ['\\frac{(x-3)(x+3)}{(x-3)(x+2)} = \\frac{x+3}{x+2} \\to \\frac{6}{5} = 1.2 \\text{ as } x \\to 3'],
+              id: ['\\frac{(x-3)(x+3)}{(x-3)(x+2)} = \\frac{x+3}{x+2} \\to \\frac{6}{5} = 1{,}2 \\text{ saat } x \\to 3'],
+            },
           },
         ],
         hints: [

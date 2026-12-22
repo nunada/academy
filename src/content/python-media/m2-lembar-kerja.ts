@@ -252,8 +252,8 @@ export const module2: Module = {
               kind: 'code',
               id: 'k1',
               prompt: {
-                en: 'Read `n` and `s`. Seed with `s`. Build a list of `n` (problem, answer) pairs the same way as the concept above, then print only the `answer` values, one per line.',
-                id: 'Baca `n` dan `s`. Seed dengan `s`. Bangun list `n` pasangan (soal, jawaban) seperti pada konsep di atas, lalu cetak hanya nilai `jawaban`-nya, satu per baris.',
+                en: 'Read `n` and `s`. Seed with `s`. Build a list of `n` (problem, answer) pairs the same way as the concept step, then print only the `answer` values, one per line.',
+                id: 'Baca `n` dan `s`. Seed dengan `s`. Bangun list `n` pasangan (soal, jawaban) seperti pada konsep sebelumnya, lalu cetak hanya nilai `jawaban`-nya, satu per baris.',
               },
               starter: 'import random\nn = int(input())\ns = int(input())\n',
               tests: [
@@ -382,8 +382,8 @@ export const module2: Module = {
               },
               blanks: ['!='],
               explain: {
-                en: '!= is "not equal" — the mirror image of the == check from the concept above.',
-                id: '!= artinya "tidak sama" — kebalikan dari pemeriksaan == pada konsep di atas.',
+                en: '!= is "not equal" — the mirror image of the == check from the concept step.',
+                id: '!= artinya "tidak sama" — kebalikan dari pemeriksaan == pada konsep sebelumnya.',
               },
               hint: {
                 en: 'You are counting the pairs that do NOT match this time — which comparison operator means the opposite of equality?',
@@ -402,8 +402,8 @@ export const module2: Module = {
                 id: ['benar = 4', 'total = 5', 'skor = benar / total * 100', 'print(round(skor, 1))'],
               },
               explain: {
-                en: 'Division has to happen before multiplying by 100, exactly as the concept above did it.',
-                id: 'Pembagiannya harus terjadi sebelum dikalikan 100, persis seperti pada konsep di atas.',
+                en: 'Division has to happen before multiplying by 100, exactly as the concept step did it.',
+                id: 'Pembagiannya harus terjadi sebelum dikalikan 100, persis seperti pada konsep sebelumnya.',
               },
               hint: {
                 en: 'correct and total need values before any arithmetic on them, and the whole score expression has to be computed before it can be rounded and printed.',
@@ -428,7 +428,7 @@ export const module2: Module = {
                 { name: { en: '2 of 4 correct', id: '2 dari 4 benar' }, stdin: ['4', '1', '2', '3', '4', '1', '0', '3', '0'], expectOutput: '2' },
               ],
               hints: [
-                { en: 'Exactly the zip loop from the concept above — this only adds reading the two lists first.', id: 'Persis perulangan zip dari konsep di atas — ini cuma menambahkan pembacaan kedua listnya lebih dulu.' },
+                { en: 'Exactly the zip loop from the concept step — this only adds reading the two lists first.', id: 'Persis perulangan zip dari konsep sebelumnya — ini cuma menambahkan pembacaan kedua listnya lebih dulu.' },
               ],
               solution: {
                 en: 'n = int(input())\nkey = [int(input()) for _ in range(n)]\nanswers = [int(input()) for _ in range(n)]\ncorrect = 0\nfor k, a in zip(key, answers):\n    if k == a:\n        correct += 1\nprint(correct)',

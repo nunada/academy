@@ -81,8 +81,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, what is $\\lim_{x \\to 0} x^2\\sin\\!\\left(\\frac1x\\right)$?',
-                id: 'Dengan membaca grafik di atas, berapakah $\\lim_{x \\to 0} x^2\\sin\\!\\left(\\frac1x\\right)$?',
+                en: 'Reading the graph below, what is $\\lim_{x \\to 0} x^2\\sin\\!\\left(\\frac1x\\right)$?',
+                id: 'Dengan membaca grafik di bawah, berapakah $\\lim_{x \\to 0} x^2\\sin\\!\\left(\\frac1x\\right)$?',
               },
               figure: {
                 dim: 2,
@@ -179,16 +179,16 @@ export const module5: Module = {
                 id: 'Kedua batasnya menuju $0$ saat $x \\to 0$, jadi teorema apit memaku limit $f$ juga ke $0$ — tak perlu mengetahui apa pun lagi tentang $f$.',
               },
               hint: {
-                en: 'Work out where the lower wall $-x^2$ and the upper wall $x^2$ both head as $x \\to 0$ — the three-check recipe from the concept above applies directly.',
-                id: 'Cari tahu ke mana dinding bawah $-x^2$ dan dinding atas $x^2$ sama-sama menuju saat $x \\to 0$ — resep tiga pemeriksaan dari konsep di atas berlaku langsung.',
+                en: 'Work out where the lower wall $-x^2$ and the upper wall $x^2$ both head as $x \\to 0$ — the three-check recipe from the concept step applies directly.',
+                id: 'Cari tahu ke mana dinding bawah $-x^2$ dan dinding atas $x^2$ sama-sama menuju saat $x \\to 0$ — resep tiga pemeriksaan dari konsep sebelumnya berlaku langsung.',
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, if a function is trapped between the two dashed walls, what is its limit as $x \\to 0$?',
-                id: 'Dengan membaca grafik di atas, jika sebuah fungsi terjepit di antara kedua dinding putus-putus, berapa limitnya saat $x \\to 0$?',
+                en: 'Reading the graph below, if a function is trapped between the two dashed walls, what is its limit as $x \\to 0$?',
+                id: 'Dengan membaca grafik di bawah, jika sebuah fungsi terjepit di antara kedua dinding putus-putus, berapa limitnya saat $x \\to 0$?',
               },
               figure: {
                 dim: 2,
@@ -268,7 +268,10 @@ export const module5: Module = {
               id: 'Diberikan $-2x^2 \\leq h(x) - 7 \\leq 2x^2$ untuk semua $x$ dekat $0$, tentukan $\\lim_{x \\to 0} h(x)$.',
             },
             blanks: [{ answer: 7 }],
-            solution: ['\\text{squeeze gives } \\lim_{x\\to 0}(h(x)-7) = 0 \\Rightarrow \\lim_{x\\to 0} h(x) = 7'],
+            solution: {
+              en: ['\\text{squeeze gives } \\lim_{x\\to 0}(h(x)-7) = 0 \\Rightarrow \\lim_{x\\to 0} h(x) = 7'],
+              id: ['\\text{teorema apit memberi } \\lim_{x\\to 0}(h(x)-7) = 0 \\Rightarrow \\lim_{x\\to 0} h(x) = 7'],
+            },
           },
         ],
         hints: [
@@ -301,8 +304,8 @@ export const module5: Module = {
               id: 'c1',
               title: { en: 'A limit neither factoring nor rationalizing can touch', id: 'Limit yang tak tersentuh pemfaktoran maupun perasionalan' },
               body: {
-                en: '$\\dfrac{\\sin x}{x}$ substitutes to $\\dfrac{0}{0}$ at $x=0$ — the familiar warning sign. But $\\sin x$ has no algebraic factor of $x$ to cancel; Module 2\'s tools have nothing to grab onto here. This limit needs the squeeze theorem instead.\n\nA geometric argument (comparing the area of a thin triangle, a circular sector, and a slightly larger triangle, all built on an angle $x$) produces exactly the inequality\n$$\\cos x \\leq \\frac{\\sin x}{x} \\leq 1 \\qquad \\text{for } x \\text{ near } 0$$\nSince $\\cos x \\to 1$ and the constant $1$ trivially stays at $1$ as $x \\to 0$, the squeeze theorem finishes the job:\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\nThis is one of the handful of limits in this course that is a genuinely new fact, not a consequence of the earlier techniques — and it is the fact the next course builds the derivative of $\\sin x$ on top of.',
-                id: '$\\dfrac{\\sin x}{x}$ tersubstitusi menjadi $\\dfrac{0}{0}$ di $x=0$ — tanda peringatan yang sudah dikenal. Tetapi $\\sin x$ tak punya faktor aljabar dari $x$ untuk dicoret; alat-alat Modul 2 tak punya pegangan di sini. Limit ini memerlukan teorema apit sebagai gantinya.\n\nSebuah argumen geometris (membandingkan luas segitiga tipis, juring lingkaran, dan segitiga sedikit lebih besar, semuanya dibangun di atas sudut $x$) menghasilkan persis ketaksamaan\n$$\\cos x \\leq \\frac{\\sin x}{x} \\leq 1 \\qquad \\text{untuk } x \\text{ dekat } 0$$\nKarena $\\cos x \\to 1$ dan konstanta $1$ jelas tetap di $1$ saat $x \\to 0$, teorema apit menuntaskan pekerjaannya:\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\nIni salah satu dari sedikit limit dalam kursus ini yang merupakan fakta baru sungguhan, bukan akibat dari teknik-teknik sebelumnya — dan inilah fakta yang menjadi dasar turunan $\\sin x$ pada kursus berikutnya.',
+                en: '$\\dfrac{\\sin x}{x}$ substitutes to $\\dfrac{0}{0}$ at $x=0$ — the familiar warning sign. But $\\sin x$ has no algebraic factor of $x$ to cancel; Module 3\'s tools have nothing to grab onto here. This limit needs the squeeze theorem instead.\n\nA geometric argument (comparing the area of a thin triangle, a circular sector, and a slightly larger triangle, all built on an angle $x$) produces exactly the inequality\n$$\\cos x \\leq \\frac{\\sin x}{x} \\leq 1 \\qquad \\text{for } x \\text{ near } 0$$\nSince $\\cos x \\to 1$ and the constant $1$ trivially stays at $1$ as $x \\to 0$, the squeeze theorem finishes the job:\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\nThis is one of the handful of limits in this course that is a genuinely new fact, not a consequence of the earlier techniques — and it is the fact the next course builds the derivative of $\\sin x$ on top of.',
+                id: '$\\dfrac{\\sin x}{x}$ tersubstitusi menjadi $\\dfrac{0}{0}$ di $x=0$ — tanda peringatan yang sudah dikenal. Tetapi $\\sin x$ tak punya faktor aljabar dari $x$ untuk dicoret; alat-alat Modul 3 tak punya pegangan di sini. Limit ini memerlukan teorema apit sebagai gantinya.\n\nSebuah argumen geometris (membandingkan luas segitiga tipis, juring lingkaran, dan segitiga sedikit lebih besar, semuanya dibangun di atas sudut $x$) menghasilkan persis ketaksamaan\n$$\\cos x \\leq \\frac{\\sin x}{x} \\leq 1 \\qquad \\text{untuk } x \\text{ dekat } 0$$\nKarena $\\cos x \\to 1$ dan konstanta $1$ jelas tetap di $1$ saat $x \\to 0$, teorema apit menuntaskan pekerjaannya:\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\nIni salah satu dari sedikit limit dalam kursus ini yang merupakan fakta baru sungguhan, bukan akibat dari teknik-teknik sebelumnya — dan inilah fakta yang menjadi dasar turunan $\\sin x$ pada kursus berikutnya.',
               },
               figure: {
                 dim: 2,
@@ -350,8 +353,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, what does $y = \\dfrac{\\sin x}{x}$ approach as $x \\to 0$?',
-                id: 'Dengan membaca grafik di atas, apa yang didekati $y = \\dfrac{\\sin x}{x}$ saat $x \\to 0$?',
+                en: 'Reading the graph below, what does $y = \\dfrac{\\sin x}{x}$ approach as $x \\to 0$?',
+                id: 'Dengan membaca grafik di bawah, apa yang didekati $y = \\dfrac{\\sin x}{x}$ saat $x \\to 0$?',
               },
               figure: {
                 dim: 2,
@@ -410,8 +413,8 @@ export const module5: Module = {
               id: 'c1',
               title: { en: 'One more limit, built on the first', id: 'Satu limit lagi, dibangun di atas yang pertama' },
               body: {
-                en: 'A close relative: $\\lim_{x\\to 0} \\dfrac{1-\\cos x}{x}$. Multiply by the conjugate $1+\\cos x$ — Module 2\'s rationalizing move, still at work here:\n$$\\frac{1-\\cos x}{x} \\cdot \\frac{1+\\cos x}{1+\\cos x} = \\frac{1-\\cos^2 x}{x(1+\\cos x)} = \\frac{\\sin^2 x}{x(1+\\cos x)} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1+\\cos x}$$\nAs $x \\to 0$: the first factor $\\to 1$ (this lesson\'s limit), and the second factor $\\to \\dfrac{0}{2} = 0$. Their product goes to $1 \\cdot 0 = 0$:\n$$\\lim_{x \\to 0} \\frac{1-\\cos x}{x} = 0$$\nAnd the same substitution trick generalizes the first limit into a whole family:\n$$\\lim_{x \\to 0} \\frac{\\sin kx}{x} = k, \\qquad \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$\nthe second because $\\tan x = \\dfrac{\\sin x}{\\cos x}$, and $\\cos x \\to 1$ contributes nothing to change.',
-                id: 'Kerabat dekatnya: $\\lim_{x\\to 0} \\dfrac{1-\\cos x}{x}$. Kalikan dengan sekawan $1+\\cos x$ — gerakan perasionalan Modul 2, masih bekerja di sini:\n$$\\frac{1-\\cos x}{x} \\cdot \\frac{1+\\cos x}{1+\\cos x} = \\frac{1-\\cos^2 x}{x(1+\\cos x)} = \\frac{\\sin^2 x}{x(1+\\cos x)} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1+\\cos x}$$\nSaat $x \\to 0$: faktor pertama $\\to 1$ (limit pelajaran ini), dan faktor kedua $\\to \\dfrac{0}{2} = 0$. Hasil kali keduanya menuju $1 \\cdot 0 = 0$:\n$$\\lim_{x \\to 0} \\frac{1-\\cos x}{x} = 0$$\nDan trik substitusi yang sama menggeneralisasi limit pertama menjadi satu keluarga penuh:\n$$\\lim_{x \\to 0} \\frac{\\sin kx}{x} = k, \\qquad \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$\nyang kedua sebab $\\tan x = \\dfrac{\\sin x}{\\cos x}$, dan $\\cos x \\to 1$ tak menyumbang perubahan apa pun.',
+                en: 'A close relative: $\\lim_{x\\to 0} \\dfrac{1-\\cos x}{x}$. Multiply by the conjugate $1+\\cos x$ — Module 3\'s rationalizing move, still at work here:\n$$\\frac{1-\\cos x}{x} \\cdot \\frac{1+\\cos x}{1+\\cos x} = \\frac{1-\\cos^2 x}{x(1+\\cos x)} = \\frac{\\sin^2 x}{x(1+\\cos x)} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1+\\cos x}$$\nAs $x \\to 0$: the first factor $\\to 1$ (this lesson\'s limit), and the second factor $\\to \\dfrac{0}{2} = 0$. Their product goes to $1 \\cdot 0 = 0$:\n$$\\lim_{x \\to 0} \\frac{1-\\cos x}{x} = 0$$\nAnd the same substitution trick generalizes the first limit into a whole family:\n$$\\lim_{x \\to 0} \\frac{\\sin kx}{x} = k, \\qquad \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$\nthe second because $\\tan x = \\dfrac{\\sin x}{\\cos x}$, and $\\cos x \\to 1$ contributes nothing to change.',
+                id: 'Kerabat dekatnya: $\\lim_{x\\to 0} \\dfrac{1-\\cos x}{x}$. Kalikan dengan sekawan $1+\\cos x$ — gerakan perasionalan Modul 3, masih bekerja di sini:\n$$\\frac{1-\\cos x}{x} \\cdot \\frac{1+\\cos x}{1+\\cos x} = \\frac{1-\\cos^2 x}{x(1+\\cos x)} = \\frac{\\sin^2 x}{x(1+\\cos x)} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1+\\cos x}$$\nSaat $x \\to 0$: faktor pertama $\\to 1$ (limit pelajaran ini), dan faktor kedua $\\to \\dfrac{0}{2} = 0$. Hasil kali keduanya menuju $1 \\cdot 0 = 0$:\n$$\\lim_{x \\to 0} \\frac{1-\\cos x}{x} = 0$$\nDan trik substitusi yang sama menggeneralisasi limit pertama menjadi satu keluarga penuh:\n$$\\lim_{x \\to 0} \\frac{\\sin kx}{x} = k, \\qquad \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$\nyang kedua sebab $\\tan x = \\dfrac{\\sin x}{\\cos x}$, dan $\\cos x \\to 1$ tak menyumbang perubahan apa pun.',
               },
               figure: {
                 dim: 2,
@@ -450,16 +453,16 @@ export const module5: Module = {
                 id: 'Ini persis cocok dengan keluarga $\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k$ dengan $k=7$.',
               },
               hint: {
-                en: 'Match this against the general pattern $\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k$ from the concept above — identify what $k$ is here.',
-                id: 'Cocokkan ini dengan pola umum $\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k$ dari konsep di atas — kenali berapa $k$-nya di sini.',
+                en: 'Match this against the general pattern $\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k$ from the concept step — identify what $k$ is here.',
+                id: 'Cocokkan ini dengan pola umum $\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k$ dari konsep sebelumnya — kenali berapa $k$-nya di sini.',
               },
             },
             {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $y = \\dfrac{1-\\cos x}{x}$, what does it approach as $x \\to 0$?',
-                id: 'Dengan membaca grafik $y = \\dfrac{1-\\cos x}{x}$ di atas, apa yang didekatinya saat $x \\to 0$?',
+                en: 'Reading the graph below of $y = \\dfrac{1-\\cos x}{x}$, what does it approach as $x \\to 0$?',
+                id: 'Dengan membaca grafik $y = \\dfrac{1-\\cos x}{x}$ di bawah, apa yang didekatinya saat $x \\to 0$?',
               },
               figure: {
                 dim: 2,
@@ -523,12 +526,18 @@ export const module5: Module = {
           {
             prompt: { en: 'Evaluate $\\lim_{x \\to 0} \\dfrac{\\sin 10x}{x}$.', id: 'Hitung $\\lim_{x \\to 0} \\dfrac{\\sin 10x}{x}$.' },
             blanks: [{ answer: 10 }],
-            solution: ['\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k \\text{ with } k=10'],
+            solution: {
+              en: ['\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k \\text{ with } k=10'],
+              id: ['\\lim_{x\\to 0}\\frac{\\sin kx}{x} = k \\text{ dengan } k=10'],
+            },
           },
           {
             prompt: { en: 'Evaluate $\\lim_{x \\to 0} \\dfrac{1-\\cos 2x}{x}$.', id: 'Hitung $\\lim_{x \\to 0} \\dfrac{1-\\cos 2x}{x}$.' },
             blanks: [{ answer: 0 }],
-            solution: ['\\text{Same derivation as the lesson, with } 2x \\text{ in place of } x \\Rightarrow 0'],
+            solution: {
+              en: ['\\text{Same derivation as the lesson, with } 2x \\text{ in place of } x \\Rightarrow 0'],
+              id: ['\\text{Penurunannya sama seperti di pelajaran, dengan } 2x \\text{ menggantikan } x \\Rightarrow 0'],
+            },
           },
           {
             prompt: {

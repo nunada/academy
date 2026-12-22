@@ -44,7 +44,7 @@ export const module5: Module = {
               title: { en: 'A four-step routine', id: 'Rutinitas empat langkah' },
               body: {
                 en: 'Every related-rates problem follows the same four steps:\n\n1. Write an equation relating the quantities — often geometry (area, volume, the Pythagorean theorem).\n2. Differentiate both sides with respect to $t$, using the chain rule on every quantity.\n3. Substitute the **specific instant**\'s known values only **after** differentiating — differentiating a specific number first would just give $0$.\n4. Solve for the unknown rate.\n\nA ladder $10$ m long leans against a wall; its base slides away at $\\frac{dx}{dt}=2$ m/s. How fast does the top slide down when the base is $6$ m from the wall? With $x^2+y^2=100$:\n$$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$$\nAt $x=6$: $y=\\sqrt{100-36}=8$. Substituting, $2(6)(2) + 2(8)\\frac{dy}{dt} = 0 \\Rightarrow \\frac{dy}{dt} = -\\frac{24}{16} = -1.5$ m/s (negative: the top is sliding **down**).',
-                id: 'Setiap soal laju terkait mengikuti empat langkah yang sama:\n\n1. Tulis persamaan yang mengaitkan besaran-besarannya — sering geometri (luas, volume, teorema Pythagoras).\n2. Turunkan kedua ruas terhadap $t$, memakai aturan rantai pada setiap besaran.\n3. Substitusikan nilai yang diketahui pada **saat tertentu** itu hanya **setelah** menurunkan — menurunkan sebuah angka tertentu lebih dahulu hanya akan memberi $0$.\n4. Selesaikan laju yang dicari.\n\nSebuah tangga sepanjang $10$ m bersandar pada dinding; ujung bawahnya bergeser menjauh dengan $\\frac{dx}{dt}=2$ m/detik. Seberapa cepat ujung atasnya turun ketika ujung bawah berjarak $6$ m dari dinding? Dengan $x^2+y^2=100$:\n$$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$$\nDi $x=6$: $y=\\sqrt{100-36}=8$. Substitusi memberi $2(6)(2) + 2(8)\\frac{dy}{dt} = 0 \\Rightarrow \\frac{dy}{dt} = -\\frac{24}{16} = -1.5$ m/detik (negatif: ujung atasnya sedang turun).',
+                id: 'Setiap soal laju terkait mengikuti empat langkah yang sama:\n\n1. Tulis persamaan yang mengaitkan besaran-besarannya — sering geometri (luas, volume, teorema Pythagoras).\n2. Turunkan kedua ruas terhadap $t$, memakai aturan rantai pada setiap besaran.\n3. Substitusikan nilai yang diketahui pada **saat tertentu** itu hanya **setelah** menurunkan — menurunkan sebuah angka tertentu lebih dahulu hanya akan memberi $0$.\n4. Selesaikan laju yang dicari.\n\nSebuah tangga sepanjang $10$ m bersandar pada dinding; ujung bawahnya bergeser menjauh dengan $\\frac{dx}{dt}=2$ m/detik. Seberapa cepat ujung atasnya turun ketika ujung bawah berjarak $6$ m dari dinding? Dengan $x^2+y^2=100$:\n$$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$$\nDi $x=6$: $y=\\sqrt{100-36}=8$. Substitusi memberi $2(6)(2) + 2(8)\\frac{dy}{dt} = 0 \\Rightarrow \\frac{dy}{dt} = -\\frac{24}{16} = -1{,}5$ m/detik (negatif: ujung atasnya sedang turun).',
               },
               figure: {
                 dim: 2,
@@ -112,15 +112,15 @@ export const module5: Module = {
               id: 'm1',
               prompt: {
                 en: 'A circular oil spill\'s radius grows at $\\frac{dr}{dt}=0.5$ m/min. Find $\\frac{dA}{dt}$ (area $A=\\pi r^2$) when $r=10$ m.',
-                id: 'Jari-jari tumpahan minyak berbentuk lingkaran bertambah dengan $\\frac{dr}{dt}=0.5$ m/menit. Cari $\\frac{dA}{dt}$ (luas $A=\\pi r^2$) ketika $r=10$ m.',
+                id: 'Jari-jari tumpahan minyak berbentuk lingkaran bertambah dengan $\\frac{dr}{dt}=0{,}5$ m/menit. Cari $\\frac{dA}{dt}$ (luas $A=\\pi r^2$) ketika $r=10$ m.',
               },
               blanks: [{ label: '\\tfrac{dA}{dt} =', answer: 10 * Math.PI }],
               hints: [
                 { en: '$\\frac{dA}{dt} = 2\\pi r\\cdot\\frac{dr}{dt}$.', id: '$\\frac{dA}{dt} = 2\\pi r\\cdot\\frac{dr}{dt}$.' },
               ],
               explain: {
-                en: '$\\frac{dA}{dt} = 2\\pi(10)(0.5) = 10\\pi \\approx 31{,}42$ m²/min.',
-                id: '$\\frac{dA}{dt} = 2\\pi(10)(0.5) = 10\\pi \\approx 31{,}42$ m²/menit.',
+                en: '$\\frac{dA}{dt} = 2\\pi(10)(0.5) = 10\\pi \\approx 31.42$ m²/min.',
+                id: '$\\frac{dA}{dt} = 2\\pi(10)(0{,}5) = 10\\pi \\approx 31{,}42$ m²/menit.',
               },
             },
           ],
@@ -140,7 +140,7 @@ export const module5: Module = {
               title: { en: 'Zoom in far enough, and any curve looks straight', id: 'Perbesar cukup jauh, kurva apa pun tampak lurus' },
               body: {
                 en: 'Near the point of tangency, a smooth curve is nearly indistinguishable from its own tangent line — that visual fact from every figure in this course is the entire idea behind linear approximation. The tangent line to $f$ at $x=a$ is\n$$L(x) = f(a) + f\'(a)(x-a)$$\nand for $x$ close to $a$, $f(x) \\approx L(x)$. This turns a hard computation ($\\sqrt{4.1}$, say) into an easy one built only from a known nearby value and a derivative.',
-                id: 'Di dekat titik singgungnya, kurva yang mulus nyaris tak terbedakan dari garis singgungnya sendiri — fakta visual dari setiap gambar dalam kursus ini itulah seluruh gagasan di balik hampiran linear. Garis singgung $f$ di $x=a$ adalah\n$$L(x) = f(a) + f\'(a)(x-a)$$\ndan untuk $x$ dekat $a$, $f(x) \\approx L(x)$. Ini mengubah penghitungan yang sulit ($\\sqrt{4.1}$, misalnya) menjadi penghitungan yang mudah, dibangun hanya dari nilai dekat yang diketahui dan sebuah turunan.',
+                id: 'Di dekat titik singgungnya, kurva yang mulus nyaris tak terbedakan dari garis singgungnya sendiri — fakta visual dari setiap gambar dalam kursus ini itulah seluruh gagasan di balik hampiran linear. Garis singgung $f$ di $x=a$ adalah\n$$L(x) = f(a) + f\'(a)(x-a)$$\ndan untuk $x$ dekat $a$, $f(x) \\approx L(x)$. Ini mengubah penghitungan yang sulit ($\\sqrt{4{,}1}$, misalnya) menjadi penghitungan yang mudah, dibangun hanya dari nilai dekat yang diketahui dan sebuah turunan.',
               },
             },
             {
@@ -149,7 +149,7 @@ export const module5: Module = {
               title: { en: 'Estimating a square root without a calculator', id: 'Menaksir akar kuadrat tanpa kalkulator' },
               body: {
                 en: 'Estimate $\\sqrt{4.1}$ using $f(x)=\\sqrt x$ at $a=4$ (a perfect square, chosen precisely because $f(4)=2$ is exact and easy). $f\'(x) = \\dfrac{1}{2\\sqrt x}$, so $f\'(4) = \\dfrac{1}{4}$.\n$$L(4.1) = f(4) + f\'(4)(4.1-4) = 2 + \\tfrac{1}{4}(0.1) = 2.025$$\nThe true value is $\\sqrt{4.1} \\approx 2.0248...$ — the approximation is accurate to three decimal places, from nothing but a value and a slope.',
-                id: 'Taksir $\\sqrt{4.1}$ memakai $f(x)=\\sqrt x$ di $a=4$ (kuadrat sempurna, dipilih persis karena $f(4)=2$ eksak dan mudah). $f\'(x) = \\dfrac{1}{2\\sqrt x}$, sehingga $f\'(4) = \\dfrac{1}{4}$.\n$$L(4.1) = f(4) + f\'(4)(4.1-4) = 2 + \\tfrac{1}{4}(0.1) = 2.025$$\nNilai sebenarnya adalah $\\sqrt{4.1} \\approx 2.0248...$ — hampirannya akurat hingga tiga desimal, hanya dari sebuah nilai dan sebuah kemiringan.',
+                id: 'Taksir $\\sqrt{4{,}1}$ memakai $f(x)=\\sqrt x$ di $a=4$ (kuadrat sempurna, dipilih persis karena $f(4)=2$ eksak dan mudah). $f\'(x) = \\dfrac{1}{2\\sqrt x}$, sehingga $f\'(4) = \\dfrac{1}{4}$.\n$$L(4{,}1) = f(4) + f\'(4)(4{,}1-4) = 2 + \\tfrac{1}{4}(0{,}1) = 2{,}025$$\nNilai sebenarnya adalah $\\sqrt{4{,}1} \\approx 2{,}0248...$ — hampirannya akurat hingga tiga desimal, hanya dari sebuah nilai dan sebuah kemiringan.',
               },
               figure: {
                 dim: 2,
@@ -173,12 +173,12 @@ export const module5: Module = {
               id: 'q1',
               prompt: {
                 en: 'Why was $a=4$ chosen to estimate $\\sqrt{4.1}$, rather than some other nearby number?',
-                id: 'Mengapa $a=4$ dipilih untuk menaksir $\\sqrt{4.1}$, bukan angka dekat lainnya?',
+                id: 'Mengapa $a=4$ dipilih untuk menaksir $\\sqrt{4{,}1}$, bukan angka dekat lainnya?',
               },
               options: [
                 { en: 'It is a perfect square, so $f(a)$ and $f\'(a)$ are both exact and easy to compute', id: 'Ia kuadrat sempurna, sehingga $f(a)$ dan $f\'(a)$ keduanya eksak dan mudah dihitung' },
                 { en: 'Linear approximation only works when $a$ is a perfect square', id: 'Hampiran linear hanya berlaku bila $a$ kuadrat sempurna' },
-                { en: '$4$ is the only value close to $4.1$', id: '$4$ satu-satunya nilai dekat $4.1$' },
+                { en: '$4$ is the only value close to $4.1$', id: '$4$ satu-satunya nilai dekat $4{,}1$' },
                 { en: 'It was chosen at random — any nearby value works equally well', id: 'Dipilih secara acak — nilai dekat mana pun bekerja sama baiknya' },
               ],
               answer: 0,
@@ -195,8 +195,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above, at $x=4$ (the point of tangency), how do the curve and the tangent line compare?',
-                id: 'Dengan membaca grafik di atas, di $x=4$ (titik singgungnya), bagaimana kurva dan garis singgungnya dibandingkan?',
+                en: 'Reading the graph below, at $x=4$ (the point of tangency), how do the curve and the tangent line compare?',
+                id: 'Dengan membaca grafik di bawah, di $x=4$ (titik singgungnya), bagaimana kurva dan garis singgungnya dibandingkan?',
               },
               figure: {
                 dim: 2,
@@ -230,16 +230,16 @@ export const module5: Module = {
               id: 'm1',
               prompt: {
                 en: 'Use linear approximation with $f(x)=\\sqrt[3]{x}$ at $a=8$ to estimate $\\sqrt[3]{8.24}$.',
-                id: 'Pakai hampiran linear dengan $f(x)=\\sqrt[3]{x}$ di $a=8$ untuk menaksir $\\sqrt[3]{8.24}$.',
+                id: 'Pakai hampiran linear dengan $f(x)=\\sqrt[3]{x}$ di $a=8$ untuk menaksir $\\sqrt[3]{8{,}24}$.',
               },
               blanks: [{ label: '\\sqrt[3]{8.24} \\approx', answer: 2.02 }],
               hints: [
                 { en: '$f\'(x) = \\frac{1}{3} x^{-2/3}$, so $f\'(8) = \\frac{1}{12}$.', id: '$f\'(x) = \\frac{1}{3} x^{-2/3}$, sehingga $f\'(8) = \\frac{1}{12}$.' },
-                { en: '$L(8.24) = 2 + \\frac{1}{12}(0.24)$.', id: '$L(8.24) = 2 + \\frac{1}{12}(0.24)$.' },
+                { en: '$L(8.24) = 2 + \\frac{1}{12}(0.24)$.', id: '$L(8{,}24) = 2 + \\frac{1}{12}(0{,}24)$.' },
               ],
               explain: {
                 en: '$L(8.24) = 2 + \\frac{1}{12}(0.24) = 2 + 0.02 = 2.02$, close to the true $\\sqrt[3]{8.24}\\approx 2.0199$.',
-                id: '$L(8.24) = 2 + \\frac{1}{12}(0.24) = 2 + 0.02 = 2.02$, dekat dengan nilai sebenarnya $\\sqrt[3]{8.24}\\approx 2.0199$.',
+                id: '$L(8{,}24) = 2 + \\frac{1}{12}(0{,}24) = 2 + 0{,}02 = 2{,}02$, dekat dengan nilai sebenarnya $\\sqrt[3]{8{,}24}\\approx 2{,}0199$.',
               },
             },
           ],
@@ -264,7 +264,10 @@ export const module5: Module = {
               id: 'Volume balon berbentuk bola $V=\\frac{4}{3}\\pi r^3$ bertambah dengan $\\frac{dV}{dt}=100$ cm³/detik. Cari $\\frac{dr}{dt}$ ketika $r=5$ cm. (Bulatkan ke 3 desimal.)',
             },
             blanks: [{ answer: 0.318 }],
-            solution: ['\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt} \\Rightarrow \\frac{dr}{dt} = \\frac{100}{4\\pi(25)} = \\frac{1}{\\pi} \\approx 0{,}318'],
+            solution: {
+              en: ['\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt} \\Rightarrow \\frac{dr}{dt} = \\frac{100}{4\\pi(25)} = \\frac{1}{\\pi} \\approx 0.318'],
+              id: ['\\frac{dV}{dt}=4\\pi r^2\\frac{dr}{dt} \\Rightarrow \\frac{dr}{dt} = \\frac{100}{4\\pi(25)} = \\frac{1}{\\pi} \\approx 0{,}318'],
+            },
           },
           {
             prompt: {
@@ -277,10 +280,13 @@ export const module5: Module = {
           {
             prompt: {
               en: 'Use linear approximation with $f(x)=\\sqrt x$ at $a=9$ to estimate $\\sqrt{9.3}$.',
-              id: 'Pakai hampiran linear dengan $f(x)=\\sqrt x$ di $a=9$ untuk menaksir $\\sqrt{9.3}$.',
+              id: 'Pakai hampiran linear dengan $f(x)=\\sqrt x$ di $a=9$ untuk menaksir $\\sqrt{9{,}3}$.',
             },
             blanks: [{ answer: 3.05 }],
-            solution: ['f\'(9)=\\tfrac{1}{6}, \\quad L(9.3) = 3 + \\tfrac{1}{6}(0.3) = 3.05'],
+            solution: {
+              en: ['f\'(9)=\\tfrac{1}{6}, \\quad L(9.3) = 3 + \\tfrac{1}{6}(0.3) = 3.05'],
+              id: ['f\'(9)=\\tfrac{1}{6}, \\quad L(9{,}3) = 3 + \\tfrac{1}{6}(0{,}3) = 3{,}05'],
+            },
           },
         ],
         hints: [
@@ -371,8 +377,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $f(x)=x^3-3x$, on which interval is f increasing?',
-                id: 'Dengan membaca grafik $f(x)=x^3-3x$ di atas, pada interval manakah f sedang naik?',
+                en: 'Reading the graph below of $f(x)=x^3-3x$, on which interval is f increasing?',
+                id: 'Dengan membaca grafik $f(x)=x^3-3x$ di bawah, pada interval manakah f sedang naik?',
               },
               figure: {
                 dim: 2,
@@ -523,8 +529,8 @@ export const module5: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'Reading the graph above of $f(x)=x^3-3x$ with its inflection point marked, is the curve concave up or down just to the left of $(0,0)$?',
-                id: 'Dengan membaca grafik $f(x)=x^3-3x$ di atas beserta titik beloknya, apakah kurvanya cekung ke atas atau ke bawah tepat di sebelah kiri $(0,0)$?',
+                en: 'Reading the graph below of $f(x)=x^3-3x$ with its inflection point marked, is the curve concave up or down just to the left of $(0,0)$?',
+                id: 'Dengan membaca grafik $f(x)=x^3-3x$ di bawah beserta titik beloknya, apakah kurvanya cekung ke atas atau ke bawah tepat di sebelah kiri $(0,0)$?',
               },
               figure: {
                 dim: 2,
@@ -593,7 +599,10 @@ export const module5: Module = {
               { answer: 3 },
               { answer: 1 },
             ],
-            solution: ['f\'(x)=-2x+6=0 \\Rightarrow x=3, \\quad f\'\'(x)=-2<0 \\Rightarrow \\text{maximum}'],
+            solution: {
+              en: ['f\'(x)=-2x+6=0 \\Rightarrow x=3, \\quad f\'\'(x)=-2<0 \\Rightarrow \\text{maximum}'],
+              id: ['f\'(x)=-2x+6=0 \\Rightarrow x=3, \\quad f\'\'(x)=-2<0 \\Rightarrow \\text{maksimum}'],
+            },
           },
           {
             prompt: {
@@ -601,7 +610,10 @@ export const module5: Module = {
               id: 'Untuk $f(x) = x^3$, cari $f\'\'(x)$ dan hitung nilainya di $x=0$.',
             },
             blanks: [{ answer: 0 }],
-            solution: ['f\'(x)=3x^2, \\quad f\'\'(x)=6x, \\quad f\'\'(0)=0 \\ (\\text{an inflection point, not a max/min})'],
+            solution: {
+              en: ['f\'(x)=3x^2, \\quad f\'\'(x)=6x, \\quad f\'\'(0)=0 \\ (\\text{an inflection point, not a max/min})'],
+              id: ['f\'(x)=3x^2, \\quad f\'\'(x)=6x, \\quad f\'\'(0)=0 \\ (\\text{titik belok, bukan maks/min})'],
+            },
           },
           {
             prompt: {
@@ -609,7 +621,10 @@ export const module5: Module = {
               id: 'Untuk $f(x)=x^4-2x^2$, cari semua titik kritisnya, lalu laporkan yang nilai x-nya terkecil.',
             },
             blanks: [{ answer: -1 }],
-            solution: ['f\'(x)=4x^3-4x=4x(x-1)(x+1)=0 \\Rightarrow x=-1,0,1; \\quad \\text{smallest is } x=-1'],
+            solution: {
+              en: ['f\'(x)=4x^3-4x=4x(x-1)(x+1)=0 \\Rightarrow x=-1,0,1; \\quad \\text{smallest is } x=-1'],
+              id: ['f\'(x)=4x^3-4x=4x(x-1)(x+1)=0 \\Rightarrow x=-1,0,1; \\quad \\text{yang terkecil adalah } x=-1'],
+            },
           },
         ],
         hints: [

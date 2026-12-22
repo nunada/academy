@@ -105,8 +105,21 @@ export const module6: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'In the figure above, at roughly what value of $k$ does the line become tangent to the parabola (exactly one intersection)?',
-                id: 'Pada gambar di atas, kira-kira di nilai $k$ berapa garisnya menjadi menyinggung parabolanya (persis satu perpotongan)?',
+                en: 'In the figure below, at roughly what value of $k$ does the line become tangent to the parabola (exactly one intersection)?',
+                id: 'Pada gambar di bawah, kira-kira di nilai $k$ berapa garisnya menjadi menyinggung parabolanya (persis satu perpotongan)?',
+              },
+              figure: {
+                dim: 2,
+                xSpan: [-3, 4],
+                ySpan: [-3, 8],
+                ticks: true,
+                params: [{ name: 'k', min: -2, max: 3, step: 0.25, value: 1, label: 'k' }],
+                items: [
+                  { t: 'curve', f: 'x^2', color: 'a', label: 'y = x²' },
+                  { t: 'curve', f: 'x+k', color: 'b', label: 'y=x+k' },
+                  { t: 'dot', x: '0.5+sqrt(0.25+k)', y: '(0.5+sqrt(0.25+k))^2', color: 'result' },
+                  { t: 'dot', x: '0.5-sqrt(0.25+k)', y: '(0.5-sqrt(0.25+k))^2', color: 'result' },
+                ],
               },
               options: [
                 { en: '$k = -0.25$', id: '$k = -0.25$' },
@@ -177,7 +190,10 @@ export const module6: Module = {
           {
             prompt: { en: 'Find the positive $x$-intercept of $y = x^2 - 10$. (Round to two decimal places.)', id: 'Cari perpotongan-$x$ positif dari $y = x^2 - 10$. (Bulatkan ke dua desimal.)' },
             blanks: [{ answer: Math.sqrt(10), tol: 0.01 }],
-            solution: ['x^2=10 \\Rightarrow x=\\sqrt{10}\\approx3{,}16'],
+            solution: {
+              en: ['x^2=10 \\Rightarrow x=\\sqrt{10}\\approx3.16'],
+              id: ['x^2=10 \\Rightarrow x=\\sqrt{10}\\approx3{,}16'],
+            },
           },
           {
             prompt: { en: 'Find the positive $x$-value where $y=x^2$ and $y=2x+8$ intersect.', id: 'Cari nilai $x$ positif tempat $y=x^2$ dan $y=2x+8$ berpotongan.' },
@@ -441,15 +457,15 @@ export const module6: Module = {
                 en: 'If the distance in $B = k\\dfrac{L}{d^2}$ is doubled, brightness becomes what fraction of the original?',
                 id: 'Jika jarak pada $B = k\\dfrac{L}{d^2}$ digandakan, kecerahannya menjadi berapa fraksi dari semula?',
               },
-              template: 'B_{\\text{new}} = k\\dfrac{L}{(2d)^2} = ___ \\cdot B',
+              template: { en: 'B_{\\text{new}} = k\\dfrac{L}{(2d)^2} = ___ \\cdot B', id: 'B_{\\text{baru}} = k\\dfrac{L}{(2d)^2} = ___ \\cdot B' },
               blanks: ['1/4'],
               explain: {
                 en: '$(2d)^2=4d^2$, so the new brightness is $\\frac{1}{4}$ of the original.',
                 id: '$(2d)^2=4d^2$, sehingga kecerahan barunya $\\frac{1}{4}$ dari semula.',
               },
               hint: {
-                en: 'This is the exact substitution worked out in the concept above — expand $(2d)^2$ and see how it compares to $d^2$.',
-                id: 'Ini persis substitusi yang dikerjakan pada konsep di atas — jabarkan $(2d)^2$ dan lihat perbandingannya dengan $d^2$.',
+                en: 'This is the exact substitution worked out in the concept step — expand $(2d)^2$ and see how it compares to $d^2$.',
+                id: 'Ini persis substitusi yang dikerjakan pada konsep sebelumnya — jabarkan $(2d)^2$ dan lihat perbandingannya dengan $d^2$.',
               },
             },
             {
@@ -496,7 +512,10 @@ export const module6: Module = {
           {
             prompt: { en: 'If brightness $B=kL/d^2$, and both $d$ is tripled and $L$ is doubled, brightness becomes what fraction (or multiple) of the original?', id: 'Jika kecerahan $B=kL/d^2$, dan $d$ dilipatgandakan tiga sementara $L$ digandakan, kecerahannya menjadi berapa fraksi (atau kelipatan) dari semula?' },
             blanks: [{ answer: 2 / 9, tol: 0.01 }],
-            solution: ['B_{\\text{new}}=k\\dfrac{2L}{(3d)^2}=\\dfrac{2}{9}\\cdot k\\dfrac{L}{d^2} = \\dfrac{2}{9} B'],
+            solution: {
+              en: ['B_{\\text{new}}=k\\dfrac{2L}{(3d)^2}=\\dfrac{2}{9}\\cdot k\\dfrac{L}{d^2} = \\dfrac{2}{9} B'],
+              id: ['B_{\\text{baru}}=k\\dfrac{2L}{(3d)^2}=\\dfrac{2}{9}\\cdot k\\dfrac{L}{d^2} = \\dfrac{2}{9} B'],
+            },
           },
         ],
         hints: [
