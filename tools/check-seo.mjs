@@ -274,6 +274,9 @@ ok(!/xhtml:|<lastmod|hreflang/.test(simple), 'sitemap-simple.xml', 'must have no
 ok(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(simple)&& simple.trimEnd().endsWith('</urlset>'), 'sitemap-simple.xml', 'wrong header or no closing urlset')
 for (const p of pages) ok(locs(simple).includes(byRel.get(p.rel).canonical), p.rel, 'canonical address is not in sitemap-simple.xml')
 ok(locs(simple).every((u) => u.endsWith('/') || u === new URL(u).origin), 'sitemap-simple.xml', 'every address must end with a slash, like its canonical link')
+// the text sitemap: the same addresses, one per line, and nothing else
+const listed = read('sitemap.txt')
+ok(listed === `${locs(sitemap).join('\n')}\n`, 'sitemap.txt', 'must be the addresses of sitemap.xml, in the same order, one per line')
 // Crawlers ask for /favicon.ico whatever the page says: it has to exist, be a real icon file, and every page has to name an icon
 {
   const ico = fs.existsSync(path.join(DIST, 'favicon.ico')) ? fs.readFileSync(path.join(DIST, 'favicon.ico')) : null

@@ -553,6 +553,10 @@ write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => `  <url><loc>${m[1]}</loc></url>`).join('\n')}\n</urlset>\n`,
 )
 
+// The same addresses again as a text file, one per line, which Google also accepts as a sitemap: submitted to Search Console when the XML ones
+// are reported as unreadable although they are fetched and valid.
+write('sitemap.txt', `${[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).join('\n')}\n`)
+
 /* ----------------------------------------------------------------- robots */
 
 // Written on purpose with the AI crawlers named: being quotable in an answer
