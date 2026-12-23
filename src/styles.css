@@ -2608,8 +2608,8 @@ main:focus, .page:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .spc.flash { animation: none; } }
 
 /* ---- Nonograms. A filled cell is solid in the brand color and a crossed cell has an x (told apart by the shape, not by color); the numbers of a line fade when the line shows them and
-   get a ring only when it is a mistake. A slightly wider space between equal groups of cells (3, 4 or 5, see nonoGroup) helps counting: an empty narrow grid track, set by the
-   component, with no line drawn in it (lines that cross made a thick cross in the middle of the board). Red is only for a mistake. ---- */
+   get a ring only when it is a mistake. All cells are spaced alike, with no thicker line between groups
+   (lines that crossed drew a thick cross in the middle of the board). The tracks are set by the component. Red is only for a mistake. ---- */
 .nggame { max-width: 640px; }
 .nggame.wide, .gamepage .article-body > .nggame.wide { max-width: 960px; }
 .ngtier { margin: 14px 0 20px; }

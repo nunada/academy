@@ -86,30 +86,11 @@ export interface NonoFit extends BoardFit {
   font: number
 }
 
-/** The cells of a Nonogram line come in groups, with a slightly wider space between two groups to count by: groups of 5, 4 or 3 cells when the line splits into equal groups (6 is 3+3,
- *  8 is 4+4, 10 is 5+5, 12 is 4+4+4, 15 is 5+5+5). A line of 5 cells or fewer, or one that does not split evenly (7), has no wider space: a group of 5 and a group of 2 would read as
- *  a mistake. The answer is the size of a group, or 0 for none. */
-export function nonoGroup(n: number): number {
-  if (n <= 5) return 0
-  for (const g of [5, 4, 3]) if (n % g === 0) return g
-  return 0
-}
-/** how many wider spaces cross a line of n cells */
-export const nonoSeps = (n: number): number => {
-  const g = nonoGroup(n)
-  return g ? n / g - 1 : 0
-}
-/** the width of the extra space between two groups, in pixels: an empty narrow track of its own, with the usual gap on both sides */
-export const NONO_SEP = 3
-
 /** The sizes of a Nonogram board, whose rows and columns have numbers of their own: `rowEm` is the width, in em, of the longest list of numbers beside a row, and `colCount` how many
- *  numbers the longest list above a column has (they are stacked). The numbers are drawn as large as 14 pixels and shrink to 10 before the cells do; a cell is 20 to 52 pixels.
- *  The wider spaces between the groups of cells (see nonoGroup) take their room first. */
+ *  numbers the longest list above a column has (they are stacked). The numbers are drawn as large as 14 pixels and shrink to 10 before the cells do; a cell is 20 to 52 pixels. */
 export function fitNonoBoard(width: number, height: number, cols: number, rows: number, rowEm: number, colCount: number): NonoFit {
   const gap = 2
   const edge = width < 400 ? 4 : 8
-  const sepX = nonoSeps(cols) * (NONO_SEP + gap)
-  const sepY = nonoSeps(rows) * (NONO_SEP + gap)
   let font = 14
   let side = 0
   let head = 0
@@ -117,11 +98,11 @@ export function fitNonoBoard(width: number, height: number, cols: number, rows: 
   for (; font >= 10; font--) {
     side = Math.ceil(rowEm * font) + 8
     head = Math.ceil(colCount * font * 1.2) + 8
-    byW = Math.floor((width - 2 * edge - side - gap * cols - sepX) / cols)
+    byW = Math.floor((width - 2 * edge - side - gap * cols) / cols)
     if (byW >= 24) break
   }
   font = Math.max(10, font)
-  const byH = Math.floor((Math.max(320, height - 280) - 2 * edge - head - gap * rows - sepY) / rows)
+  const byH = Math.floor((Math.max(320, height - 280) - 2 * edge - head - gap * rows) / rows)
   return { cell: Math.max(Math.min(20, byW), Math.min(52, byW, byH)), gap, edge, side, head, font }
 }
 

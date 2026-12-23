@@ -2571,7 +2571,7 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama punya paling sedikit ca
 4. Keep going until every row and every column shows its numbers. The game notices by itself and shows **Solved!**
 5. **Undo** (Z) takes back a move, **Restart** (R) clears your marks, **Check** tells you whether a line can not be completed (if any), and **Hint** (H) points at a cell: first a mark that is not right, otherwise a cell that one row or one column decides.
 
-The numbers of a line fade when the line shows them, and get a ring when the marks on the line can not be completed with its numbers. On a large board, a slightly wider space splits the cells into equal groups of 3, 4 or 5 to help you count.
+The numbers of a line fade when the line shows them, and get a ring when the marks on the line can not be completed with its numbers.
 
 **Time and records.** The board stays covered until you press **Start**, and the clock starts then. **Pause** (P) stops the clock and covers the board again until you press **Resume**; the clock also stops while the page is hidden. Your fastest time for each puzzle is shown on its button. A puzzle solved with **Hint** counts as solved, but that time is not a record. **Restart** clears the board while the clock goes on; **Play it again** after solving starts a new clock.`,
           `1. Pilih sebuah teka-teki. Di samping setiap baris dan di atas setiap kolom ada angka. Garis dengan "3 1" punya satu barisan tiga petak terisi, lalu paling sedikit satu petak kosong, lalu satu petak terisi.
@@ -2580,7 +2580,7 @@ The numbers of a line fade when the line shows them, and get a ring when the mar
 4. Teruskan sampai setiap baris dan kolom menunjukkan angkanya. Game menyadarinya sendiri dan menampilkan **Selesai!**
 5. **Undo** (Z) menarik satu langkah, **Ulang** (R) menghapus tandamu, **Periksa** memberi tahu apakah ada garis yang tidak mungkin dilengkapi, dan **Petunjuk** (H) menunjuk sebuah petak: pertama tanda yang belum benar, kalau tidak ada maka petak yang ditentukan oleh satu baris atau satu kolom.
 
-Angka sebuah garis memudar saat garis itu sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi dengan angkanya. Pada papan besar, celah yang sedikit lebih lebar membagi petak menjadi kelompok 3, 4, atau 5 yang sama besar untuk membantu menghitung.
+Angka sebuah garis memudar saat garis itu sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi dengan angkanya.
 
 **Waktu dan rekor.** Papan tertutup sampai kamu menekan **Mulai**, dan jam berjalan sejak saat itu. **Jeda** (P) menghentikan jam dan menutup papan lagi sampai kamu menekan **Lanjut**; jam juga berhenti saat halaman tidak terlihat. Waktu tercepatmu untuk tiap teka-teki tampil di tombolnya. Teka-teki yang diselesaikan dengan **Petunjuk** tetap dianggap selesai, tetapi waktunya tidak menjadi rekor. **Ulang** mengosongkan kotak sementara jam tetap berjalan; **Main lagi** setelah selesai memulai jam baru.`,
         ),

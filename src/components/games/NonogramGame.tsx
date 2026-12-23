@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
 import { sfx } from '../../lib/sound'
-import { NONO_SEP, fitNonoBoard, gridView, nonoGroup, tierName } from '../../lib/gridview'
+import { fitNonoBoard, gridView, tierName } from '../../lib/gridview'
 import { useWideScreen } from '../../lib/useWideScreen'
 import { ALL_PUZZLES, PUZZLE_IDS, TIER_LIST, type NgLevel, type NgTier } from '../../content/nonogram'
 import { Clock, LevelTime, SaveNote, PauseArea, Solved, RestartConfirm, levelSpoken, resultOf, type Result } from './PuzzleExtras'
@@ -66,13 +66,10 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const clueOfLine = (li: number): number[] => (li < h ? puzzle.rowClues[li] : puzzle.colClues[li - h])
   const rowEm = Math.max(...sideClues.map((li) => clueEm(clueOfLine(li))))
   const colCount = Math.max(...topClues.map((li) => clueOfLine(li).length))
-  // the cells come in equal groups, with a slightly wider space between two groups (8 is 4+4, 10 is 5+5, 12 is 4+4+4; see nonoGroup): an empty narrow track of its own in the grid,
-  // and no line is drawn in it, so where two spaces cross there is no thick cross on the board. The tracks are counted from 1, the numbers take the first one
-  const gx = nonoGroup(cols)
-  const gy = nonoGroup(rows)
-  const colTrack = (c: number): number => 2 + c + (gx ? Math.floor(c / gx) : 0)
-  const rowTrack = (r: number): number => 2 + r + (gy ? Math.floor(r / gy) : 0)
-  const tracks = (n: number, g: number): string => Array.from({ length: n }, (_, i) => `${fit.cell}px${g && (i + 1) % g === 0 && i + 1 < n ? ` ${NONO_SEP}px` : ''}`).join(' ')
+  // every cell is placed in its own track of the grid (counted from 1; the numbers take the first one). All cells are spaced alike: no thicker line or wider space between groups,
+  // which drew a cross in the middle of the board
+  const colTrack = (c: number): number => 2 + c
+  const rowTrack = (r: number): number => 2 + r
 
   // a note that is not info is a problem; 'good' is info that the board is right so far
   const say = (text: string, kind: boolean | 'good' = false) => {
@@ -316,8 +313,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
     )
   }
   const style = {
-    gridTemplateColumns: `${fit.side}px ${tracks(cols, gx)}`,
-    gridTemplateRows: `${fit.head}px ${tracks(rows, gy)}`,
+    gridTemplateColumns: `${fit.side}px repeat(${cols}, ${fit.cell}px)`,
+    gridTemplateRows: `${fit.head}px repeat(${rows}, ${fit.cell}px)`,
     '--cell': `${fit.cell}px`,
     '--gap': `${fit.gap}px`,
     '--edge': `${fit.edge}px`,
@@ -434,8 +431,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         </div>
         <p className="small muted nghelp">
           {t(
-            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed. On a large board a slightly wider space splits the cells into equal groups of 3, 4 or 5, to count by.',
-            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi. Pada papan besar, celah yang sedikit lebih lebar membagi petak menjadi kelompok 3, 4, atau 5 yang sama besar, untuk membantu menghitung.',
+            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed.',
+            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi.',
           )}
         </p>
       </PauseArea>
