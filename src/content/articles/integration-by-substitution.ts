@@ -361,7 +361,7 @@ Batasnya boleh keluar dalam urutan mana pun. Untuk $\int_0^{\pi/2}\sin x\cos^2x\
 | $\int x\sin x\,dx$ | this is a product of $x$ and $\sin x$, not a composite function |
 | $\int\frac{dx}{x^2+1}$ with $u=x^2+1$ | $du=2x\,dx$ and no $x$ is available |
 
-A failure of substitution does not mean there is no antiderivative: $\int\frac{dx}{x^2+1}=\arctan x+C$ is a table formula, and $\int x\sin x\,dx=\sin x-x\cos x+C$ has an antiderivative that other techniques find. Some integrals, such as $\int\cos\left(x^2\right)dx$, have an antiderivative that no formula built from the usual functions can express, as with the bell curve in [the Fundamental Theorem article](article:fundamental-theorem-of-calculus#no-formula). The skill is to try $u$, see within a minute whether $x$ disappears, and move to another method if not.`,
+A failure of substitution does not mean there is no antiderivative: $\int\frac{dx}{x^2+1}=\arctan x+C$ is a table formula, and $\int x\sin x\,dx=\sin x-x\cos x+C$ is found by another technique, integration by parts. Some integrals, such as $\int\cos\left(x^2\right)dx$, have an antiderivative that no formula built from the usual functions can express, as with the bell curve in [the Fundamental Theorem article](article:fundamental-theorem-of-calculus#no-formula). The skill is to try $u$, see within a minute whether $x$ disappears, and move to another method if not.`,
             T`**Ia gagal bila integran tidak memuat turunan sebuah fungsi dalam, bahkan sampai sebuah konstanta, dan tidak ada penulisan ulang yang menyediakannya.**
 
 | Integral | Mengapa substitusi gagal |
@@ -370,7 +370,7 @@ A failure of substitution does not mean there is no antiderivative: $\int\frac{d
 | $\int x\sin x\,dx$ | ini perkalian $x$ dan $\sin x$, bukan fungsi komposit |
 | $\int\frac{dx}{x^2+1}$ dengan $u=x^2+1$ | $du=2x\,dx$ dan tidak ada $x$ yang tersedia |
 
-Gagalnya substitusi tidak berarti antiturunannya tidak ada: $\int\frac{dx}{x^2+1}=\arctan x+C$ adalah rumus tabel, dan $\int x\sin x\,dx=\sin x-x\cos x+C$ punya antiturunan yang ditemukan teknik lain. Sebagian integral, seperti $\int\cos\left(x^2\right)dx$, punya antiturunan yang tidak dapat dinyatakan dengan rumus dari fungsi-fungsi biasa, seperti kurva lonceng pada [artikel Teorema Dasar](article:fundamental-theorem-of-calculus#no-formula). Kemahirannya adalah mencoba $u$, melihat dalam satu menit apakah $x$ hilang, dan beralih ke metode lain bila tidak.`,
+Gagalnya substitusi tidak berarti antiturunannya tidak ada: $\int\frac{dx}{x^2+1}=\arctan x+C$ adalah rumus tabel, dan $\int x\sin x\,dx=\sin x-x\cos x+C$ ditemukan dengan teknik lain, yaitu integral parsial. Sebagian integral, seperti $\int\cos\left(x^2\right)dx$, punya antiturunan yang tidak dapat dinyatakan dengan rumus dari fungsi-fungsi biasa, seperti kurva lonceng pada [artikel Teorema Dasar](article:fundamental-theorem-of-calculus#no-formula). Kemahirannya adalah mencoba $u$, melihat dalam satu menit apakah $x$ hilang, dan beralih ke metode lain bila tidak.`,
           ),
         },
       ],
@@ -411,8 +411,8 @@ print(f"{(1 - math.exp(-4)) / 2:.6f} {(1 - math.exp(-2)) / 2:.6f}")
         {
           kind: 'text',
           text: L(
-            T`The JavaScript program tests three answers to $\int\cos(3x+1)\,dx$ by dividing their numerical slope by the integrand at three places. A constant ratio other than $1$ names the missing factor.`,
-            T`Program JavaScript menguji tiga jawaban untuk $\int\cos(3x+1)\,dx$ dengan membagi kemiringan numeriknya dengan integran di tiga tempat. Rasio konstan selain $1$ menyebutkan faktor yang hilang.`,
+            T`The JavaScript program tests three answers to $\int\cos(3x+1)\,dx$ by dividing their numerical slope by the integrand at three places. A constant ratio other than $1$ names the number to divide that answer by.`,
+            T`Program JavaScript menguji tiga jawaban untuk $\int\cos(3x+1)\,dx$ dengan membagi kemiringan numeriknya dengan integran di tiga tempat. Rasio konstan selain $1$ menyebutkan bilangan yang harus membagi jawaban itu.`,
           ),
         },
         {
@@ -476,12 +476,12 @@ x = 1.5; sin2/2 0.49750; -cos2/2 -0.00250; difference 0.50000
         {
           kind: 'text',
           text: L(
-            T`**No single person did: the method grew with the integral calculus, as Leibniz and Euler used changes of variable as a routine tool.** In 1691 Leibniz solved the differential equation $dy=f(y/x)\,dx$ by substituting $y=vx$ and then separating variables, a change of variable that makes the variables separate.
+            T`**No single person did: the method grew with the integral calculus, as Leibniz and Euler used changes of variable as a routine tool.** In 1691 Leibniz solved the differential equation $dy=f(y/x)\,dx$ by substituting $y=vx$, a change of variable that makes the variables separate.
 
 Leonhard Euler's three-volume Institutiones calculi integralis (1768 to 1770) made integration techniques the first part of a treatise on integral calculus. For Euler, as for Johann Bernoulli, integration was the inverse of differentiation rather than the finding of an area. To integrate expressions with square roots he used substitutions, though not the trigonometric substitutions of today's textbooks, and he often computed the same integral in more than one way, which is the situation of the section on different substitutions above.
 
 The notation helped. Leibniz's differentials let $du=g'(x)\,dx$ be written down and moved as if $du$ and $dx$ were quantities, so that substitution became bookkeeping rather than argument.`,
-            T`**Tidak ada satu orang saja: metode ini tumbuh bersama kalkulus integral, ketika Leibniz dan Euler memakai perubahan peubah sebagai alat rutin.** Pada 1691 Leibniz menyelesaikan persamaan diferensial $dy=f(y/x)\,dx$ dengan mensubstitusi $y=vx$ lalu memisahkan peubah, sebuah perubahan peubah yang membuat peubahnya terpisah.
+            T`**Tidak ada satu orang saja: metode ini tumbuh bersama kalkulus integral, ketika Leibniz dan Euler memakai perubahan peubah sebagai alat rutin.** Pada 1691 Leibniz menyelesaikan persamaan diferensial $dy=f(y/x)\,dx$ dengan mensubstitusi $y=vx$, sebuah perubahan peubah yang membuat peubahnya terpisah.
 
 Institutiones calculi integralis tiga jilid karya Leonhard Euler (1768 sampai 1770) menjadikan teknik integrasi bagian pertama sebuah risalah kalkulus integral. Bagi Euler, seperti bagi Johann Bernoulli, integrasi adalah kebalikan penurunan, bukan pencarian luas. Untuk mengintegralkan ungkapan dengan akar kuadrat ia memakai substitusi, meskipun bukan substitusi trigonometri seperti pada buku teks sekarang, dan ia sering menghitung integral yang sama dengan lebih dari satu cara, yang merupakan keadaan pada bagian tentang substitusi yang berbeda di atas.
 

@@ -195,7 +195,7 @@ $$F(x)=6\sqrt x-\frac12\cos2x+C.$$
 $$\int(x^2-2x+5)\,dx=\frac{x^3}{3}-x^2+5x+C,$$
 with a single $C$ written once.
 
-**No product rule backward.** The derivative of a product is not the product of the derivatives, and the antiderivative of a product is not the product of the antiderivatives: $\int x\cos x\,dx$ is not $\frac{x^2}{2}\sin x+C$. It is $x\sin x+\cos x+C$, as differentiating shows, and finding it needs integration by parts, a method beyond this article. A product of powers of $x$, though, can be multiplied out first: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, which is $\frac25x^{5/2}+\frac23x^{3/2}+C$. In the same way a quotient by a single power of $x$ is split term by term: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, which is $\frac{x^2}{2}+\ln|x|+C$.
+**No factor-by-factor rule for products.** The derivative of a product is not the product of the derivatives, and the antiderivative of a product is not the product of the antiderivatives: $\int x\cos x\,dx$ is not $\frac{x^2}{2}\sin x+C$. It is $x\sin x+\cos x+C$, as differentiating shows, and finding it needs integration by parts, a method beyond this article. A product of powers of $x$, though, can be multiplied out first: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, which is $\frac25x^{5/2}+\frac23x^{3/2}+C$. In the same way a quotient by a single power of $x$ is split term by term: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, which is $\frac{x^2}{2}+\ln|x|+C$.
 
 Type a function below. The widget splits it into terms, names the formula of each, and checks the result by differentiating it back; products and functions of functions that the table does not cover are refused with the reason.`,
             T`**Antiturunan $kf(x)$ adalah $kF(x)$, dan antiturunan $f(x)\pm g(x)$ adalah $F(x)\pm G(x)$: konstanta keluar, dan jumlah serta selisih dikerjakan suku demi suku.** Kedua aturan ini adalah [aturan turunan](article:differentiation-rules) untuk kelipatan konstanta dan jumlah yang dibaca terbalik, dan keduanya dibuktikan dengan menurunkan.
@@ -207,7 +207,7 @@ $$F(x)=6\sqrt x-\frac12\cos2x+C.$$
 $$\int(x^2-2x+5)\,dx=\frac{x^3}{3}-x^2+5x+C,$$
 dengan satu $C$ yang ditulis sekali.
 
-**Tidak ada aturan perkalian terbalik.** Turunan hasil kali bukan hasil kali turunan, dan antiturunan hasil kali bukan hasil kali antiturunan: $\int x\cos x\,dx$ bukan $\frac{x^2}{2}\sin x+C$. Hasilnya $x\sin x+\cos x+C$, seperti ditunjukkan dengan menurunkan, dan mencarinya memerlukan integral parsial, metode di luar artikel ini. Namun hasil kali pangkat-pangkat $x$ dapat dijabarkan dulu: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, yaitu $\frac25x^{5/2}+\frac23x^{3/2}+C$. Dengan cara yang sama hasil bagi oleh satu pangkat $x$ dipecah suku demi suku: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, yaitu $\frac{x^2}{2}+\ln|x|+C$.
+**Hasil kali tidak bisa diintegralkan faktor demi faktor.** Turunan hasil kali bukan hasil kali turunan, dan antiturunan hasil kali bukan hasil kali antiturunan: $\int x\cos x\,dx$ bukan $\frac{x^2}{2}\sin x+C$. Hasilnya $x\sin x+\cos x+C$, seperti ditunjukkan dengan menurunkan, dan mencarinya memerlukan integral parsial, metode di luar artikel ini. Namun hasil kali pangkat-pangkat $x$ dapat dijabarkan dulu: $\int\sqrt x(x+1)\,dx=\int(x^{3/2}+x^{1/2})\,dx$, yaitu $\frac25x^{5/2}+\frac23x^{3/2}+C$. Dengan cara yang sama hasil bagi oleh satu pangkat $x$ dipecah suku demi suku: $\int\frac{x^2+1}{x}\,dx=\int\left(x+\frac1x\right)dx$, yaitu $\frac{x^2}{2}+\ln|x|+C$.
 
 Ketik sebuah fungsi di bawah. Widget memecahnya menjadi suku, menyebut rumus masing-masing, dan memeriksa hasilnya dengan menurunkannya kembali; hasil kali dan fungsi dari fungsi yang tidak dicakup tabel ditolak beserta alasannya.`,
           ),
@@ -373,14 +373,14 @@ Ubah kecepatan awal, ketinggian, dan gravitasi di bawah. Di Bulan, dengan $1{,}6
 - **Products** call for integration by parts, which runs the product rule backward: $\int x\cos x\,dx=x\sin x+\cos x+C$ and $\int\ln x\,dx=x\ln x-x+C$ are found that way.
 - **A function of a function** calls for [substitution](article:integration-by-substitution), which runs the chain rule backward. It works when the derivative of the inside is present as a factor: $\int2x\cos(x^2)\,dx=\sin(x^2)+C$, since the derivative of $x^2$ is $2x$.
 - **Quotients** such as $\int\frac{x}{x^2+1}\,dx=\frac12\ln(x^2+1)+C$ need substitution or partial fractions.
-- **No formula at all.** The antiderivatives of $e^{-x^2}$, $\frac{\sin x}{x}$ and $\sin(x^2)$ exist, because the functions are continuous, but none of them can be written as a finite combination of powers, roots, exponentials, logarithms and trigonometric functions. Joseph Liouville proved such statements in the 1830s and 1840s. The antiderivative of $e^{-x^2}$ is so useful in statistics that it got its own name, the error function.
+- **No formula at all.** The antiderivatives of $e^{-x^2}$, $\frac{\sin x}{x}$ and $\sin(x^2)$ exist, because the functions are continuous, but none of them can be written as a finite combination of powers, roots, exponentials, logarithms and trigonometric functions. Joseph Liouville proved such statements in the 1830s and 1840s. One antiderivative of $e^{-x^2}$, multiplied by $\frac{2}{\sqrt\pi}$, is so useful in statistics that it got its own name, the error function.
 
 So a function that has an antiderivative and a function whose antiderivative has a formula are different things. A computer algebra system answers with a formula when there is one, and with a named special function or a refusal when there is not.`,
             T`**Tabel mencakup jumlah dari baris-barisnya sendiri dengan bagian dalam linear; hasil kali seperti $x\sin x$, fungsi dengan bagian dalam melengkung seperti $\sin(x^2)$, dan kebanyakan hasil bagi memerlukan metode lain, dan sebagian fungsi sama sekali tidak memiliki antiturunan yang dapat ditulis dengan fungsi-fungsi biasa.**
 - **Hasil kali** memerlukan integral parsial, yang menjalankan aturan perkalian secara terbalik: $\int x\cos x\,dx=x\sin x+\cos x+C$ dan $\int\ln x\,dx=x\ln x-x+C$ ditemukan dengan cara itu.
 - **Fungsi dari fungsi** memerlukan [substitusi](article:integration-by-substitution), yang menjalankan aturan rantai secara terbalik. Cara ini berhasil jika turunan bagian dalam hadir sebagai faktor: $\int2x\cos(x^2)\,dx=\sin(x^2)+C$, karena turunan $x^2$ adalah $2x$.
 - **Hasil bagi** seperti $\int\frac{x}{x^2+1}\,dx=\frac12\ln(x^2+1)+C$ memerlukan substitusi atau pecahan parsial.
-- **Tanpa rumus sama sekali.** Antiturunan $e^{-x^2}$, $\frac{\sin x}{x}$, dan $\sin(x^2)$ ada, karena fungsinya kontinu, tetapi tidak satu pun dapat ditulis sebagai kombinasi berhingga dari pangkat, akar, eksponensial, logaritma, dan fungsi trigonometri. Joseph Liouville membuktikan pernyataan seperti itu pada tahun 1830-an dan 1840-an. Antiturunan $e^{-x^2}$ begitu berguna dalam statistika sehingga mendapat nama sendiri, fungsi galat (error function).
+- **Tanpa rumus sama sekali.** Antiturunan $e^{-x^2}$, $\frac{\sin x}{x}$, dan $\sin(x^2)$ ada, karena fungsinya kontinu, tetapi tidak satu pun dapat ditulis sebagai kombinasi berhingga dari pangkat, akar, eksponensial, logaritma, dan fungsi trigonometri. Joseph Liouville membuktikan pernyataan seperti itu pada tahun 1830-an dan 1840-an. Satu antiturunan $e^{-x^2}$, dikalikan $\frac{2}{\sqrt\pi}$, begitu berguna dalam statistika sehingga mendapat nama sendiri, fungsi galat (error function).
 
 Jadi fungsi yang memiliki antiturunan dan fungsi yang antiturunannya memiliki rumus adalah dua hal yang berbeda. Sistem aljabar komputer menjawab dengan rumus jika ada, dan dengan fungsi khusus yang diberi nama atau penolakan jika tidak ada.`,
           ),
@@ -532,7 +532,7 @@ exact 2.6334 s
 | ❌ $\int\frac1x\,dx=\frac{x^0}{0}+C$ | The power rule excludes $n=-1$; the antiderivative is the natural logarithm of the absolute value of $x$, plus $C$. |
 | ❌ $\int\sin x\,dx=\cos x+C$ | The derivative of $\cos x$ is $-\sin x$, so the answer is $-\cos x+C$. |
 | ❌ $\int e^{3x}\,dx=e^{3x}+C$ | Divide by the $k$ of the inside: $\frac13e^{3x}+C$. |
-| ❌ $\int x\cos x\,dx=\frac{x^2}{2}\sin x+C$ | There is no product rule backward; it is $x\sin x+\cos x+C$, by integration by parts. |
+| ❌ $\int x\cos x\,dx=\frac{x^2}{2}\sin x+C$ | The factors cannot be integrated one at a time; it is $x\sin x+\cos x+C$, by integration by parts. |
 | ❌ $\int\sin(x^2)\,dx=-\frac{\cos(x^2)}{2x}+C$ | Dividing by the derivative of a curved inside does not work; this antiderivative has no elementary formula. |
 | ❌ Every term gets its own constant | The constants add up to one constant; write a single $C$ at the end. |
 | ❌ Forget the initial condition | A problem with $y(x_0)=y_0$ has one answer: solve for $C$ and put its value in. |`,
@@ -544,7 +544,7 @@ exact 2.6334 s
 | ❌ $\int\frac1x\,dx=\frac{x^0}{0}+C$ | Aturan pangkat mengecualikan $n=-1$; antiturunannya adalah logaritma natural dari nilai mutlak $x$, ditambah $C$. |
 | ❌ $\int\sin x\,dx=\cos x+C$ | Turunan $\cos x$ adalah $-\sin x$, sehingga jawabannya $-\cos x+C$. |
 | ❌ $\int e^{3x}\,dx=e^{3x}+C$ | Bagi dengan $k$ dari bagian dalam: $\frac13e^{3x}+C$. |
-| ❌ $\int x\cos x\,dx=\frac{x^2}{2}\sin x+C$ | Tidak ada aturan perkalian terbalik; hasilnya $x\sin x+\cos x+C$, dengan integral parsial. |
+| ❌ $\int x\cos x\,dx=\frac{x^2}{2}\sin x+C$ | Faktor-faktornya tidak boleh diintegralkan satu per satu; hasilnya $x\sin x+\cos x+C$, dengan integral parsial. |
 | ❌ $\int\sin(x^2)\,dx=-\frac{\cos(x^2)}{2x}+C$ | Membagi dengan turunan bagian dalam yang melengkung tidak berlaku; antiturunan ini tidak punya rumus elementer. |
 | ❌ Setiap suku mendapat konstanta sendiri | Konstanta-konstanta itu berjumlah satu konstanta; tulis satu $C$ di akhir. |
 | ❌ Melupakan syarat awal | Soal dengan $y(x_0)=y_0$ hanya punya satu jawaban: cari $C$ dan masukkan nilainya. |`,
@@ -582,8 +582,8 @@ exact 2.6334 s
             ],
             answer: [true, false, true, false, false, true],
             explain: L(
-              T`Antiderivatives come in families $F+C$. Products have no rule backward, and $\int\sin2x\,dx=-\frac12\cos2x+C$: differentiate $-\cos2x$ and you get $2\sin2x$.`,
-              T`Antiturunan hadir dalam keluarga $F+C$. Hasil kali tidak punya aturan terbalik, dan $\int\sin2x\,dx=-\frac12\cos2x+C$: turunkan $-\cos2x$ dan hasilnya $2\sin2x$.`,
+              T`Antiderivatives come in families $F+C$. A product cannot be integrated factor by factor, and $\int\sin2x\,dx=-\frac12\cos2x+C$: differentiate $-\cos2x$ and you get $2\sin2x$.`,
+              T`Antiturunan hadir dalam keluarga $F+C$. Hasil kali tidak bisa diintegralkan faktor demi faktor, dan $\int\sin2x\,dx=-\frac12\cos2x+C$: turunkan $-\cos2x$ dan hasilnya $2\sin2x$.`,
             ),
             hint: L(T`Differentiate each claimed antiderivative.`, T`Turunkan setiap antiturunan yang diakui.`),
           },

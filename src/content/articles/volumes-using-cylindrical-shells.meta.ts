@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'metode kulit silinder, metode kulit tabung, volume dengan kulit silinder, rumus metode kulit silinder, metode kulit mengelilingi sumbu y, metode kulit mengelilingi sumbu x, jari-jari kulit dan tinggi kulit, metode kulit atau metode cincin, kapan memakai metode kulit, masalah cincin serbet, integral Gauss dengan kulit silinder, volume terompet Torricelli',
   },
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-23',
   readingMinutes: 11,
   about: [
     { name: { en: 'Shell integration', id: 'Metode kulit silinder' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Shell_integration', id: 'https://en.wikipedia.org/wiki/Shell_integration' } },

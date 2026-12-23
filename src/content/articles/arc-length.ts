@@ -171,7 +171,7 @@ Periksa cepat untuk jawaban apa pun: kurva tidak mungkin lebih pendek daripada r
         {
           kind: 'text',
           text: L(
-            T`**A chain hanging under its own weight takes the shape of a catenary, $y=a\cdot\frac{e^{x/a}+e^{-x/a}}{2}$, and its length is another perfect square.** Take $a=1$. The derivative is $\frac{e^x-e^{-x}}{2}$, and adding $1$ to its square gives the square of $\frac{e^x+e^{-x}}{2}$. So from $0$ to $2$
+            T`**A chain hanging under its own weight takes the shape of a catenary, $y=a\cdot\frac{e^{x/a}+e^{-x/a}}{2}$, and its length again comes from a perfect square under the root.** Take $a=1$. The derivative is $\frac{e^x-e^{-x}}{2}$, and adding $1$ to its square gives the square of $\frac{e^x+e^{-x}}{2}$. So from $0$ to $2$
 $$L=\int_0^2\frac{e^x+e^{-x}}{2}\,dx$$
 $$=\frac{e^2-e^{-2}}{2}\approx3.627.$$
 

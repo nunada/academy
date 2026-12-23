@@ -456,7 +456,7 @@ Partisi dari $[a,b]$ adalah sederet titik
 
 $$a=x_0<x_1<x_2<\dots<x_n=b$$
 
-Bagian ke-k adalah $[x_{k-1},x_k]$ dengan lebar $\Delta x_k=x_k-x_{k-1}$. Pilih sembarang $c_k$ di dalamnya. Jumlah Riemannnya
+Bagian ke-k adalah $[x_{k-1},x_k]$ dengan lebar $\Delta x_k=x_k-x_{k-1}$. Pilih sembarang $c_k$ di dalamnya. Jumlah Riemann-nya
 
 $$S_P=\sum_{k=1}^{n}f(c_k)\,\Delta x_k$$
 

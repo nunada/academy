@@ -663,7 +663,7 @@ export const module6: Module = {
               id: 'c2',
               title: L('Step by Step: An L-Shaped Plan', 'Contoh Bertahap: Denah Berbentuk L'),
               body: L(
-                'Find the perimeter and the area of this L-shaped plan. All lengths are in cm.\n\n1. Step 1: Perimeter. Walk round the edge and add every side: $6+2+4+3+2+5=22$ cm.\n2. Step 2: Area. Split the L into two rectangles with the dashed orange line. The lower one is 6 by 2 and the upper one is 2 by 3.\n3. Step 3: Add the two areas: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Step 4: Check by subtracting. The big rectangle is $6\\times5=30$. The missing corner is $4\\times3=12$. Then $30-12=18\\text{ cm}^2$.\n\n**Remember:**\n\n| Shape | Area |\n|---|---|\n| Rectangle | $\\text{length}\\times\\text{width}$ |\n| Triangle | $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$ |\n| Parallelogram | $\\text{base}\\times\\text{height}$ |\n| Trapezium | $\\frac{1}{2}\\times(\\text{sum of parallel sides})\\times\\text{height}$ |\n| Kite and rhombus | $\\frac{1}{2}\\times d_1\\times d_2$ (the two diagonals) |',
+                'Find the perimeter and the area of this L-shaped plan. All lengths are in cm.\n\n1. Step 1: Perimeter. Walk round the edge and add every side: $6+2+4+3+2+5=22$ cm.\n2. Step 2: Area. Split the L into two rectangles with the dashed orange line. The lower one is 6 by 2 and the upper one is 2 by 3.\n3. Step 3: Add the two areas: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Step 4: Check by subtracting. The big rectangle is $6\\times5=30$. The missing corner is $4\\times3=12$. Then $30-12=18\\text{ cm}^2$.\n\n**Remember:**\n\n| Shape | Area |\n|---|---|\n| Rectangle | $\\text{length}\\times\\text{width}$ |\n| Triangle | $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$ |\n| Parallelogram | $\\text{base}\\times\\text{height}$ |\n| Trapezoid | $\\frac{1}{2}\\times(\\text{sum of parallel sides})\\times\\text{height}$ |\n| Kite and rhombus | $\\frac{1}{2}\\times d_1\\times d_2$ (the two diagonals) |',
                 'Cari keliling dan luas denah berbentuk L ini. Semua panjang dalam cm.\n\n1. Langkah 1: Keliling. Susuri tepinya dan jumlahkan setiap sisi: $6+2+4+3+2+5=22$ cm.\n2. Langkah 2: Luas. Bagi bangun L menjadi dua persegi panjang dengan garis putus-putus oranye. Yang bawah berukuran 6 kali 2 dan yang atas berukuran 2 kali 3.\n3. Langkah 3: Jumlahkan kedua luasnya: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Langkah 4: Cek dengan pengurangan. Persegi panjang besarnya $6\\times5=30$. Sudut yang hilang $4\\times3=12$. Maka $30-12=18\\text{ cm}^2$.\n\n**Ingat:**\n\n| Bangun | Luas |\n|---|---|\n| Persegi panjang | $\\text{panjang}\\times\\text{lebar}$ |\n| Segitiga | $\\frac{1}{2}\\times\\text{alas}\\times\\text{tinggi}$ |\n| Jajar genjang | $\\text{alas}\\times\\text{tinggi}$ |\n| Trapesium | $\\frac{1}{2}\\times(\\text{jumlah sisi sejajar})\\times\\text{tinggi}$ |\n| Layang-layang dan belah ketupat | $\\frac{1}{2}\\times d_1\\times d_2$ (kedua diagonalnya) |',
               ),
               figure: {
@@ -811,16 +811,16 @@ export const module6: Module = {
               options: [
                 L('A triangle with base 8 cm and height 6 cm', 'Segitiga dengan alas 8 cm dan tinggi 6 cm'),
                 L('A parallelogram with base 6 cm, slanted side 5 cm and height 4 cm', 'Jajar genjang dengan alas 6 cm, sisi miring 5 cm, dan tinggi 4 cm'),
-                L('A trapezium with parallel sides 4 cm and 8 cm and height 6 cm', 'Trapesium dengan sisi sejajar 4 cm dan 8 cm serta tinggi 6 cm'),
+                L('A trapezoid with parallel sides 4 cm and 8 cm and height 6 cm', 'Trapesium dengan sisi sejajar 4 cm dan 8 cm serta tinggi 6 cm'),
                 L('A kite with diagonals 10 cm and 6 cm', 'Layang-layang dengan diagonal 10 cm dan 6 cm'),
               ],
               answer: [0, 1],
               explain: L(
-                'Triangle: $\\frac{1}{2}\\times8\\times6=24$. Parallelogram: $6\\times4=24$ (the slanted side is not used). The trapezium is $\\frac{1}{2}\\times(4+8)\\times6=36$ and the kite is $\\frac{1}{2}\\times10\\times6=30$.',
+                'Triangle: $\\frac{1}{2}\\times8\\times6=24$. Parallelogram: $6\\times4=24$ (the slanted side is not used). The trapezoid is $\\frac{1}{2}\\times(4+8)\\times6=36$ and the kite is $\\frac{1}{2}\\times10\\times6=30$.',
                 'Segitiga: $\\frac{1}{2}\\times8\\times6=24$. Jajar genjang: $6\\times4=24$ (sisi miring tidak dipakai). Trapesium $\\frac{1}{2}\\times(4+8)\\times6=36$ dan layang-layang $\\frac{1}{2}\\times10\\times6=30$.',
               ),
               hint: L(
-                'Compute each area with the right formula. Remember the half for a triangle, a trapezium and a kite.',
+                'Compute each area with the right formula. Remember the half for a triangle, a trapezoid and a kite.',
                 'Hitung setiap luas dengan rumus yang tepat. Ingat setengahnya untuk segitiga, trapesium, dan layang-layang.',
               ),
             },

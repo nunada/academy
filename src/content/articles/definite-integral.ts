@@ -144,7 +144,7 @@ For $x^2$ on $[0,2]$ this is $4\Vert P\Vert$, and $\delta=\frac{\varepsilon}{4}$
 
 $$\Vert P\Vert<\delta\quad\Rightarrow\quad\left\vert\sum_{k=1}^{n}f(c_k)\,\Delta x_k-J\right\vert<\varepsilon$$
 
-Bacalah sebagai permainan. Penantang menyebut ketelitian $\varepsilon$. Anda menjawab dengan lebar $\delta$. Setelah itu penantang boleh memotong selang dan memilih titik sesukanya, asalkan tidak ada bagian selebar $\delta$ atau lebih, dan jumlahnya tetap harus berjarak kurang dari $\varepsilon$ dari $J$.
+Bacalah sebagai permainan. Penantang menyebut ketelitian $\varepsilon$. Kamu menjawab dengan lebar $\delta$. Setelah itu penantang boleh memotong selang dan memilih titik sesukanya, asalkan tidak ada bagian selebar $\delta$ atau lebih, dan jumlahnya tetap harus berjarak kurang dari $\varepsilon$ dari $J$.
 
 Untuk fungsi naik permainan ini mudah dimenangkan. Pada tiap bagian, jumlah dan integral sama-sama berada di antara persegi panjang ujung kiri dan ujung kanan, dan semua selisih itu jika ditumpuk tingginya $f(b)-f(a)$. Jadi jarak dari $J$ kurang dari $\left(f(b)-f(a)\right)\Vert P\Vert$.
 
@@ -448,7 +448,7 @@ Domination does better. For $u\ge0$ one has $1\le\sqrt{1+u}\le 1+\frac u2$, and 
 In the second row the closer functions are $1-x^2$ and $\frac{1}{1+x^2}$, and the integral of the latter over $[0,1]$ is $\frac{\pi}{4}$. In the third they are $\frac{2x}{\pi}$, a chord of the sine curve, and $x$, its tangent at $0$.
 
 Bounds like these catch mistakes: a computed value outside the window is certainly wrong.`,
-            T`**Apit integrannya di antara dua hal yang bisa Anda integralkan: nilai terkecil dan terbesarnya, atau dua fungsi sederhana yang selalu di bawah dan di atasnya.**
+            T`**Apit integrannya di antara dua hal yang bisa kamu integralkan: nilai terkecil dan terbesarnya, atau dua fungsi sederhana yang selalu di bawah dan di atasnya.**
 
 Grafik $\sqrt{1+x^3}$ naik dari $1$ ke $\sqrt2$ pada $[0,1]$, sehingga ketaksamaan maks-min langsung memberi
 
@@ -897,7 +897,7 @@ Yang masih kurang adalah cara cepat menghitung bilangan-bilangan ini. [Teorema D
     { term: L('Definite integral', 'Integral tentu'), definition: L('The number that all Riemann sums of a function on an interval approach as the widest piece shrinks to zero.', 'Bilangan yang didekati semua jumlah Riemann suatu fungsi pada selang ketika bagian terlebar mengecil menuju nol.') },
     { term: L('Integrand', 'Integran'), definition: L('The function that stands between the integral sign and the differential.', 'Fungsi yang berada di antara tanda integral dan diferensial.') },
     { term: L('Limits of integration', 'Batas integrasi'), definition: L('The two numbers below and above the integral sign that give the ends of the interval.', 'Dua bilangan di bawah dan di atas tanda integral yang menyatakan ujung selang.') },
-    { term: L('Integrable function', 'Fungsi terintegralkan'), definition: L('A function whose Riemann sums approach one and the same number for every choice of partitions and sample points.', 'Fungsi yang jumlah Riemannnya menuju satu bilangan yang sama untuk setiap pilihan partisi dan titik sampel.') },
+    { term: L('Integrable function', 'Fungsi terintegralkan'), definition: L('A function whose Riemann sums approach one and the same number for every choice of partitions and sample points.', 'Fungsi yang jumlah Riemann-nya menuju satu bilangan yang sama untuk setiap pilihan partisi dan titik sampel.') },
     { term: L('Dummy variable', 'Peubah boneka'), definition: L('The variable of integration, whose letter can be changed without changing the value.', 'Peubah integrasi, yang hurufnya boleh diganti tanpa mengubah nilai.') },
     { term: L('Signed area', 'Luas bertanda'), definition: L('Area counted as positive above the axis and as negative below it.', 'Luas yang dihitung positif di atas sumbu dan negatif di bawahnya.') },
     { term: L('Upper and lower sum', 'Jumlah atas dan bawah'), definition: L('The sums built from the largest and from the smallest value of the function on each piece.', 'Jumlah yang disusun dari nilai terbesar dan dari nilai terkecil fungsi pada tiap bagian.') },

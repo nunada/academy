@@ -402,7 +402,7 @@ Itu luas lingkaran berjari-jari $\sqrt2$. Dengan memasangkan tiap permukaan deng
 $$V=\int_0^{1/a}2\pi x\cdot\frac1x\,dx=\frac{2\pi}{a},$$
 yaitu metode kulit silinder.
 
-- Ia menulis bahwa hasil itu mungkin tampak sulit dipercaya, lalu memberi bukti kedua dengan cara lama, metode exhaustion.
+- Ia menulis bahwa hasil itu mungkin tampak sulit dipercaya, lalu memberi bukti kedua dengan cara lama, metode penghabisan (exhaustion).
 - Bangun itu kini disebut terompet Torricelli atau terompet Gabriel; kedua nama itu bukan darinya.
 - **Seki Kōwa**, di Jepang abad ke-17, mempelajari cincin sisa bola yang dibor dan menamainya cincin busur.
 - **Abraham de Moivre** menjumpai integral lonceng pada 1733. Gagasan mengkuadratkannya untuk mencari nilainya berasal dari **Siméon Denis Poisson**.

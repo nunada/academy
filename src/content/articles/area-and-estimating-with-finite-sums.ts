@@ -57,7 +57,7 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**Approximate it first with shapes whose area you already know, and rectangles are the simplest choice.** School geometry gives formulas for triangles, trapeziums, circles and other fixed shapes. It has no formula for the region under an arbitrary curved line.
+            T`**Approximate it first with shapes whose area you already know, and rectangles are the simplest choice.** School geometry gives formulas for triangles, trapezoids, circles and other fixed shapes. It has no formula for the region under an arbitrary curved line.
 
 Take the region above the horizontal axis, below the graph of $f(x)=9-x^2$, between $x=0$ and $x=3$. Its top edge is a parabola, so it is neither a rectangle nor a triangle.
 
@@ -354,7 +354,7 @@ $$2\,(6+10+13+15+16+16)=152\ \text{m}$$
 
 If the speed never dropped between readings, the bike covered at least $120$ m and at most $152$ m. The middle value, $136$ m, is then wrong by at most $16$ m. Reading the speed twice as often would halve that uncertainty.
 
-A car works the same way: a table of speedometer readings gives the length of a road even when the odometer is broken. Distance is the area under the speed graph, which is why one method serves both problems.`,
+A car works the same way: a table of speedometer readings gives an estimate of the length of a road even when the odometer is broken. Distance is the area under the speed graph, which is why one method serves both problems.`,
             T`**Anggap kecepatannya tetap selama tiap selang waktu yang pendek, kalikan dengan lamanya selang, lalu jumlahkan hasil kalinya.** Jika yang ada hanya data pembacaan, tidak ada rumus yang bisa diolah, dan jumlah hingga adalah taksiran yang wajar.
 
 Sebuah motor berangkat dari lampu lalu lintas dan kecepatannya dibaca tiap $2$ detik:
@@ -373,7 +373,7 @@ $$2\,(6+10+13+15+16+16)=152\ \text{m}$$
 
 Jika kecepatannya tidak pernah turun di antara dua pembacaan, motor itu menempuh paling sedikit $120$ m dan paling banyak $152$ m. Nilai tengahnya, $136$ m, lalu meleset paling besar $16$ m. Membaca kecepatan dua kali lebih sering akan memotong ketidakpastian itu menjadi separuh.
 
-Mobil sama saja: tabel pembacaan spidometer memberi panjang jalan meskipun odometernya rusak. Jarak adalah luas di bawah grafik kecepatan, karena itu satu cara melayani dua masalah.`,
+Mobil sama saja: tabel pembacaan spidometer memberi taksiran panjang jalan meskipun odometernya rusak. Jarak adalah luas di bawah grafik kecepatan, karena itu satu cara melayani dua masalah.`,
           ),
         },
         { kind: 'widget', name: 'fsreadings' },
@@ -668,7 +668,7 @@ Archimedes of Syracuse used it with great skill. In Measurement of a Circle he t
 In China, Liu Hui in the third century approximated the circle by polygons whose number of sides he kept doubling.
 
 Calculus in the seventeenth century, with Newton and Leibniz, connected these sums to rates of change. In 1854 Bernhard Riemann gave a definition of the integral through sums with freely chosen points; it was published in 1868, and the sums carry his name.`,
-            T`**Para matematikawan Yunani, lebih dari dua ribu tahun lalu, dengan menjepit bangun lengkung di antara bangun sederhana yang luasnya bisa mereka hitung.** Tekniknya disebut metode penghabisan dan biasanya dikaitkan dengan Eudoksos dari Knidos, pada abad keempat SM.
+            T`**Para matematikawan Yunani melakukannya lebih dari dua ribu tahun lalu, dengan menjepit bangun lengkung di antara bangun sederhana yang luasnya bisa mereka hitung.** Tekniknya disebut metode penghabisan dan biasanya dikaitkan dengan Eudoksos dari Knidos, pada abad keempat SM.
 
 Archimedes dari Sirakusa memakainya dengan sangat mahir. Dalam Pengukuran Lingkaran ia menjepit lingkaran di antara segi banyak bersisi $96$ dan menunjukkan bahwa $\frac{223}{71}<\pi<\frac{22}{7}$. Dalam Kuadratur Parabola ia membuktikan aturan $\frac43$ yang dipakai di atas, dengan mengisi tembereng memakai segitiga yang makin kecil.
 

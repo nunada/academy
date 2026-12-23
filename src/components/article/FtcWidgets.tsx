@@ -516,7 +516,7 @@ export function FtNet() {
           {c.hi}
         </Mark>
       </svg>
-      <svg viewBox="0 0 360 124" role="img" aria-label={tc(L(`The ${text.amount.en} as time goes on; it ends at ${show(start + N)}.`, `${text.amount.id} seiring waktu; berakhir di ${show(start + N)}.`))} style={SVG_STYLE}>
+      <svg viewBox="0 0 360 124" role="img" aria-label={tc(L(`The ${text.amount.en} ${key === 'cost' ? 'as output grows' : 'as time goes on'}; it ends at ${show(start + N)}.`, `${text.amount.id} ${key === 'cost' ? 'saat produksi bertambah' : 'seiring waktu'}; berakhir di ${show(start + N)}.`))} style={SVG_STYLE}>
         <polyline points={line(xs, (q) => amount(c, s, q), X, YA)} fill="none" stroke="var(--fig-a)" strokeWidth={2.2} />
         <circle cx={X(s)} cy={YA(start)} r={3.4} fill="var(--surface)" stroke="var(--fig-muted)" strokeWidth={1.6} />
         <circle cx={X(T)} cy={YA(amount(c, s, T))} r={3.8} fill="var(--fig-result)" />
@@ -529,7 +529,7 @@ export function FtNet() {
           <Tex src={`${lang === 'id' ? NET_RATE_TEX[key].id : NET_RATE_TEX[key].en}`} />
         </p>
         <p>
-          {tc(text.net)}: <Tex src={`\\int_{${num(s, sep, 2)}}^{${num(T, sep, 2)}}\\text{rate}=${show(N)}`} /> <b>{unit}</b>
+          {tc(text.net)}: <Tex src={`\\int_{${num(s, sep, 2)}}^{${num(T, sep, 2)}}\\text{${lang === 'id' ? 'laju' : 'rate'}}=${show(N)}`} /> <b>{unit}</b>
         </p>
         {text.total !== null && (
           <p>

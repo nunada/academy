@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'rumus panjang busur kurva, panjang kurva, integral panjang busur, cara mencari panjang kurva, cara menghitung panjang kurva, fungsi panjang busur, diferensial panjang busur, panjang katenari, panjang rantai gantung, rektifikasi kurva, paradoks garis pantai, paradoks tangga, panjang busur parabola',
   },
   published: '2026-12-11',
-  updated: '2026-12-11',
+  updated: '2026-12-23',
   readingMinutes: 10,
   about: [
     { name: { en: 'Arc length', id: 'Panjang busur' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Arc_length', id: 'https://en.wikipedia.org/wiki/Arc_length' } },

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'integrasi dengan substitusi, metode substitusi u, aturan substitusi untuk integral, substitusi u pada integral tentu, cara memilih u pada substitusi, mengubah batas integral, integrasi aturan rantai terbalik, integral tan x, memeriksa antiturunan dengan menurunkan, perubahan peubah pada integral, du sama dengan g aksen x dx, mengintegralkan fungsi trigonometri dengan substitusi',
   },
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-23',
   readingMinutes: 12,
   about: [
     { name: { en: 'Integration by substitution', id: 'Integral substitusi' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Integration_by_substitution', id: 'https://id.wikipedia.org/wiki/Integral_substitusi' } },

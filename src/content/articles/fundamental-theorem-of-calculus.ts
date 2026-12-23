@@ -261,7 +261,7 @@ $$\int_a^b f(x)\,dx=F(b)-F(a)=\left[F(x)\right]_a^b$$
 
 $$F(b)-F(a)=\left(G(b)+C\right)-\left(G(a)+C\right)=G(b)-G(a)=\int_a^b f(t)\,dt-0.$$
 
-The value $G(a)=0$ is why the area function starts at nothing, and the constant $C$ cancels because it appears in both terms.`,
+Here $G(a)=0$, because no area has been collected yet at the starting point, and the constant $C$ cancels because it appears in both terms.`,
             T`**Cari sebarang antiturunan $F$ dari integran, lalu kurangkan nilainya di batas bawah dari nilainya di batas atas.**
 
 $$\int_a^b f(x)\,dx=F(b)-F(a)=\left[F(x)\right]_a^b$$
@@ -272,7 +272,7 @@ $$\int_a^b f(x)\,dx=F(b)-F(a)=\left[F(x)\right]_a^b$$
 
 $$F(b)-F(a)=\left(G(b)+C\right)-\left(G(a)+C\right)=G(b)-G(a)=\int_a^b f(t)\,dt-0.$$
 
-Nilai $G(a)=0$ adalah alasan fungsi luas dimulai dari nol, dan konstanta $C$ saling meniadakan karena muncul pada kedua suku.`,
+Di sini $G(a)=0$ karena di titik awal belum ada luas yang terkumpul, dan konstanta $C$ saling meniadakan karena muncul pada kedua suku.`,
           ),
         },
         {

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'teorema dasar kalkulus, teorema dasar kalkulus bagian 1, teorema dasar kalkulus bagian 2, turunan dari sebuah integral, teorema evaluasi integral tentu, menurunkan integral dengan batas variabel, fungsi akumulasi luas, mengapa integral dan turunan saling berkebalikan, teorema perubahan bersih, perpindahan dan jarak tempuh, bukti teorema dasar kalkulus, integral tanpa antiturunan elementer, menghitung integral tentu dengan antiturunan, teorema dasar kalkulus dengan python',
   },
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-23',
   readingMinutes: 14,
   about: [
     { name: { en: 'Fundamental theorem of calculus', id: 'Teorema dasar kalkulus' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus', id: 'https://id.wikipedia.org/wiki/Teorema_dasar_kalkulus' } },

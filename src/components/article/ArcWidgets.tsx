@@ -183,7 +183,7 @@ export function ArWalk() {
           <Tex src={`\\frac{ds}{dx}=${c.integrandTex}`} />
         </p>
         <p>
-          {tc(L(`Each of the ${PARTS} pieces is`, `Tiap dari ${PARTS} potongan panjangnya`))} <b>{txt(c.length / PARTS, sep, 4)}</b> {tc(L('long.', '.'))}
+          {tc(L(`Each of the ${PARTS} pieces is`, `Masing-masing dari ${PARTS} potongan panjangnya`))} <b>{txt(c.length / PARTS, sep, 4)}</b>{tc(L(' long.', '.'))}
         </p>
       </div>
     </Frame>
