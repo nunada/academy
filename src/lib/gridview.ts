@@ -86,25 +86,25 @@ export interface NonoFit extends BoardFit {
   font: number
 }
 
-/** The cells of a Nonogram line come in groups, with a thicker line between two groups to count by: groups of 5, 4 or 3 cells when the line splits into equal groups (6 is 3+3,
- *  8 is 4+4, 10 is 5+5, 12 is 4+4+4, 15 is 5+5+5). A line of 5 cells or fewer, or one that does not split evenly (7), has no thicker line: a group of 5 and a group of 2 would read as
- *  a mistake. The answer is the size of a group, or 0 for no thicker line. */
+/** The cells of a Nonogram line come in groups, with a slightly wider space between two groups to count by: groups of 5, 4 or 3 cells when the line splits into equal groups (6 is 3+3,
+ *  8 is 4+4, 10 is 5+5, 12 is 4+4+4, 15 is 5+5+5). A line of 5 cells or fewer, or one that does not split evenly (7), has no wider space: a group of 5 and a group of 2 would read as
+ *  a mistake. The answer is the size of a group, or 0 for none. */
 export function nonoGroup(n: number): number {
   if (n <= 5) return 0
   for (const g of [5, 4, 3]) if (n % g === 0) return g
   return 0
 }
-/** how many thicker lines cross a line of n cells */
+/** how many wider spaces cross a line of n cells */
 export const nonoSeps = (n: number): number => {
   const g = nonoGroup(n)
   return g ? n / g - 1 : 0
 }
-/** the width of a thicker line, in pixels: it stands in a narrow track of its own, between two cells, with the usual gap on both sides (so it never lies on a cell's border) */
+/** the width of the extra space between two groups, in pixels: an empty narrow track of its own, with the usual gap on both sides */
 export const NONO_SEP = 3
 
 /** The sizes of a Nonogram board, whose rows and columns have numbers of their own: `rowEm` is the width, in em, of the longest list of numbers beside a row, and `colCount` how many
  *  numbers the longest list above a column has (they are stacked). The numbers are drawn as large as 14 pixels and shrink to 10 before the cells do; a cell is 20 to 52 pixels.
- *  The thicker lines between the groups of cells (see nonoGroup) take their room first. */
+ *  The wider spaces between the groups of cells (see nonoGroup) take their room first. */
 export function fitNonoBoard(width: number, height: number, cols: number, rows: number, rowEm: number, colCount: number): NonoFit {
   const gap = 2
   const edge = width < 400 ? 4 : 8

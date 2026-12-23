@@ -66,8 +66,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
   const clueOfLine = (li: number): number[] => (li < h ? puzzle.rowClues[li] : puzzle.colClues[li - h])
   const rowEm = Math.max(...sideClues.map((li) => clueEm(clueOfLine(li))))
   const colCount = Math.max(...topClues.map((li) => clueOfLine(li).length))
-  // the cells come in equal groups, with a thicker line between two groups (8 is 4+4, 10 is 5+5, 12 is 4+4+4; see nonoGroup). Each thicker line has a narrow track of its own in the grid,
-  // so it never lies on a cell's border; the tracks are counted from 1, the numbers take the first one
+  // the cells come in equal groups, with a slightly wider space between two groups (8 is 4+4, 10 is 5+5, 12 is 4+4+4; see nonoGroup): an empty narrow track of its own in the grid,
+  // and no line is drawn in it, so where two spaces cross there is no thick cross on the board. The tracks are counted from 1, the numbers take the first one
   const gx = nonoGroup(cols)
   const gy = nonoGroup(rows)
   const colTrack = (c: number): number => 2 + c + (gx ? Math.floor(c / gx) : 0)
@@ -406,13 +406,6 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
                 {acrossLine(r).map((i, k) => cellBox(i, k, r))}
               </Fragment>
             ))}
-            {/* the thicker lines between the groups of cells, each in its own track: across the rows of cells, and along the columns of cells */}
-            {Array.from({ length: gx ? cols / gx - 1 : 0 }, (_, k) => (
-              <div key={`sx${k}`} className="ngsep" style={{ gridColumn: colTrack((k + 1) * gx) - 1, gridRow: '2 / -1' }} aria-hidden="true" />
-            ))}
-            {Array.from({ length: gy ? rows / gy - 1 : 0 }, (_, k) => (
-              <div key={`sy${k}`} className="ngsep" style={{ gridRow: rowTrack((k + 1) * gy) - 1, gridColumn: '2 / -1' }} aria-hidden="true" />
-            ))}
           </div>
         </div>
         <p className="sr-only" role="status" aria-live="polite">
@@ -441,8 +434,8 @@ function Board({ data, tier, index, hasNext, onExit, onNext, onSolved, best, sav
         </div>
         <p className="small muted nghelp">
           {t(
-            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed. A thicker line splits a large board into equal groups of 3, 4 or 5 cells, to count by.',
-            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi. Garis yang lebih tebal membagi papan besar menjadi kelompok 3, 4, atau 5 petak yang sama besar, untuk membantu menghitung.',
+            'Press a cell to fill it, press again to cross it (a cell you know is empty), again to clear it. You can drag across cells. The numbers beside a row and above a column are the runs of filled cells in it; they fade when the line shows them, and get a ring when the marks of the line can not be completed. On a large board a slightly wider space splits the cells into equal groups of 3, 4 or 5, to count by.',
+            'Tekan sebuah petak untuk mengisinya, tekan lagi untuk menyilangnya (petak yang kamu tahu kosong), lagi untuk menghapus tanda. Kamu bisa menggeser melintasi petak. Angka di samping baris dan di atas kolom adalah barisan petak terisi di dalamnya; angka memudar saat garisnya sudah menunjukkannya, dan diberi lingkaran bila tanda pada garis itu tidak mungkin dilengkapi. Pada papan besar, celah yang sedikit lebih lebar membagi petak menjadi kelompok 3, 4, atau 5 yang sama besar, untuk membantu menghitung.',
           )}
         </p>
       </PauseArea>

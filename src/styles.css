@@ -2608,8 +2608,8 @@ main:focus, .page:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .spc.flash { animation: none; } }
 
 /* ---- Nonograms. A filled cell is solid in the brand color and a crossed cell has an x (told apart by the shape, not by color); the numbers of a line fade when the line shows them and
-   get a ring only when it is a mistake. A thicker line between equal groups of cells (3, 4 or 5, see nonoGroup) helps counting; it stands in a narrow grid track of its own, so it never
-   lies on a cell's border or under the outline of the current cell. The tracks are set by the component. Red is only for a mistake. ---- */
+   get a ring only when it is a mistake. A slightly wider space between equal groups of cells (3, 4 or 5, see nonoGroup) helps counting: an empty narrow grid track, set by the
+   component, with no line drawn in it (lines that cross made a thick cross in the middle of the board). Red is only for a mistake. ---- */
 .nggame { max-width: 640px; }
 .nggame.wide, .gamepage .article-body > .nggame.wide { max-width: 960px; }
 .ngtier { margin: 14px 0 20px; }
@@ -2625,8 +2625,7 @@ main:focus, .page:focus { outline: none; }
 .ngboard:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .ngc { position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); border-radius: 4px; background: color-mix(in srgb, var(--text) 6%, var(--surface)); color: var(--muted); font-weight: 800; font-size: calc(var(--cell) * 0.6); line-height: 1; cursor: pointer; }
 .ngc.fill { background: var(--brand); border-color: var(--brand); }
-.ngsep { border-radius: 2px; background: var(--muted); pointer-events: none; }
-/* the outline of the current cell is drawn inside it, so that it does not cover the cells beside it or a thicker line */
+/* the outline of the current cell is drawn inside it, so that it does not cover the cells beside it */
 .ngc.cur { outline: 3px solid var(--text); outline-offset: -3px; z-index: 1; }
 .ngc.flash { animation: dmpulse 1s ease-in-out infinite; box-shadow: inset 0 0 0 4px var(--brand); }
 .ngc.won { cursor: default; }

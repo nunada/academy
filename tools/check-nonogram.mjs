@@ -438,7 +438,7 @@ for (const [rows, why] of [
     }
   }
   ok(G.fitNonoBoard(347, 800, 12, 12, 4.5, 5).cell >= 20, 'twelve columns on a phone keep cells of at least 20 pixels')
-  // the thicker lines split a line into equal groups, and a short line or one that does not split evenly has none
+  // the wider spaces split a line into equal groups, and a short line or one that does not split evenly has none
   const groups = { 5: 0, 6: 3, 7: 0, 8: 4, 10: 5, 12: 4, 15: 5 }
   for (const [n, g] of Object.entries(groups)) ok(G.nonoGroup(Number(n)) === g, `a line of ${n} cells is in groups of ${g || 'none'}`)
   for (const t of C.TIER_LIST)
@@ -483,7 +483,7 @@ ok(/\.ngc\.fill \{[^}]*background: var\(--brand\)/.test(block) && /\.ngc\.cross|
 // the game's screen: its part of the code
 const ui = read('src/components/games/NonogramGame.tsx')
 ok(/fitNonoBoard\(width, window\.innerHeight, cols, rows, rowEm, colCount\)/.test(ui), 'the board is fitted to the page')
-ok(/nonoGroup\(cols\)/.test(ui) && /nonoGroup\(rows\)/.test(ui) && /className="ngsep"/.test(ui) && !/% 5 ===/.test(ui), 'the thicker lines follow the groups of the size, in tracks of their own (not on a cell border after every fifth cell)')
+ok(/nonoGroup\(cols\)/.test(ui) && /nonoGroup\(rows\)/.test(ui) && !/className="ngsep"/.test(ui) && !/% 5 ===/.test(ui), 'the groups of the size are split by a wider space in tracks of their own, with no line drawn (crossing lines made a thick cross)')
 ok(/aria-live="polite"/.test(ui) && /role="application"/.test(ui) && /tabIndex=\{0\}/.test(ui), 'a screen reader hears the cell, its row numbers and its column numbers; the board takes the keys')
 ok(/key === 'f'/.test(ui) && /key === 'x'/.test(ui) && /key === 'z'/.test(ui) && /key === 'h'/.test(ui) && /key === 'r'/.test(ui) && /key === 'p'/.test(ui), 'the keys F X Z H R P')
 ok(!/\bgiven\b/.test(ui.replace(/Given/g, '')), 'the code has no "given" cell')
