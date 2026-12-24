@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'grafik fungsi trigonometri, grafik tan x, asimtot grafik tangen, grafik sec x, grafik csc x, grafik cot x, periode tangen, periode y = sin(bx), pergeseran fase sin(2x - 60), pergeseran horizontal dan bx - c, cara membuat sketsa grafik sinus, lima titik kunci gelombang, mencari persamaan dari grafik, a sin(b(x - c)) + d, jumlah dua gelombang sinus, apakah jumlahnya periodik, frekuensi layangan, mencocokkan gelombang sinus dengan data, regresi sinusoidal, bentuk gelombang tegangan listrik, pasang surut sebagai gelombang sinus, grafik kebalikan',
   },
   published: '2026-10-27',
-  updated: '2026-12-24',
+  updated: '2026-12-25',
   readingMinutes: 20,
   about: [
     { name: { en: 'Sine wave', id: 'Gelombang sinus' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Sine_wave', id: 'https://en.wikipedia.org/wiki/Sine_wave' } },

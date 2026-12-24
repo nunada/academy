@@ -264,7 +264,7 @@ ${table(['power'], ID_L, ID_R)}
 
 ${table(['product'], EN_L, EN_R)}
 
-**Sum to product.** Write the angles as $x=\frac{u+v}{2}+\frac{u-v}{2}$ and $y=\frac{u+v}{2}-\frac{u-v}{2}$ in the product formulas, and a sum of two sines or cosines becomes a product:
+**Sum to product.** In the product formulas, put $\frac{x+y}{2}$ in place of $x$ and $\frac{x-y}{2}$ in place of $y$. The sum of these two angles is $x$ and their difference is $y$, so a sum of two sines or cosines becomes a product:
 
 ${table(['sumproduct'], EN_L, EN_R)}
 
@@ -272,14 +272,14 @@ ${table(['sumproduct'], EN_L, EN_R)}
 
 $$a\sin x+b\cos x=R\sin x\cos\varphi+R\cos x\sin\varphi=R\sin(x+\varphi),$$
 
-by the sum formula. Squaring and adding the two conditions gives $R^2=a^2+b^2$, so $R=\sqrt{a^2+b^2}$, and $\varphi=\operatorname{atan2}(b,a)$. For example $3\sin x+4\cos x=5\sin(x+53.13^\circ)$, because $R=\sqrt{9+16}=5$.
+by the sum formula. Squaring and adding the two conditions gives $R^2=a^2+b^2$, so $R=\sqrt{a^2+b^2}$, and $\varphi=\operatorname{atan2}(b,a)$. For example $3\sin x+4\cos x\approx5\sin(x+53.13^\circ)$, because $R=\sqrt{9+16}=5$.
 
 This does three jobs. **The largest and smallest values** of $a\sin x+b\cos x$ are $\pm R$ (here $\pm5$). **An equation** such as $3\sin x+4\cos x=2.5$ becomes the basic equation $\sin(x+53.13^\circ)=0.5$, whose solutions are $x+53.13^\circ=30^\circ$ or $150^\circ$ (plus whole turns), so $x\approx336.87^\circ$ or $96.87^\circ$ between $0^\circ$ and $360^\circ$ (more such equations are solved in [the article on trigonometric equations](article:trigonometric-equations#use-identities)). **Two waves of the same frequency** add up to another wave of that frequency, which is how alternating currents and sound waves combine. Try other values of $a$ and $b$ below.`,
             T`**Menjumlahkan dan mengurangkan rumus jumlah dan selisih mengubah hasil kali sinus dan kosinus menjadi jumlah, dan kebalikannya mengubah jumlah menjadi hasil kali.** Jumlahkan $\sin(x+y)=\sin x\cos y+\cos x\sin y$ dan $\sin(x-y)=\sin x\cos y-\cos x\sin y$: suku kedua saling menghilangkan dan $\sin(x+y)+\sin(x-y)=2\sin x\cos y$. Tiga yang lain diperoleh dengan cara yang sama.
 
 ${table(['product'], ID_L, ID_R)}
 
-**Jumlah menjadi hasil kali.** Tulis sudut-sudutnya sebagai $x=\frac{u+v}{2}+\frac{u-v}{2}$ dan $y=\frac{u+v}{2}-\frac{u-v}{2}$ dalam rumus hasil kali, dan jumlah dua sinus atau kosinus menjadi hasil kali:
+**Jumlah menjadi hasil kali.** Dalam rumus hasil kali, ganti $x$ dengan $\frac{x+y}{2}$ dan $y$ dengan $\frac{x-y}{2}$. Jumlah kedua sudut itu adalah $x$ dan selisihnya $y$, sehingga jumlah dua sinus atau kosinus menjadi hasil kali:
 
 ${table(['sumproduct'], ID_L, ID_R)}
 
@@ -287,7 +287,7 @@ ${table(['sumproduct'], ID_L, ID_R)}
 
 $$a\sin x+b\cos x=R\sin x\cos\varphi+R\cos x\sin\varphi=R\sin(x+\varphi),$$
 
-menurut rumus jumlah. Mengkuadratkan dan menjumlahkan kedua syarat memberi $R^2=a^2+b^2$, jadi $R=\sqrt{a^2+b^2}$, dan $\varphi=\operatorname{atan2}(b,a)$. Misalnya $3\sin x+4\cos x=5\sin(x+53{,}13^\circ)$, karena $R=\sqrt{9+16}=5$.
+menurut rumus jumlah. Mengkuadratkan dan menjumlahkan kedua syarat memberi $R^2=a^2+b^2$, jadi $R=\sqrt{a^2+b^2}$, dan $\varphi=\operatorname{atan2}(b,a)$. Misalnya $3\sin x+4\cos x\approx5\sin(x+53{,}13^\circ)$, karena $R=\sqrt{9+16}=5$.
 
 Ini melakukan tiga pekerjaan. **Nilai terbesar dan terkecil** $a\sin x+b\cos x$ adalah $\pm R$ (di sini $\pm5$). **Persamaan** seperti $3\sin x+4\cos x=2{,}5$ menjadi persamaan dasar $\sin(x+53{,}13^\circ)=0{,}5$, yang penyelesaiannya $x+53{,}13^\circ=30^\circ$ atau $150^\circ$ (ditambah putaran penuh), sehingga $x\approx336{,}87^\circ$ atau $96{,}87^\circ$ di antara $0^\circ$ dan $360^\circ$ (persamaan semacam ini lebih banyak diselesaikan di [artikel tentang persamaan trigonometri](article:trigonometric-equations#use-identities)). **Dua gelombang berfrekuensi sama** menjumlah menjadi gelombang lain berfrekuensi itu, begitulah arus bolak-balik dan gelombang bunyi bergabung. Coba nilai $a$ dan $b$ yang lain di bawah.`,
           ),
@@ -411,10 +411,10 @@ Memangkatkan memberi rumus de Moivre, $(\cos x+i\sin x)^n=\cos nx+i\sin nx$. Unt
           text: L(
             T`**A program checks an identity by sampling: evaluate both sides at many angles and report the largest difference, which should be around $10^{-16}$ for a true identity and large for a false one.** Three details matter. Convert degrees to radians before calling ´sin´ and ´cos´. Compare with a tolerance such as $10^{-12}$ rather than ´==´. And skip the angles where a side is undefined (´tan´ at $90^\circ$ or a division by zero) rather than calling them differences.
 
-The programs below measure the largest gap for four claims: $\sin^2x+\cos^2x=1$, $\sin2x=2\sin x\cos x$, the false $\sin2x=2\sin x$, and $3\sin x+4\cos x=5\sin(x+53.13^\circ)$. They print whether the gap is below the tolerance (true for the identities), and for the false one the size of the gap and where it is largest ($2.5981$ at $120^\circ$). For symbolic proofs of the same statements, use a computer algebra system such as SymPy: it can simplify one side into the other, which a numeric sample never can.`,
+The programs below measure the largest gap for four claims: $\sin^2x+\cos^2x=1$, $\sin2x=2\sin x\cos x$, the false $\sin2x=2\sin x$, and $3\sin x+4\cos x=5\sin(x+\varphi)$ with $\varphi=\operatorname{atan2}(4,3)\approx53.13^\circ$. They print whether the gap is below the tolerance (true for the identities), and for the false one the size of the gap and where it is largest ($2.5981$ at $120^\circ$). For symbolic proofs of the same statements, use a computer algebra system such as SymPy: it can simplify one side into the other, which a numeric sample never can.`,
             T`**Program memeriksa identitas dengan cuplikan: hitung kedua ruas pada banyak sudut dan laporkan selisih terbesar, yang seharusnya sekitar $10^{-16}$ untuk identitas yang benar dan besar untuk yang salah.** Tiga hal penting. Ubah derajat ke radian sebelum memanggil ´sin´ dan ´cos´. Bandingkan dengan toleransi seperti $10^{-12}$ alih-alih ´==´. Dan lewati sudut yang salah satu ruasnya tak terdefinisi (´tan´ pada $90^\circ$ atau pembagian dengan nol) alih-alih menyebutnya perbedaan.
 
-Program di bawah mengukur selisih terbesar untuk empat klaim: $\sin^2x+\cos^2x=1$, $\sin2x=2\sin x\cos x$, yang salah $\sin2x=2\sin x$, dan $3\sin x+4\cos x=5\sin(x+53{,}13^\circ)$. Mereka mencetak apakah selisihnya di bawah toleransi (benar untuk identitas), dan untuk yang salah besar selisih dan tempat terbesarnya ($2{,}5981$ pada $120^\circ$). Untuk pembuktian simbolik atas pernyataan yang sama, pakai sistem aljabar komputer seperti SymPy: ia dapat menyederhanakan satu ruas menjadi ruas lain, yang tidak pernah dapat dilakukan cuplikan numerik.`,
+Program di bawah mengukur selisih terbesar untuk empat klaim: $\sin^2x+\cos^2x=1$, $\sin2x=2\sin x\cos x$, yang salah $\sin2x=2\sin x$, dan $3\sin x+4\cos x=5\sin(x+\varphi)$ dengan $\varphi=\operatorname{atan2}(4,3)\approx53{,}13^\circ$. Mereka mencetak apakah selisihnya di bawah toleransi (benar untuk identitas), dan untuk yang salah besar selisih dan tempat terbesarnya ($2{,}5981$ pada $120^\circ$). Untuk pembuktian simbolik atas pernyataan yang sama, pakai sistem aljabar komputer seperti SymPy: ia dapat menyederhanakan satu ruas menjadi ruas lain, yang tidak pernah dapat dilakukan cuplikan numerik.`,
           ),
         },
         {
@@ -692,7 +692,7 @@ int main() {
             kind: 'math',
             id: 'p5',
             hints: [L(T`$R=\sqrt{a^2+b^2}$.`, T`$R=\sqrt{a^2+b^2}$.`), L(T`$\sqrt{36+64}$.`, T`$\sqrt{36+64}$.`)],
-            explain: L(T`$R=\sqrt{6^2+8^2}=10$, so $6\sin x+8\cos x=10\sin(x+53.13^\circ)$.`, T`$R=\sqrt{6^2+8^2}=10$, jadi $6\sin x+8\cos x=10\sin(x+53{,}13^\circ)$.`),
+            explain: L(T`$R=\sqrt{6^2+8^2}=10$, so $6\sin x+8\cos x\approx10\sin(x+53.13^\circ)$.`, T`$R=\sqrt{6^2+8^2}=10$, jadi $6\sin x+8\cos x\approx10\sin(x+53{,}13^\circ)$.`),
             prompt: L(T`What is $R$ in $6\sin x+8\cos x=R\sin(x+\varphi)$?`, T`Berapa $R$ dalam $6\sin x+8\cos x=R\sin(x+\varphi)$?`),
             given: String.raw`R=v`,
             blanks: [{ label: 'R =', answer: 10 }],
@@ -937,8 +937,8 @@ int main() {
     {
       q: L('How do you turn a sin x + b cos x into a single sine?', 'Bagaimana mengubah a sin x + b cos x menjadi satu sinus?'),
       a: L(
-        'Write it as R sin of x plus phi, where R is the square root of a squared plus b squared and phi is atan2 of b and a. For example 3 sin x plus 4 cos x equals 5 sin of x plus 53.13 degrees.',
-        'Tulis sebagai R sin dari x tambah phi, dengan R akar dari a kuadrat tambah b kuadrat dan phi atan2 dari b dan a. Misalnya 3 sin x tambah 4 cos x sama dengan 5 sin dari x tambah 53,13 derajat.',
+        'Write it as R sin of x plus phi, where R is the square root of a squared plus b squared and phi is atan2 of b and a. For example 3 sin x plus 4 cos x equals 5 sin of x plus about 53.13 degrees.',
+        'Tulis sebagai R sin dari x tambah phi, dengan R akar dari a kuadrat tambah b kuadrat dan phi atan2 dari b dan a. Misalnya 3 sin x tambah 4 cos x sama dengan 5 sin dari x tambah sekitar 53,13 derajat.',
       ),
     },
     {
@@ -953,7 +953,7 @@ int main() {
   references: [
     { title: 'Handbook of Mathematical Functions (section 4.3, circular functions)', author: 'Milton Abramowitz, Irene A. Stegun', year: 1964, source: 'National Bureau of Standards' },
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'Precalculus: Mathematics for Calculus (chapters on analytic trigonometry)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
     { title: 'Ptolemy\'s Almagest (translated and annotated)', author: 'G. J. Toomer', year: 1984, source: 'Springer' },
     { title: 'A History of Mathematics (3rd ed.)', author: 'Carl B. Boyer, Uta C. Merzbach', year: 2011, source: 'Wiley' },

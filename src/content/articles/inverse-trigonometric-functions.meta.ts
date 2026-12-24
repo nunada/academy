@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'fungsi trigonometri invers, arcsin, arccos, arctan, arccot, arcsec, arccsc, sin invers, turunan arcsin, turunan arctan, turunan arcsec, turunan invers sinus, turunan invers tangen, domain dan jangkauan arkus sinus, arcsin dari sin x, cos dari arcsin x, segitiga acuan, identitas kofungsi trigonometri invers, satu per satu tambah x kuadrat, satu per akar satu kurang x kuadrat, sudut pandang terbesar, limit arctan tak hingga, sympy asin atan',
   },
   published: '2026-10-18',
-  updated: '2026-12-22',
+  updated: '2026-12-25',
   readingMinutes: 13,
   about: [
     { name: { en: 'Inverse trigonometric functions', id: 'Fungsi invers trigonometri' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Inverse_trigonometric_functions', id: 'https://id.wikipedia.org/wiki/Fungsi_invers_trigonometri' } },

@@ -304,8 +304,8 @@ Dua hal praktis. Simpan nilai penuh $k$ di kalkulator, dan pakai data yang *dibe
             T`**Two sides and an angle opposite one of them (SSA) can give no triangle, one or two, because the sine of the unknown angle has two answers between $0^\circ$ and $180^\circ$, $B$ and $180^\circ-B$, and each one is a triangle only if it leaves room for the third angle.** Say $a$, $b$ and $A$ are given. The law of sines gives $\sin B=\frac{b\sin A}{a}$. Three things can happen.
 
 - If $\frac{b\sin A}{a}>1$, no angle has that sine: **no triangle**. The side $a$ is too short to reach.
-- If the value is exactly $1$, $B=90^\circ$: **one right triangle**.
-- Otherwise there are two angles, $B_1=\arcsin\left(\frac{b\sin A}{a}\right)$ (the acute one, the only one that a calculator reports) and $B_2=180^\circ-B_1$ (obtuse). The second one is a triangle only if $A+B_2<180^\circ$.
+- If the value is exactly $1$, $B=90^\circ$: **one right triangle** when $A$ is acute, and none when $A$ is $90^\circ$ or more.
+- Otherwise there are two angles, $B_1=\arcsin\left(\frac{b\sin A}{a}\right)$ (the acute one, the only one that a calculator reports) and $B_2=180^\circ-B_1$ (obtuse). Each one is a triangle only if $A$ plus that angle is less than $180^\circ$. When $A$ is acute, $B_1$ always fits, so only $B_2$ needs checking; when $A$ is $90^\circ$ or more, $B_2$ never fits.
 
 The picture shows it. Put $A$ at the origin with a ray going right, and $C$ at distance $b$ from $A$ at the angle $A$. The unknown vertex $B$ is on the ray at distance $a$ from $C$: that is where the circle of radius $a$ around $C$ meets the ray. A circle and a ray can meet in $0$, $1$ or $2$ points, and the height of $C$ above the ray, $h=b\sin A$, decides which.
 
@@ -317,8 +317,8 @@ The ambiguity is exactly the equation $\sin x=k$ of [the article on trigonometri
             T`**Dua sisi dan sudut di depan salah satunya (SSA) dapat memberi tak ada segitiga, satu, atau dua, karena sinus sudut yang tak diketahui punya dua jawaban di antara $0^\circ$ dan $180^\circ$, yaitu $B$ dan $180^\circ-B$, dan masing-masing menjadi segitiga hanya bila menyisakan ruang untuk sudut ketiga.** Misalkan $a$, $b$, dan $A$ diberikan. Aturan sinus memberi $\sin B=\frac{b\sin A}{a}$. Tiga hal dapat terjadi.
 
 - Bila $\frac{b\sin A}{a}>1$, tak ada sudut dengan sinus itu: **tidak ada segitiga**. Sisi $a$ terlalu pendek untuk mencapai.
-- Bila nilainya tepat $1$, $B=90^\circ$: **satu segitiga siku-siku**.
-- Selain itu ada dua sudut, $B_1=\arcsin\left(\frac{b\sin A}{a}\right)$ (yang lancip, satu-satunya yang dilaporkan kalkulator) dan $B_2=180^\circ-B_1$ (tumpul). Yang kedua menjadi segitiga hanya bila $A+B_2<180^\circ$.
+- Bila nilainya tepat $1$, $B=90^\circ$: **satu segitiga siku-siku** bila $A$ lancip, dan tidak ada bila $A$ $90^\circ$ atau lebih.
+- Selain itu ada dua sudut, $B_1=\arcsin\left(\frac{b\sin A}{a}\right)$ (yang lancip, satu-satunya yang dilaporkan kalkulator) dan $B_2=180^\circ-B_1$ (tumpul). Masing-masing menjadi segitiga hanya bila $A$ ditambah sudut itu kurang dari $180^\circ$. Bila $A$ lancip, $B_1$ selalu memenuhi, jadi hanya $B_2$ yang perlu diperiksa; bila $A$ $90^\circ$ atau lebih, $B_2$ tidak pernah memenuhi.
 
 Gambarnya menunjukkan hal itu. Letakkan $A$ di titik asal dengan sinar ke kanan, dan $C$ pada jarak $b$ dari $A$ dengan sudut $A$. Titik sudut $B$ yang belum diketahui berada pada sinar dengan jarak $a$ dari $C$: itulah tempat lingkaran berjari-jari $a$ di sekitar $C$ memotong sinar. Lingkaran dan sinar dapat bertemu di $0$, $1$, atau $2$ titik, dan tinggi $C$ di atas sinar, $h=b\sin A$, menentukan yang mana.
 
@@ -371,14 +371,14 @@ $$\frac{PT}{\sin\beta}=\frac{L}{\sin\gamma}\quad\Rightarrow\quad PT=\frac{L\sin\
 
 **Example.** $L=100$ m, $\alpha=60^\circ$ and $\beta=70^\circ$. Then $\gamma=50^\circ$, $PT=\frac{100\sin70^\circ}{\sin50^\circ}=122.67$ m, $QT=\frac{100\sin60^\circ}{\sin50^\circ}=113.05$ m and the river is $h=122.67\sin60^\circ=106.23$ m wide. No one crossed the water.
 
-**How good is the answer?** The angles are read with an instrument, and every reading is a little off. If each of the two angles may be wrong by $1^\circ$, the width above could be anywhere from $101.6$ m to $111.3$ m, about $5\%$ either way. The error depends on the shape of the triangle: with $\alpha=\beta=85^\circ$ the lines of sight are nearly parallel, the angle at the tree is only $10^\circ$ and the same $1^\circ$ error can change the answer by $25\%$; with $\alpha=\beta=45^\circ$, a right angle at the tree, it is only $3.6\%$. A surveyor therefore chooses the baseline so that the two lines of sight cross at a healthy angle, near $90^\circ$. The method is older than any instrument: Thales' shadow measurement used similar triangles, as in [the article on triangles](article:triangles#congruence-similarity), and triangulation uses angles instead of shadows. Try your own baseline and angles below.`,
+**How good is the answer?** The angles are read with an instrument, and every reading is a little off. If each of the two angles may be wrong by $1^\circ$, the width above could be anywhere from $101.6$ m to $111.3$ m, about $5\%$ either way. The error depends on the shape of the triangle: with $\alpha=\beta=85^\circ$ the lines of sight are nearly parallel, the angle at the tree is only $10^\circ$ and the same $1^\circ$ error can change the answer by $25\%$; with $\alpha=\beta=45^\circ$, a right angle at the tree, it is only $3.6\%$. A surveyor therefore chooses the baseline so that the two lines of sight cross at a healthy angle, near $90^\circ$. The idea behind it is very old: Thales' shadow measurement used similar triangles, as in [the article on triangles](article:triangles#congruence-similarity), and triangulation uses angles instead of shadows. Try your own baseline and angles below.`,
             T`**Untuk mengukur jarak yang tak dapat dilalui, ukur garis dasar yang dapat dilalui dan dua sudut, dan aturan sinus mengerjakan sisanya; inilah triangulasi.** Sebuah pohon $T$ berdiri di tepi seberang. Di tepimu kamu menandai dua titik $P$ dan $Q$ yang berjarak $L$ yang diketahui, dan dari masing-masing kamu membaca sudut antara garis dasar dan garis pandang ke pohon, $\alpha$ di $P$ dan $\beta$ di $Q$. Ketiga sudut segitiga $PQT$ berjumlah $180^\circ$, sehingga sudut di pohon adalah $\gamma=180^\circ-\alpha-\beta$, dan aturan sinus memasangkan sisi $L$ dengan sudut $\gamma$:
 $$\frac{PT}{\sin\beta}=\frac{L}{\sin\gamma}\quad\Rightarrow\quad PT=\frac{L\sin\beta}{\sin(\alpha+\beta)},\qquad QT=\frac{L\sin\alpha}{\sin(\alpha+\beta)}.$$
 (karena $\sin\gamma=\sin(180^\circ-\alpha-\beta)=\sin(\alpha+\beta)$). Lebar sungai adalah jarak tegak lurus dari $T$ ke garis dasar, $h=PT\sin\alpha$.
 
 **Contoh.** $L=100$ m, $\alpha=60^\circ$, dan $\beta=70^\circ$. Maka $\gamma=50^\circ$, $PT=\frac{100\sin70^\circ}{\sin50^\circ}=122{,}67$ m, $QT=\frac{100\sin60^\circ}{\sin50^\circ}=113{,}05$ m dan lebar sungai $h=122{,}67\sin60^\circ=106{,}23$ m. Tak seorang pun menyeberangi air.
 
-**Seberapa baik jawabannya?** Sudutnya dibaca dengan alat, dan setiap bacaan sedikit meleset. Bila tiap dari kedua sudut boleh salah $1^\circ$, lebar di atas dapat berada di mana pun dari $101{,}6$ m sampai $111{,}3$ m, sekitar $5\%$ ke tiap arah. Galatnya bergantung pada bentuk segitiga: dengan $\alpha=\beta=85^\circ$ garis pandang hampir sejajar, sudut di pohon hanya $10^\circ$ dan galat $1^\circ$ yang sama dapat mengubah jawaban sebesar $25\%$; dengan $\alpha=\beta=45^\circ$, sudut siku-siku di pohon, hanya $3{,}6\%$. Karena itu seorang juru ukur memilih garis dasar sehingga kedua garis pandang berpotongan pada sudut yang sehat, dekat $90^\circ$. Metode ini lebih tua dari alat mana pun: pengukuran bayangan oleh Thales memakai segitiga sebangun, seperti dalam [artikel tentang segitiga](article:triangles#congruence-similarity), dan triangulasi memakai sudut alih-alih bayangan. Coba garis dasar dan sudutmu sendiri di bawah.`,
+**Seberapa baik jawabannya?** Sudutnya dibaca dengan alat, dan setiap bacaan sedikit meleset. Bila tiap dari kedua sudut boleh salah $1^\circ$, lebar di atas dapat berada di mana pun dari $101{,}6$ m sampai $111{,}3$ m, sekitar $5\%$ ke tiap arah. Galatnya bergantung pada bentuk segitiga: dengan $\alpha=\beta=85^\circ$ garis pandang hampir sejajar, sudut di pohon hanya $10^\circ$ dan galat $1^\circ$ yang sama dapat mengubah jawaban sebesar $25\%$; dengan $\alpha=\beta=45^\circ$, sudut siku-siku di pohon, hanya $3{,}6\%$. Karena itu seorang juru ukur memilih garis dasar sehingga kedua garis pandang berpotongan pada sudut yang sehat, dekat $90^\circ$. Gagasan di baliknya sudah sangat tua: pengukuran bayangan oleh Thales memakai segitiga sebangun, seperti dalam [artikel tentang segitiga](article:triangles#congruence-similarity), dan triangulasi memakai sudut alih-alih bayangan. Coba garis dasar dan sudutmu sendiri di bawah.`,
           ),
         },
         FIG_SURVEY,
@@ -970,11 +970,11 @@ int main() {
 
   references: [
     { title: 'Precalculus: Mathematics for Calculus (chapters on the law of sines and the law of cosines)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },
     { title: 'A History of Mathematics (3rd ed.)', author: 'Carl B. Boyer, Uta C. Merzbach', year: 2011, source: 'Wiley' },
     { title: 'De triangulis omnimodis', author: 'Johannes Regiomontanus', year: 1533, source: 'Johannes Petreius, Nuremberg' },
-    { title: 'Eratosthenes Batavus', author: 'Willebrord Snellius', year: 1617, source: 'Elzevir, Leiden' },
+    { title: 'Eratosthenes Batavus', author: 'Willebrord Snellius', year: 1617, source: 'Jodocus à Colster, Leiden' },
     { title: 'The Great Arc', author: 'John Keay', year: 2000, source: 'HarperCollins' },
   ],
 

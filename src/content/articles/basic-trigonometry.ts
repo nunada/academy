@@ -1232,7 +1232,7 @@ int main() {
 
   references: [
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'Precalculus: Mathematics for Calculus (chapters on trigonometric functions)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
     { title: 'A History of Mathematics (3rd ed.)', author: 'Carl B. Boyer, Uta C. Merzbach', year: 2011, source: 'Wiley' },
     { title: 'Ptolemy\'s Almagest (translated and annotated)', author: 'G. J. Toomer', year: 1984, source: 'Springer' },

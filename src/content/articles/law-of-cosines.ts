@@ -945,7 +945,7 @@ int main() {
 
   references: [
     { title: 'Precalculus: Mathematics for Calculus (chapters on the law of sines and the law of cosines)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },
     { title: 'The Thirteen Books of Euclid\'s Elements (Book II, Propositions 12 and 13)', author: 'Thomas L. Heath (translator)', year: 1956, source: 'Dover' },
     { title: 'A History of Mathematics (3rd ed.)', author: 'Carl B. Boyer, Uta C. Merzbach', year: 2011, source: 'Wiley' },

@@ -1145,7 +1145,7 @@ int main() {
   references: [
     { title: 'Precalculus: Mathematics for Calculus (chapters on trigonometric functions of real numbers and graphs)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'A History of Mathematics (3rd ed.)', author: 'Carl B. Boyer, Uta C. Merzbach', year: 2011, source: 'Wiley' },
     { title: 'Introductio in analysin infinitorum', author: 'Leonhard Euler', year: 1748, source: 'Marcum-Michaelem Bousquet' },
     { title: 'Théorie analytique de la chaleur', author: 'Joseph Fourier', year: 1822, source: 'Firmin Didot' },

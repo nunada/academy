@@ -17,8 +17,8 @@ const T = (s: TemplateStringsArray): string =>
 
 export const body: ArticleBody = {
   answer: L(
-    T`**The derivative of sine is cosine and the derivative of cosine is minus sine, for angles in radians: $\frac{d}{dx}\sin x=\cos x$ and $\frac{d}{dx}\cos x=-\sin x$.** The other four follow from the quotient rule: $\tan'x=\sec^2x$, $\cot'x=-\csc^2x$, $\sec'x=\sec x\tan x$ and $\csc'x=-\csc x\cot x$. Everything rests on two limits, $\frac{\sin h}{h}\to1$ and $\frac{\cos h-1}{h}\to0$, which are true only when $h$ is measured in radians.`,
-    T`**Turunan sinus adalah kosinus dan turunan kosinus adalah minus sinus, untuk sudut dalam radian: $\frac{d}{dx}\sin x=\cos x$ dan $\frac{d}{dx}\cos x=-\sin x$.** Keempat fungsi lainnya mengikuti dari aturan hasil bagi: $\tan'x=\sec^2x$, $\cot'x=-\csc^2x$, $\sec'x=\sec x\tan x$, dan $\csc'x=-\csc x\cot x$. Semuanya bertumpu pada dua limit, $\frac{\sin h}{h}\to1$ dan $\frac{\cos h-1}{h}\to0$, yang hanya benar bila $h$ diukur dalam radian.`,
+    T`**The derivative of sine is cosine and the derivative of cosine is minus sine, for angles in radians: $\frac{d}{dx}\sin x=\cos x$ and $\frac{d}{dx}\cos x=-\sin x$.** The other four follow from the quotient rule: $\tan'x=\sec^2x$, $\cot'x=-\csc^2x$, $\sec'x=\sec x\tan x$ and $\csc'x=-\csc x\cot x$. Everything rests on two limits, $\frac{\sin h}{h}\to1$ and $\frac{\cos h-1}{h}\to0$, with $h$ in radians; in degrees the first one fails.`,
+    T`**Turunan sinus adalah kosinus dan turunan kosinus adalah minus sinus, untuk sudut dalam radian: $\frac{d}{dx}\sin x=\cos x$ dan $\frac{d}{dx}\cos x=-\sin x$.** Keempat fungsi lainnya mengikuti dari aturan hasil bagi: $\tan'x=\sec^2x$, $\cot'x=-\csc^2x$, $\sec'x=\sec x\tan x$, dan $\csc'x=-\csc x\cot x$. Semuanya bertumpu pada dua limit, $\frac{\sin h}{h}\to1$ dan $\frac{\cos h-1}{h}\to0$, dengan $h$ dalam radian; dalam derajat limit pertama tidak berlaku.`,
   ),
 
   keyPoints: [
@@ -80,7 +80,7 @@ As $h\to0^+$ the cosine tends to $1$, so the squeeze theorem forces $\frac{\sin 
 $$\frac{\cos h-1}{h}=-\frac{(1-\cos h)(1+\cos h)}{h\,(1+\cos h)}$$
 $$=-\frac{\sin^2h}{h\,(1+\cos h)}$$
 $$=-\frac{\sin h}{h}\cdot\frac{\sin h}{1+\cos h}.$$
-The first factor tends to $1$ and the second to $\frac{0}{2}=0$, so the product tends to $0$. The same bound shows it quickly: $0\le\frac{1-\cos h}{h}<\frac h2$.
+The first factor tends to $1$ and the second to $\frac{0}{2}=0$, so the product tends to $0$. The same bound shows it quickly: $\left|\frac{1-\cos h}{h}\right|<\frac{|h|}{2}$ for $h\ne0$.
 
 **Three limits that follow.**
 
@@ -114,7 +114,7 @@ Saat $h\to0^+$ kosinus menuju $1$, sehingga teorema apit memaksa $\frac{\sin h}{
 $$\frac{\cos h-1}{h}=-\frac{(1-\cos h)(1+\cos h)}{h\,(1+\cos h)}$$
 $$=-\frac{\sin^2h}{h\,(1+\cos h)}$$
 $$=-\frac{\sin h}{h}\cdot\frac{\sin h}{1+\cos h}.$$
-Faktor pertama menuju $1$ dan faktor kedua menuju $\frac{0}{2}=0$, sehingga hasil kalinya menuju $0$. Batas yang sama menunjukkannya dengan cepat: $0\le\frac{1-\cos h}{h}<\frac h2$.
+Faktor pertama menuju $1$ dan faktor kedua menuju $\frac{0}{2}=0$, sehingga hasil kalinya menuju $0$. Batas yang sama menunjukkannya dengan cepat: $\left|\frac{1-\cos h}{h}\right|<\frac{|h|}{2}$ untuk $h\ne0$.
 
 **Tiga limit yang mengikuti.**
 
@@ -250,7 +250,7 @@ Kedua fungsi terdiferensialkan di mana-mana, sehingga keduanya kontinu di mana-m
 | $\sec x$ | $\sec x\tan x$ |
 | $\csc x$ | $-\csc x\cot x$ |
 
-**What the slopes say.** Since $\cos^2x\le1$, the slope $\sec^2x$ of the tangent is never below $1$: the tangent function always rises, is flattest at the origin, where $\sec^2 0=1$, and gets steeper without bound near each vertical asymptote. At $x=\frac{\pi}{4}$ it is $\sec^2\frac{\pi}{4}=2$, so the tangent line of $y=\tan x$ there passes through $\left(\frac{\pi}{4},1\right)$ with slope $2$. The cotangent is its mirror image, always falling, with slope at most $-1$. The slope $\sec x\tan x$ of the secant is $0$ at the multiples of $\pi$, where the secant is $\pm1$.
+**What the slopes say.** Since $\cos^2x\le1$, the slope $\sec^2x$ of the tangent is never below $1$: the tangent rises on every interval where it is defined, is flattest at the origin, where $\sec^2 0=1$, and gets steeper without bound near each vertical asymptote. At $x=\frac{\pi}{4}$ it is $\sec^2\frac{\pi}{4}=2$, so the tangent line of $y=\tan x$ there passes through $\left(\frac{\pi}{4},1\right)$ with slope $2$. The cotangent is its mirror image, falling on every interval where it is defined, with slope at most $-1$. The slope $\sec x\tan x$ of the secant is $0$ at the multiples of $\pi$, where the secant is $\pm1$.
 
 **Horizontal tangents.** Where does $y=x+2\sin x$ have a horizontal tangent on $0\le x\le2\pi$? Set $y'=1+2\cos x=0$, so $\cos x=-\frac12$, which gives $x=\frac{2\pi}{3}$ and $x=\frac{4\pi}{3}$. The points are $\left(\frac{2\pi}{3},\frac{2\pi}{3}+\sqrt3\right)$ and $\left(\frac{4\pi}{3},\frac{4\pi}{3}-\sqrt3\right)$, about $(2.09,\,3.83)$ and $(4.19,\,2.46)$.
 
@@ -278,7 +278,7 @@ Type any expression below, with sums, products and quotients of the six function
 | $\sec x$ | $\sec x\tan x$ |
 | $\csc x$ | $-\csc x\cot x$ |
 
-**Apa kata gradiennya.** Karena $\cos^2x\le1$, gradien $\sec^2x$ dari tangen tidak pernah di bawah $1$: fungsi tangen selalu naik, paling landai di titik asal, tempat $\sec^2 0=1$, dan makin curam tanpa batas di dekat tiap asimtot tegak. Di $x=\frac{\pi}{4}$ nilainya $\sec^2\frac{\pi}{4}=2$, sehingga garis singgung $y=\tan x$ di sana melalui $\left(\frac{\pi}{4},1\right)$ dengan gradien $2$. Kotangen adalah bayangan cerminnya, selalu turun, dengan gradien paling besar $-1$. Gradien $\sec x\tan x$ dari sekan bernilai $0$ di kelipatan $\pi$, tempat sekan bernilai $\pm1$.
+**Apa kata gradiennya.** Karena $\cos^2x\le1$, gradien $\sec^2x$ dari tangen tidak pernah di bawah $1$: fungsi tangen naik pada setiap selang tempat ia terdefinisi, paling landai di titik asal, tempat $\sec^2 0=1$, dan makin curam tanpa batas di dekat tiap asimtot tegak. Di $x=\frac{\pi}{4}$ nilainya $\sec^2\frac{\pi}{4}=2$, sehingga garis singgung $y=\tan x$ di sana melalui $\left(\frac{\pi}{4},1\right)$ dengan gradien $2$. Kotangen adalah bayangan cerminnya, turun pada setiap selang tempat ia terdefinisi, dengan gradien paling besar $-1$. Gradien $\sec x\tan x$ dari sekan bernilai $0$ di kelipatan $\pi$, tempat sekan bernilai $\pm1$.
 
 **Garis singgung mendatar.** Di mana $y=x+2\sin x$ memiliki garis singgung mendatar pada $0\le x\le2\pi$? Setel $y'=1+2\cos x=0$, sehingga $\cos x=-\frac12$, yang memberi $x=\frac{2\pi}{3}$ dan $x=\frac{4\pi}{3}$. Titiknya $\left(\frac{2\pi}{3},\frac{2\pi}{3}+\sqrt3\right)$ dan $\left(\frac{4\pi}{3},\frac{4\pi}{3}-\sqrt3\right)$, sekitar $(2{,}09;\,3{,}83)$ dan $(4{,}19;\,2{,}46)$.
 
@@ -313,8 +313,8 @@ Ketik ekspresi apa saja di bawah, dengan jumlah, hasil kali, dan hasil bagi dari
 
 **Energy check.** From $s=5\cos t$ and $v=-5\sin t$,
 $$s^2+v^2=25\cos^2t+25\sin^2t$$
-$$=25=A^2,$$
-so a point with coordinates $(s,v)$ goes around a circle of radius $5$: when the position is large the velocity is small, and the other way round.
+$$=25,$$
+the square of the amplitude $5$, so a point with coordinates $(s,v)$ goes around a circle of radius $5$: when the position is large the velocity is small, and the other way round.
 
 **Other periods.** A stiffer spring or a lighter weight swings faster, with $s=A\cos(\omega t)$ for a constant $\omega$, and then each derivative picks up a factor $\omega$. That is the chain rule at work, which this article does not need yet: here $\omega=1$.
 
@@ -330,8 +330,8 @@ Change the amplitude and the time below and watch the weight, the two graphs and
 
 **Pemeriksaan energi.** Dari $s=5\cos t$ dan $v=-5\sin t$,
 $$s^2+v^2=25\cos^2t+25\sin^2t$$
-$$=25=A^2,$$
-sehingga titik berkoordinat $(s,v)$ mengelilingi lingkaran berjari-jari $5$: saat posisi besar kecepatan kecil, dan sebaliknya.
+$$=25,$$
+kuadrat amplitudo $5$, sehingga titik berkoordinat $(s,v)$ mengelilingi lingkaran berjari-jari $5$: saat posisi besar kecepatan kecil, dan sebaliknya.
 
 **Periode lain.** Pegas yang lebih kaku atau beban yang lebih ringan berayun lebih cepat, dengan $s=A\cos(\omega t)$ untuk konstanta $\omega$, dan tiap turunan lalu mendapat faktor $\omega$. Itulah aturan rantai yang bekerja, yang belum diperlukan artikel ini: di sini $\omega=1$.
 
@@ -516,14 +516,14 @@ int main() {
             T`**The sine began as a table of lengths in astronomy, and it became a function with a derivative only when radians and infinite series arrived.**
 
 - **Chords and the first sine.** Greek astronomers such as Hipparchus and, around 150, Ptolemy tabulated the lengths of chords of a circle. Indian astronomers, in the fifth century and after, replaced the chord by half the chord, the *jya*, which is the sine. The word "sine" comes from it by way of Arabic, translated into the Latin *sinus*.
-- **Series.** In the Kerala school in India, Madhava of Sangamagrama and his successors, around the 14th century, found infinite series for sine and cosine, about two centuries before they were found again in Europe. Isaac Newton had them in the 1660s and used them in calculus.
+- **Series.** In the Kerala school in India, Madhava of Sangamagrama and his successors, around the 14th century, found infinite series for sine and cosine, more than two centuries before they were found again in Europe. Isaac Newton had them in the 1660s and used them in calculus.
 - **Radians.** Roger Cotes in 1714 saw that the natural measure of an angle is the length of its arc on a circle of radius $1$. The word "radian" itself first appeared in print in 1873.
 - **The modern functions.** Leonhard Euler, in his *Introductio in analysin infinitorum* (1748), treated sine and cosine as functions of a number, in radians, with the notation we use today.
 - **Hooke's law.** Robert Hooke published "as the extension, so the force" in 1678, the spring law behind simple harmonic motion.`,
             T`**Sinus bermula sebagai tabel panjang dalam astronomi, dan ia menjadi fungsi yang memiliki turunan hanya ketika radian dan deret tak hingga tiba.**
 
 - **Tali busur dan sinus pertama.** Astronom Yunani seperti Hipparchus dan, sekitar tahun 150, Ptolemeus menyusun tabel panjang tali busur lingkaran. Astronom India, pada abad kelima dan sesudahnya, mengganti tali busur dengan setengah tali busur, yaitu *jya*, yang adalah sinus. Kata "sinus" berasal darinya lewat bahasa Arab, yang diterjemahkan menjadi *sinus* dalam bahasa Latin.
-- **Deret.** Di mazhab Kerala di India, Madhava dari Sangamagrama dan penerusnya, sekitar abad ke-14, menemukan deret tak hingga untuk sinus dan kosinus, sekitar dua abad sebelum ditemukan kembali di Eropa. Isaac Newton memilikinya pada 1660-an dan memakainya dalam kalkulus.
+- **Deret.** Di mazhab Kerala di India, Madhava dari Sangamagrama dan penerusnya, sekitar abad ke-14, menemukan deret tak hingga untuk sinus dan kosinus, lebih dari dua abad sebelum ditemukan kembali di Eropa. Isaac Newton memilikinya pada 1660-an dan memakainya dalam kalkulus.
 - **Radian.** Roger Cotes pada 1714 melihat bahwa ukuran alami sebuah sudut adalah panjang busurnya pada lingkaran berjari-jari $1$. Kata "radian" sendiri pertama kali muncul dalam cetakan pada 1873.
 - **Fungsi modern.** Leonhard Euler, dalam *Introductio in analysin infinitorum* (1748), memperlakukan sinus dan kosinus sebagai fungsi dari sebuah bilangan, dalam radian, dengan lambang yang kita pakai sekarang.
 - **Hukum Hooke.** Robert Hooke menerbitkan "seperti regangannya, begitu gayanya" pada 1678, hukum pegas di balik gerak harmonik sederhana.`,
@@ -766,7 +766,7 @@ int main() {
         {
           kind: 'text',
           text: L(
-            T`- **Two limits:** $\frac{\sin h}{h}\to1$ and $\frac{\cos h-1}{h}\to0$, from the squeeze $\cos h<\frac{\sin h}{h}<1$; in radians only (in degrees the first is $\frac{\pi}{180}$).
+            T`- **Two limits:** $\frac{\sin h}{h}\to1$ and $\frac{\cos h-1}{h}\to0$, from the squeeze $\cos h<\frac{\sin h}{h}<1$; with $h$ in radians (in degrees the first becomes $\frac{\pi}{180}$, while the second is still $0$).
 - **Sine and cosine:** $(\sin x)'=\cos x$ and $(\cos x)'=-\sin x$, by the angle-sum formulas.
 - **The other four:** $(\tan x)'=\sec^2x$, $(\cot x)'=-\csc^2x$, $(\sec x)'=\sec x\tan x$, $(\csc x)'=-\csc x\cot x$, by the quotient rule; the "co" functions are negative.
 - **Slopes:** the slope of $\tan x$ is at least $1$; $y=x+2\sin x$ has horizontal tangents at $\frac{2\pi}{3}$ and $\frac{4\pi}{3}$ on $[0,2\pi]$.
@@ -774,7 +774,7 @@ int main() {
 - **Higher derivatives:** sine and cosine repeat every four steps; reduce $n$ modulo $4$.
 - **Not yet:** $\sin 2x$ and $\sin^2x$ need the chain rule.
 - **Code:** ´sp.diff(f, x, n)´; angles in ´math.sin´ are in radians.`,
-            T`- **Dua limit:** $\frac{\sin h}{h}\to1$ dan $\frac{\cos h-1}{h}\to0$, dari apitan $\cos h<\frac{\sin h}{h}<1$; hanya dalam radian (dalam derajat yang pertama adalah $\frac{\pi}{180}$).
+            T`- **Dua limit:** $\frac{\sin h}{h}\to1$ dan $\frac{\cos h-1}{h}\to0$, dari apitan $\cos h<\frac{\sin h}{h}<1$; dengan $h$ dalam radian (dalam derajat yang pertama menjadi $\frac{\pi}{180}$, sedangkan yang kedua tetap $0$).
 - **Sinus dan kosinus:** $(\sin x)'=\cos x$ dan $(\cos x)'=-\sin x$, dengan rumus jumlah sudut.
 - **Empat lainnya:** $(\tan x)'=\sec^2x$, $(\cot x)'=-\csc^2x$, $(\sec x)'=\sec x\tan x$, $(\csc x)'=-\csc x\cot x$, dengan aturan hasil bagi; fungsi "ko" negatif.
 - **Gradien:** gradien $\tan x$ paling sedikit $1$; $y=x+2\sin x$ memiliki garis singgung mendatar di $\frac{2\pi}{3}$ dan $\frac{4\pi}{3}$ pada $[0,2\pi]$.

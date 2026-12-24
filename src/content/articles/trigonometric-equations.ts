@@ -199,12 +199,12 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**A trigonometric equation is an equation in which the unknown is the angle inside one or more trigonometric functions, such as $\sin x=\frac12$ or $2\cos^2x=\cos x$; because the functions repeat, a solution is never alone.** If $x$ solves $\sin x=\frac12$ then so does $x+360^\circ$, and so does $x-360^\circ$, since a full turn brings the point on the unit circle back to the same place. Sine and cosine repeat every $360^\circ$ (that is $2\pi$ radians), and tangent every $180^\circ$ ($\pi$ radians). So the answer to an equation is either **a family** with an integer $n$ in it, or **a list** of the solutions inside an interval that the question names.
+            T`**A trigonometric equation is an equation in which the unknown is the angle inside one or more trigonometric functions, such as $\sin x=\frac12$ or $2\cos^2x=\cos x$; when the unknown appears only inside those functions, they repeat, so a solution is never alone.** If $x$ solves $\sin x=\frac12$ then so does $x+360^\circ$, and so does $x-360^\circ$, since a full turn brings the point on the unit circle back to the same place. Sine and cosine repeat every $360^\circ$ (that is $2\pi$ radians), and tangent every $180^\circ$ ($\pi$ radians). So the answer to an equation is either **a family** with an integer $n$ in it, or **a list** of the solutions inside an interval that the question names.
 
 This is what separates an equation from an identity (see [the article on identities](article:trigonometric-identities#identity-or-equation)): an identity is true for every angle, while an equation is true for some, and solving it means finding them all. The basic cases, $\sin x=c$, $\cos x=c$ and $\tan x=c$, are in [the article on basic trigonometry](article:basic-trigonometry#equations). Here is what comes after them: how to list solutions in an interval, equations with multiple angles, quadratic ones, ones that need an identity, why some steps lose solutions or add false ones, and what to do when no formula exists.
 
 Angles are in degrees below, as they are in the other trigonometry articles, except in the last sections, where an equation mixes the unknown with a plain number and radians are the only choice. To use radians elsewhere, replace $360^\circ$ by $2\pi$ and $180^\circ$ by $\pi$.`,
-            T`**Persamaan trigonometri adalah persamaan yang bilangan tak diketahuinya adalah sudut di dalam satu atau lebih fungsi trigonometri, seperti $\sin x=\frac12$ atau $2\cos^2x=\cos x$; karena fungsinya berulang, sebuah penyelesaian tidak pernah sendirian.** Jika $x$ menyelesaikan $\sin x=\frac12$ maka $x+360^\circ$ juga, dan $x-360^\circ$ juga, karena satu putaran penuh membawa titik pada lingkaran satuan kembali ke tempat yang sama. Sinus dan kosinus berulang setiap $360^\circ$ (yaitu $2\pi$ radian), dan tangen setiap $180^\circ$ ($\pi$ radian). Jadi jawaban sebuah persamaan adalah **sebuah keluarga** yang memuat bilangan bulat $n$, atau **sebuah daftar** penyelesaian dalam interval yang disebut soal.
+            T`**Persamaan trigonometri adalah persamaan yang bilangan tak diketahuinya adalah sudut di dalam satu atau lebih fungsi trigonometri, seperti $\sin x=\frac12$ atau $2\cos^2x=\cos x$; bila bilangan tak diketahui hanya muncul di dalam fungsi-fungsi itu, perulangannya membuat sebuah penyelesaian tidak pernah sendirian.** Jika $x$ menyelesaikan $\sin x=\frac12$ maka $x+360^\circ$ juga, dan $x-360^\circ$ juga, karena satu putaran penuh membawa titik pada lingkaran satuan kembali ke tempat yang sama. Sinus dan kosinus berulang setiap $360^\circ$ (yaitu $2\pi$ radian), dan tangen setiap $180^\circ$ ($\pi$ radian). Jadi jawaban sebuah persamaan adalah **sebuah keluarga** yang memuat bilangan bulat $n$, atau **sebuah daftar** penyelesaian dalam interval yang disebut soal.
 
 Inilah yang membedakan persamaan dari identitas (lihat [artikel tentang identitas](article:trigonometric-identities#identity-or-equation)): identitas benar untuk setiap sudut, sedangkan persamaan benar untuk sebagian, dan menyelesaikannya berarti menemukan semuanya. Kasus dasar $\sin x=c$, $\cos x=c$, dan $\tan x=c$ ada di [artikel trigonometri dasar](article:basic-trigonometry#equations). Di sini yang datang sesudahnya: cara mendaftar penyelesaian dalam interval, persamaan dengan sudut kelipatan, persamaan kuadrat, persamaan yang memerlukan identitas, mengapa sebagian langkah menghilangkan penyelesaian atau menambah yang palsu, dan apa yang dilakukan bila tak ada rumus.
 
@@ -736,7 +736,7 @@ none
 - **About 150 AD.** Ptolemy's *Almagest* gives a table of chords of a circle. Finding the angle for a given chord means reading the table backward and interpolating between two entries, which is solving $\sin x=c$ numerically.
 - **About 500 AD.** Aryabhata's sine table has 24 values, one for every $3.75^\circ$, and such a table can be read forward, from angle to sine, or backward, from sine to angle, which is solving $\sin x=c$ by look-up.
 - **1609.** Kepler's *Astronomia nova* contains the equation $M=E-e\sin E$ that links the time since a planet passed its nearest point ($M$) to its position ($E$). No formula solves it for $E$ in terms of $M$, so it has been solved ever since by iteration.
-- **1687.** Newton's *Principia* gives an iterative method for Kepler's problem, an application of the method that now carries his name.
+- **1713.** The second edition of Newton's *Principia* gives an iterative solution of Kepler's problem that is equivalent to the method that now carries his name.
 - **1824.** Bessel writes $E$ as a series of the functions that now carry his name, a different answer to the same equation.
 - **Today.** Calculators and libraries return the principal value of ´asin´, ´acos´ and ´atan´ and leave the other families to the user; equations such as $\cos x=x$ go to bisection or Newton's method.`,
             T`**Persamaan trigonometri bermula sebagai pencarian tabel yang dijalankan terbalik dalam astronomi, dan yang paling penting, persamaan Kepler, persis jenis yang tidak punya rumus.**
@@ -744,7 +744,7 @@ none
 - **Sekitar 150 M.** *Almagest* Ptolemeus memuat tabel tali busur lingkaran. Mencari sudut untuk tali busur tertentu berarti membaca tabel itu terbalik dan menginterpolasi dua entri, yaitu menyelesaikan $\sin x=c$ secara numerik.
 - **Sekitar 500 M.** Tabel sinus Aryabhata memuat 24 nilai, satu untuk setiap $3{,}75^\circ$, dan tabel seperti itu dapat dibaca maju, dari sudut ke sinus, atau mundur, dari sinus ke sudut, yaitu menyelesaikan $\sin x=c$ dengan mencari di tabel.
 - **1609.** *Astronomia nova* karya Kepler memuat persamaan $M=E-e\sin E$ yang menghubungkan waktu sejak planet melewati titik terdekatnya ($M$) dengan posisinya ($E$). Tak ada rumus yang menyelesaikan $E$ dalam $M$, sehingga sejak itu persamaan ini diselesaikan dengan iterasi.
-- **1687.** *Principia* karya Newton memberi metode iteratif untuk soal Kepler, penerapan metode yang kini memakai namanya.
+- **1713.** Edisi kedua *Principia* karya Newton memberi penyelesaian iteratif untuk soal Kepler yang setara dengan metode yang kini memakai namanya.
 - **1824.** Bessel menulis $E$ sebagai deret fungsi yang kini memakai namanya, jawaban lain untuk persamaan yang sama.
 - **Sekarang.** Kalkulator dan library mengembalikan nilai pokok ´asin´, ´acos´, dan ´atan´ dan menyerahkan keluarga lainnya kepada pengguna; persamaan seperti $\cos x=x$ diserahkan kepada bisection atau metode Newton.`,
           ),
@@ -1072,8 +1072,8 @@ none
     {
       q: L('How many solutions does a trigonometric equation have?', 'Berapa banyak penyelesaian yang dimiliki persamaan trigonometri?'),
       a: L(
-        'Infinitely many if no interval is given, because the functions repeat. In one turn, sin x equals c and cos x equals c each have two solutions when c is strictly between minus 1 and 1, and tan x equals c has one for every 180 degrees.',
-        'Tak berhingga bila tak ada interval yang diberikan, karena fungsinya berulang. Dalam satu putaran, sin x sama dengan c dan cos x sama dengan c masing-masing memiliki dua penyelesaian bila c tepat di antara minus 1 dan 1, dan tan x sama dengan c memiliki satu untuk setiap 180 derajat.',
+        'If no interval is given and x appears only inside the functions, there are infinitely many or none, because the functions repeat. In one turn, sin x equals c and cos x equals c each have two solutions when c is strictly between minus 1 and 1, and tan x equals c has one for every 180 degrees.',
+        'Bila tak ada interval yang diberikan dan x hanya muncul di dalam fungsi, penyelesaiannya tak berhingga banyaknya atau tidak ada, karena fungsinya berulang. Dalam satu putaran, sin x sama dengan c dan cos x sama dengan c masing-masing memiliki dua penyelesaian bila c tepat di antara minus 1 dan 1, dan tan x sama dengan c memiliki satu untuk setiap 180 derajat.',
       ),
     },
     {
@@ -1129,7 +1129,7 @@ none
 
   references: [
     { title: 'Precalculus: Mathematics for Calculus (chapters on analytic trigonometry)', author: 'James Stewart, Lothar Redlin, Saleem Watson', year: 2016, source: 'Cengage Learning' },
-    { title: 'Trigonometry (2nd ed.)', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
+    { title: 'Trigonometry', author: 'I. M. Gelfand, Mark Saul', year: 2001, source: 'Birkhäuser' },
     { title: 'Numerical Analysis (10th ed., chapter 2, solutions of equations in one variable)', author: 'Richard L. Burden, J. Douglas Faires, Annette M. Burden', year: 2015, source: 'Cengage Learning' },
     { title: 'Handbook of Mathematical Functions (section 4.3, circular functions)', author: 'Milton Abramowitz, Irene A. Stegun', year: 1964, source: 'National Bureau of Standards' },
     { title: 'Trigonometric Delights', author: 'Eli Maor', year: 1998, source: 'Princeton University Press' },

@@ -23,8 +23,8 @@ export const body: ArticleBody = {
 
   keyPoints: [
     L(
-      T`Each trigonometric function is made one-to-one on an interval, and its inverse is the angle on that interval with the given value: $\arcsin$ and $\arctan$ give angles in $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ and $\arccot$ in $(0,\pi)$.`,
-      T`Setiap fungsi trigonometri dibuat satu-satu pada suatu selang, dan inversnya adalah sudut pada selang itu dengan nilai yang diberikan: $\arcsin$ dan $\arctan$ memberi sudut di $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ dan $\arccot$ di $(0,\pi)$.`,
+      T`Each trigonometric function is made one-to-one on an interval, and its inverse is the angle on that interval with the given value: $\arcsin$ gives angles in $\left[-\frac\pi2,\frac\pi2\right]$, $\arctan$ in $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ in $[0,\pi]$ and $\arccot$ in $(0,\pi)$.`,
+      T`Setiap fungsi trigonometri dibuat satu-satu pada suatu selang, dan inversnya adalah sudut pada selang itu dengan nilai yang diberikan: $\arcsin$ memberi sudut di $\left[-\frac\pi2,\frac\pi2\right]$, $\arctan$ di $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ di $[0,\pi]$, dan $\arccot$ di $(0,\pi)$.`,
     ),
     L(
       T`$\sin(\arcsin x)=x$ for $-1\le x\le1$, but $\arcsin(\sin y)=y$ only for $-\frac\pi2\le y\le\frac\pi2$; for example $\arcsin(\sin\pi)=0$.`,
@@ -673,14 +673,14 @@ int main() {
         {
           kind: 'text',
           text: L(
-            T`- **Definition:** the angle with a given trigonometric value, in one fixed range: $\arcsin$ and $\arctan$ in $\left(-\frac\pi2,\frac\pi2\right)$ (closed for arcsin), $\arccos$ in $[0,\pi]$, $\arccot$ in $(0,\pi)$.
+            T`- **Definition:** the angle with a given trigonometric value, in one fixed range: $\arcsin$ in $\left[-\frac\pi2,\frac\pi2\right]$, $\arctan$ in $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ in $[0,\pi]$, $\arccot$ in $(0,\pi)$.
 - **Compositions:** $\sin(\arcsin x)=x$ but $\arcsin(\sin y)=y$ only on $\left[-\frac\pi2,\frac\pi2\right]$; $\cos(\arcsin x)=\sqrt{1-x^2}$ from the reference triangle.
 - **Derivatives:** $\frac{1}{\sqrt{1-x^2}}$ for arcsin, $\frac{1}{1+x^2}$ for arctan, $\frac{1}{|x|\sqrt{x^2-1}}$ for arcsec; the co-functions have the negatives.
 - **Chain rule:** put $u$ for $x$ and multiply by $u'$; $\frac{d}{dx}\arcsin\left(x^2\right)=\frac{2x}{\sqrt{1-x^4}}$.
 - **Identities:** $\arccos x=\frac\pi2-\arcsin x$, $\arcsec x=\arccos\frac1x$; the arctangent is odd with asymptotes $\pm\frac\pi2$.
 - **Viewing angle:** $\arctan\frac qx-\arctan\frac px$ is largest at $x=\sqrt{pq}$.
 - **Code:** ´math.asin´, ´math.acos(1/x)´ for arcsec, ´sp.diff(sp.asin(x), x)´.`,
-            T`- **Definisi:** sudut dengan nilai trigonometri tertentu, dalam satu jangkauan tetap: $\arcsin$ dan $\arctan$ di $\left(-\frac\pi2,\frac\pi2\right)$ (tertutup untuk arcsin), $\arccos$ di $[0,\pi]$, $\arccot$ di $(0,\pi)$.
+            T`- **Definisi:** sudut dengan nilai trigonometri tertentu, dalam satu jangkauan tetap: $\arcsin$ di $\left[-\frac\pi2,\frac\pi2\right]$, $\arctan$ di $\left(-\frac\pi2,\frac\pi2\right)$, $\arccos$ di $[0,\pi]$, $\arccot$ di $(0,\pi)$.
 - **Komposisi:** $\sin(\arcsin x)=x$ tetapi $\arcsin(\sin y)=y$ hanya pada $\left[-\frac\pi2,\frac\pi2\right]$; $\cos(\arcsin x)=\sqrt{1-x^2}$ dari segitiga acuan.
 - **Turunan:** $\frac{1}{\sqrt{1-x^2}}$ untuk arcsin, $\frac{1}{1+x^2}$ untuk arctan, $\frac{1}{|x|\sqrt{x^2-1}}$ untuk arcsec; fungsi ko memiliki negatifnya.
 - **Aturan rantai:** ganti $x$ dengan $u$ dan kalikan dengan $u'$; $\frac{d}{dx}\arcsin\left(x^2\right)=\frac{2x}{\sqrt{1-x^4}}$.
@@ -791,7 +791,7 @@ int main() {
 
   references: [
     { title: "Thomas' Calculus: Early Transcendentals in SI Units (15th ed.), Section 3.9: Inverse Trigonometric Functions", author: 'Joel Hass, Christopher Heil, Maurice D. Weir et al.', year: 2023, source: 'Pearson' },
-    { title: 'Calculus (8th ed.), section 3.5: Inverse Trigonometric Functions (in the 8th ed. section 3.5)', author: 'James Stewart', year: 2015, source: 'Cengage Learning' },
+    { title: 'Calculus (8th ed.), section 6.6: Inverse Trigonometric Functions', author: 'James Stewart', year: 2015, source: 'Cengage Learning' },
     { title: 'Introductio in analysin infinitorum', author: 'Leonhard Euler', year: 1748, source: 'Lausanne' },
     { title: 'Vera circuli et hyperbolae quadratura', author: 'James Gregory', year: 1667, source: 'Padua' },
   ],
