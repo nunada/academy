@@ -165,8 +165,8 @@ export const body: ArticleBody = {
 
   keyPoints: [
     L(
-      T`A trigonometric equation has infinitely many solutions unless an interval is given, because the functions repeat: $\sin x=\frac12$ is solved by $30^\circ+360^\circ n$ and $150^\circ+360^\circ n$ for every integer $n$, and the interval decides which values of $n$ are used.`,
-      T`Persamaan trigonometri memiliki tak berhingga penyelesaian kecuali interval diberikan, karena fungsinya berulang: $\sin x=\frac12$ diselesaikan oleh $30^\circ+360^\circ n$ dan $150^\circ+360^\circ n$ untuk setiap bilangan bulat $n$, dan interval menentukan nilai $n$ yang dipakai.`,
+      T`Without an interval, a basic trigonometric equation has either no solution or infinitely many, because the functions repeat: $\sin x=\frac12$ is solved by $30^\circ+360^\circ n$ and $150^\circ+360^\circ n$ for every integer $n$, and the interval decides which values of $n$ are used.`,
+      T`Tanpa interval, persamaan trigonometri dasar tidak punya penyelesaian atau punya tak berhingga banyaknya, karena fungsinya berulang: $\sin x=\frac12$ diselesaikan oleh $30^\circ+360^\circ n$ dan $150^\circ+360^\circ n$ untuk setiap bilangan bulat $n$, dan interval menentukan nilai $n$ yang dipakai.`,
     ),
     L(
       T`For $\sin(kx+b)=c$, solve for the angle $u=kx+b$ over an interval $k$ times as long, then subtract $b$ and divide by $k$. That is why $\sin2x=\frac12$ has four solutions in $[0^\circ,360^\circ)$: in one turn there are $2k$ of them.`,
@@ -236,7 +236,7 @@ For $\sin x=\frac12$ with $-180^\circ\le x<540^\circ$ the two families are $30^\
 
 So $x=30^\circ,\ 150^\circ,\ 390^\circ,\ 510^\circ$. For $\tan x=\sqrt3$ with $-360^\circ\le x\le360^\circ$ there is only one family, $60^\circ+180^\circ n$, and $-360\le60+180n\le360$ means $-2.33\le n\le1.67$, so $n=-2,-1,0,1$ and $x=-300^\circ,\ -120^\circ,\ 60^\circ,\ 240^\circ$.
 
-You can also predict how many there will be. An interval that is $L$ degrees long holds $\frac{L}{360}$ turns, and for $|c|<1$ each turn contains two solutions of $\sin x=c$ and two of $\cos x=c$, while each $180^\circ$ contains one solution of $\tan x=c$. At the ends of the range, $c=\pm1$ for sine and cosine, the two families coincide and there is only one solution per turn: the wave touches the line instead of crossing it. In radians the same interval $0\le x<2\pi$ has $\sin x=\frac12$ solved by $\frac{\pi}{6}$ and $\frac{5\pi}{6}$.`,
+You can also predict how many there will be. An interval that is $L$ degrees long holds $\frac{L}{360}$ turns, and for $|c|<1$ each turn contains two solutions of $\sin x=c$ and two of $\cos x=c$, while each $180^\circ$ contains one solution of $\tan x=c$. At the ends of the range, $c=\pm1$ for sine and cosine, the two families coincide and there is only one solution per turn: the wave touches the line instead of crossing it. In radians, for example, $\sin x=\frac12$ on $0\le x<2\pi$ is solved by $\frac{\pi}{6}$ and $\frac{5\pi}{6}$.`,
             T`**Untuk mendaftar penyelesaian dalam suatu interval, tulis penyelesaian umum dengan bilangan bulat $n$, masukkan ke pertidaksamaan yang menyatakan interval itu, dan ambil bilangan bulat $n$ yang cocok.** Interval-lah yang memilih anggota tiap keluarga, tanpa menebak.
 
 Untuk $\sin x=\frac12$ dengan $-180^\circ\le x<540^\circ$, kedua keluarganya adalah $30^\circ+360^\circ n$ dan $150^\circ+360^\circ n$:
@@ -250,7 +250,7 @@ Untuk $\sin x=\frac12$ dengan $-180^\circ\le x<540^\circ$, kedua keluarganya ada
 
 Jadi $x=30^\circ,\ 150^\circ,\ 390^\circ,\ 510^\circ$. Untuk $\tan x=\sqrt3$ dengan $-360^\circ\le x\le360^\circ$ hanya ada satu keluarga, $60^\circ+180^\circ n$, dan $-360\le60+180n\le360$ berarti $-2{,}33\le n\le1{,}67$, sehingga $n=-2,-1,0,1$ dan $x=-300^\circ,\ -120^\circ,\ 60^\circ,\ 240^\circ$.
 
-Kita juga dapat memperkirakan banyaknya. Interval sepanjang $L$ derajat memuat $\frac{L}{360}$ putaran, dan untuk $|c|<1$ setiap putaran memuat dua penyelesaian $\sin x=c$ dan dua penyelesaian $\cos x=c$, sedangkan setiap $180^\circ$ memuat satu penyelesaian $\tan x=c$. Di ujung jangkauan, $c=\pm1$ untuk sinus dan kosinus, kedua keluarga berimpit dan hanya ada satu penyelesaian per putaran: gelombang menyentuh garis, bukan memotongnya. Dalam radian, interval $0\le x<2\pi$ yang sama memberi $\sin x=\frac12$ dengan penyelesaian $\frac{\pi}{6}$ dan $\frac{5\pi}{6}$.`,
+Kita juga dapat memperkirakan banyaknya. Interval sepanjang $L$ derajat memuat $\frac{L}{360}$ putaran, dan untuk $|c|<1$ setiap putaran memuat dua penyelesaian $\sin x=c$ dan dua penyelesaian $\cos x=c$, sedangkan setiap $180^\circ$ memuat satu penyelesaian $\tan x=c$. Di ujung jangkauan, $c=\pm1$ untuk sinus dan kosinus, kedua keluarga berimpit dan hanya ada satu penyelesaian per putaran: gelombang menyentuh garis, bukan memotongnya. Dalam radian, misalnya, $\sin x=\frac12$ pada $0\le x<2\pi$ diselesaikan oleh $\frac{\pi}{6}$ dan $\frac{5\pi}{6}$.`,
           ),
         },
       ],
@@ -736,7 +736,7 @@ none
 - **About 150 AD.** Ptolemy's *Almagest* gives a table of chords of a circle. Finding the angle for a given chord means reading the table backward and interpolating between two entries, which is solving $\sin x=c$ numerically.
 - **About 500 AD.** Aryabhata's sine table has 24 values, one for every $3.75^\circ$, and such a table can be read forward, from angle to sine, or backward, from sine to angle, which is solving $\sin x=c$ by look-up.
 - **1609.** Kepler's *Astronomia nova* contains the equation $M=E-e\sin E$ that links the time since a planet passed its nearest point ($M$) to its position ($E$). No formula solves it for $E$ in terms of $M$, so it has been solved ever since by iteration.
-- **1687.** Newton's *Principia* gives an iterative method for Kepler's problem, a forerunner of the method that carries his name.
+- **1687.** Newton's *Principia* gives an iterative method for Kepler's problem, an application of the method that now carries his name.
 - **1824.** Bessel writes $E$ as a series of the functions that now carry his name, a different answer to the same equation.
 - **Today.** Calculators and libraries return the principal value of ´asin´, ´acos´ and ´atan´ and leave the other families to the user; equations such as $\cos x=x$ go to bisection or Newton's method.`,
             T`**Persamaan trigonometri bermula sebagai pencarian tabel yang dijalankan terbalik dalam astronomi, dan yang paling penting, persamaan Kepler, persis jenis yang tidak punya rumus.**
@@ -744,7 +744,7 @@ none
 - **Sekitar 150 M.** *Almagest* Ptolemeus memuat tabel tali busur lingkaran. Mencari sudut untuk tali busur tertentu berarti membaca tabel itu terbalik dan menginterpolasi dua entri, yaitu menyelesaikan $\sin x=c$ secara numerik.
 - **Sekitar 500 M.** Tabel sinus Aryabhata memuat 24 nilai, satu untuk setiap $3{,}75^\circ$, dan tabel seperti itu dapat dibaca maju, dari sudut ke sinus, atau mundur, dari sinus ke sudut, yaitu menyelesaikan $\sin x=c$ dengan mencari di tabel.
 - **1609.** *Astronomia nova* karya Kepler memuat persamaan $M=E-e\sin E$ yang menghubungkan waktu sejak planet melewati titik terdekatnya ($M$) dengan posisinya ($E$). Tak ada rumus yang menyelesaikan $E$ dalam $M$, sehingga sejak itu persamaan ini diselesaikan dengan iterasi.
-- **1687.** *Principia* karya Newton memberi metode iteratif untuk soal Kepler, pendahulu metode yang kini memakai namanya.
+- **1687.** *Principia* karya Newton memberi metode iteratif untuk soal Kepler, penerapan metode yang kini memakai namanya.
 - **1824.** Bessel menulis $E$ sebagai deret fungsi yang kini memakai namanya, jawaban lain untuk persamaan yang sama.
 - **Sekarang.** Kalkulator dan library mengembalikan nilai pokok ´asin´, ´acos´, dan ´atan´ dan menyerahkan keluarga lainnya kepada pengguna; persamaan seperti $\cos x=x$ diserahkan kepada bisection atau metode Newton.`,
           ),
@@ -812,7 +812,7 @@ none
             prompt: L('Decide whether each statement is True or False.', 'Tentukan tiap pernyataan Benar atau Salah.'),
             statements: [
               L(T`$\sin x=\frac12$ has infinitely many solutions when no interval is given.`, T`$\sin x=\frac12$ memiliki tak berhingga penyelesaian bila tak ada interval yang diberikan.`),
-              L(T`The solutions of $\tan x=c$ repeat every $360^\circ$.`, T`Penyelesaian $\tan x=c$ berulang setiap $360^\circ$.`),
+              L(T`Consecutive solutions of $\tan x=c$ are $360^\circ$ apart.`, T`Penyelesaian berurutan dari $\tan x=c$ berjarak $360^\circ$.`),
               L(T`$\sin2x=\frac12$ has two solutions between $0^\circ$ and $360^\circ$.`, T`$\sin2x=\frac12$ memiliki dua penyelesaian di antara $0^\circ$ dan $360^\circ$.`),
               L(T`Dividing both sides of $\sin2x=\cos x$ by $\cos x$ is a safe step.`, T`Membagi kedua ruas $\sin2x=\cos x$ dengan $\cos x$ adalah langkah yang aman.`),
               L(T`After squaring both sides, each answer must be checked in the original equation.`, T`Setelah mengkuadratkan kedua ruas, setiap jawaban harus diperiksa pada persamaan semula.`),

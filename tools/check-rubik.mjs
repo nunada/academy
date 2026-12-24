@@ -783,7 +783,24 @@ print(json.dumps([str(o) for o in orders]))`,
       ok(t.c.every((p) => p < 4) && t.e.every((p) => p < 4 || p === 8), 'the middle-layer slide touches the top layer and the front-right edge place, nothing else')
       ok(EN.includes("U R U' R' U' F' U F"), 'it is named in the text')
     }
-    ok(R.orderOf(st("R' D' R D")) === 6 && EN.includes("R' D' R D"), "R' D' R D has order 6, as the text says")
+    {
+      // the first-layer corner, held in the top layer above its place (URF over DFR): 1, 3 or 5 runs, and nothing else in the first layer is disturbed
+      const a = "R U R' U'"
+      ok(R.orderOf(st(a)) === 6 && EN.includes(a) && ID.includes(a), `${a} has order 6 and is named in the text`)
+      for (let twist = 0; twist < 3; twist++) {
+        let c = R.copy(R.SOLVED)
+        c.cp[0] = 4
+        c.cp[4] = 0
+        c.co[0] = twist
+        let runs = 0
+        while (runs < 6 && !(c.cp[4] === 4 && c.co[4] === 0)) {
+          c = R.mul(c, st(a))
+          runs++
+        }
+        const kept = [5, 6, 7].every((i) => c.cp[i] === i && c.co[i] === 0) && [4, 5, 6, 7].every((i) => c.ep[i] === i && c.eo[i] === 0)
+        ok([1, 3, 5].includes(runs) && kept, `the first-layer corner with twist ${twist} goes in after ${runs} runs and leaves the rest of the layer`)
+      }
+    }
     // the macros that turn pieces keep the edges oriented, those that permute twist nothing
     ok(LAST.macros.SUNE.eo.every((v) => v === 0) && LAST.macros.AA.eo.every((v) => v === 0) && LAST.macros.E3.eo.every((v) => v === 0), 'Sune and the two cycles flip no edge')
     ok(LAST.macros.AA.co.every((v) => v === 0) && LAST.macros.E3.co.every((v) => v === 0), 'the corner cycle and the edge cycle twist no corner')

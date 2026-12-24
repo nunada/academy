@@ -127,7 +127,7 @@ const FIG_TRIP: ArticleBlock = fig({
 
 export const body: ArticleBody = {
   answer: L(
-    T`**The law of cosines says that in a triangle with sides $a$, $b$ and the angle $C$ between them, the opposite side satisfies $c^2=a^2+b^2-2ab\cos C$: the Pythagorean theorem with a correction that vanishes at a right angle.** It finds the third side from two sides and the angle between them, and every angle from three sides, with $\cos C=\frac{a^2+b^2-c^2}{2ab}$. The sign of the correction also says whether the angle is acute, right or obtuse. It also adds forces at an angle.`,
+    T`**The law of cosines says that in a triangle with sides $a$, $b$ and the angle $C$ between them, the opposite side satisfies $c^2=a^2+b^2-2ab\cos C$: the Pythagorean theorem with a correction that vanishes at a right angle.** It finds the third side from two sides and the angle between them, and every angle from three sides, with $\cos C=\frac{a^2+b^2-c^2}{2ab}$. The sign of the correction also says whether the angle is acute, right or obtuse. It also adds forces, and turns a two-leg journey into one distance.`,
     T`**Aturan kosinus mengatakan bahwa pada segitiga dengan sisi $a$, $b$ dan sudut $C$ di antaranya, sisi di depannya memenuhi $c^2=a^2+b^2-2ab\cos C$: teorema Pythagoras dengan koreksi yang lenyap pada sudut siku-siku.** Ia mencari sisi ketiga dari dua sisi dan sudut apitnya, dan setiap sudut dari tiga sisi, dengan $\cos C=\frac{a^2+b^2-c^2}{2ab}$. Tanda koreksinya juga mengatakan apakah sudutnya lancip, siku-siku, atau tumpul. Rumus yang sama menjumlahkan dua gaya pada sebuah sudut dan mengubah dua leg perjalanan menjadi jarak.`,
   ),
 

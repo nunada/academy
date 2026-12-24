@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'garis singgung kurva, gradien garis singgung, gradien garis potong, hasil bagi selisih, turunan di suatu titik, definisi turunan, definisi turunan dengan limit, f aksen a, persamaan garis singgung, garis normal kurva, laju perubahan sesaat, laju perubahan rata-rata, terdiferensialkan di suatu titik, sudut tajam dan cusp, garis singgung tegak, terdiferensialkan berarti kontinu, hampiran garis singgung, turunan numerik, selisih terpusat, metode singgung Fermat',
   },
   published: '2026-10-12',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 19,
   about: [
     { name: { en: 'Tangent', id: 'Garis singgung' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Tangent', id: 'https://id.wikipedia.org/wiki/Garis_singgung' } },

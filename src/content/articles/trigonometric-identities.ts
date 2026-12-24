@@ -119,7 +119,7 @@ ${table(['parity'], EN_L, EN_R)}
 
 ${table(['shift'], EN_L, EN_R)}
 
-† An identity that holds wherever both sides are defined: the two sides are not defined at the same angles.
+† An identity that holds wherever both sides are defined: the two sides are not defined for exactly the same angles.
 
 Every formula in the tables on this page was tested by a program at hundreds of angles, against an independent calculation, and the ones with a dagger are exactly the ones where one side is defined and the other is not at some angle.`,
             T`**Identitas dasar adalah identitas kebalikan, hasil bagi, Pythagoras, komplemen, genap-ganjil, dan pergeseran, dan masing-masing dapat dibaca langsung dari lingkaran satuan.** Pada lingkaran satuan titik pada sudut $x$ adalah $(\cos x,\sin x)$, dari sinilah sinus dan kosinus berasal untuk setiap sudut (lihat [lingkaran satuan](article:basic-trigonometry#unit-circle)).
@@ -144,7 +144,7 @@ ${table(['parity'], ID_L, ID_R)}
 
 ${table(['shift'], ID_L, ID_R)}
 
-† Identitas yang berlaku di mana pun kedua ruas terdefinisi: kedua ruas tidak terdefinisi pada sudut yang sama.
+† Identitas yang berlaku di mana pun kedua ruas terdefinisi: kedua ruas tidak terdefinisi untuk sudut yang persis sama.
 
 Setiap rumus dalam tabel di halaman ini diuji oleh program pada ratusan sudut, terhadap perhitungan yang bebas, dan yang bertanda belati adalah tepat yang pada suatu sudut satu ruasnya terdefinisi sedangkan yang lain tidak.`,
           ),
@@ -554,16 +554,18 @@ int main() {
             T`**The sum formulas began as a theorem about chords in a circle, became tools for multiplying large numbers before logarithms, and were folded into one rule about exponentials in the eighteenth century.**
 
 - **About 150 AD.** Ptolemy's *Almagest* proves a theorem about the sides and diagonals of a quadrilateral inscribed in a circle. It gives the chord of a sum or a difference of two arcs, which is the sum formula for the sine in the language of chords, and Ptolemy used it to build his table.
-- **About 500 AD.** Indian astronomers state the rules for the sine and cosine of sums, and for the half angle, as part of their sine tables.
-- **16th century.** *Prosthaphaeresis*: before logarithms, astronomers (Tycho Brahe's circle among them) turned a multiplication into an addition with $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$, looking the three cosines up in a table. Napier's logarithms (1614) replaced the method.
-- **1722.** de Moivre's formula, the form $(\cos x+i\sin x)^n=\cos nx+i\sin nx$, ties the multiple-angle formulas to powers.
+- **6th century.** Indian astronomers such as Varahamihira state the half-angle rule for sines and use it in building sine tables.
+- **10th to 12th century.** Abu al-Wafa in Baghdad and later Bhaskara II in India state the formula for the sine of a sum or a difference.
+- **16th century.** *Prosthaphaeresis*: before logarithms, astronomers (Tycho Brahe's circle among them) turned a multiplication into an addition with $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$, with the angles and their cosines looked up in a table. Napier's logarithms (1614) replaced the method.
+- **1722.** de Moivre uses the relation now written $(\cos x+i\sin x)^n=\cos nx+i\sin nx$, which ties the multiple-angle formulas to powers.
 - **1748.** Euler's *Introductio* makes the modern notation standard and gives $e^{ix}=\cos x+i\sin x$, from which the sum formulas follow in two lines.`,
             T`**Rumus jumlah bermula sebagai teorema tentang tali busur pada lingkaran, menjadi alat untuk mengalikan bilangan besar sebelum logaritma, dan dilebur menjadi satu aturan tentang eksponensial pada abad kedelapan belas.**
 
 - **Sekitar 150 M.** *Almagest* Ptolemeus membuktikan teorema tentang sisi dan diagonal segi empat yang tertulis dalam lingkaran. Ia memberi tali busur jumlah atau selisih dua busur, yaitu rumus jumlah sinus dalam bahasa tali busur, dan Ptolemeus memakainya untuk menyusun tabelnya.
-- **Sekitar 500 M.** Astronom India menyatakan aturan untuk sinus dan kosinus jumlah, dan untuk sudut paruh, sebagai bagian dari tabel sinus mereka.
-- **Abad ke-16.** *Prostaferesis*: sebelum logaritma, para astronom (termasuk lingkaran Tycho Brahe) mengubah perkalian menjadi penjumlahan dengan $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$, mencari ketiga kosinus dalam tabel. Logaritma Napier (1614) menggantikan metode itu.
-- **1722.** Rumus de Moivre, bentuk $(\cos x+i\sin x)^n=\cos nx+i\sin nx$, mengikat rumus sudut kelipatan dengan pangkat.
+- **Abad ke-6.** Astronom India seperti Varahamihira menyatakan aturan sudut paruh untuk sinus dan memakainya untuk menyusun tabel sinus.
+- **Abad ke-10 sampai ke-12.** Abu al-Wafa di Baghdad dan kemudian Bhaskara II di India menyatakan rumus sinus jumlah atau selisih dua sudut.
+- **Abad ke-16.** *Prostaferesis*: sebelum logaritma, para astronom (termasuk lingkaran Tycho Brahe) mengubah perkalian menjadi penjumlahan dengan $\cos x\cos y=\frac{\cos(x-y)+\cos(x+y)}{2}$, dengan sudut dan kosinusnya dicari dalam tabel. Logaritma Napier (1614) menggantikan metode itu.
+- **1722.** de Moivre memakai hubungan yang sekarang ditulis $(\cos x+i\sin x)^n=\cos nx+i\sin nx$, yang mengikat rumus sudut kelipatan dengan pangkat.
 - **1748.** *Introductio* karya Euler menjadikan notasi modern baku dan memberi $e^{ix}=\cos x+i\sin x$, yang darinya rumus jumlah mengikuti dalam dua baris.`,
           ),
         },
@@ -582,7 +584,7 @@ int main() {
 
 | Mistake | Correct |
 |---|---|
-| ❌ $\sin(x+y)=\sin x+\sin y$ | $\sin(x+y)=\sin x\cos y+\cos x\sin y$; at $30^\circ$ and $30^\circ$ the first gives $0.866$ and the wrong one $1$. |
+| ❌ $\sin(x+y)=\sin x+\sin y$ | $\sin(x+y)=\sin x\cos y+\cos x\sin y$; at $30^\circ$ and $30^\circ$ the correct formula gives $0.866$ and the wrong one $1$. |
 | ❌ $\cos(x-y)=\cos x-\cos y$ | $\cos(x-y)=\cos x\cos y+\sin x\sin y$: the sign flips between the sum and the difference formula. |
 | ❌ $\sin2x=2\sin x$ | $\sin2x=2\sin x\cos x$; the wrong version holds only at $0^\circ$ and $180^\circ$. |
 | ❌ $\sin\frac{x}{2}=\frac{\sin x}{2}$ | $\sin\frac{x}{2}=\pm\sqrt{\frac{1-\cos x}{2}}$, with the sign of the quadrant of $\frac{x}{2}$. |

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'rotasi dan revolusi bumi, perbedaan rotasi dan revolusi bumi, akibat rotasi bumi, akibat revolusi bumi, mengapa terjadi siang dan malam, mengapa terjadi pergantian musim, hari sideris dan hari matahari, berapa kecepatan rotasi bumi, kecepatan revolusi bumi mengelilingi matahari, berapa lama bumi mengelilingi matahari, kemiringan sumbu bumi, tanggal ekuinoks dan solstis 2027, panjang siang menurut lintang, perata waktu dan analemma, hari tanpa bayangan di indonesia, bukti rotasi bumi, bukti revolusi bumi, bandul foucault di berbagai lintang, aturan tahun kabisat, pembagian waktu wib wita dan wit, presesi sumbu bumi, menghitung panjang siang dengan python',
   },
   published: '2026-12-05',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 19,
   about: [
     { name: { en: 'Earth’s rotation', id: 'Rotasi Bumi' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Earth%27s_rotation', id: 'https://id.wikipedia.org/wiki/Rotasi_Bumi' } },

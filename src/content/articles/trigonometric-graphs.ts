@@ -508,7 +508,7 @@ Choose two frequencies below and see the period of the sum, or the lack of one.`
 
 - **Frekuensi sama.** $A\sin bx+B\cos bx=R\sin(bx+\varphi)$ dengan $R=\sqrt{A^2+B^2}$, satu gelombang berperiode sama (lihat [bentuk satu gelombang](article:trigonometric-identities#product-and-sum)). Dua gelombang beramplitudo $A_1$, $A_2$ dengan beda fase $\varphi$ memberi gelombang beramplitudo $R=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\varphi}$: di antara $|A_1-A_2|$ (berlawanan) dan $A_1+A_2$ (searah).
 - **Frekuensi bilangan bulat.** $\sin2x+\sin3x$ berulang ketika keduanya telah menyelesaikan siklus utuh bersamaan: periodenya $\frac{360^\circ}{\gcd(2,3)}=360^\circ$. Untuk $\sin4x+\sin6x$ periodenya $\frac{360^\circ}{2}=180^\circ$. Bentuknya bukan gelombang sinus.
-- **Perbandingan irasional.** $\sin x+\sin\sqrt2\,x$ tak pernah berulang tepat, karena tak ada bentangan $x$ yang memuat bilangan bulat siklus keduanya. Ia berulang-ulang hampir berulang, tetapi tak punya periode.
+- **Perbandingan irasional.** $\sin x+\sin\sqrt2\,x$ tak pernah berulang tepat, karena tak ada bentangan $x$ yang memuat bilangan bulat siklus keduanya. Berkali-kali ia hampir berulang, tetapi tak punya periode.
 - **Frekuensi berdekatan: layangan.** $\sin b_1x+\sin b_2x=2\cos\frac{b_1-b_2}{2}x\,\sin\frac{b_1+b_2}{2}x$ (rumus hasil kali menjadi jumlah): gelombang cepat pada frekuensi rata-rata yang tingginya membesar dan mengecil $|b_1-b_2|$ kali dalam $360^\circ$. Dua senar gitar $440$ Hz dan $442$ Hz terdengar membesar $2$ kali per detik, dan menyetem dengan telinga berarti memperlambat layangan sampai hilang.
 
 Pilih dua frekuensi di bawah dan lihat periode jumlahnya, atau tiadanya periode.`,
@@ -531,12 +531,12 @@ Pilih dua frekuensi di bawah dan lihat periode jumlahnya, atau tiadanya periode.
 $$a=\sqrt{A^2+B^2},\qquad d=D,\qquad c=-\frac{\operatorname{atan2}(B,A)}{b},$$
 and $c$ can be moved into one period by adding the period.
 
-**Example.** Twelve monthly mean temperatures (illustrative) and the period $12$ months give $a\approx9.77\ ^\circ$C, $d\approx13.45\ ^\circ$C, $c\approx4.09$ months, so the warmest point is at $x=c+\frac{P}{4}\approx7.09$, early in the seventh month. The measure of fit is $R^2=1-\frac{\text{squared errors}}{\text{squared spread of the data}}$: here $0.996$, so the wave explains $99.6\%$ of the variation. When the period is not known, try many periods and keep the best $R^2$: a wave of $0.6$ times the right period explains only about $30\%$ of this data. A high $R^2$ says the wave describes these measurements, not that the cause is periodic.`,
+**Example.** Twelve monthly mean temperatures (illustrative) and the period $12$ months give $a\approx9.77\ ^\circ$C, $d\approx13.45\ ^\circ$C, $c\approx4.09$ months, so the warmest point is at $x=c+\frac{P}{4}\approx7.09$, in the seventh month. The measure of fit is $R^2=1-\frac{\text{squared errors}}{\text{squared spread of the data}}$: here $0.996$, so the wave explains $99.6\%$ of the variation. When the period is not known, try many periods and keep the best $R^2$: a wave of $0.6$ times the right period explains only about $30\%$ of this data. A high $R^2$ says the wave describes these measurements, not that the cause is periodic.`,
             T`**Untuk mencocokkan gelombang sinus dengan pengukuran, pilih periode dari apa yang diketahui tentang penyebabnya, lalu bilangan lainnya berasal dari masalah kuadrat terkecil linear: $y\approx A\sin bx+B\cos bx+D$ dengan $b=\frac{360^\circ}{P}$.** Pergeseran yang tak diketahui akan membuat masalahnya sulit, tetapi rumus jumlah menyembunyikannya dalam hasil kali: $a\sin(b(x-c))=(a\cos bc)\sin bx-(a\sin bc)\cos bx$, sehingga dengan $A=a\cos bc$ dan $B=-a\sin bc$ persamaannya linear dalam $A$, $B$, dan $D$. *Kuadrat terkecil* memilihnya sehingga jumlah kuadrat galat, jarak tegak dari tiap titik ke gelombang, sekecil mungkin; itu sistem linear $3\times3$. Lalu
 $$a=\sqrt{A^2+B^2},\qquad d=D,\qquad c=-\frac{\operatorname{atan2}(B,A)}{b},$$
 dan $c$ dapat dipindahkan ke satu periode dengan menambahkan periode.
 
-**Contoh.** Dua belas suhu rata-rata bulanan (ilustrasi) dan periode $12$ bulan memberi $a\approx9{,}77\ ^\circ$C, $d\approx13{,}45\ ^\circ$C, $c\approx4{,}09$ bulan, sehingga titik terhangat di $x=c+\frac{P}{4}\approx7{,}09$, awal bulan ketujuh. Ukuran kecocokannya $R^2=1-\frac{\text{kuadrat galat}}{\text{kuadrat sebaran data}}$: di sini $0{,}996$, sehingga gelombang menjelaskan $99{,}6\%$ variasi. Bila periode tidak diketahui, coba banyak periode dan simpan $R^2$ terbaik: gelombang berperiode $0{,}6$ kali periode yang benar hanya menjelaskan sekitar $30\%$ data ini. $R^2$ tinggi mengatakan gelombang menggambarkan pengukuran ini, bukan bahwa penyebabnya periodik.`,
+**Contoh.** Dua belas suhu rata-rata bulanan (ilustrasi) dan periode $12$ bulan memberi $a\approx9{,}77\ ^\circ$C, $d\approx13{,}45\ ^\circ$C, $c\approx4{,}09$ bulan, sehingga titik terhangat di $x=c+\frac{P}{4}\approx7{,}09$, pada bulan ketujuh. Ukuran kecocokannya $R^2=1-\frac{\text{kuadrat galat}}{\text{kuadrat sebaran data}}$: di sini $0{,}996$, sehingga gelombang menjelaskan $99{,}6\%$ variasi. Bila periode tidak diketahui, coba banyak periode dan simpan $R^2$ terbaik: gelombang berperiode $0{,}6$ kali periode yang benar hanya menjelaskan sekitar $30\%$ data ini. $R^2$ tinggi mengatakan gelombang menggambarkan pengukuran ini, bukan bahwa penyebabnya periodik.`,
           ),
         },
         FIG_FIT,
@@ -554,10 +554,10 @@ dan $c$ dapat dipindahkan ke satu periode dengan menambahkan periode.
           text: L(
             T`**A program draws a tangent or secant by treating the asymptotes as gaps: it evaluates the function on a grid, writes nothing where the function does not exist or is huge, and starts a new line after every gap.** Three details matter. The cosine of $90^\circ$ is not exactly $0$ on a computer ($6\times10^{-17}$), so test ´abs(cos) < 1e-12´ rather than ´== 0´ and the value $1.6\times10^{16}$ does not appear as a point on the graph. Convert degrees to radians. And never join two points on either side of an asymptote, however close, since the line between them is not part of the graph.
 
-The programs print the tangent near $90^\circ$ (rising to $572.96$ at $89.9^\circ$, then undefined, then falling from $-572.96$) and then fit a wave of period $12$ to the twelve temperatures by solving the three normal equations with Gaussian elimination, printing the amplitude, the shift, the mean level and $R^2$.`,
+The programs print the tangent near $90^\circ$ (rising to $572.96$ at $89.9^\circ$, then undefined, then starting again at $-572.96$) and then fit a wave of period $12$ to the twelve temperatures by solving the three normal equations with Gaussian elimination, printing the amplitude, the shift, the mean level and $R^2$.`,
             T`**Program menggambar tangen atau sekan dengan memperlakukan asimtot sebagai celah: ia menghitung fungsi pada kisi, tidak menulis apa-apa di tempat fungsi tidak ada atau sangat besar, dan memulai garis baru setelah tiap celah.** Tiga hal penting. Kosinus $90^\circ$ tidak tepat $0$ pada komputer ($6\times10^{-17}$), jadi ujilah ´abs(cos) < 1e-12´ alih-alih ´== 0´ dan nilai $1{,}6\times10^{16}$ tidak muncul sebagai titik pada grafik. Ubah derajat ke radian. Dan jangan pernah menghubungkan dua titik di kedua sisi asimtot, sedekat apa pun, karena garis di antaranya bukan bagian grafik.
 
-Program mencetak tangen di dekat $90^\circ$ (naik ke $572{,}96$ pada $89{,}9^\circ$, lalu tak terdefinisi, lalu turun dari $-572{,}96$) dan kemudian mencocokkan gelombang berperiode $12$ dengan dua belas suhu dengan menyelesaikan tiga persamaan normal memakai eliminasi Gauss, mencetak amplitudo, pergeseran, tingkat rata-rata, dan $R^2$.`,
+Program mencetak tangen di dekat $90^\circ$ (naik ke $572{,}96$ pada $89{,}9^\circ$, lalu tak terdefinisi, lalu mulai lagi dari $-572{,}96$) dan kemudian mencocokkan gelombang berperiode $12$ dengan dua belas suhu dengan menyelesaikan tiga persamaan normal memakai eliminasi Gauss, mencetak amplitudo, pergeseran, tingkat rata-rata, dan $R^2$.`,
           ),
         },
         {
@@ -769,7 +769,7 @@ int main() {
 - **1748.** Euler's *Introductio* treats sine and cosine as functions of a number, with angles in radians, so that $\sin x$ can be graphed against $x$ and differentiated.
 - **1822.** Fourier's *Théorie analytique de la chaleur* shows that a periodic function can be written as a sum of sine and cosine waves, which is why adding waves, as in this article, describes sounds, tides and signals.
 - **1863.** Helmholtz's *Die Lehre von den Tonempfindungen* describes a pure tone as a sine wave and a musical note as a sum of them.
-- **Late 1800s.** Alternating-current power systems made the sine wave of voltage a daily object, with the mains frequency fixed at $50$ or $60$ Hz.`,
+- **Late 1800s.** Alternating-current power systems made the sine wave of voltage a daily object, and later the mains frequency settled at $50$ or $60$ Hz.`,
             T`**Grafik fungsi trigonometri muncul terlambat: fungsinya bermula sebagai panjang dalam lingkaran, dan hanya ketika sebuah besaran digambar terhadap besaran lain gelombangnya muncul.**
 
 - **Sekitar 1350.** Nicole Oresme menggambar besaran yang berubah, seperti kecepatan terhadap waktu, sebagai garis yang tingginya menunjukkan besarnya pada tiap saat, pendahulu awal grafik.
@@ -777,7 +777,7 @@ int main() {
 - **1748.** *Introductio* karya Euler memperlakukan sinus dan kosinus sebagai fungsi bilangan, dengan sudut dalam radian, sehingga $\sin x$ dapat digambar terhadap $x$ dan diturunkan.
 - **1822.** *Théorie analytique de la chaleur* karya Fourier menunjukkan bahwa fungsi periodik dapat ditulis sebagai jumlah gelombang sinus dan kosinus, itulah sebabnya menjumlahkan gelombang, seperti dalam artikel ini, menggambarkan bunyi, pasang surut, dan sinyal.
 - **1863.** *Die Lehre von den Tonempfindungen* karya Helmholtz menggambarkan nada murni sebagai gelombang sinus dan nada musik sebagai jumlahnya.
-- **Akhir 1800-an.** Sistem tenaga arus bolak-balik menjadikan gelombang sinus tegangan sebagai benda sehari-hari, dengan frekuensi listrik tetap $50$ atau $60$ Hz.`,
+- **Akhir 1800-an.** Sistem tenaga arus bolak-balik menjadikan gelombang sinus tegangan sebagai benda sehari-hari, dan kemudian frekuensi listrik ditetapkan pada $50$ atau $60$ Hz.`,
           ),
         },
       ],
@@ -801,7 +801,7 @@ int main() {
 | ❌ The period of $\sin bx$ is $360^\circ b$ | It is $\frac{360^\circ}{b}$: a larger $b$ squeezes the wave. |
 | ❌ $y=\sin(2x-60^\circ)$ is shifted $60^\circ$ to the right | Factor out the $2$: $\sin\left(2(x-30^\circ)\right)$, so the shift is $30^\circ$. |
 | ❌ The amplitude of $3\tan x$ is $3$ | A tangent has no amplitude: $3$ only stretches it. |
-| ❌ Draw $\sec x$ dipping between $-1$ and $1$ | $\sec x=\frac{1}{\cos x}$ always has $|\sec x|\ge1$: its U-shapes touch $1$ and $-1$ and no lower. |
+| ❌ Draw $\sec x$ dipping between $-1$ and $1$ | $\sec x=\frac{1}{\cos x}$ always has $|\sec x|\ge1$: its U-shapes touch $1$ and $-1$ but never go between them. |
 | ❌ $\sin2x+\sin3x$ has period $2\times3$ or $360^\circ\cdot6$ | It repeats every $\frac{360^\circ}{\gcd(2,3)}=360^\circ$; the sum of waves of different frequencies is not even a sine wave. |
 | ❌ Plot $\sin x$ for $x$ up to $360$ with the calculator in radian mode | $360$ radians is about $57$ turns. Match the unit of the axis and the mode of the program. |`,
             T`**Kesalahan paling umum pada grafik trigonometri adalah sembilan hal berikut, masing-masing dengan pernyataan yang benar.**
@@ -814,7 +814,7 @@ int main() {
 | ❌ Periode $\sin bx$ adalah $360^\circ b$ | Periodenya $\frac{360^\circ}{b}$: $b$ yang lebih besar merapatkan gelombang. |
 | ❌ $y=\sin(2x-60^\circ)$ bergeser $60^\circ$ ke kanan | Keluarkan $2$: $\sin\left(2(x-30^\circ)\right)$, jadi pergeserannya $30^\circ$. |
 | ❌ Amplitudo $3\tan x$ adalah $3$ | Tangen tak punya amplitudo: $3$ hanya meregangkannya. |
-| ❌ Menggambar $\sec x$ menukik di antara $-1$ dan $1$ | $\sec x=\frac{1}{\cos x}$ selalu memiliki $|\sec x|\ge1$: bentuk U-nya menyentuh $1$ dan $-1$ dan tidak lebih rendah. |
+| ❌ Menggambar $\sec x$ menukik di antara $-1$ dan $1$ | $\sec x=\frac{1}{\cos x}$ selalu memiliki $|\sec x|\ge1$: bentuk U-nya menyentuh $1$ dan $-1$ tetapi tak pernah masuk ke antaranya. |
 | ❌ $\sin2x+\sin3x$ berperiode $2\times3$ atau $360^\circ\cdot6$ | Ia berulang setiap $\frac{360^\circ}{\gcd(2,3)}=360^\circ$; jumlah gelombang berfrekuensi berbeda bahkan bukan gelombang sinus. |
 | ❌ Menggambar $\sin x$ untuk $x$ sampai $360$ dengan kalkulator mode radian | $360$ radian sekitar $57$ putaran. Samakan satuan sumbu dan mode program. |`,
           ),

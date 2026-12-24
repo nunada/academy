@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'jadwal sholat, jadwal salat dan imsakiyah, cara menghitung waktu salat, rumus waktu salat dari matahari, sudut subuh dan isya, waktu subuh 20 derajat, waktu subuh muhammadiyah 18 derajat, perbedaan jadwal kemenag dan muhammadiyah, cara menghitung waktu asar, bayangan awal waktu asar, waktu magrib saat matahari terbenam, waktu imsak sebelum subuh, waktu dhuha dimulai jam berapa, ihtiyat jadwal salat, jadwal sholat jakarta 2027, metode perhitungan waktu salat, waktu salat di lintang tinggi, mengapa jadwal salat berubah setiap hari, menghitung jadwal salat dengan python',
   },
   published: '2026-12-05',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 19,
   about: [
     { name: { en: 'Salah times', id: 'Waktu salat' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Salah_times', id: 'https://id.wikipedia.org/wiki/Waktu_salat' } },

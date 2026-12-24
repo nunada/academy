@@ -292,8 +292,8 @@ export const body: ArticleBody = {
       T`Identitas dasarnya adalah $\sin^2\theta+\cos^2\theta=1$, $\tan\theta=\frac{\sin\theta}{\cos\theta}$, $\sin(90^\circ-\theta)=\cos\theta$, $\sin2\theta=2\sin\theta\cos\theta$, dan $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$. Yang menggoda seperti $\sin(\alpha+\beta)=\sin\alpha+\sin\beta$ salah: satu sudut yang kebetulan cocok tidak membuktikan identitas.`,
     ),
     L(
-      T`The equation $\sin x=c$ has two solutions between $0^\circ$ and $360^\circ$ (the angle and its mirror image), $\cos x=c$ has two, and $\tan x=c$ has two a half turn apart. The graph of $y=a\sin(b(x-c))+d$ has amplitude $|a|$, period $\frac{360^\circ}{b}$, phase shift $c$ and midline $y=d$. In code, convert degrees to radians, and prefer ´atan2´ to find an angle.`,
-      T`Persamaan $\sin x=c$ memiliki dua penyelesaian di antara $0^\circ$ dan $360^\circ$ (sudut itu dan bayangan cerminnya), $\cos x=c$ memiliki dua, dan $\tan x=c$ memiliki dua yang berjarak setengah putaran. Grafik $y=a\sin(b(x-c))+d$ memiliki amplitudo $|a|$, periode $\frac{360^\circ}{b}$, pergeseran fase $c$, dan garis tengah $y=d$. Dalam kode, ubah derajat ke radian, dan pilih ´atan2´ untuk mencari sudut.`,
+      T`For $-1<c<1$ the equation $\sin x=c$ has two solutions in $0^\circ\le x<360^\circ$ (the angle and its mirror image), and so does $\cos x=c$; $\tan x=c$ has two, a half turn apart, for every $c$. The graph of $y=a\sin(b(x-c))+d$ has amplitude $|a|$, period $\frac{360^\circ}{b}$, phase shift $c$ and midline $y=d$. In code, convert degrees to radians, and prefer ´atan2´ to find an angle.`,
+      T`Untuk $-1<c<1$ persamaan $\sin x=c$ memiliki dua penyelesaian pada $0^\circ\le x<360^\circ$ (sudut itu dan bayangan cerminnya), begitu pula $\cos x=c$; $\tan x=c$ memiliki dua, berjarak setengah putaran, untuk setiap $c$. Grafik $y=a\sin(b(x-c))+d$ memiliki amplitudo $|a|$, periode $\frac{360^\circ}{b}$, pergeseran fase $c$, dan garis tengah $y=d$. Dalam kode, ubah derajat ke radian, dan pilih ´atan2´ untuk mencari sudut.`,
     ),
   ],
 
@@ -834,7 +834,7 @@ int main() {
 
 - **About 150 BC.** Hipparchus builds the first table of *chords* (the length of the segment joining two points of a circle for a given angle), to predict the positions of the Sun and Moon. Around 150 AD, Ptolemy's *Almagest* has a chord table for every half degree.
 - **About 500 AD.** Indian astronomers such as Aryabhata work with the *half-chord* instead, the *jya*, which is our sine, and tabulate it; the cosine appears as the sine of the complement.
-- **About 800 to 1000.** In the Islamic world, scholars including al-Khwarizmi and Abu al-Wafa extend the tables and use all six functions, and al-Battani replaces the Greek chords by sines in his astronomy.
+- **About 800 to 1000.** In the Islamic world, scholars from al-Khwarizmi to Abu al-Wafa extend the tables until all six functions are in use, and al-Battani replaces the Greek chords by sines in his astronomy.
 - **12th century.** Latin translators render the Arabic *jayb* (a mis-reading of the Sanskrit *jya*) as *sinus*, which means "fold" or "bay": that is how the word *sine* got its name.
 - **1464.** Regiomontanus writes *De triangulis omnimodis*, the first European book on trigonometry as a subject of its own, apart from astronomy.
 - **1595.** Bartholomaeus Pitiscus publishes *Trigonometria* and gives the subject its name.
@@ -843,7 +843,7 @@ int main() {
 
 - **Sekitar 150 SM.** Hipparchus menyusun tabel *tali busur* pertama (panjang ruas garis yang menghubungkan dua titik pada lingkaran untuk suatu sudut), untuk meramalkan posisi Matahari dan Bulan. Sekitar 150 M, *Almagest* Ptolemeus memuat tabel tali busur untuk setiap setengah derajat.
 - **Sekitar 500 M.** Astronom India seperti Aryabhata bekerja dengan *setengah tali busur*, yaitu *jya*, yang adalah sinus kita, dan menabelkannya; kosinus muncul sebagai sinus sudut penyiku.
-- **Sekitar 800 sampai 1000.** Di dunia Islam, cendekiawan termasuk al-Khwarizmi dan Abu al-Wafa memperluas tabel dan memakai keenam fungsi, dan al-Battani mengganti tali busur Yunani dengan sinus dalam astronominya.
+- **Sekitar 800 sampai 1000.** Di dunia Islam, para cendekiawan dari al-Khwarizmi sampai Abu al-Wafa memperluas tabel hingga keenam fungsi dipakai, dan al-Battani mengganti tali busur Yunani dengan sinus dalam astronominya.
 - **Abad ke-12.** Penerjemah Latin menerjemahkan *jayb* dalam bahasa Arab (salah baca atas *jya* Sanskerta) sebagai *sinus*, yang berarti "lipatan" atau "teluk": begitulah kata *sine* mendapat namanya.
 - **1464.** Regiomontanus menulis *De triangulis omnimodis*, buku Eropa pertama tentang trigonometri sebagai bidang tersendiri, terpisah dari astronomi.
 - **1595.** Bartholomaeus Pitiscus menerbitkan *Trigonometria* dan memberi bidang itu namanya.

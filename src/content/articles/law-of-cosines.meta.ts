@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'aturan kosinus, rumus kosinus, c kuadrat sama dengan a kuadrat ditambah b kuadrat dikurangi 2ab cos C, bukti aturan kosinus, aturan kosinus dan teorema Pythagoras, segitiga SAS, segitiga SSS, mencari sudut dari tiga sisi, mencari sisi ketiga, lancip atau tumpul dari sisi-sisinya, kebalikan teorema Pythagoras, ketaksamaan segitiga dari aturan kosinus, resultan dua gaya, menjumlah dua vektor pada sudut, arah mata angin dan jarak setelah dua leg, rumus panjang garis berat, rumus Heron dari aturan kosinus, galat numerik segitiga tipis, rumus setengah sudut segitiga',
   },
   published: '2026-10-29',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 19,
   about: [
     { name: { en: 'Law of cosines', id: 'Aturan kosinus' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Law_of_cosines', id: 'https://en.wikipedia.org/wiki/Law_of_cosines' } },

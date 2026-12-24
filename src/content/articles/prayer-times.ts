@@ -504,7 +504,7 @@ Hanya Subuh, dan karena itu Imsak, yang berbeda. Perbedaan jadwal Kemenag dan Mu
 | Kemenag, Indonesia | $20^\circ$ | $18^\circ$ |
 | Muhammadiyah | $18^\circ$ | $18^\circ$ |
 | MUIS, Singapore | $20^\circ$ | $18^\circ$ |
-| JAKIM, Malaysia (since 2019 to 2020) | $18^\circ$ | $18^\circ$ |
+| JAKIM, Malaysia (since 2019–2020) | $18^\circ$ | $18^\circ$ |
 | Muslim World League | $18^\circ$ | $17^\circ$ |
 | ISNA, North America | $15^\circ$ | $15^\circ$ |
 | Egyptian General Authority of Survey | $19.5^\circ$ | $17.5^\circ$ |
@@ -525,7 +525,7 @@ A method may also carry small fixed offsets or its own rounding, which a table o
 | Kemenag, Indonesia | $20^\circ$ | $18^\circ$ |
 | Muhammadiyah | $18^\circ$ | $18^\circ$ |
 | MUIS, Singapura | $20^\circ$ | $18^\circ$ |
-| JAKIM, Malaysia (sejak 2019 sampai 2020) | $18^\circ$ | $18^\circ$ |
+| JAKIM, Malaysia (sejak 2019–2020) | $18^\circ$ | $18^\circ$ |
 | Liga Muslim Dunia | $18^\circ$ | $17^\circ$ |
 | ISNA, Amerika Utara | $15^\circ$ | $15^\circ$ |
 | Otoritas Survei Mesir | $19{,}5^\circ$ | $17{,}5^\circ$ |
@@ -799,7 +799,7 @@ shadow + 2: Sun 25.06 degrees high; 4.377 h after noon
 A large corpus of timekeeping tables computed for Cairo is generally attributed to Ibn Yunus, who worked there around the year $1000$. In fourteenth-century Damascus, Shams al-Din al-Khalili, a muwaqqit at the Umayyad Mosque and a colleague of the astronomer Ibn al-Shatir, computed tables for the latitude of the city that stayed in use there until the nineteenth century. He also tabulated the [direction of the qibla](article:qibla-direction) for a wide range of places.
 
 The mathematics inside those tables is the same spherical trigonometry used above. What has changed is the effort: values that took years of hand calculation now take a few milliseconds.`,
-            T`**Para astronom dunia Islam abad pertengahan, dan sebagian masjid mempekerjakan juru waktu, yang disebut muwaqqit, untuk pekerjaan itu.** Menentukan waktu dengan bayangan sama tuanya dengan jam matahari, tetapi tabel membuat muazin mengetahuinya jauh hari, bahkan saat langit mendung.
+            T`**Para astronom dunia Islam abad pertengahan yang menyusunnya, dan sebagian masjid mempekerjakan juru waktu, yang disebut muwaqqit, untuk pekerjaan itu.** Menentukan waktu dengan bayangan sama tuanya dengan jam matahari, tetapi tabel membuat muazin mengetahuinya jauh hari, bahkan saat langit mendung.
 
 Sekumpulan besar tabel penentu waktu yang dihitung untuk Kairo umumnya dikaitkan dengan Ibnu Yunus, yang berkarya di sana sekitar tahun $1000$. Di Damaskus abad keempat belas, Syamsuddin al-Khalili, muwaqqit di Masjid Umayyah dan rekan astronom Ibnu asy-Syathir, menghitung tabel untuk lintang kota itu yang terus dipakai di sana sampai abad kesembilan belas. Ia juga menyusun tabel [arah kiblat](article:qibla-direction) untuk banyak sekali tempat.
 

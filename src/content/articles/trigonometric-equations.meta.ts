@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'persamaan trigonometri, menyelesaikan persamaan trigonometri, penyelesaian umum persamaan trigonometri, penyelesaian dalam interval, sin 2x = 1/2, persamaan sudut kelipatan, kuadrat dalam sinus, 2 sin^2 x - sin x - 1 = 0, mengapa tidak boleh membagi dengan cos x, penyelesaian yang hilang, akar palsu, mengkuadratkan kedua ruas, sin x + cos x = 1, a sin x + b cos x = c, tak ada penyelesaian sin x = 2, cos x = x, menyelesaikan persamaan trigonometri secara numerik, metode bisection, bilangan Dottie, persamaan Kepler, ada berapa penyelesaian',
   },
   published: '2026-10-26',
-  updated: '2026-10-26',
+  updated: '2026-12-24',
   readingMinutes: 19,
   about: [
     { name: { en: 'Equation solving', id: 'Penyelesaian persamaan' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Equation_solving', id: 'https://en.wikipedia.org/wiki/Equation_solving' } },

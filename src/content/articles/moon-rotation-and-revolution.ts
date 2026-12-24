@@ -236,7 +236,7 @@ yaitu [gelombang kosinus](article:trigonometric-graphs#from-the-circle) yang ber
 
 **Libration in latitude.** The Moon's equator is tilted $6.68^\circ$ to its orbit, so for half of each draconic month we look a little over its north pole, and for the other half under its south pole.
 
-**Seen from different places.** Earth is $6\,371$ km in radius, so observers far apart, or one observer at moonrise and at moonset, look at the Moon from directions about $1^\circ$ apart.
+**Seen from different places.** Earth is $6\,371$ km in radius, so observers far apart, or one observer at moonrise and at moonset, look at the Moon from directions up to about $2^\circ$ apart.
 
 The two librations in the widget alone uncover about $57\%$ of the surface; with the larger real swing and the view from different places it is about $59\%$. The strips are thin and squeezed at the edge, so drawing the angles four times larger makes them easier to see.`,
             T`**Ya: lama-kelamaan kita melihat sekitar $59\%$ permukaan Bulan, karena Bulan seolah bergoyang pelan ke kiri dan ke kanan serta mengangguk ke atas dan ke bawah. Gejala ini disebut librasi, dan librasi menyingkap jalur-jalur tipis sisi jauh di sepanjang tepinya.**
@@ -245,7 +245,7 @@ The two librations in the widget alone uncover about $57\%$ of the surface; with
 
 **Librasi dalam lintang.** Khatulistiwa Bulan miring $6{,}68^\circ$ terhadap orbitnya, sehingga selama setengah bulan drakonik kita melihat sedikit melewati kutub utaranya, dan selama setengah lainnya melewati kutub selatannya.
 
-**Dilihat dari tempat yang berbeda.** Jari-jari Bumi $6\,371$ km, sehingga pengamat yang berjauhan, atau satu pengamat saat Bulan terbit dan saat Bulan terbenam, memandang Bulan dari arah yang berselisih sekitar $1^\circ$.
+**Dilihat dari tempat yang berbeda.** Jari-jari Bumi $6\,371$ km, sehingga pengamat yang berjauhan, atau satu pengamat saat Bulan terbit dan saat Bulan terbenam, memandang Bulan dari arah yang berselisih sampai sekitar $2^\circ$.
 
 Dua librasi dalam widget saja sudah menyingkap sekitar $57\%$ permukaan; dengan goyangan sebenarnya yang lebih besar dan pandangan dari tempat yang berbeda, hasilnya sekitar $59\%$. Jalur-jalur itu tipis dan terhimpit di tepi, sehingga menggambar sudutnya empat kali lebih besar membuatnya lebih mudah dilihat.`,
           ),
