@@ -181,7 +181,7 @@ Perbandingan itu karenanya bergantian di sekitar $\varphi$ ($1,2,1{,}5,1{,}667,1
 
 **Sums.** Since $F_k=F_{k+2}-F_{k+1}$, adding for $k=1$ to $n$ telescopes:
 $$F_1+F_2+\cdots+F_n=F_{n+2}-F_2=F_{n+2}-1.$$
-For $n=10$ the ten terms $1,1,2,3,5,8,13,21,34,55$ add up to $143$, and $F_{12}-1=143$ too. In the same way $F_1+F_3+\cdots+F_{2n-1}=F_{2n}$ and $F_2+F_4+\cdots+F_{2n}=F_{2n+1}-1$. For squares, a picture of rectangles of sides $F_k\times F_k$ stacked into a $F_n\times F_{n+1}$ rectangle proves
+For $n=10$ the ten terms $1,1,2,3,5,8,13,21,34,55$ add up to $143$, and $F_{12}-1=143$ too. In the same way $F_1+F_3+\cdots+F_{2n-1}=F_{2n}$ and $F_2+F_4+\cdots+F_{2n}=F_{2n+1}-1$. For squares, a picture of squares of side $F_k$ fitted into a $F_n\times F_{n+1}$ rectangle proves
 $$F_1^2+F_2^2+\cdots+F_n^2=F_nF_{n+1},\qquad1+1+4+9+25=40=5\cdot8.$$
 
 **The matrix proof.** Put $Q=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. Then $Q\begin{pmatrix}F_{n}\\F_{n-1}\end{pmatrix}=\begin{pmatrix}F_{n+1}\\F_{n}\end{pmatrix}$, so by induction
@@ -203,7 +203,7 @@ Pick $n$ below. Each identity has its left side built the long way and its right
 
 **Jumlah.** Karena $F_k=F_{k+2}-F_{k+1}$, menjumlahkan untuk $k=1$ sampai $n$ meniadakan suku-suku:
 $$F_1+F_2+\cdots+F_n=F_{n+2}-F_2=F_{n+2}-1.$$
-Untuk $n=10$ kesepuluh suku $1,1,2,3,5,8,13,21,34,55$ berjumlah $143$, dan $F_{12}-1=143$ juga. Dengan cara yang sama $F_1+F_3+\cdots+F_{2n-1}=F_{2n}$ dan $F_2+F_4+\cdots+F_{2n}=F_{2n+1}-1$. Untuk kuadrat, gambar persegi bersisi $F_k\times F_k$ yang ditumpuk menjadi persegi panjang $F_n\times F_{n+1}$ membuktikan
+Untuk $n=10$ kesepuluh suku $1,1,2,3,5,8,13,21,34,55$ berjumlah $143$, dan $F_{12}-1=143$ juga. Dengan cara yang sama $F_1+F_3+\cdots+F_{2n-1}=F_{2n}$ dan $F_2+F_4+\cdots+F_{2n}=F_{2n+1}-1$. Untuk kuadrat, gambar persegi bersisi $F_k$ yang disusun menjadi persegi panjang $F_n\times F_{n+1}$ membuktikan
 $$F_1^2+F_2^2+\cdots+F_n^2=F_nF_{n+1},\qquad1+1+4+9+25=40=5\cdot8.$$
 
 **Bukti matriks.** Misalkan $Q=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. Maka $Q\begin{pmatrix}F_{n}\\F_{n-1}\end{pmatrix}=\begin{pmatrix}F_{n+1}\\F_{n}\end{pmatrix}$, sehingga dengan induksi
@@ -283,7 +283,7 @@ $$100=89+8+3=F_{11}+F_6+F_4,\qquad 12=8+3+1,\qquad 4=3+1.$$
 
 **Why it is unique.** The telescoping sums of the identities section show that the largest sum of non-neighboring Fibonacci numbers below $F_k$ is $F_{k-1}+F_{k-3}+F_{k-5}+\cdots=F_k-1$ (for $k=7$: $8+3+1=12=13-1$). So a no-neighbors sum for $N$ cannot leave out the largest Fibonacci number $F_k\le N$: without it the sum would be at most $F_k-1<N$. The largest term is forced, and the argument repeats on the rest.
 
-**Fibonacci digits.** Write a $1$ for each Fibonacci number used and a $0$ for each skipped, from the largest down to $F_2$: $100$ becomes $1000010100$ (positions $F_{11}$ to $F_2$), and no two $1$s are ever next to each other. It is a number system with Fibonacci numbers as place values, just as binary has powers of two. Because $11$ never occurs inside a code word, writing an extra $1$ after the last digit marks the end of the word: the **Fibonacci code** that can store a sequence of numbers without separators, a code that survives a damaged bit better than many others. Ordinary binary uses about $\log_2N$ digits and the Fibonacci system about $\log_\varphi N$, about forty-four percent more.
+**Fibonacci digits.** Write a $1$ for each Fibonacci number used and a $0$ for each skipped, from the largest down to $F_2$: $100$ becomes $1000010100$ (positions $F_{11}$ to $F_2$), and no two $1$s are ever next to each other. It is a number system with Fibonacci numbers as place values, just as binary has powers of two. Write the same digits in the opposite order, from $F_2$ upward, and add one extra $1$: $100$ becomes $00101000011$. Since $11$ occurs nowhere else, it marks the end of the code word. This **Fibonacci code** can store a sequence of numbers without separators, and it recovers from a damaged bit better than many other codes. Ordinary binary uses about $\log_2N$ digits and the Fibonacci system about $\log_\varphi N$, about forty-four percent more.
 
 Type a number below to see its Zeckendorf sum, the string of Fibonacci digits next to the binary form and the count of other sums; the table under it lists $1$ to $20$.`,
             T`**Teorema Zeckendorf berkata bahwa setiap bilangan bulat positif adalah jumlah bilangan Fibonacci dari $1,2,3,5,8,13,\ldots$ dengan tepat satu cara bila tidak ada dua di antaranya yang boleh bertetangga dalam daftar itu.** Misalnya
@@ -294,7 +294,7 @@ $$100=89+8+3=F_{11}+F_6+F_4,\qquad 12=8+3+1,\qquad 4=3+1.$$
 
 **Mengapa tunggal.** Jumlah teleskopik pada bagian identitas menunjukkan bahwa jumlah terbesar bilangan Fibonacci tak bertetangga di bawah $F_k$ adalah $F_{k-1}+F_{k-3}+F_{k-5}+\cdots=F_k-1$ (untuk $k=7$: $8+3+1=12=13-1$). Jadi jumlah tanpa tetangga untuk $N$ tidak dapat melewatkan bilangan Fibonacci terbesar $F_k\le N$: tanpanya jumlahnya paling banyak $F_k-1<N$. Suku terbesarnya dipaksa, dan argumennya berulang pada sisanya.
 
-**Angka Fibonacci.** Tulis $1$ untuk setiap bilangan Fibonacci yang dipakai dan $0$ untuk yang dilewati, dari yang terbesar turun ke $F_2$: $100$ menjadi $1000010100$ (posisi $F_{11}$ sampai $F_2$), dan tidak pernah ada dua $1$ yang bersebelahan. Ia adalah sistem bilangan dengan bilangan Fibonacci sebagai nilai tempat, seperti biner memakai pangkat dua. Karena $11$ tidak pernah muncul di dalam sebuah kata sandi, menuliskan satu $1$ tambahan setelah angka terakhir menandai akhir kata: **kode Fibonacci** yang dapat menyimpan barisan bilangan tanpa pemisah, kode yang bertahan terhadap bit yang rusak lebih baik daripada banyak kode lain. Biner biasa memakai sekitar $\log_2N$ angka dan sistem Fibonacci sekitar $\log_\varphi N$, sekitar empat puluh empat persen lebih banyak.
+**Angka Fibonacci.** Tulis $1$ untuk setiap bilangan Fibonacci yang dipakai dan $0$ untuk yang dilewati, dari yang terbesar turun ke $F_2$: $100$ menjadi $1000010100$ (posisi $F_{11}$ sampai $F_2$), dan tidak pernah ada dua $1$ yang bersebelahan. Ia adalah sistem bilangan dengan bilangan Fibonacci sebagai nilai tempat, seperti biner memakai pangkat dua. Tulis angka yang sama dalam urutan terbalik, dari $F_2$ ke atas, lalu tambahkan satu $1$: $100$ menjadi $00101000011$. Karena $11$ tidak muncul di tempat lain, ia menandai akhir kata kode. **Kode Fibonacci** ini dapat menyimpan barisan bilangan tanpa pemisah, dan lebih mudah pulih dari bit yang rusak daripada banyak kode lain. Biner biasa memakai sekitar $\log_2N$ angka dan sistem Fibonacci sekitar $\log_\varphi N$, sekitar empat puluh empat persen lebih banyak.
 
 Ketik sebuah bilangan di bawah untuk melihat jumlah Zeckendorf-nya, untaian angka Fibonacci di samping bentuk binernya dan banyaknya jumlah lain; tabel di bawahnya mendaftar $1$ sampai $20$.`,
           ),
@@ -595,7 +595,7 @@ int main() {
 - **1870s.** Édouard Lucas studied the sequence in depth, introduced the companion Lucas numbers $2,1,3,4,7,11,\ldots$, used them to test whether large numbers are prime, and gave the sequence the name Fibonacci.
 - **1939–1972.** Edouard Zeckendorf proved the theorem on sums of Fibonacci numbers (published in 1972, after Gerrit Lekkerkerker's 1952 paper).
 - **1963.** The Fibonacci Association and its journal, the *Fibonacci Quarterly*, were founded.
-- **1970.** Yuri Matiyasevich used the exponential growth of Fibonacci numbers to complete the proof that Hilbert's tenth problem, a general method for solving equations in integers, has no solution.`,
+- **1970.** Yuri Matiyasevich used the exponential growth of Fibonacci numbers to complete the proof that Hilbert's tenth problem has a negative answer: no general method can decide whether a polynomial equation has integer solutions.`,
             T`**Bilangan Fibonacci ditemukan di India sebagai hitungan irama puisi, berabad-abad sebelum kelinci Fibonacci.**
 
 - **Sekitar 200 SM.** Sarjana India Pingala, dalam karyanya tentang matra Sanskerta, menghitung pola suku kata pendek dan panjang, yang mengarah ke bilangan $1,2,3,5,8,\ldots$.
@@ -606,7 +606,7 @@ int main() {
 - **1870-an.** Édouard Lucas mempelajari barisan itu secara mendalam, memperkenalkan bilangan Lucas pendampingnya $2,1,3,4,7,11,\ldots$, memakainya untuk menguji apakah bilangan besar prima, dan menamai barisan itu Fibonacci.
 - **1939–1972.** Edouard Zeckendorf membuktikan teorema tentang jumlah bilangan Fibonacci (diterbitkan pada 1972, setelah makalah Gerrit Lekkerkerker tahun 1952).
 - **1963.** Fibonacci Association dan jurnalnya, *Fibonacci Quarterly*, didirikan.
-- **1970.** Yuri Matiyasevich memakai pertumbuhan eksponensial bilangan Fibonacci untuk melengkapi bukti bahwa masalah kesepuluh Hilbert, metode umum untuk menyelesaikan persamaan dalam bilangan bulat, tidak memiliki penyelesaian.`,
+- **1970.** Yuri Matiyasevich memakai pertumbuhan eksponensial bilangan Fibonacci untuk melengkapi bukti bahwa masalah kesepuluh Hilbert berjawaban negatif: tidak ada metode umum untuk memutuskan apakah sebuah persamaan polinomial memiliki penyelesaian bilangan bulat.`,
           ),
         },
       ],

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'bilangan real, apa itu bilangan real, contoh bilangan real, sifat bilangan real, perbedaan bilangan rasional dan irasional, bilangan rasional, bilangan irasional, garis bilangan, bilangan asli, bilangan cacah, bilangan bulat, desimal berulang, desimal berhenti, bukti akar 2 irasional, pi, floating point, notasi interval, nilai mutlak, himpunan bilangan real, himpunan bilangan, kuadrat sempurna, R, Q, Z, N, cara mengubah desimal berulang menjadi pecahan, ada berapa banyak bilangan real, apa yang bukan bilangan real, apakah semua bilangan bulat adalah bilangan real, apa simbol untuk bilangan real, cara membuktikan bahwa akar 2 irasional, apakah nol bilangan real dan rasional',
   },
   published: '2026-10-09',
-  updated: '2026-10-10',
+  updated: '2026-12-25',
   readingMinutes: 19,
   about: [
     { name: { en: 'Real number', id: 'Bilangan real' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Real_number', id: 'https://id.wikipedia.org/wiki/Bilangan_real' } },

@@ -319,7 +319,7 @@ Every rational number is algebraic, so the algebraic numbers contain the rationa
 
 - 1737: Euler proved that $e$ is irrational (published 1744).
 - 1761: Lambert showed that $\pi$ is irrational (published 1768).
-- 1844: Liouville gave the first numbers proved to be transcendental, such as $0.110001000000000000000001\ldots$, with a 1 in every place whose position is a factorial ($1!,2!,3!,4!,\ldots$).
+- 1844: Liouville proved for the first time that transcendental numbers exist. His best-known example, from 1851, is $0.110001000000000000000001\ldots$, with a 1 in every place whose position is a factorial ($1!,2!,3!,4!,\ldots$).
 - 1873: Hermite proved that $e$ is transcendental.
 - 1874: Cantor showed that the algebraic numbers can be listed one after another, so *almost every* real number is transcendental.
 - 1882: Lindemann proved that $\pi$ is transcendental.
@@ -341,7 +341,7 @@ Setiap bilangan rasional bersifat aljabar, sehingga bilangan aljabar memuat bila
 
 - 1737: Euler membuktikan bahwa $e$ irasional (terbit 1744).
 - 1761: Lambert menunjukkan bahwa $\pi$ irasional (terbit 1768).
-- 1844: Liouville memberi bilangan pertama yang terbukti transenden, seperti $0{,}110001000000000000000001\ldots$, dengan angka 1 di setiap tempat yang posisinya faktorial ($1!,2!,3!,4!,\ldots$).
+- 1844: Liouville membuktikan untuk pertama kalinya bahwa bilangan transenden ada. Contohnya yang paling terkenal, dari 1851, adalah $0{,}110001000000000000000001\ldots$, dengan angka 1 di setiap tempat yang posisinya faktorial ($1!,2!,3!,4!,\ldots$).
 - 1873: Hermite membuktikan bahwa $e$ transenden.
 - 1874: Cantor menunjukkan bahwa bilangan aljabar dapat didaftar satu per satu, sehingga *hampir setiap* bilangan real transenden.
 - 1882: Lindemann membuktikan bahwa $\pi$ transenden.
@@ -394,7 +394,7 @@ $\frac{22}{7}$ is the classroom approximation. $\frac{355}{113}$ was found by Zu
 
 **The golden ratio is the hardest to approximate.** $\varphi=[1;1,1,1,\ldots]$, and its convergents $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ are ratios of consecutive Fibonacci numbers. Every partial quotient is the smallest possible, so the fractions approach it more slowly than they approach any other number. It is the root of $x^2-x-1=0$, whose discriminant, $5$, is not a perfect square, so it has no whole-number factors (see [factoring](article:algebraic-expressions#factor)).
 
-**Rational numbers cannot be reached.** Dirichlet proved that for every irrational $x$ there are infinitely many fractions with $\left|x-\frac pq\right|<\frac1{q^2}$. For a rational $x$ there are only finitely many, so the error of a convergent is not just small: it is never zero. Choose a constant and the number of terms below.`,
+**Rational numbers cannot be reached.** Dirichlet proved that for every irrational $x$ there are infinitely many fractions with $\left|x-\frac pq\right|<\frac1{q^2}$. For a rational $x$ there are only finitely many. And when $x$ is irrational, no fraction equals it, so the error of a convergent, however small, is never zero. Choose a constant and the number of terms below.`,
             T`**Setiap bilangan irasional dapat dihampiri sedekat yang kamu mau oleh pecahan, dan hampiran terbaiknya berasal dari pecahan berantainya: $x=a_0+\dfrac{1}{a_1+\dfrac{1}{a_2+\cdots}}$.** Untuk membangunnya, ambil bagian bulat $a_0$, balik sisanya, dan ulangi. Bilangan rasional menghasilkan pecahan berantai yang berhenti; bilangan irasional menghasilkan yang berlanjut tanpa akhir, yang merupakan cara lain mengatakan bahwa ia irasional.
 
 Pecahan yang kamu dapat dengan berhenti lebih awal adalah **konvergen** $\frac{p_k}{q_k}$, diperoleh dengan $p_k=a_kp_{k-1}+p_{k-2}$ dan aturan yang sama untuk $q_k$. Untuk $\pi=[3;7,15,1,292,\ldots]$:
@@ -411,7 +411,7 @@ $\frac{22}{7}$ adalah hampiran yang diajarkan di kelas. $\frac{355}{113}$ ditemu
 
 **Rasio emas adalah yang paling sulit dihampiri.** $\varphi=[1;1,1,1,\ldots]$, dan konvergennya $\frac11,\frac21,\frac32,\frac53,\frac85,\frac{13}{8},\ldots$ adalah perbandingan bilangan Fibonacci berurutan. Setiap hasil bagi parsial yang paling kecil mungkin, sehingga pecahannya mendekatinya lebih lambat daripada mendekati bilangan lain mana pun. Ia akar dari $x^2-x-1=0$, yang diskriminannya, $5$, bukan kuadrat sempurna, sehingga tidak punya faktor bilangan bulat (lihat [pemfaktoran](article:algebraic-expressions#factor)).
 
-**Bilangan rasional tidak dapat dicapai.** Dirichlet membuktikan bahwa untuk setiap $x$ irasional ada tak berhingga banyak pecahan dengan $\left|x-\frac pq\right|<\frac1{q^2}$. Untuk $x$ rasional hanya ada berhingga banyak, sehingga galat sebuah konvergen bukan hanya kecil: ia tidak pernah nol. Pilih sebuah konstanta dan banyak suku di bawah.`,
+**Bilangan rasional tidak dapat dicapai.** Dirichlet membuktikan bahwa untuk setiap $x$ irasional ada tak berhingga banyak pecahan dengan $\left|x-\frac pq\right|<\frac1{q^2}$. Untuk $x$ rasional hanya ada berhingga banyak. Dan bila $x$ irasional, tidak ada pecahan yang sama dengannya, sehingga galat sebuah konvergen, sekecil apa pun, tidak pernah nol. Pilih sebuah konstanta dan banyak suku di bawah.`,
           ),
         },
         { kind: 'widget', name: 'convergents' },
@@ -445,23 +445,23 @@ $\frac{22}{7}$ adalah hampiran yang diajarkan di kelas. $\frac{355}{113}$ ditemu
             T`**Yes: the digits of an irrational number can follow a pattern, as long as the pattern never becomes periodic.** What matters is not whether you can *see* a pattern but whether a block of digits repeats from some point on.
 
 - $0.101001000100001\ldots$, with one more 0 each time, has an obvious pattern and is irrational: no block can repeat, because the runs of zeros keep getting longer.
-- Champernowne's number $0.123456789101112131415\ldots$, which writes the integers one after another, is irrational, and in 1933 Champernowne proved that every finite string of digits appears in it equally often.
+- Champernowne's number $0.123456789101112131415\ldots$, which writes the integers one after another, is irrational, and in 1933 Champernowne proved that, for each length $k$, every string of $k$ digits appears in it equally often in the long run.
 - Liouville's constant, with 1s at the factorial places, is irrational for the same reason as the first example.
 
 The opposite also holds. A decimal with no *visible* pattern can be rational: $\frac1{97}=0.\overline{010309278350515463917525773195876288659793814432989690721649484536082474226804123711340206185567}$ repeats only after 96 digits. Looking at a few hundred digits proves nothing in either direction. Irrationality is established by a proof about the number, never by its digits, which are only ever finitely many.
 
-**Normal numbers.** A real number is *normal* in base 10 if every string of $k$ digits appears with frequency $10^{-k}$. Almost every real number is normal, but for the famous constants nobody has proved it: $\pi$, $e$ and $\sqrt2$ look normal in the billions of digits computed, and that is all anyone can say. The digits can be produced on demand (the [digits of pi](article:real-numbers#irrational-numbers) have been computed to trillions of places), but there is no rule that predicts the millionth digit without computing the digits before it, at least none that is known.
+**Normal numbers.** A real number is *normal* in base 10 if every string of $k$ digits appears with frequency $10^{-k}$. Almost every real number is normal, but for the famous constants nobody has proved it: $\pi$, $e$ and $\sqrt2$ look normal in the billions of digits computed, and that is all anyone can say. The digits can be produced on demand (the [digits of pi](article:real-numbers#irrational-numbers) have been computed to trillions of places), but no simple pattern in them is known. Special formulas can even compute a single far-off digit of $\pi$ in base 16 without the earlier ones, yet they reveal no pattern.
 
 For the repeating side of the story, see how [fractions turn into decimals](article:rational-numbers#decimals-percent), and why $\frac1{97}$ must repeat within 96 steps.`,
             T`**Ya: angka bilangan irasional dapat mengikuti suatu pola, asalkan pola itu tidak pernah menjadi periodik.** Yang penting bukan apakah kamu dapat *melihat* pola, melainkan apakah suatu blok angka berulang mulai dari suatu titik.
 
 - $0{,}101001000100001\ldots$, dengan satu angka 0 lebih banyak setiap kali, punya pola yang jelas dan irasional: tidak ada blok yang dapat berulang, karena deretan nol terus memanjang.
-- Bilangan Champernowne $0{,}123456789101112131415\ldots$, yang menuliskan bilangan bulat satu demi satu, irasional, dan pada 1933 Champernowne membuktikan bahwa setiap untai angka berhingga muncul di dalamnya sama seringnya.
+- Bilangan Champernowne $0{,}123456789101112131415\ldots$, yang menuliskan bilangan bulat satu demi satu, irasional, dan pada 1933 Champernowne membuktikan bahwa, untuk tiap panjang $k$, setiap untai $k$ angka muncul di dalamnya sama seringnya dalam jangka panjang.
 - Konstanta Liouville, dengan angka 1 di tempat-tempat faktorial, irasional karena alasan yang sama dengan contoh pertama.
 
 Kebalikannya juga berlaku. Desimal tanpa pola yang *terlihat* dapat rasional: $\frac1{97}=0{,}\overline{010309278350515463917525773195876288659793814432989690721649484536082474226804123711340206185567}$ baru berulang setelah 96 angka. Melihat beberapa ratus angka tidak membuktikan apa pun ke kedua arah. Keirasionalan dibuktikan dengan bukti tentang bilangannya, tidak pernah dengan angkanya, yang selalu hanya berhingga banyaknya.
 
-**Bilangan normal.** Bilangan real *normal* di basis 10 bila setiap untai $k$ angka muncul dengan frekuensi $10^{-k}$. Hampir setiap bilangan real normal, tetapi untuk konstanta terkenal belum ada yang membuktikannya: $\pi$, $e$, dan $\sqrt2$ tampak normal pada miliaran angka yang sudah dihitung, dan hanya itu yang dapat dikatakan. Angkanya dapat dihasilkan sesuai permintaan ([angka-angka pi](article:real-numbers#irrational-numbers) sudah dihitung sampai triliunan tempat), tetapi tidak ada aturan yang meramalkan angka ke-sejuta tanpa menghitung angka sebelumnya, setidaknya tidak ada yang diketahui.
+**Bilangan normal.** Bilangan real *normal* di basis 10 bila setiap untai $k$ angka muncul dengan frekuensi $10^{-k}$. Hampir setiap bilangan real normal, tetapi untuk konstanta terkenal belum ada yang membuktikannya: $\pi$, $e$, dan $\sqrt2$ tampak normal pada miliaran angka yang sudah dihitung, dan hanya itu yang dapat dikatakan. Angkanya dapat dihasilkan sesuai permintaan ([angka-angka pi](article:real-numbers#irrational-numbers) sudah dihitung sampai triliunan tempat), tetapi tidak ada pola sederhana yang diketahui di dalamnya. Rumus khusus bahkan dapat menghitung satu angka $\pi$ yang jauh dalam basis 16 tanpa angka-angka sebelumnya, tetapi tidak mengungkap pola apa pun.
 
 Untuk sisi yang berulang dari cerita ini, lihat bagaimana [pecahan menjadi desimal](article:rational-numbers#decimals-percent), dan mengapa $\frac1{97}$ harus berulang dalam 96 langkah.`,
           ),

@@ -22,8 +22,8 @@ export const body: ArticleBody = {
 
   keyPoints: [
     L(
-      T`The ten digits and zero are 零 to 十, and every number from 11 to 99 is built from them with 十: 十一 is 11, 二十 is 20, 三十五 is 35.`,
-      T`Kesepuluh angka dan nol adalah 零 sampai 十, dan setiap bilangan dari 11 sampai 99 dibangun darinya dengan 十: 十一 adalah 11, 二十 adalah 20, 三十五 adalah 35.`,
+      T`Zero and the numbers 1 to 10 are 零 to 十, and every number from 11 to 99 is built from them with 十: 十一 is 11, 二十 is 20, 三十五 is 35.`,
+      T`Nol dan bilangan 1 sampai 10 adalah 零 sampai 十, dan setiap bilangan dari 11 sampai 99 dibangun darinya dengan 十: 十一 adalah 11, 二十 adalah 20, 三十五 adalah 35.`,
     ),
     L(
       T`Digits are grouped in fours: 万 (wàn) is 10,000 and 亿 (yì) is 100,000,000, so "100,000" is 十万, not "a hundred thousand".`,
@@ -199,7 +199,7 @@ Para peneliti mengaitkan nama bilangan yang teratur seperti ini dengan cara anak
 | 2,000 | 两千 | liǎng qiān | 两, not 二, before 千 |
 | 2,345 | 两千三百四十五 | liǎng qiān sān bǎi sì shí wǔ | |
 
-**The zero rule.** Say 零 once for each gap of one or more zeros that sits between two non-zero digits. Never say it for zeros at the end of a number: 1,000 is 一千, not "一千零".
+**The zero rule.** Say 零 once for each gap of one or more zeros that sits between two non-zero digits. Never say it for zeros at the end of a number: 1,000 is 一千, not "一千零". Once 万 and 亿 come in (below), there is one exception: zeros just before 万 or 亿 are silent when the next group is 1,000 or more, so 105,000 is 十万五千, while 100,500 is 十万零五百.
 
 **Two words for 2.** Use 二 (èr) when 2 is a digit or the last digit of a group (二十, 十二, 第二). Use 两 (liǎng) when a lone 2 comes before 千, 万 or 亿 (两千, 两万, 两亿) and before a measure word (两个人, "two people"). Before 百 both are heard: 二百 and 两百.
 
@@ -218,7 +218,7 @@ Para peneliti mengaitkan nama bilangan yang teratur seperti ini dengan cara anak
 | 2.000 | 两千 | liǎng qiān | 两, bukan 二, sebelum 千 |
 | 2.345 | 两千三百四十五 | liǎng qiān sān bǎi sì shí wǔ | |
 
-**Aturan nol.** Ucapkan 零 satu kali untuk setiap celah berisi satu atau lebih angka nol yang berada di antara dua angka bukan nol. Jangan pernah mengucapkannya untuk nol di ujung bilangan: 1.000 adalah 一千, bukan "一千零".
+**Aturan nol.** Ucapkan 零 satu kali untuk setiap celah berisi satu atau lebih angka nol yang berada di antara dua angka bukan nol. Jangan pernah mengucapkannya untuk nol di ujung bilangan: 1.000 adalah 一千, bukan "一千零". Setelah ada 万 dan 亿 (di bawah), ada satu pengecualian: nol tepat sebelum 万 atau 亿 tidak diucapkan bila kelompok berikutnya 1.000 atau lebih, jadi 105.000 adalah 十万五千, sedangkan 100.500 adalah 十万零五百.
 
 **Dua kata untuk 2.** Pakai 二 (èr) ketika 2 adalah sebuah angka atau angka terakhir sebuah kelompok (二十, 十二, 第二). Pakai 两 (liǎng) ketika angka 2 yang berdiri sendiri berada sebelum 千, 万, atau 亿 (两千, 两万, 两亿) dan sebelum kata penggolong (两个人, "dua orang"). Sebelum 百 keduanya terdengar: 二百 dan 两百.
 
@@ -264,7 +264,7 @@ Para peneliti mengaitkan nama bilangan yang teratur seperti ini dengan cara anak
 | 1,000,000,000 | 十亿 | one billion | satu miliar |
 | 1,000,000,000,000 | 一万亿 | one trillion | satu triliun |
 
-The two systems agree only at 10 to the power 12, where 万亿 (10,000 × 100,000,000) is one trillion. In between, a speaker has to translate: "100,000" is not "a hundred thousand" but "ten wàn". The scholars' word *myriad* for 10,000 is the same unit as 万.
+Above a thousand, the two groupings first meet again at 10 to the power 12, where 万亿 (10,000 × 100,000,000) is one trillion. In between, a speaker has to translate: "100,000" is not "a hundred thousand" but "ten wàn". The scholars' word *myriad* for 10,000 is the same unit as 万.
 
 **A quick way to read any number.** Count the digits from the right in fours. The first four are the plain group, the next four are the 万 group, and the next four are the 亿 group. The widget below shows both groupings at once.`,
             T`**Bahasa China mengelompokkan angka empat-empat, bukan tiga-tiga: setelah 千 (1.000) kata baru berikutnya adalah 万 (wàn, 10.000), dan setelah itu 亿 (yì, 100.000.000).** Bahasa Inggris, Indonesia, dan kebanyakan bahasa Eropa menambah kata baru setiap tiga angka (ribu, juta, miliar). Bahasa China menambah satu setiap empat angka, jadi sebuah bilangan adalah daftar pendek bilangan sampai 9999, masing-masing diikuti 万 atau 亿.
@@ -279,7 +279,7 @@ The two systems agree only at 10 to the power 12, where 万亿 (10,000 × 100,00
 | 1.000.000.000 | 十亿 | one billion | satu miliar |
 | 1.000.000.000.000 | 一万亿 | one trillion | satu triliun |
 
-Kedua sistem bertemu hanya pada 10 pangkat 12, tempat 万亿 (10.000 × 100.000.000) adalah satu triliun. Di antaranya, penutur harus menerjemahkan: "100.000" bukan "seratus ribu" melainkan "sepuluh wàn". Kata *myriad* yang dipakai para sarjana untuk 10.000 adalah satuan yang sama dengan 万.
+Di atas seribu, kedua pengelompokan baru bertemu lagi pada 10 pangkat 12, tempat 万亿 (10.000 × 100.000.000) adalah satu triliun. Di antaranya, penutur harus menerjemahkan: "100.000" bukan "seratus ribu" melainkan "sepuluh wàn". Kata *myriad* yang dipakai para sarjana untuk 10.000 adalah satuan yang sama dengan 万.
 
 **Cara cepat membaca bilangan apa pun.** Hitung angka dari kanan, empat demi empat. Empat angka pertama adalah kelompok biasa, empat berikutnya adalah kelompok 万, dan empat berikutnya lagi adalah kelompok 亿. Widget di bawah memperlihatkan kedua pengelompokan sekaligus.`,
           ),
@@ -353,8 +353,8 @@ Jadi 20.508.030 adalah 两千零五十万八千零三十 (liǎng qiān líng wǔ
           tone: 'tip',
           title: L('Traditional characters', 'Aksara tradisional'),
           text: L(
-            T`Taiwan, Hong Kong and Macau write with traditional characters. Only three number characters differ from the simplified ones used on the mainland: 两 becomes 兩, 万 becomes 萬 and 亿 becomes 億. Everything else, and every rule above, is the same.`,
-            T`Taiwan, Hong Kong, dan Makau menulis dengan aksara tradisional. Hanya tiga aksara bilangan yang berbeda dari aksara sederhana yang dipakai di daratan: 两 menjadi 兩, 万 menjadi 萬, dan 亿 menjadi 億. Selebihnya, dan setiap aturan di atas, sama saja.`,
+            T`Taiwan, Hong Kong and Macau write with traditional characters. Only three of the everyday number characters differ from the simplified ones used on the mainland: 两 becomes 兩, 万 becomes 萬 and 亿 becomes 億. The rest, and every rule above, are the same. Some formal numerals, described below, differ too, such as 貳, 參 and 陸.`,
+            T`Taiwan, Hong Kong, dan Makau menulis dengan aksara tradisional. Hanya tiga aksara bilangan sehari-hari yang berbeda dari aksara sederhana yang dipakai di daratan: 两 menjadi 兩, 万 menjadi 萬, dan 亿 menjadi 億. Selebihnya, dan setiap aturan di atas, sama saja. Sebagian angka formal, dibahas di bawah, juga berbeda, misalnya 貳, 參, dan 陸.`,
           ),
         },
       ],
@@ -461,7 +461,7 @@ Tahun adalah label, bukan jumlah, sehingga dibaca sebagai angka-angka terpisah d
         {
           kind: 'text',
           text: L(
-            T`**Formal Chinese numerals (大写数字, dàxiě shùzì) are a second set of characters for the same numbers, used on checks, receipts and contracts because they are hard to alter.** The ordinary 一 can become 三 with one stroke, and 十 can become 千; 壹 and 叁 cannot.
+            T`**Formal Chinese numerals (大写数字, dàxiě shùzì) are a second set of characters for the same numbers, used on checks, receipts and contracts because they are hard to alter.** The ordinary 二 can become 三 with one stroke, and 十 can become 千; the formal 贰 and 拾 cannot be changed that way.
 
 | Number | Ordinary | Formal | Pinyin |
 |---|---|---|---|
@@ -471,7 +471,7 @@ Tahun adalah label, bukan jumlah, sehingga dibaca sebagai angka-angka terpisah d
 | 3 | 三 | 叁 | sān |
 | 4 | 四 | 肆 | sì |
 | 5 | 五 | 伍 | wǔ |
-| 6 | 六 | 陆 | lù |
+| 6 | 六 | 陆 | liù |
 | 7 | 七 | 柒 | qī |
 | 8 | 八 | 捌 | bā |
 | 9 | 九 | 玖 | jiǔ |
@@ -482,7 +482,7 @@ Tahun adalah label, bukan jumlah, sehingga dibaca sebagai angka-angka terpisah d
 The reading rules are the same, with two differences: the formal form of 2 is always 贰 (never 两), and 10 is written 壹拾 with its 壹 kept. A check for 1,205 yuan reads 壹仟贰佰零伍元整 (yī qiān èr bǎi líng wǔ yuán zhěng), where 整 means "exactly", closing the amount so nothing can be added after it. The converter above has a formal setting.
 
 This is the same idea as writing an amount in words on a check in English or Indonesian.`,
-            T`**Angka formal China (大写数字, dàxiě shùzì) adalah set aksara kedua untuk bilangan yang sama, dipakai pada cek, kuitansi, dan kontrak karena sulit diubah.** 一 yang biasa dapat menjadi 三 dengan satu goresan, dan 十 dapat menjadi 千; 壹 dan 叁 tidak bisa.
+            T`**Angka formal China (大写数字, dàxiě shùzì) adalah set aksara kedua untuk bilangan yang sama, dipakai pada cek, kuitansi, dan kontrak karena sulit diubah.** 二 yang biasa dapat menjadi 三 dengan satu goresan, dan 十 dapat menjadi 千; bentuk formal 贰 dan 拾 tidak dapat diubah seperti itu.
 
 | Bilangan | Biasa | Formal | Pinyin |
 |---|---|---|---|
@@ -492,7 +492,7 @@ This is the same idea as writing an amount in words on a check in English or Ind
 | 3 | 三 | 叁 | sān |
 | 4 | 四 | 肆 | sì |
 | 5 | 五 | 伍 | wǔ |
-| 6 | 六 | 陆 | lù |
+| 6 | 六 | 陆 | liù |
 | 7 | 七 | 柒 | qī |
 | 8 | 八 | 捌 | bā |
 | 9 | 九 | 玖 | jiǔ |
@@ -524,7 +524,7 @@ How a number is laid out:
 - The digits 1 to 5 are that many rods. For 6 to 9, one rod laid across stands for 5, and the remaining rods are added to it.
 - The direction alternates from place to place: rods stand upright in the ones, hundreds and ten-thousands places and lie flat in the tens, thousands and hundred-thousands places, so two neighboring digits are never mixed up.
 - Zero is an empty column. A written circle for zero appears in Chinese mathematical books by the 13th century, for example in Qin Jiushao's *Shùshū Jiǔzhāng* (1247).
-- Red rods are positive and black rods negative in the *Nine Chapters on the Mathematical Art*, so a column of rods can hold a debt: see the history of [negative numbers](article:integers#what-are-integers) in the article on integers.
+- The *Nine Chapters on the Mathematical Art* calculates with positive and negative numbers, and Liu Hui's commentary of 263 says that red rods stand for positive and black rods for negative, so a column of rods can hold a debt: see the history of [negative numbers](article:integers#what-are-integers) in the article on integers.
 
 **Suzhou numerals** (苏州码子, Sūzhōu mǎzi) are the written shorthand that grew out of the rods, long used by traders and still seen on some market price tags: 〇 〡 〢 〣 〤 〥 〦 〧 〨 〩 for 0 to 9. The widget draws the rods for a number beside its Suzhou numerals.`,
             T`**Batang hitung (算筹, suànchóu) adalah batang kecil dari bambu, tulang, atau gading yang disusun dalam kolom di permukaan datar untuk berhitung; ia membentuk sistem nilai tempat desimal awal, tempat sebuah tempat yang kosong adalah celah.** Seikat batang hitung ditemukan di makam dinasti Han (206 SM sampai 220 M), dan *Sunzi suanjing*, yang ditulis antara abad ke-3 dan ke-5 M, menjelaskan cara menyusun angkanya. Batang hitung berangsur digantikan oleh sempoa (算盘, suànpán), yang sudah meluas pada masa dinasti Ming (1368 sampai 1644).
@@ -535,7 +535,7 @@ Cara sebuah bilangan disusun:
 - Angka 1 sampai 5 adalah sebanyak itu batang. Untuk 6 sampai 9, satu batang yang dibaringkan melintang mewakili 5, dan batang sisanya ditambahkan padanya.
 - Arahnya bergantian dari tempat ke tempat: batang berdiri tegak di tempat satuan, ratusan, dan puluh ribuan, dan berbaring mendatar di tempat puluhan, ribuan, dan ratus ribuan, sehingga dua angka bertetangga tidak pernah tertukar.
 - Nol adalah kolom kosong. Lingkaran tertulis untuk nol muncul dalam buku matematika China pada abad ke-13, misalnya dalam *Shùshū Jiǔzhāng* karya Qin Jiushao (1247).
-- Batang merah positif dan batang hitam negatif dalam *Nine Chapters on the Mathematical Art*, sehingga satu kolom batang dapat menyimpan utang: lihat sejarah [bilangan negatif](article:integers#what-are-integers) pada artikel bilangan bulat.
+- *Nine Chapters on the Mathematical Art* berhitung dengan bilangan positif dan negatif, dan komentar Liu Hui dari tahun 263 menyatakan batang merah untuk positif dan batang hitam untuk negatif, sehingga satu kolom batang dapat menyimpan utang: lihat sejarah [bilangan negatif](article:integers#what-are-integers) pada artikel bilangan bulat.
 
 **Angka Suzhou** (苏州码子, Sūzhōu mǎzi) adalah tulisan singkat yang tumbuh dari batang hitung, lama dipakai para pedagang dan masih terlihat pada beberapa label harga di pasar: 〇 〡 〢 〣 〤 〥 〦 〧 〨 〩 untuk 0 sampai 9. Widget menggambar batang hitung untuk sebuah bilangan di samping angka Suzhou-nya.`,
           ),
@@ -787,14 +787,14 @@ Tanda untuk 10 menggambar aksaranya sendiri: dua garis yang bersilang, 十.`,
           text: L(
             T`- **0 to 10** are 零 一 二 三 四 五 六 七 八 九 十; **11 to 99** are the digits joined with 十 (十一, 二十, 三十五).
 - **Hundreds and thousands** use 百 and 千 after the digit; 100 is 一百, never 百.
-- **Zero:** say 零 once per gap of zeros, including across 万 and 亿; never for zeros at the end.
+- **Zero:** say 零 once per gap of zeros; across 万 and 亿, only when the next group is below 1,000 or a whole group is empty; never for zeros at the end.
 - **Two:** 二 as a digit, 两 before 千, 万, 亿 and measure words; 二百 and 两百 are both heard.
 - **Groups of four:** 万 is 10,000 and 亿 is 100,000,000, so 100,000 is 十万 and one billion is 十亿.
 - **Patterns:** 三分之一 (1/3), 百分之五十 (50%), 第三 (3rd), 负五 (−5); years and phone numbers are digit by digit.
 - **Formal numerals** 壹 贰 叁 … are for checks and contracts; **counting rods** and **Suzhou numerals** are older written systems with zero left empty.`,
             T`- **0 sampai 10** adalah 零 一 二 三 四 五 六 七 八 九 十; **11 sampai 99** adalah angka-angka yang digabung dengan 十 (十一, 二十, 三十五).
 - **Ratusan dan ribuan** memakai 百 dan 千 setelah angkanya; 100 adalah 一百, tidak pernah 百.
-- **Nol:** ucapkan 零 satu kali per celah berisi nol, termasuk melewati 万 dan 亿; jangan untuk nol di ujung.
+- **Nol:** ucapkan 零 satu kali per celah berisi nol; melewati 万 dan 亿, hanya bila kelompok berikutnya di bawah 1.000 atau satu kelompok penuh kosong; jangan untuk nol di ujung.
 - **Dua:** 二 sebagai angka, 两 sebelum 千, 万, 亿, dan kata penggolong; 二百 dan 两百 sama-sama terdengar.
 - **Kelompok empat:** 万 adalah 10.000 dan 亿 adalah 100.000.000, jadi 100.000 adalah 十万 dan satu miliar adalah 十亿.
 - **Pola:** 三分之一 (1/3), 百分之五十 (50%), 第三 (ke-3), 负五 (−5); tahun dan nomor telepon dibaca angka demi angka.
@@ -837,7 +837,7 @@ Tanda untuk 10 menggambar aksaranya sendiri: dua garis yang bersilang, 十.`,
         { name: L('Cut into groups of four', 'Potong menjadi kelompok empat'), text: L('Write the digits and cut them into groups of four from the right, for example 2050 | 8030.', 'Tulis angkanya dan potong menjadi kelompok empat dari kanan, misalnya 2050 | 8030.') },
         { name: L('Read each group', 'Baca tiap kelompok'), text: L('Read each group as a number up to 9999 with 千, 百 and 十.', 'Baca tiap kelompok sebagai bilangan sampai 9999 dengan 千, 百, dan 十.') },
         { name: L('Add 万 and 亿', 'Tambahkan 万 dan 亿'), text: L('Put 万 after the second group from the right and 亿 after the third.', 'Taruh 万 setelah kelompok kedua dari kanan dan 亿 setelah kelompok ketiga.') },
-        { name: L('Place 零 for gaps', 'Taruh 零 untuk celah'), text: L('Say 零 once for each gap of zeros, including between groups, and never for zeros at the end.', 'Ucapkan 零 satu kali untuk setiap celah berisi nol, termasuk di antara kelompok, dan jangan untuk nol di ujung.') },
+        { name: L('Place 零 for gaps', 'Taruh 零 untuk celah'), text: L('Say 零 once for each gap of zeros inside a group, and between groups when the next group is below 1,000 or a whole group is empty; never for zeros at the end.', 'Ucapkan 零 satu kali untuk setiap celah berisi nol di dalam kelompok, dan di antara kelompok bila kelompok berikutnya di bawah 1.000 atau satu kelompok penuh kosong; jangan untuk nol di ujung.') },
         { name: L('Check the special cases', 'Periksa kasus khusus'), text: L('Use 两 for a lone 2 before 千, 万 or 亿, and drop 一 only before a leading 十.', 'Pakai 两 untuk angka 2 yang berdiri sendiri sebelum 千, 万, atau 亿, dan hilangkan 一 hanya sebelum 十 di awal.') },
       ],
     },
@@ -920,8 +920,8 @@ Tanda untuk 10 menggambar aksaranya sendiri: dua garis yang bersilang, 十.`,
     {
       q: L('What are the formal Chinese numerals?', 'Apa itu angka formal China?'),
       a: L(
-        'Formal numerals are a second set of characters used on checks and contracts: 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾 for 1 to 10, with 佰 for 100 and 仟 for 1,000. They are hard to alter, unlike 一 二 三, which can be changed with a stroke.',
-        'Angka formal adalah set aksara kedua yang dipakai pada cek dan kontrak: 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾 untuk 1 sampai 10, dengan 佰 untuk 100 dan 仟 untuk 1.000. Angka ini sulit diubah, berbeda dari 一 二 三 yang dapat diubah dengan satu goresan.',
+        'Formal numerals are a second set of characters used on checks and contracts: 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾 for 1 to 10, with 佰 for 100 and 仟 for 1,000. They are hard to alter, unlike 一 二 三, which are easy to change by adding strokes.',
+        'Angka formal adalah set aksara kedua yang dipakai pada cek dan kontrak: 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾 untuk 1 sampai 10, dengan 佰 untuk 100 dan 仟 untuk 1.000. Angka ini sulit diubah, berbeda dari 一 二 三 yang mudah diubah dengan menambah goresan.',
       ),
     },
     {
@@ -941,8 +941,8 @@ Tanda untuk 10 menggambar aksaranya sendiri: dua garis yang bersilang, 十.`,
     {
       q: L('Do all Chinese languages use the same numbers?', 'Apakah semua bahasa China memakai bilangan yang sama?'),
       a: L(
-        'The written characters are the same, but the pronunciation differs by language. Cantonese says 一 as yāt and 三 as sāam, and often uses 廿 for 20 where Mandarin says 二十. This article teaches Mandarin, the standard language of mainland China, Taiwan and Singapore.',
-        'Aksaranya sama, tetapi pengucapannya berbeda menurut bahasanya. Bahasa Kanton mengucapkan 一 sebagai yāt dan 三 sebagai sāam, dan sering memakai 廿 untuk 20 tempat bahasa Mandarin mengucapkan 二十. Artikel ini mengajarkan bahasa Mandarin, bahasa baku di daratan China, Taiwan, dan Singapura.',
+        'The written characters are the same, but the pronunciation differs by language. Cantonese says 一 as yāt and 三 as sāam, and in numbers such as 21 it often says 廿一, with 廿 in place of 二十. This article teaches Mandarin, the standard language of mainland China, Taiwan and Singapore.',
+        'Aksaranya sama, tetapi pengucapannya berbeda menurut bahasanya. Bahasa Kanton mengucapkan 一 sebagai yāt dan 三 sebagai sāam, dan pada bilangan seperti 21 sering mengucapkan 廿一, dengan 廿 sebagai ganti 二十. Artikel ini mengajarkan bahasa Mandarin, bahasa baku di daratan China, Taiwan, dan Singapura.',
       ),
     },
   ],

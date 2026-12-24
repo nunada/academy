@@ -8,8 +8,8 @@ import { Frame, L, Zh, groupNumber } from './widgetKit'
 
 const NOTES: Record<CnNote, Loc> = {
   zero: L(
-    'A gap of zeros is read as one 零 (líng), however many zeros it holds, and a gap across a 万 or 亿 boundary counts too.',
-    'Satu atau beberapa angka nol berurutan dibaca satu 零 (líng) saja, dan celah yang melewati batas 万 atau 亿 juga dihitung.',
+    'A gap of zeros is read as one 零 (líng), however many zeros it holds, also when the next 万 or 亿 group starts with zeros (100,500 is 十万零五百).',
+    'Satu atau beberapa angka nol berurutan dibaca satu 零 (líng) saja, juga bila kelompok 万 atau 亿 berikutnya diawali nol (100.500 adalah 十万零五百).',
   ),
   liang: L(
     'A lone 2 before 千, 万 or 亿 is 两 (liǎng), not 二 (èr).',

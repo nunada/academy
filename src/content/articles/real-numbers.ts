@@ -232,7 +232,7 @@ Contohnya $\frac{7}{20}$: $20=2^2\times 5$, jadi berakhir ($0{,}35$). Untuk $\fr
         {
           kind: 'text',
           text: L(
-            T`**Why must a decimal repeat?** Do the long division of $\frac{p}{q}$. After each digit a remainder is left, and it is always one of $0, 1, \ldots, q-1$. If the remainder is ever 0, the decimal terminates. If not, there are only $q-1$ possible non-zero remainders, so within $q$ steps one of them must come back — and from that moment the digits repeat, because the same remainder leads to the same next digit. This is why the block of $\frac{1}{7}=0.\overline{142857}$ is exactly 6 digits long, one less than 7.
+            T`**Why must a decimal repeat?** Do the long division of $\frac{p}{q}$. After each digit a remainder is left, and it is always one of $0, 1, \ldots, q-1$. If the remainder is ever 0, the decimal terminates. If not, there are only $q-1$ possible non-zero remainders, so within $q$ steps one of them must come back — and from that moment the digits repeat, because the same remainder leads to the same next digit. So the repeating block is at most $q-1$ digits long, and for $\frac{1}{7}=0.\overline{142857}$ it reaches that limit, 6 digits.
 
 **How to turn a repeating decimal into a fraction.** Follow these steps, shown for $x=0.\overline{27}$:
 
@@ -242,7 +242,7 @@ Contohnya $\frac{7}{20}$: $20=2^2\times 5$, jadi berakhir ($0{,}35$). Untuk $\fr
 4. Solve and simplify: $x=\frac{27}{99}=\frac{3}{11}$.
 
 When some digits do not repeat, as in $0.41\overline{6}$, use two shifts: $100x=41.\overline{6}$ and $1000x=416.\overline{6}$. Subtracting gives $900x=375$, so $x=\frac{375}{900}=\frac{5}{12}$.`,
-            T`**Mengapa desimal harus berulang?** Lakukan pembagian bersusun $\frac{p}{q}$. Setelah tiap angka tersisa sebuah sisa, dan sisa itu selalu salah satu dari $0, 1, \ldots, q-1$. Jika suatu saat sisanya 0, desimalnya berakhir. Jika tidak, hanya ada $q-1$ kemungkinan sisa tak nol, sehingga dalam $q$ langkah salah satunya pasti muncul lagi — dan sejak saat itu angkanya berulang, karena sisa yang sama menghasilkan angka berikutnya yang sama. Itulah sebabnya kelompok angka pada $\frac{1}{7}=0{,}\overline{142857}$ panjangnya tepat 6 angka, satu kurang dari 7.
+            T`**Mengapa desimal harus berulang?** Lakukan pembagian bersusun $\frac{p}{q}$. Setelah tiap angka tersisa sebuah sisa, dan sisa itu selalu salah satu dari $0, 1, \ldots, q-1$. Jika suatu saat sisanya 0, desimalnya berakhir. Jika tidak, hanya ada $q-1$ kemungkinan sisa tak nol, sehingga dalam $q$ langkah salah satunya pasti muncul lagi — dan sejak saat itu angkanya berulang, karena sisa yang sama menghasilkan angka berikutnya yang sama. Jadi kelompok yang berulang panjangnya paling banyak $q-1$ angka, dan pada $\frac{1}{7}=0{,}\overline{142857}$ batas itu tercapai, yaitu 6 angka.
 
 **Cara mengubah desimal berulang menjadi pecahan.** Ikuti langkah berikut, ditunjukkan untuk $x=0{,}\overline{27}$:
 
@@ -260,8 +260,8 @@ Jika ada angka yang tidak berulang, seperti pada $0{,}41\overline{6}$, gunakan d
           tone: 'warning',
           title: L('0.999… equals 1', '0,999… sama dengan 1'),
           text: L(
-            T`Let $x=0.\overline{9}$. Then $10x=9.\overline{9}$, and $10x-x=9$ gives $9x=9$, so $x=1$. The two decimals $0.999\ldots$ and $1$ are two names for the same number. Any terminating decimal has such a twin: $0.5=0.4999\ldots$.`,
-            T`Misalkan $x=0{,}\overline{9}$. Maka $10x=9{,}\overline{9}$, dan $10x-x=9$ memberi $9x=9$, sehingga $x=1$. Dua desimal $0{,}999\ldots$ dan $1$ adalah dua nama untuk bilangan yang sama. Setiap desimal yang berakhir punya kembaran seperti itu: $0{,}5=0{,}4999\ldots$.`,
+            T`Let $x=0.\overline{9}$. Then $10x=9.\overline{9}$, and $10x-x=9$ gives $9x=9$, so $x=1$. The two decimals $0.999\ldots$ and $1$ are two names for the same number. Every terminating decimal except 0 has such a twin: $0.5=0.4999\ldots$.`,
+            T`Misalkan $x=0{,}\overline{9}$. Maka $10x=9{,}\overline{9}$, dan $10x-x=9$ memberi $9x=9$, sehingga $x=1$. Dua desimal $0{,}999\ldots$ dan $1$ adalah dua nama untuk bilangan yang sama. Setiap desimal yang berakhir, kecuali 0, punya kembaran seperti itu: $0{,}5=0{,}4999\ldots$.`,
           ),
         },
         {
@@ -408,10 +408,10 @@ Pengandaian tadi menimbulkan kontradiksi, jadi pecahan seperti itu tidak ada: $\
         {
           kind: 'text',
           text: L(
-            T`The same idea of proof does not work for $\pi$ and $e$, which are much harder. Euler showed in 1737 that $e$ is irrational, and Lambert showed in 1761 that $\pi$ is (his paper appeared in 1768). Later Hermite (1873) and Lindemann (1882) proved something stronger: $e$ and $\pi$ are not even roots of any polynomial with integer coefficients, which is called being **transcendental**. This is what finally ended the ancient problem of squaring the circle.
+            T`The same idea of proof does not work for $\pi$ and $e$, which are much harder. Euler showed in 1737 that $e$ is irrational, and Lambert showed in 1761 that $\pi$ is (his paper appeared in 1768). Later Hermite (1873) and Lindemann (1882) proved something stronger: $e$ and $\pi$ are not even roots of any non-zero polynomial with integer coefficients, which is called being **transcendental**. This is what finally ended the ancient problem of squaring the circle.
 
 Now try the decimal digits yourself. The widget below finds $\sqrt{2}$ one digit at a time: at each step, choose the largest digit whose square stays at or below 2. You can do this forever, and the digits never settle into a pattern.`,
-            T`Gagasan bukti yang sama tidak berlaku untuk $\pi$ dan $e$, yang jauh lebih sulit. Euler menunjukkan pada 1737 bahwa $e$ irasional, dan Lambert menunjukkan pada 1761 bahwa $\pi$ irasional (makalahnya terbit pada 1768). Kemudian Hermite (1873) dan Lindemann (1882) membuktikan sesuatu yang lebih kuat: $e$ dan $\pi$ bahkan bukan akar polinomial mana pun dengan koefisien bulat, yang disebut **transendental**. Inilah yang akhirnya mengakhiri masalah kuno menguadratkan lingkaran.
+            T`Gagasan bukti yang sama tidak berlaku untuk $\pi$ dan $e$, yang jauh lebih sulit. Euler menunjukkan pada 1737 bahwa $e$ irasional, dan Lambert menunjukkan pada 1761 bahwa $\pi$ irasional (makalahnya terbit pada 1768). Kemudian Hermite (1873) dan Lindemann (1882) membuktikan sesuatu yang lebih kuat: $e$ dan $\pi$ bahkan bukan akar polinomial tak nol mana pun dengan koefisien bulat, yang disebut **transendental**. Inilah yang akhirnya mengakhiri masalah kuno menguadratkan lingkaran.
 
 Sekarang coba sendiri angka-angka desimalnya. Widget di bawah ini menemukan $\sqrt{2}$ satu angka demi satu angka: pada tiap langkah, pilih angka terbesar yang kuadratnya masih tidak lebih dari 2. Kamu bisa melakukannya tanpa akhir, dan angka-angkanya tidak pernah jatuh ke sebuah pola.`,
           ),

@@ -100,7 +100,7 @@ Menghitung dalam biner sama dengan menghitung dalam desimal dengan hanya dua ang
 |---|---|---|---|---|---|---|---|---|
 | Biner | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
 
-**Mengapa komputer memakai biner.** Transistor menghantar atau tidak, bintik magnetik menghadap ke satu arah atau yang lain, lubang pada cakram ada atau tidak. Dua keadaan mudah dibedakan bahkan ketika sinyalnya berderau, sehingga mesin dapat menyalin dan mengolahnya tanpa galat; sepuluh tingkat tegangan jauh lebih sulit. Segala yang lain, bilangan, teks, gambar, dan suara, lebih dulu diubah menjadi bilangan lalu menjadi bit. Bit terakhir juga memberi tahu hal sederhana: bilangan biner genap bila berakhir 0, seperti pada [bilangan genap dan ganjil](article:integers#divisibility) di artikel bilangan bulat.`,
+**Mengapa komputer memakai biner.** Transistor menghantar atau tidak, bintik magnetik menghadap ke satu arah atau yang lain, lubang pada cakram ada atau tidak. Dua keadaan mudah dibedakan bahkan ketika sinyalnya berderau, sehingga mesin dapat menyalin dan mengolahnya tanpa error; sepuluh tingkat tegangan jauh lebih sulit. Segala yang lain, bilangan, teks, gambar, dan suara, lebih dulu diubah menjadi bilangan lalu menjadi bit. Bit terakhir juga memberi tahu hal sederhana: bilangan biner genap bila berakhir 0, seperti pada [bilangan genap dan ganjil](article:integers#divisibility) di artikel bilangan bulat.`,
           ),
         },
         {
@@ -367,7 +367,7 @@ With $n$ bits the signed range is $-2^{n-1}$ to $2^{n-1}-1$, so 8 bits hold −1
 
 **Why this scheme.** Older ideas, such as a separate sign bit, give two zeros (+0 and −0) and need special rules for adding. In two's complement there is one zero, and subtraction is addition: $5+(-5)=00000101+11111011=100000000$, and the ninth bit is discarded, leaving 0. A hardware adder needs no sign logic.
 
-**Overflow.** A result that does not fit wraps around. In 8 bits $127+1=01111111+00000001=10000000$, which reads as −128. Fixed-size integers in C and Java wrap like this (see the [integers in code](article:integers#integers-in-code) section), while Python integers grow as large as memory allows, so Python only shows the wrapping when you mask the bits yourself.
+**Overflow.** A result that does not fit wraps around. In 8 bits $127+1=01111111+00000001=10000000$, which reads as −128. Fixed-size integers in Java wrap like this, and so do unsigned integers in C, but signed overflow in C is undefined behavior (see the [integers in code](article:integers#integers-in-code) section). Python integers grow as large as memory allows, so Python only shows the wrapping when you mask the bits yourself.
 
 Try the ×2, +1 and NOT buttons on the bit editor above to see the wrap.`,
             T`**Komputer menyimpan bilangan bulat negatif dalam komplemen dua: bit paling kiri bernilai $-2^{n-1}$ dan bukan $+2^{n-1}$, sehingga rangkaian penjumlah yang sama bekerja untuk bilangan positif dan negatif.** Untuk menegasikan sebuah bilangan, balik setiap bit lalu tambah 1.
@@ -387,7 +387,7 @@ Dengan $n$ bit rentang bertanda adalah $-2^{n-1}$ sampai $2^{n-1}-1$, sehingga 8
 
 **Mengapa skema ini.** Gagasan yang lebih tua, seperti bit tanda tersendiri, memberi dua nol (+0 dan −0) dan memerlukan aturan khusus untuk penjumlahan. Dalam komplemen dua hanya ada satu nol, dan pengurangan adalah penjumlahan: $5+(-5)=00000101+11111011=100000000$, dan bit kesembilan dibuang, menyisakan 0. Penjumlah hardware tidak memerlukan logika tanda.
 
-**Overflow.** Hasil yang tidak muat berputar kembali. Dalam 8 bit $127+1=01111111+00000001=10000000$, yang terbaca −128. Bilangan bulat berukuran tetap di C dan Java berputar seperti ini (lihat bagian [bilangan bulat dalam kode](article:integers#integers-in-code)), sedangkan bilangan bulat Python membesar selama memori cukup, sehingga Python hanya memperlihatkan perputaran bila kamu menutup bitnya sendiri.
+**Overflow.** Hasil yang tidak muat berputar kembali. Dalam 8 bit $127+1=01111111+00000001=10000000$, yang terbaca −128. Bilangan bulat berukuran tetap di Java berputar seperti ini, begitu pula bilangan bulat tak bertanda di C, tetapi overflow bertanda di C adalah perilaku tak terdefinisi (lihat bagian [bilangan bulat dalam kode](article:integers#integers-in-code)). Bilangan bulat Python membesar selama memori cukup, sehingga Python hanya memperlihatkan perputaran bila kamu menutup bitnya sendiri.
 
 Coba tombol ×2, +1, dan NOT pada penyunting bit di atas untuk melihat perputarannya.`,
           ),
@@ -667,7 +667,7 @@ ff 100
 | Bitwise operators in JavaScript | work on 32 bits: ´2 ** 32 >> 0´ is 0 | use ´BigInt´ for larger values |
 | ´1 << 31´ in JavaScript | negative | add ´>>> 0´ when you want unsigned |
 | Shift count too large | JavaScript uses the count modulo 32: ´1 << 32´ is 1 | keep the count below the width |
-| Precedence | ´x & 1 == 0´ means ´x & (1 == 0)´ in many languages | add brackets: ´(x & 1) == 0´ |
+| Precedence | ´x & 1 == 0´ means ´x & (1 == 0)´ in C and JavaScript, though not in Python | add brackets: ´(x & 1) == 0´ |
 | Binary fractions | ´0.1 + 0.2 != 0.3´ | compare with a tolerance |
 
 Use ´int(text, 2)´ or ´parseInt(text, 2)´ to read binary typed by a person, and format with ´f'{n:08b}'´ or ´n.toString(2).padStart(8, '0')´ to line the bits up.`,
@@ -680,7 +680,7 @@ Use ´int(text, 2)´ or ´parseInt(text, 2)´ to read binary typed by a person, 
 | Operator bitwise di JavaScript | bekerja pada 32 bit: ´2 ** 32 >> 0´ adalah 0 | pakai ´BigInt´ untuk nilai lebih besar |
 | ´1 << 31´ di JavaScript | negatif | tambah ´>>> 0´ bila ingin tanpa tanda |
 | Banyak geseran terlalu besar | JavaScript memakai banyaknya modulo 32: ´1 << 32´ adalah 1 | jaga banyaknya di bawah lebar bit |
-| Prioritas | ´x & 1 == 0´ berarti ´x & (1 == 0)´ di banyak bahasa | beri kurung: ´(x & 1) == 0´ |
+| Prioritas | ´x & 1 == 0´ berarti ´x & (1 == 0)´ di C dan JavaScript, tetapi tidak di Python | beri kurung: ´(x & 1) == 0´ |
 | Pecahan biner | ´0.1 + 0.2 != 0.3´ | bandingkan dengan toleransi |
 
 Pakai ´int(teks, 2)´ atau ´parseInt(teks, 2)´ untuk membaca biner yang diketik orang, dan format dengan ´f'{n:08b}'´ atau ´n.toString(2).padStart(8, '0')´ untuk merapikan bit-bitnya.`,
@@ -972,7 +972,7 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
       q: L('Why do computers use binary?', 'Mengapa komputer memakai biner?'),
       a: L(
         'Electronic parts such as transistors have two reliable states, on and off, and two states are easy to tell apart even with noise. Machines can therefore copy and process binary signals without errors. Every number, letter and image is first turned into bits.',
-        'Komponen elektronik seperti transistor punya dua keadaan yang andal, menyala dan mati, dan dua keadaan mudah dibedakan bahkan dengan derau. Mesin karena itu dapat menyalin dan mengolah sinyal biner tanpa galat. Setiap bilangan, huruf, dan gambar lebih dulu diubah menjadi bit.',
+        'Komponen elektronik seperti transistor punya dua keadaan yang andal, menyala dan mati, dan dua keadaan mudah dibedakan bahkan dengan derau. Mesin karena itu dapat menyalin dan mengolah sinyal biner tanpa error. Setiap bilangan, huruf, dan gambar lebih dulu diubah menjadi bit.',
       ),
     },
     {

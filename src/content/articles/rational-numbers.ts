@@ -184,7 +184,7 @@ Shortcuts, when they apply:
 - **Benchmarks:** compare each with 0, $\frac12$ and 1. $\frac49<\frac12<\frac47$.
 - **Negative fractions:** compare the sizes and reverse, as with integers. $\frac12<\frac23$ so $-\frac12>-\frac23$.
 
-To order a list, put them on a number line or give them a common denominator. Between any two different rational numbers lies another: their average $\dfrac{1}{2}\left(\frac ab+\frac cd\right)$. So there is no "next" fraction after $\frac12$, and the rational numbers fill the line without gaps you could ever point to, though $\sqrt2$ shows that the line still holds more: see the [number line and density](article:real-numbers#number-line-density) in the article on real numbers. Compare any two below.`,
+To order a list, put them on a number line or give them a common denominator. Between any two different rational numbers lies another: their average $\dfrac{1}{2}\left(\frac ab+\frac cd\right)$. So there is no "next" fraction after $\frac12$: every stretch of the number line, however short, holds rational numbers. Yet they still leave holes, such as the point $\sqrt2$: see the [number line and density](article:real-numbers#number-line-density) in the article on real numbers. Compare any two below.`,
             T`**Untuk membandingkan dua pecahan berpenyebut positif, kalikan silang: $\frac ab<\frac cd$ tepat bila $ad<cb$.** Untuk $\frac35$ dan $\frac58$: $3\cdot8=24$ dan $5\cdot5=25$, dan $24<25$, sehingga $\frac35<\frac58$.
 
 Mengapa berhasil: tulis keduanya di atas penyebut sama $bd$, menghasilkan $\frac{ad}{bd}$ dan $\frac{cb}{bd}$. Dengan penyebut sama, pembilang yang lebih besar adalah pecahan yang lebih besar.
@@ -196,7 +196,7 @@ Jalan pintas, bila berlaku:
 - **Patokan:** bandingkan masing-masing dengan 0, $\frac12$, dan 1. $\frac49<\frac12<\frac47$.
 - **Pecahan negatif:** bandingkan ukurannya lalu balik, seperti pada bilangan bulat. $\frac12<\frac23$ sehingga $-\frac12>-\frac23$.
 
-Untuk mengurutkan daftar, letakkan pada garis bilangan atau beri penyebut yang sama. Di antara dua bilangan rasional berbeda mana pun terdapat bilangan rasional lain: rata-ratanya $\dfrac{1}{2}\left(\frac ab+\frac cd\right)$. Jadi tidak ada pecahan "berikutnya" setelah $\frac12$, dan bilangan rasional memenuhi garis tanpa celah yang dapat kamu tunjuk, walaupun $\sqrt2$ menunjukkan bahwa garis itu masih memuat lebih banyak: lihat [garis bilangan dan kerapatan](article:real-numbers#number-line-density) pada artikel bilangan real. Bandingkan dua pecahan apa pun di bawah.`,
+Untuk mengurutkan daftar, letakkan pada garis bilangan atau beri penyebut yang sama. Di antara dua bilangan rasional berbeda mana pun terdapat bilangan rasional lain: rata-ratanya $\dfrac{1}{2}\left(\frac ab+\frac cd\right)$. Jadi tidak ada pecahan "berikutnya" setelah $\frac12$: setiap ruas garis bilangan, sependek apa pun, memuat bilangan rasional. Namun masih ada lubang, misalnya titik $\sqrt2$: lihat [garis bilangan dan kerapatan](article:real-numbers#number-line-density) pada artikel bilangan real. Bandingkan dua pecahan apa pun di bawah.`,
           ),
         },
         { kind: 'widget', name: 'ratcompare' },
@@ -665,7 +665,7 @@ Pakai ´Fraction´ bila kamu memerlukan jawaban eksak dari input eksak, dan floa
 - **Egypt.** The Rhind Papyrus writes almost every fraction as a sum of different *unit fractions* (numerator 1): $\frac25=\frac13+\frac1{15}$. Only a few, such as $\frac23$, had a symbol of their own.
 - **India and the Arab world.** Fractions were written with one number above the other. Arab mathematicians added the dividing bar.
 - **Europe.** Fibonacci's *Liber Abaci* (1202) used the fraction bar and helped spread the Hindu-Arabic numerals in Europe.
-- **Decimals.** Simon Stevin's *De Thiende* (1585) argued for writing fractions in tenths, hundredths and thousandths, which is the decimal notation we use.
+- **Decimals.** Simon Stevin's *De Thiende* (1585) argued for writing fractions in tenths, hundredths and thousandths, the idea behind the decimal notation we use.
 
 Today the same numbers show up as fractions in a recipe, as decimals on a calculator, as percentages in a shop and as ratios on a map: one idea with four faces.`,
             T`**Pecahan termasuk matematika tertua: orang Mesir memakainya sekitar 1550 SM, dan cara kita menuliskannya terbentuk selama sekitar tiga ribu tahun.**
@@ -673,7 +673,7 @@ Today the same numbers show up as fractions in a recipe, as decimals on a calcul
 - **Mesir.** Papirus Rhind menulis hampir setiap pecahan sebagai jumlah *pecahan satuan* yang berbeda (pembilang 1): $\frac25=\frac13+\frac1{15}$. Hanya beberapa, seperti $\frac23$, yang punya lambang sendiri.
 - **India dan dunia Arab.** Pecahan ditulis dengan satu bilangan di atas yang lain. Matematikawan Arab menambahkan garis pembagi.
 - **Eropa.** *Liber Abaci* karya Fibonacci (1202) memakai garis pecahan dan ikut menyebarkan angka Hindu-Arab di Eropa.
-- **Desimal.** *De Thiende* karya Simon Stevin (1585) menganjurkan menulis pecahan dalam persepuluhan, perseratusan, dan perseribuan, yaitu notasi desimal yang kita pakai.
+- **Desimal.** *De Thiende* karya Simon Stevin (1585) menganjurkan menulis pecahan dalam persepuluhan, perseratusan, dan perseribuan, gagasan di balik notasi desimal yang kita pakai.
 
 Kini bilangan yang sama tampil sebagai pecahan dalam resep, sebagai desimal pada kalkulator, sebagai persen di toko, dan sebagai rasio pada peta: satu gagasan dengan empat wajah.`,
           ),

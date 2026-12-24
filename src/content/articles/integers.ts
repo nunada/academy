@@ -97,8 +97,8 @@ Bilangan bulat adalah keluarga yang *tertutup* terhadap tiga operasi: jumlahkan,
           tone: 'note',
           title: L('Negative numbers took a long time to be accepted', 'Bilangan negatif lama baru diterima'),
           text: L(
-            T`The *Nine Chapters on the Mathematical Art*, compiled by about the first century CE, already calculated with red counting rods for positive numbers and black rods for negative ones: see the [counting rods](article:chinese-numbers#counting-rods) in the article on Chinese numbers. In India, Brahmagupta (628) gave rules for fortunes and debts, including that a debt subtracted from zero is a fortune. European mathematicians were slower: Stifel still called negative numbers "absurd numbers" in 1544, and they were fully accepted only in the 1600s.`,
-            T`*Nine Chapters on the Mathematical Art*, yang disusun sekitar abad pertama M, sudah menghitung dengan batang hitung merah untuk bilangan positif dan batang hitam untuk bilangan negatif: lihat [batang hitung](article:chinese-numbers#counting-rods) pada artikel tentang bilangan dalam bahasa China. Di India, Brahmagupta (628) memberi aturan untuk harta dan utang, termasuk bahwa utang yang dikurangkan dari nol adalah harta. Matematikawan Eropa lebih lambat: Stifel pada 1544 masih menyebut bilangan negatif "bilangan yang absurd", dan baru diterima sepenuhnya pada abad ke-17.`,
+            T`The *Nine Chapters on the Mathematical Art*, compiled by about the first century CE, already gave rules for adding and subtracting positive and negative numbers, and Liu Hui's commentary of 263 describes red counting rods for the positive ones and black rods for the negative ones: see the [counting rods](article:chinese-numbers#counting-rods) in the article on Chinese numbers. In India, Brahmagupta (628) gave rules for fortunes and debts, including that a debt subtracted from zero is a fortune. European mathematicians were slower: Stifel still called negative numbers "absurd numbers" in 1544, and they were fully accepted only in the 1600s.`,
+            T`*Nine Chapters on the Mathematical Art*, yang disusun sekitar abad pertama M, sudah memberi aturan untuk menjumlah dan mengurang bilangan positif dan negatif, dan komentar Liu Hui dari tahun 263 menjelaskan batang hitung merah untuk yang positif dan batang hitam untuk yang negatif: lihat [batang hitung](article:chinese-numbers#counting-rods) pada artikel tentang bilangan dalam bahasa China. Di India, Brahmagupta (628) memberi aturan untuk harta dan utang, termasuk bahwa utang yang dikurangkan dari nol adalah harta. Matematikawan Eropa lebih lambat: Stifel pada 1544 masih menyebut bilangan negatif "bilangan yang absurd", dan baru diterima sepenuhnya pada abad ke-17.`,
           ),
         },
         {
@@ -757,11 +757,11 @@ int main() {
 |---|---|---|
 | ´-7 % 3´ in JavaScript | gives −1, not 2 | use ´((n % m) + m) % m´ when you need 0 to m − 1 |
 | ´7 / 2´ | 3.5 in both languages; JavaScript has no integer division | use ´//´ in Python, ´Math.trunc´ or ´Math.floor´ in JavaScript |
-| Python ´//´ with negatives | rounds down: ´-7 // 2´ is −4, not −3 | use ´int(-7 / 2)´ if you want truncation |
+| Python ´//´ with negatives | rounds down: ´-7 // 2´ is −4, not −3 | use ´int(-7 / 2)´ if you want truncation; it goes through a float, so only for numbers of modest size |
 | Integers above 2⁵³ in JavaScript | silently inexact | use ´BigInt´ and the ´n´ suffix; do not mix it with ´Number´ |
 | Fixed-size integers in C and Java | 2147483647 + 1 wraps to −2147483648 in Java, and is undefined in C | choose a wider type, or check before adding |
 | Bitwise operators in JavaScript | ´1 << 32´ is 1: they work on 32 bits | avoid them for large values |
-| ´0 % n´ and ´n % 0´ | 0 is fine; dividing by 0 raises an error in Python and gives ´NaN´ in JavaScript | check the divisor first |
+| ´0 % n´ and ´n % 0´ | ´0 % n´ is 0; ´n % 0´ raises an error in Python and gives ´NaN´ in JavaScript | check the divisor first |
 
 Python's ´math.gcd´ and ´math.lcm´ (from Python 3.9) take any size of integer, so you rarely need your own, but writing Euclid's loop once is the best way to see why it ends.`,
             T`Jebakannya, berurutan dari yang paling sering menggigit:
@@ -770,11 +770,11 @@ Python's ´math.gcd´ and ´math.lcm´ (from Python 3.9) take any size of intege
 |---|---|---|
 | ´-7 % 3´ di JavaScript | hasilnya −1, bukan 2 | pakai ´((n % m) + m) % m´ bila perlu 0 sampai m − 1 |
 | ´7 / 2´ | 3,5 di kedua bahasa; JavaScript tidak punya pembagian bulat | pakai ´//´ di Python, ´Math.trunc´ atau ´Math.floor´ di JavaScript |
-| Python ´//´ dengan negatif | membulat ke bawah: ´-7 // 2´ adalah −4, bukan −3 | pakai ´int(-7 / 2)´ bila ingin pemotongan |
+| Python ´//´ dengan negatif | membulat ke bawah: ´-7 // 2´ adalah −4, bukan −3 | pakai ´int(-7 / 2)´ bila ingin pemotongan; ia lewat float, jadi hanya untuk bilangan yang tidak terlalu besar |
 | Bilangan di atas 2⁵³ di JavaScript | diam-diam tidak eksak | pakai ´BigInt´ dan akhiran ´n´; jangan campur dengan ´Number´ |
 | Bilangan berukuran tetap di C dan Java | 2147483647 + 1 berputar menjadi −2147483648 di Java, dan tidak terdefinisi di C | pilih tipe yang lebih lebar, atau periksa sebelum menambah |
 | Operator bitwise di JavaScript | ´1 << 32´ bernilai 1: operator itu bekerja pada 32 bit | hindari untuk nilai besar |
-| ´0 % n´ dan ´n % 0´ | 0 tidak masalah; membagi dengan 0 menimbulkan galat di Python dan memberi ´NaN´ di JavaScript | periksa pembaginya lebih dulu |
+| ´0 % n´ dan ´n % 0´ | ´0 % n´ adalah 0; ´n % 0´ menimbulkan error di Python dan memberi ´NaN´ di JavaScript | periksa pembaginya lebih dulu |
 
 ´math.gcd´ dan ´math.lcm´ Python (sejak Python ´3.9´) menerima bilangan bulat sebesar apa pun, sehingga jarang perlu membuat sendiri, tetapi menulis perulangan Euclid sekali adalah cara terbaik melihat mengapa ia berhenti.`,
           ),

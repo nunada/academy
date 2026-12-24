@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'bilangan dalam bahasa china, angka mandarin, angka bahasa china, angka bahasa mandarin, cara menghitung dalam bahasa mandarin, angka 1 sampai 10 bahasa mandarin, angka mandarin 1-100, cara menyebut angka mandarin, pinyin angka, 万 wan, 亿 yi, perbedaan er dan liang, sistem bilangan china, konverter angka mandarin, angka formal china 壹贰叁, batang hitung, angka suzhou, sistem numerasi',
   },
   published: '2026-10-09',
-  updated: '2026-10-09',
+  updated: '2026-12-25',
   readingMinutes: 18,
   about: [
     { name: { en: 'Chinese numerals', id: 'Angka China' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Chinese_numerals', id: 'https://en.wikipedia.org/wiki/Chinese_numerals' } },
