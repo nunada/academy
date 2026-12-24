@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'prisma, prisma geometri, cara mencari volume prisma, rumus luas permukaan prisma, luas selimut prisma, jenis-jenis prisma, volume prisma segitiga, prisma segienam, prisma tegak dan prisma miring, jaring-jaring prisma, banyak sisi rusuk dan titik sudut prisma, volume prisma miring, prinsip Cavalieri, diagonal ruang prisma, beda prisma dan limas, beda prisma dan tabung, bagaimana prisma kaca membelokkan cahaya, deviasi minimum prisma, pemantulan sempurna dalam prisma, prisma di python',
   },
   published: '2026-11-03',
-  updated: '2026-11-03',
+  updated: '2026-12-24',
   readingMinutes: 16,
   about: [
     { name: { en: 'Prism (geometry)', id: 'Prisma (geometri)' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Prism_(geometry)', id: 'https://en.wikipedia.org/wiki/Prism_(geometry)' } },

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'elips, apa itu elips, persamaan elips, bentuk baku persamaan elips, titik api elips, cara mencari titik api elips, sumbu mayor dan sumbu minor, setengah sumbu mayor, titik puncak elips, eksentrisitas elips, latus rectum elips, direktris elips, bentuk umum persamaan elips, melengkapkan kuadrat persamaan elips, luas elips, keliling elips, rumus keliling elips ramanujan, sifat pemantulan elips, galeri bisikan, hukum kepler gerak planet, orbit bumi mengelilingi matahari, perihelion dan aphelion, menggambar elips dengan tali, persamaan parameter elips, garis singgung elips, elips di python',
   },
   published: '2026-12-04',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 16,
   about: [
     { name: { en: 'Ellipse', id: 'Elips' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Ellipse', id: 'https://id.wikipedia.org/wiki/Elips' } },

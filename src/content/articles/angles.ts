@@ -148,7 +148,7 @@ Ketik sudut dalam satuan apa pun di bawah, atau pilih salah satu sudut yang umum
 
 **Pairs.**
 - **Complementary angles** add up to $90^\circ$: the complement of $35^\circ$ is $55^\circ$. Only acute angles have a complement.
-- **Supplementary angles** add up to $180^\circ$: the supplement of $112^\circ$ is $68^\circ$. The word is *supplement*, not "complement", and the memory aid is *C* before *S* as $90$ before $180$.
+- **Supplementary angles** add up to $180^\circ$: the supplement of $112^\circ$ is $68^\circ$. A memory aid: C comes before S, as $90$ comes before $180$.
 - **Explementary** (or conjugate) angles add up to $360^\circ$.
 - **Adjacent angles** share a vertex and one side and do not overlap. If their outer sides form a straight line they are a **linear pair**, and a linear pair is supplementary.
 - **Vertical angles** are the opposite angles where two lines cross, and **vertical angles are equal**. Proof: if the angles in order around the crossing are $a$, $b$, $a'$, $b'$, then $a+b=180^\circ$ and $b+a'=180^\circ$ (both are linear pairs), so $a=a'$; the same argument shows $b=b'$.
@@ -269,12 +269,12 @@ $$\text{jumlah}=(n-2)\cdot180^\circ:\qquad 180^\circ,\ 360^\circ,\ 540^\circ,\ 7
           text: L(
             T`**An angle at the center of a circle is the fraction of the turn that its arc takes, and every length and area of the slice is that fraction of the whole.** If the central angle is $\theta$ radians, the arc has length $r\theta$, the sector has area $\frac12r^2\theta$ and the chord joining the ends has length $2r\sin\frac\theta2$. That the arc divided by the radius gives the angle is the definition of the radian.
 
-An angle with its vertex *on* the circle, between two chords, is an *inscribed angle*. For the chord $AB$ with a central angle of $\theta$, the inscribed angle at a point $P$ outside the arc from $A$ to $B$ is always $\frac\theta2$, wherever $P$ moves, and at a point on that arc it is $180^\circ-\frac\theta2$. When $AB$ is a diameter ($\theta=180^\circ$) the inscribed angle is always $90^\circ$ (Thales). The proofs and more theorems are in [the angle theorems of a circle](article:circles#angle-theorems).
+An angle with its vertex *on* the circle, between two chords, is an *inscribed angle*. For the chord $AB$ with a central angle of $\theta$, the inscribed angle at a point $P$ of the circle that is not on the arc from $A$ to $B$ is always $\frac\theta2$, wherever $P$ moves, and at a point on that arc it is $180^\circ-\frac\theta2$. When $AB$ is a diameter ($\theta=180^\circ$) the inscribed angle is always $90^\circ$ (Thales). The proofs and more theorems are in [the angle theorems of a circle](article:circles#angle-theorems).
 
 The widget below measures the angle at $P$ from the coordinates of the points, with no theorem, and compares it with half the central angle: they agree wherever you drag $P$. It also gives the arc, sector and chord for a radius you type.`,
             T`**Sudut di pusat lingkaran adalah pecahan putaran yang diambil busurnya, dan setiap panjang dan luas irisan itu adalah pecahan tersebut dari keseluruhan.** Jika sudut pusatnya $\theta$ radian, busurnya sepanjang $r\theta$, juringnya seluas $\frac12r^2\theta$ dan tali busur yang menghubungkan ujungnya sepanjang $2r\sin\frac\theta2$. Bahwa busur dibagi jari-jari memberi sudut adalah definisi radian.
 
-Sudut dengan titik sudut *pada* lingkaran, di antara dua tali busur, adalah *sudut keliling*. Untuk tali busur $AB$ dengan sudut pusat $\theta$, sudut keliling di titik $P$ di luar busur dari $A$ ke $B$ selalu $\frac\theta2$, ke mana pun $P$ bergerak, dan di titik pada busur itu ia $180^\circ-\frac\theta2$. Bila $AB$ adalah diameter ($\theta=180^\circ$) sudut kelilingnya selalu $90^\circ$ (Thales). Bukti dan teorema lainnya ada di [teorema sudut pada lingkaran](article:circles#angle-theorems).
+Sudut dengan titik sudut *pada* lingkaran, di antara dua tali busur, adalah *sudut keliling*. Untuk tali busur $AB$ dengan sudut pusat $\theta$, sudut keliling di titik $P$ pada lingkaran yang tidak terletak di busur dari $A$ ke $B$ selalu $\frac\theta2$, ke mana pun $P$ bergerak, dan di titik pada busur itu ia $180^\circ-\frac\theta2$. Bila $AB$ adalah diameter ($\theta=180^\circ$) sudut kelilingnya selalu $90^\circ$ (Thales). Bukti dan teorema lainnya ada di [teorema sudut pada lingkaran](article:circles#angle-theorems).
 
 Widget di bawah mengukur sudut di $P$ dari koordinat titik-titiknya, tanpa teorema, dan membandingkannya dengan setengah sudut pusat: keduanya sesuai ke mana pun kamu menyeret $P$. Ia juga memberi busur, juring, dan tali busur untuk jari-jari yang kamu ketik.`,
           ),

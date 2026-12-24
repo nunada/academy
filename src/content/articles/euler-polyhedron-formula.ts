@@ -532,8 +532,8 @@ p=5 q=3 V=20 defect=36 total=720
             ],
             answer: [true, false, true, false, false, true],
             explain: L(
-              T`A cylinder has curved faces, three hexagons at a corner lie flat at $360^\circ$, and $7$ edges would need $2E\ge3F$ with $F\ge4$. The rest is true.`,
-              T`Tabung bersisi lengkung, tiga segi enam di satu titik sudut rata pada $360^\circ$, dan $7$ rusuk memerlukan $2E\ge3F$ dengan $F\ge4$. Sisanya benar.`,
+              T`A cylinder has curved faces, three hexagons at a corner lie flat at $360^\circ$, and $7$ edges are impossible: $2E\ge3F$ and $2E\ge3V$ allow at most $F=4$ and $V=4$, but Euler needs $V+F=9$. The rest is true.`,
+              T`Tabung bersisi lengkung, tiga segi enam di satu titik sudut rata pada $360^\circ$, dan $7$ rusuk mustahil: $2E\ge3F$ dan $2E\ge3V$ membatasi paling banyak $F=4$ dan $V=4$, padahal rumus Euler menuntut $V+F=9$. Sisanya benar.`,
             ),
             hint: L(T`Think of curved faces, of $360^\circ$ at a corner, and of the frame’s hole.`, T`Pikirkan sisi lengkung, $360^\circ$ di satu titik sudut, dan lubang bingkai.`),
           },

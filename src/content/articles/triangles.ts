@@ -302,7 +302,7 @@ Pada segitiga siku-siku kedua sisi tegak berfungsi sebagai alas dan tinggi, sehi
 
 **Why one half?** Two copies of a triangle, one turned around, fit together into a parallelogram with the same base and height, whose area is $bh$ as in the [area of a quadrilateral](article:quadrilaterals#perimeter-and-area). The triangle is half of it.
 
-**A worked example.** The triangle with sides $13,14,15$ has $s=21$, so the area is $\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. Taking $14$ as the base, the height is $h=\frac{2\cdot84}{14}=12$. The inradius is $r=\frac{84}{21}=4$ and the circumradius is $R=\frac{abc}{4K}=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.
+**A worked example.** The triangle with sides $13,14,15$ has $s=21$, so the area is $K=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. Taking $14$ as the base, the height is $h=\frac{2\cdot84}{14}=12$. The inradius is $r=\frac{84}{21}=4$ and the circumradius is $R=\frac{abc}{4K}=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.
 
 **The coordinate formula** for $A(0,0)$, $B(6,0)$, $C(0,8)$ gives $\frac12|0+6\cdot8+0|=24$, which is $\frac12\cdot6\cdot8$ for the right triangle. **The sine formula** for sides $7$ and $10$ with a $30^\circ$ angle between them gives $\frac12\cdot7\cdot10\cdot\sin30^\circ=17.5$. An equilateral triangle of side $6$ has area $\frac{\sqrt3}{4}\cdot36=9\sqrt3\approx15.59$.
 
@@ -321,7 +321,7 @@ A word problem: a plot of land is a triangle with a base of $24$ m and a height 
 
 **Mengapa setengah?** Dua salinan segitiga, satu diputar, bergabung menjadi jajargenjang dengan alas dan tinggi yang sama, yang luasnya $bh$ seperti pada [luas segiempat](article:quadrilaterals#perimeter-and-area). Segitiga adalah setengahnya.
 
-**Contoh bertahap.** Segitiga dengan sisi $13,14,15$ memiliki $s=21$, sehingga luasnya $\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. Dengan $14$ sebagai alas, tingginya $h=\frac{2\cdot84}{14}=12$. Jari-jari lingkaran dalamnya $r=\frac{84}{21}=4$ dan jari-jari lingkaran luarnya $R=\frac{abc}{4K}=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.
+**Contoh bertahap.** Segitiga dengan sisi $13,14,15$ memiliki $s=21$, sehingga luasnya $K=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. Dengan $14$ sebagai alas, tingginya $h=\frac{2\cdot84}{14}=12$. Jari-jari lingkaran dalamnya $r=\frac{84}{21}=4$ dan jari-jari lingkaran luarnya $R=\frac{abc}{4K}=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.
 
 **Rumus koordinat** untuk $A(0,0)$, $B(6,0)$, $C(0,8)$ memberi $\frac12|0+6\cdot8+0|=24$, yaitu $\frac12\cdot6\cdot8$ untuk segitiga siku-siku itu. **Rumus sinus** untuk sisi $7$ dan $10$ dengan sudut apit $30^\circ$ memberi $\frac12\cdot7\cdot10\cdot\sin30^\circ=17{,}5$. Segitiga sama sisi bersisi $6$ berluas $\frac{\sqrt3}{4}\cdot36=9\sqrt3\approx15{,}59$.
 
@@ -641,14 +641,14 @@ not a triangle
 - **c. 300 BCE.** Euclid's *Elements*, Book I, proves that the angles of a triangle add up to two right angles (I.32), and the triangle inequality (I.20); Book II gives the law of cosines in geometric form.
 - **c. 60 CE.** Heron of Alexandria's *Metrica* proves the formula for the area from the three sides, which Arabic sources credit to Archimedes.
 - **1765.** Leonhard Euler shows that the circumcenter, centroid and orthocenter of a triangle are collinear: the Euler line.
-- **1822.** Karl Feuerbach describes the nine-point circle, which passes through the midpoints of the sides, the feet of the altitudes and the midpoints between the orthocenter and the vertices, and which touches the incircle.`,
+- **1822.** Karl Feuerbach proves that the circle through the midpoints of the sides and the feet of the altitudes touches the incircle. It is now called the nine-point circle, because it also passes through the midpoints between the orthocenter and the vertices.`,
             T`**Segitiga adalah alat tertua dalam pengukuran tanah dan pembuktian, dan sebagian besar isi artikel ini sudah dituliskan dalam *Elements* Euclid atau tak lama sesudahnya.**
 
 - **Sekitar 600 SM.** Tradisi mengatakan bahwa Thales dari Miletos mengukur tinggi piramida dari panjang bayangannya, penggunaan awal segitiga sebangun.
 - **Sekitar 300 SM.** *Elements* Euclid, Buku I, membuktikan bahwa sudut segitiga berjumlah dua sudut siku-siku (I.32), dan ketaksamaan segitiga (I.20); Buku II memberi aturan kosinus dalam bentuk geometri.
 - **Sekitar 60 M.** *Metrica* karya Heron dari Aleksandria membuktikan rumus luas dari ketiga sisi, yang menurut sumber Arab berasal dari Archimedes.
 - **1765.** Leonhard Euler menunjukkan bahwa pusat lingkaran luar, titik berat, dan titik tinggi segitiga segaris: garis Euler.
-- **1822.** Karl Feuerbach menguraikan lingkaran sembilan titik, yang melalui titik tengah sisi-sisi, kaki garis-garis tinggi, dan titik tengah antara titik tinggi dan titik-titik sudut, dan yang menyinggung lingkaran dalam.`,
+- **1822.** Karl Feuerbach membuktikan bahwa lingkaran yang melalui titik tengah sisi-sisi dan kaki garis-garis tinggi menyinggung lingkaran dalam. Lingkaran itu kini disebut lingkaran sembilan titik, karena juga melalui titik tengah antara titik tinggi dan titik-titik sudut.`,
           ),
         },
       ],

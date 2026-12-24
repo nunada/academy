@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'segiempat, segi empat, jenis-jenis segiempat, sifat-sifat segiempat, persegi, persegi panjang, belah ketupat, jajargenjang, jajar genjang, layang-layang, trapesium, trapesium sama kaki, jumlah sudut segiempat, 360 derajat, diagonal, segiempat cembung dan cekung, rumus keliling dan luas, luas trapesium, luas belah ketupat, luas layang-layang, rumus tali sepatu, luas dari koordinat, menentukan jenis segiempat, sumbu simetri, simetri lipat dan simetri putar, soal cerita segiempat, apakah persegi itu persegi panjang, cara mencari luas trapesium, beda belah ketupat dan jajargenjang',
   },
   published: '2026-10-10',
-  updated: '2026-12-22',
+  updated: '2026-12-24',
   readingMinutes: 18,
   about: [
     { name: { en: 'Quadrilateral', id: 'Segiempat' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Quadrilateral', id: 'https://id.wikipedia.org/wiki/Segi_empat' } },

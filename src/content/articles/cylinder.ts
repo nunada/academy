@@ -412,12 +412,12 @@ tube volume=2827.4 cm3 mass=22.20 kg
           kind: 'text',
           text: L(
             T`**The volume of a cylinder was used by surveyors and builders for granaries long before it was proved; the Greeks proved it, and Archimedes measured the sphere against it.**
-- **Egypt and Babylon, before 1500 BCE.** Problems on cylindrical granaries appear in the Rhind papyrus, with the area of the circle approximated by the square of $\frac89$ of the diameter, which is $\pi\approx3.16$.
+- **Egypt, before 1500 BCE.** Problems on cylindrical granaries appear in the Rhind papyrus, with the area of the circle approximated by the square of $\frac89$ of the diameter, which is $\pi\approx3.16$.
 - **Eudoxus and Euclid, 4th to 3rd century BCE.** Book XII of the *Elements* proves that a cone is a third of the cylinder with the same base and height and that cylinders of the same height are to each other as their bases, by the method of exhaustion.
 - **Archimedes, about 225 BCE.** *On the Sphere and Cylinder* proves that the sphere has two thirds of the volume and of the surface of the cylinder around it. When Cicero was a magistrate in Sicily in 75 BCE, he found the neglected tomb of Archimedes in Syracuse by the sphere and cylinder carved on it.
 - **Today.** The formulas are in every engineering handbook, from the volume of tanks and pipes to the stiffness of shafts, and the lying-tank problem is solved by computers with exactly the bisection shown above.`,
             T`**Volume tabung dipakai juru ukur dan pembangun lumbung jauh sebelum dibuktikan; bangsa Yunani membuktikannya, dan Archimedes mengukur bola terhadapnya.**
-- **Mesir dan Babilonia, sebelum 1500 SM.** Soal tentang lumbung berbentuk tabung muncul dalam papirus Rhind, dengan luas lingkaran dihampiri kuadrat dari $\frac89$ diameter, yaitu $\pi\approx3{,}16$.
+- **Mesir, sebelum 1500 SM.** Soal tentang lumbung berbentuk tabung muncul dalam papirus Rhind, dengan luas lingkaran dihampiri kuadrat dari $\frac89$ diameter, yaitu $\pi\approx3{,}16$.
 - **Eudoxos dan Euclid, abad ke-4 sampai ke-3 SM.** Buku XII *Elements* membuktikan bahwa kerucut adalah sepertiga tabung dengan alas dan tinggi yang sama dan bahwa tabung-tabung yang tingginya sama berbanding seperti alasnya, dengan metode exhaustion.
 - **Archimedes, sekitar 225 SM.** *Tentang Bola dan Tabung* membuktikan bahwa bola memiliki dua pertiga volume dan dua pertiga luas tabung yang melingkupinya. Ketika Cicero menjadi pejabat di Sisilia pada tahun 75 SM, ia menemukan makam Archimedes yang terbengkalai di Syracuse dari bola dan tabung yang dipahat di atasnya.
 - **Masa kini.** Rumus-rumus ini ada di setiap buku pegangan teknik, dari volume tangki dan pipa sampai kekakuan poros, dan soal tangki terbaring diselesaikan komputer tepat dengan bisection seperti di atas.`,

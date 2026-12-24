@@ -154,7 +154,7 @@ export const body: ArticleBody = {
         {
           kind: 'text',
           text: L(
-            T`**A cube is a solid bounded by six identical squares, with $12$ edges all of the same length $a$ and $8$ corners, and three squares meeting at each corner.** It is the regular hexahedron, and one of the five [Platonic solids](article:euler-polyhedron-formula#platonic-solids): the only one whose faces are squares. A cube is the special case of a [cuboid](article:cuboid#what-is-a-cuboid), the box whose three edges may all differ, and so of every [prism](article:prism#what-is-a-prism) standing on a polygon. Opposite faces are parallel, every angle between two edges that meet is a right angle, and the length of the edge fixes everything else.
+            T`**A cube is a solid bounded by six identical squares, with $12$ edges all of the same length $a$ and $8$ corners, and three squares meeting at each corner.** It is the regular hexahedron, and one of the five [Platonic solids](article:euler-polyhedron-formula#platonic-solids): the only one whose faces are squares. A cube is the special case of a [cuboid](article:cuboid#what-is-a-cuboid), the box whose three edges may all differ, and so it is also a [prism](article:prism#what-is-a-prism), one standing on a square. Opposite faces are parallel, every angle between two edges that meet is a right angle, and the length of the edge fixes everything else.
 
 | Part | English | Indonesian | How many |
 |---|---|---|---|
@@ -163,7 +163,7 @@ export const body: ArticleBody = {
 | where three edges meet | vertex (corner) | titik sudut | $8$ |
 
 The counts obey Euler’s formula: $V-E+F=8-12+6=2$, the same for every solid without holes, whether a cube, a pyramid or a soccer ball. Put the cube in coordinates with one corner at the origin and the opposite corner at $(1,1,1)$, and the eight corners are exactly the eight triples of $0$s and $1$s. An edge joins two corners that differ in *one* coordinate, so each corner has $3$ edges, and $\frac{8\cdot3}{2}=12$. That small fact, that a cube is the three-bit binary numbers drawn in space, is used again in the code below ([binary numbers](article:binary-numbers#what-is-binary) explains bits).`,
-            T`**Kubus adalah bangun ruang yang dibatasi enam persegi yang kongruen, dengan $12$ rusuk yang semuanya sama panjang $a$ dan $8$ titik sudut, dan tiga persegi bertemu di setiap titik sudut.** Ia adalah heksahedron beraturan, dan satu dari lima [bangun ruang Platonik](article:euler-polyhedron-formula#platonic-solids): satu-satunya yang sisinya persegi. Kubus adalah kasus khusus [balok](article:cuboid#what-is-a-cuboid), kotak yang ketiga rusuknya boleh berbeda semua, dan dengan demikian dari setiap [prisma](article:prism#what-is-a-prism) yang berdiri pada sebuah poligon. Sisi yang berhadapan sejajar, setiap sudut antara dua rusuk yang bertemu adalah sudut siku-siku, dan panjang rusuk menentukan segala hal lainnya.
+            T`**Kubus adalah bangun ruang yang dibatasi enam persegi yang kongruen, dengan $12$ rusuk yang semuanya sama panjang $a$ dan $8$ titik sudut, dan tiga persegi bertemu di setiap titik sudut.** Ia adalah heksahedron beraturan, dan satu dari lima [bangun ruang Platonik](article:euler-polyhedron-formula#platonic-solids): satu-satunya yang sisinya persegi. Kubus adalah kasus khusus [balok](article:cuboid#what-is-a-cuboid), kotak yang ketiga rusuknya boleh berbeda semua, dan dengan demikian juga sebuah [prisma](article:prism#what-is-a-prism), yaitu yang berdiri pada persegi. Sisi yang berhadapan sejajar, setiap sudut antara dua rusuk yang bertemu adalah sudut siku-siku, dan panjang rusuk menentukan segala hal lainnya.
 
 | Bagian | Bahasa Inggris | Bahasa Indonesia | Banyaknya |
 |---|---|---|---|
@@ -262,7 +262,7 @@ Kubus memiliki $4$ diagonal ruang, semuanya sama panjang, dan semuanya melalui p
             T`**A plane cuts a cube in a triangle, a quadrilateral, a pentagon or a hexagon, never in a polygon with more than six sides, because each side of the cut lies in one face and a cube has only six.** The cut can also be a square, a rectangle, a rhombus, a trapezoid or a parallelogram, and the special positions give the nicest shapes:
 
 - a plane parallel to a face cuts a **square** of area $a^2$;
-- a plane parallel to an edge, such as $x+y=t$, cuts a **rectangle** that is $a$ high and $t\sqrt2$ wide (a square when $t=\frac{a}{\sqrt2}$), and through two opposite edges ($x+y=a$) it is the rectangle $a\times a\sqrt2$ of area $a^2\sqrt2$;
+- a plane parallel to an edge, such as $x+y=t$ with $0<t\le a$, cuts a **rectangle** that is $a$ high and $t\sqrt2$ wide (a square when $t=\frac{a}{\sqrt2}$), and through two opposite edges ($x+y=a$) it is the rectangle $a\times a\sqrt2$ of area $a^2\sqrt2$;
 - a plane that cuts off a corner, such as $x+y+z=t$ for $t\le a$, cuts an **equilateral triangle**, and the corner it removes is a small pyramid of volume $\frac{t^3}{6}$ (for $t=a$ a sixth of the cube, with the triangle of side $a\sqrt2$ and area $\frac{\sqrt3}{2}a^2$);
 - the same plane moved to the middle, $x+y+z=\frac{3a}{2}$, perpendicular to a space diagonal and through the center, cuts a **regular hexagon**. Its corners are the midpoints of six edges, its side is $\frac{a\sqrt2}{2}$, and its area is $6\cdot\frac{\sqrt3}{4}\cdot\left(\frac{a\sqrt2}{2}\right)^2=\frac{3\sqrt3}{4}a^2\approx1.299a^2$.
 
@@ -270,7 +270,7 @@ A plane such as $x+2y+3z=t$ shows the whole sequence as it moves: a triangle, th
             T`**Sebuah bidang mengiris kubus menjadi segitiga, segiempat, segilima, atau segienam, tak pernah menjadi segi banyak dengan lebih dari enam sisi, karena tiap sisi irisan terletak pada satu sisi kubus dan kubus hanya punya enam.** Irisan juga dapat berupa persegi, persegi panjang, belah ketupat, trapesium, atau jajar genjang, dan posisi khusus memberi bentuk yang paling indah:
 
 - bidang yang sejajar sebuah sisi mengiris **persegi** dengan luas $a^2$;
-- bidang yang sejajar sebuah rusuk, seperti $x+y=t$, mengiris **persegi panjang** yang tingginya $a$ dan lebarnya $t\sqrt2$ (persegi bila $t=\frac{a}{\sqrt2}$), dan melalui dua rusuk yang berhadapan ($x+y=a$) ia persegi panjang $a\times a\sqrt2$ dengan luas $a^2\sqrt2$;
+- bidang yang sejajar sebuah rusuk, seperti $x+y=t$ dengan $0<t\le a$, mengiris **persegi panjang** yang tingginya $a$ dan lebarnya $t\sqrt2$ (persegi bila $t=\frac{a}{\sqrt2}$), dan melalui dua rusuk yang berhadapan ($x+y=a$) ia persegi panjang $a\times a\sqrt2$ dengan luas $a^2\sqrt2$;
 - bidang yang memotong sebuah sudut, seperti $x+y+z=t$ untuk $t\le a$, mengiris **segitiga sama sisi**, dan sudut yang dipotongnya adalah limas kecil dengan volume $\frac{t^3}{6}$ (untuk $t=a$ seperenam kubus, dengan segitiga bersisi $a\sqrt2$ dan luas $\frac{\sqrt3}{2}a^2$);
 - bidang yang sama yang digeser ke tengah, $x+y+z=\frac{3a}{2}$, tegak lurus pada diagonal ruang dan melalui pusat, mengiris **segienam beraturan**. Titik sudutnya adalah titik tengah enam rusuk, sisinya $\frac{a\sqrt2}{2}$, dan luasnya $6\cdot\frac{\sqrt3}{4}\cdot\left(\frac{a\sqrt2}{2}\right)^2=\frac{3\sqrt3}{4}a^2\approx1{,}299a^2$.
 
@@ -486,7 +486,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
           text: L(
             T`**The cube is among the oldest shapes in mathematics: it is one of the five regular solids the Greeks described, and a problem about it stood open for more than two thousand years.**
 
-- **About 3000 BCE.** Dice shaped like cubes, with the faces marked by dots, are found in the ancient Near East; the oldest known are about $5000$ years old.
+- **About 3000 BCE.** Dice shaped like cubes, with the faces marked by dots, are found in the ancient Near East; cubes marked with dots are about $5000$ years old.
 - **About 430 BCE onward.** The Delian problem, doubling a cube, is posed. Hippocrates of Chios reduces it to finding two mean proportionals, and Archytas finds a construction in three dimensions.
 - **About 360 BCE.** Plato’s *Timaeus* associates the five regular solids with the elements, and gives the cube to earth, the most stable.
 - **About 300 BCE.** Euclid’s *Elements* ends with Book XIII, which constructs the five regular solids; Proposition 15 constructs the cube and encloses it in a sphere.
@@ -495,7 +495,7 @@ posisi. Dari $27$ kubus kecil pada balok $3\times3\times3$, $26$ memperlihatkan 
 - **1974.** Ernő Rubik, a Hungarian architect, invents the puzzle cube; it is sold around the world from 1980.`,
             T`**Kubus termasuk bentuk tertua dalam matematika: ia satu dari lima bangun beraturan yang diuraikan orang Yunani, dan sebuah masalah tentangnya terbuka lebih dari dua ribu tahun.**
 
-- **Sekitar 3000 SM.** Dadu berbentuk kubus, dengan sisi bertanda titik, ditemukan di Timur Dekat kuno; yang tertua dikenal berumur sekitar $5000$ tahun.
+- **Sekitar 3000 SM.** Dadu berbentuk kubus, dengan sisi bertanda titik, ditemukan di Timur Dekat kuno; kubus bertanda titik berumur sekitar $5000$ tahun.
 - **Sekitar 430 SM dan sesudahnya.** Masalah Delos, menggandakan kubus, diajukan. Hippocrates dari Chios menyederhanakannya menjadi mencari dua rata-rata geometrik, dan Archytas menemukan konstruksi dalam tiga dimensi.
 - **Sekitar 360 SM.** *Timaeus* karya Plato mengaitkan lima bangun beraturan dengan unsur, dan memberikan kubus kepada tanah, yang paling mantap.
 - **Sekitar 300 SM.** *Elements* Euclid berakhir dengan Buku XIII, yang mengonstruksi lima bangun beraturan; Proposisi 15 mengonstruksi kubus dan melingkupinya dalam bola.

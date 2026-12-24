@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'rumus euler polihedron, rumus euler bangun ruang, karakteristik euler, titik sudut rusuk dan sisi polihedron, cara mencari banyak rusuk polihedron, mengapa hanya ada lima bangun platonik, bangun ruang platonik, berapa segi lima pada bola sepak, ikosahedron terpancung, defek sudut polihedron, teorema defek sudut descartes, bukti rumus euler, polihedron berlubang, karakteristik euler torus, rumus euler graf planar, masalah tiga utilitas, diagram schlegel, polihedron mana yang mungkin ada, rumus euler di python',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   readingMinutes: 15,
   about: [
     { name: { en: 'Polyhedron', id: 'Polihedron' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Polyhedron', id: 'https://en.wikipedia.org/wiki/Polyhedron' } },

@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'tabung, tabung dalam geometri, rumus volume tabung, luas permukaan tabung, luas selimut tabung, rumus luas selimut tabung, jaring-jaring tabung, volume tabung dalam liter, mencari tinggi tabung dari volumenya, volume tabung berongga, volume pipa, tabung tanpa tutup, volume tabung miring, bola di dalam tabung, bola dan tabung archimedes, volume tangki tabung mendatar, tabel tongkat ukur tangki tabung, volume tabung di python',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   readingMinutes: 13,
   about: [
     { name: { en: 'Cylinder', id: 'Tabung' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Cylinder', id: 'https://id.wikipedia.org/wiki/Tabung' } },

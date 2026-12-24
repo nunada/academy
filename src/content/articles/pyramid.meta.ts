@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'limas, limas dalam geometri, rumus volume limas, mengapa limas sepertiga prisma, luas permukaan limas, luas selimut limas, tinggi sisi tegak limas, volume dan luas permukaan limas persegi, limas segitiga, limas beraturan dan limas miring, jaring-jaring limas, banyak sisi rusuk dan titik sudut limas, volume limas terpancung, limas terpancung papirus moskwa, volume piramida agung giza, seked kemiringan piramida, volume bidang empat beraturan, limas di python',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   readingMinutes: 17,
   about: [
     { name: { en: 'Pyramid (geometry)', id: 'Limas' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Pyramid_(geometry)', id: 'https://id.wikipedia.org/wiki/Limas' } },

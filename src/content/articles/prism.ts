@@ -160,7 +160,7 @@ A prism is named by its base. With a triangle as base it is a *triangular prism*
 
 Two familiar solids are prisms. The [cuboid](article:cuboid#what-is-a-cuboid), or box, is a right prism whose base is a rectangle, and the [cube](article:cube#what-is-a-cube) is the one whose base is a square and whose height equals its side. A prism is not a pyramid, whose faces meet at one point, and not a cylinder, which has curved sides: it is a polyhedron, every face of which is flat.
 
-*Prism or not?* Two checks decide it: the two bases must be identical and parallel, and every other face must be a parallelogram. A roof shaped like a tent with triangular ends passes both and is a triangular prism lying on its side; a pyramid fails the first, a cone and a cylinder the second.`,
+*Prism or not?* Two checks decide it: the two bases must be identical and parallel, and every other face must be a parallelogram. A roof shaped like a tent with triangular ends passes both and is a triangular prism lying on its side; a pyramid and a cone fail the first, a cylinder the second.`,
             T`**Prisma adalah poliedron dengan dua sisi berupa poligon yang sama pada bidang sejajar, yaitu *alas* dan *tutup*, dan semua sisi lainnya berupa jajar genjang, yaitu *sisi tegak*.** Geser sebuah poligon sepanjang garis lurus yang tidak terletak pada bidangnya, dan bangun yang disapunya adalah prisma: inilah yang dilakukan tombol “extrude” pada setiap program gambar. Rusuk di antara alas dan tutup disebut *rusuk tegak*; rusuk-rusuk itu sejajar dan sama panjang. *Tinggi* $t$ adalah jarak antara bidang alas dan tutup, diukur tegak lurus pada keduanya.
 
 Prisma dinamai menurut alasnya. Dengan segitiga sebagai alas ia *prisma segitiga*, dengan persegi *prisma persegi*, lalu prisma *segilima*, *segienam*, dan *segidelapan*, dan seterusnya. Dua kata lagi menjelaskan cara ia berdiri:
@@ -173,7 +173,7 @@ Prisma dinamai menurut alasnya. Dengan segitiga sebagai alas ia *prisma segitiga
 
 Dua bangun yang kamu kenal adalah prisma. [Balok](article:cuboid#what-is-a-cuboid) adalah prisma tegak dengan alas persegi panjang, dan [kubus](article:cube#what-is-a-cube) adalah yang alasnya persegi dan tingginya sama dengan sisinya. Prisma bukan limas, yang sisinya bertemu di satu titik, dan bukan tabung, yang sisinya melengkung: ia adalah poliedron, setiap sisinya datar.
 
-*Prisma atau bukan?* Dua pemeriksaan menentukannya: kedua alas harus sama dan sejajar, dan setiap sisi lainnya harus jajar genjang. Atap berbentuk tenda dengan ujung segitiga lolos keduanya dan merupakan prisma segitiga yang rebah; limas gagal pada yang pertama, kerucut dan tabung pada yang kedua.`,
+*Prisma atau bukan?* Dua pemeriksaan menentukannya: kedua alas harus sama dan sejajar, dan setiap sisi lainnya harus jajar genjang. Atap berbentuk tenda dengan ujung segitiga lolos keduanya dan merupakan prisma segitiga yang rebah; limas dan kerucut gagal pada yang pertama, tabung pada yang kedua.`,
           ),
         },
         FIG_PRISM,
@@ -204,7 +204,7 @@ The surface comes from the net. Unfold a right prism and the side faces make one
 The widget builds any of these prisms; the second one unfolds it into its net.`,
             T`**Volume prisma adalah luas alas kali tingginya, $V=L_a\,t$, dan luas permukaan prisma tegak adalah $L_p=2L_a+Kt$, dua alas ditambah luas selimut, dengan $K$ keliling alas.** Rumus volume berasal dari gagasan lapisan: potong prisma menjadi irisan tipis yang sejajar dengan alas; setiap irisan adalah salinan alas, berluas $L_a$, dan ada setinggi $t$ banyaknya. Untuk prisma pada segitiga $3$-$4$-$5$ dengan tinggi $5$, alasnya berluas $\frac12\cdot3\cdot4=6$, jadi $V=6\cdot5=30$.
 
-Luas permukaan berasal dari jaring-jaring. Bentangkan prisma tegak dan sisi-sisi tegaknya membentuk satu persegi panjang yang panjang, selebar keliling alas $K$ dan setinggi $t$, jadi luas selimutnya $Kt$. Tambahkan kedua alas: $L_p=2L_a+Kt$. Untuk prisma yang sama $K=3+4+5=12$, jadi luas selimutnya $12\cdot5=60$ dan $L_p=2\cdot6+60=72$, yang ditunjukkan jaring-jaring di bawah muka demi muka: $15+20+25+6+6$.
+Luas permukaan berasal dari jaring-jaring. Bentangkan prisma tegak dan sisi-sisi tegaknya membentuk satu persegi panjang besar, selebar keliling alas $K$ dan setinggi $t$, jadi luas selimutnya $Kt$. Tambahkan kedua alas: $L_p=2L_a+Kt$. Untuk prisma yang sama $K=3+4+5=12$, jadi luas selimutnya $12\cdot5=60$ dan $L_p=2\cdot6+60=72$, yang ditunjukkan jaring-jaring di bawah muka demi muka: $15+20+25+6+6$.
 
 | Bentuk alas | Luas alas $L_a$ | Keliling $K$ |
 |---|---|---|
@@ -354,7 +354,7 @@ Untuk $A=60^\circ$ dan $n=1{,}5$, $D_{\min}=37{,}18^\circ$. Rumus kedua adalah c
 
 *Pemantulan sempurna.* Di dalam, sinar mengenai sisi kedua pada $r_2=A-r_1$. Bila $n\sin r_2>1$ ia tak dapat keluar: sisi itu bekerja seperti cermin. Sudut kritis kaca adalah $\arcsin\frac1n=41{,}8^\circ$, kurang dari $45^\circ$, sehingga prisma kaca siku-siku dengan sisi-sisi $45^\circ$ memantulkan cahaya sepenuhnya, tanpa lapisan perak; teropong dan periskop memakai prisma seperti itu.
 
-*Warna.* Indeks $n$ sedikit lebih besar untuk cahaya ungu daripada merah, sekitar $1{,}53$ berbanding $1{,}51$ pada kaca biasa, sehingga ungu dibelokkan lebih banyak: deviasi minimumnya sekitar $39{,}8^\circ$ berbanding $38{,}1^\circ$ untuk $A=60^\circ$. Cahaya putih yang masuk dari satu sisi keluar dari sisi lain tersebar menjadi pita warna, *spektrum*, yang dilihat Newton pada 1666. Widget menelusuri sinar melalui prisma, dan dengan “dua warna” menunjukkan kedua file yang terpisah.`,
+*Warna.* Indeks $n$ sedikit lebih besar untuk cahaya ungu daripada merah, sekitar $1{,}53$ berbanding $1{,}51$ pada kaca biasa, sehingga ungu dibelokkan lebih banyak: deviasi minimumnya sekitar $39{,}8^\circ$ berbanding $38{,}1^\circ$ untuk $A=60^\circ$. Cahaya putih yang masuk dari satu sisi keluar dari sisi lain tersebar menjadi pita warna, *spektrum*, yang dilihat Newton pada 1666. Widget menelusuri sinar melalui prisma, dan dengan “dua warna” menunjukkan kedua sinar yang terpisah.`,
           ),
         },
         { kind: 'widget', name: 'prlight' },
@@ -745,7 +745,7 @@ base 10.392; volume 51.962; surface 80.785
             prompt: L('Put the steps of finding the surface area of a right prism in order.', 'Urutkan langkah mencari luas permukaan prisma tegak.'),
             lines: {
               en: ['Find the area B of the base', 'Find the perimeter P of the base', 'Multiply the perimeter by the height: the lateral area Ph', 'Add twice the base area: S = 2B + Ph'],
-              id: ['Cari luas alas L', 'Cari keliling alas K', 'Kalikan keliling dengan tinggi: luas selimut Kt', 'Tambahkan dua kali luas alas: L = 2L + Kt'],
+              id: ['Cari luas alas Lₐ', 'Cari keliling alas K', 'Kalikan keliling dengan tinggi: luas selimut Kt', 'Tambahkan dua kali luas alas: Lₚ = 2Lₐ + Kt'],
             },
             explain: L(T`The lateral area needs the perimeter and the height, and the bases are added once it is known.`, T`Luas selimut memerlukan keliling dan tinggi, dan alas ditambahkan setelah luas selimut diketahui.`),
             hint: L(T`The sum comes last.`, T`Penjumlahan paling akhir.`),
@@ -760,7 +760,7 @@ base 10.392; volume 51.962; surface 80.785
             prompt: L('Complete the working for the surface area of the prism on the 3-4-5 triangle with height 5.', 'Lengkapi pengerjaan luas permukaan prisma pada segitiga 3-4-5 dengan tinggi 5.'),
             template: {
               en: 'S = 2 · ___ + ___ · 5 = ___ + ___ = ___',
-              id: 'L = 2 · ___ + ___ · 5 = ___ + ___ = ___',
+              id: 'Lₚ = 2 · ___ + ___ · 5 = ___ + ___ = ___',
             },
             blanks: { en: ['6', '12', '12', '60', '72'], id: ['6', '12', '12', '60', '72'] },
             explain: L(T`The base has area $\frac12\cdot3\cdot4=6$ and perimeter $12$: $12+60=72$, matching the net $15+20+25+6+6$.`, T`Alas berluas $\frac12\cdot3\cdot4=6$ dan berkeliling $12$: $12+60=72$, sesuai jaring-jaring $15+20+25+6+6$.`),

@@ -59,7 +59,7 @@ export const body: ArticleBody = {
           text: L(
             T`**An ellipse is the set of all points $P$ in a plane whose distances to two fixed points $F_1$ and $F_2$, the foci, add up to a constant:**
 $$PF_1+PF_2=2a.$$
-**It looks like a circle stretched in one direction, and a circle is the special ellipse whose two foci are one point.** The word focus is Latin for hearth; Kepler chose it because the Sun, the fire of the solar system, sits at a focus of each planet's orbit.
+**It looks like a circle stretched in one direction, and a circle is the special ellipse whose two foci are one point.** The word focus is Latin for hearth, the place of the fire; Kepler introduced it for these points in 1604, in a book on optics, where a focus is a point at which reflected rays gather.
 
 **Draw one with two pins and a string.** Push two pins into a board, tie the ends of a string of length $2a$ to them, pull the string tight with a pencil and move the pencil all the way round. The string does not stretch, so the two distances from the pencil to the pins always add up to $2a$, and the pencil draws an ellipse. Gardeners lay out oval flower beds the same way, with two stakes and a rope.
 
@@ -74,7 +74,7 @@ $$a^2=b^2+c^2.$$
 With a string of $10$ cm and pins $8$ cm apart, $a=5$ and $c=4$, so $b=3$: the ellipse is $10$ cm long and $6$ cm wide. Change the string and the pins below and move the pencil.`,
             T`**Elips adalah himpunan semua titik $P$ pada bidang yang jumlah jaraknya ke dua titik tetap $F_1$ dan $F_2$, yaitu titik api, selalu sama:**
 $$PF_1+PF_2=2a.$$
-**Bentuknya seperti lingkaran yang diregangkan ke satu arah, dan lingkaran adalah elips istimewa yang kedua titik apinya menjadi satu titik.** Titik api disebut juga fokus, dari bahasa Latin yang berarti perapian; Kepler memilih kata itu karena Matahari, api tata surya, berada di salah satu titik api orbit setiap planet.
+**Bentuknya seperti lingkaran yang diregangkan ke satu arah, dan lingkaran adalah elips istimewa yang kedua titik apinya menjadi satu titik.** Titik api disebut juga fokus, dari bahasa Latin yang berarti perapian, tempat api; Kepler memperkenalkan kata itu untuk titik-titik ini pada 1604, dalam buku tentang optika, tempat fokus berarti titik berkumpulnya sinar pantul.
 
 **Gambar elips dengan dua paku dan seutas tali.** Tancapkan dua paku pada papan, ikatkan kedua ujung tali sepanjang $2a$ pada paku-paku itu, tarik tali hingga tegang dengan pensil, lalu gerakkan pensil berkeliling. Tali tidak mulur, sehingga jumlah kedua jarak dari pensil ke paku selalu $2a$, dan pensil menggambar elips. Tukang kebun membuat petak bunga lonjong dengan cara yang sama, memakai dua pasak dan seutas tambang.
 
@@ -308,7 +308,7 @@ $$\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1.$$
 At $(3,2.4)$ on $\frac{x^2}{25}+\frac{y^2}{9}=1$ it is $\frac{3x}{25}+\frac{4y}{15}=1$.
 
 **Where it is used.**
-- **Whispering galleries.** In a room with an elliptical ceiling or walls, a whisper at one focus is heard clearly at the other; National Statuary Hall in the United States Capitol is a well-known example.
+- **Whispering galleries.** In a room with an elliptical ceiling or walls, a whisper at one focus is heard clearly at the other. National Statuary Hall in the United States Capitol is often named as an example, although the room is a semicircle rather than an ellipse, and its whispering spots come from the curved ceiling.
 - **Kidney stones.** A lithotripter makes a shock wave at one focus of a half-ellipsoid mirror; the patient is placed so that the stone is at the other focus, where the waves meet and break it without surgery.
 - **Elliptical billiards.** A ball sent through one focus of an elliptical table always passes through the other after it bounces.`,
             T`**Sinar cahaya atau bunyi yang berangkat dari satu titik api dipantulkan elips tepat melalui titik api lainnya, karena garis singgung di setiap titik membentuk sudut yang sama dengan garis-garis ke kedua titik api.**
@@ -320,7 +320,7 @@ $$\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1.$$
 Di $(3,\ 2{,}4)$ pada $\frac{x^2}{25}+\frac{y^2}{9}=1$ garis singgungnya $\frac{3x}{25}+\frac{4y}{15}=1$.
 
 **Penggunaannya.**
-- **Galeri bisikan.** Di ruangan dengan langit-langit atau dinding berbentuk elips, bisikan di satu titik api terdengar jelas di titik api lainnya; National Statuary Hall di Gedung Capitol Amerika Serikat adalah contoh yang terkenal.
+- **Galeri bisikan.** Di ruangan dengan langit-langit atau dinding berbentuk elips, bisikan di satu titik api terdengar jelas di titik api lainnya. National Statuary Hall di Gedung Capitol Amerika Serikat sering disebut sebagai contoh, walaupun ruangannya setengah lingkaran, bukan elips, dan titik-titik bisikannya berasal dari langit-langitnya yang lengkung.
 - **Batu ginjal.** Litotriptor membuat gelombang kejut di satu titik api cermin setengah elipsoida; pasien diatur sehingga batunya berada di titik api lainnya, tempat gelombang-gelombang itu bertemu dan memecahkannya tanpa operasi.
 - **Biliar elips.** Bola yang dikirim melalui satu titik api meja biliar berbentuk elips selalu melewati titik api lainnya setelah memantul.`,
           ),
