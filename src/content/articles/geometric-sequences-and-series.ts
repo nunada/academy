@@ -73,7 +73,7 @@ export const body: ArticleBody = {
 
 **Compare with arithmetic.** An [arithmetic sequence](article:arithmetic-sequences-and-series#what-is-an-arithmetic-sequence) adds the same amount each step, so its terms lie on a straight line; a geometric sequence multiplies, so its terms lie on an exponential curve and eventually leave any arithmetic sequence far behind.
 
-**The geometric mean.** For three neighbors of the same sign $a_n^2=a_{n-1}a_{n+1}$, so each term is the *geometric mean* $\sqrt{ab}$ of the two beside it, as each term of an arithmetic sequence is their arithmetic mean. That is where the name comes from.
+**The geometric mean.** Three neighbors always satisfy $a_n^2=a_{n-1}a_{n+1}$, so when the terms are positive each one is the *geometric mean* $\sqrt{ab}$ of the two beside it, as each term of an arithmetic sequence is their arithmetic mean. That is where the name comes from.
 
 Type a list of numbers below and see whether it is geometric.`,
             T`**Barisan geometri (atau progresi geometri) adalah daftar bilangan bukan nol $a_1,a_2,a_3,\ldots$ yang rasio tiap suku terhadap suku sebelumnya selalu bilangan yang sama $r$, yang disebut rasio.** Aturannya $a_{n+1}=r\,a_n$: untuk mendapat suku berikutnya, kalikan dengan $r$.
@@ -92,7 +92,7 @@ Type a list of numbers below and see whether it is geometric.`,
 
 **Bandingkan dengan aritmetika.** [Barisan aritmetika](article:arithmetic-sequences-and-series#what-is-an-arithmetic-sequence) menambah jumlah yang sama tiap langkah, sehingga sukunya terletak pada garis lurus; barisan geometri mengalikan, sehingga sukunya terletak pada kurva eksponensial dan akhirnya meninggalkan barisan aritmetika apa pun jauh di belakang.
 
-**Rata-rata geometri.** Untuk tiga tetangga yang bertanda sama $a_n^2=a_{n-1}a_{n+1}$, sehingga tiap suku adalah *rata-rata geometri* $\sqrt{ab}$ dari dua suku di sampingnya, seperti tiap suku barisan aritmetika adalah rata-rata aritmetika keduanya. Dari situlah namanya berasal.
+**Rata-rata geometri.** Tiga suku bertetangga selalu memenuhi $a_n^2=a_{n-1}a_{n+1}$, sehingga bila sukunya positif, tiap suku adalah *rata-rata geometri* $\sqrt{ab}$ dari dua suku di sampingnya, seperti tiap suku barisan aritmetika adalah rata-rata aritmetika keduanya. Dari situlah namanya berasal.
 
 Ketik daftar bilangan di bawah dan lihat apakah ia geometri.`,
           ),
@@ -575,7 +575,7 @@ int main() {
 | Pitfall | What happens | What to do |
 |---|---|---|
 | ´a1 * r ** n´ for the n-th term | gives the term after it | use ´r ** (n - 1)´, or index from 0 |
-| The sum formula with ´r == 1´ | ZeroDivisionError in Python, ´NaN´ or ´Infinity´ in JavaScript | handle ´r == 1´ separately: the sum is ´n * a1´ |
+| The sum formula with ´r == 1´ | ZeroDivisionError in Python, ´NaN´ in JavaScript | handle ´r == 1´ separately: the sum is ´n * a1´ |
 | ´^´ for a power | it is XOR, not a power | use ´**´, as in the article on [binary numbers](article:binary-numbers#bitwise-operators) |
 | Large powers as floats | ´2.0 ** 1024´ raises OverflowError in Python and is ´Infinity´ in JavaScript | use integers, ´BigInt´ or ´Fraction´ |
 | Tiny powers as floats | ´0.5 ** 1075´ is 0 | use ´Fraction´ or ´Decimal´ |
@@ -588,7 +588,7 @@ Exact fractions avoid the rounding of floats, as in the article on [rational num
 | Jebakan | Yang terjadi | Yang sebaiknya dilakukan |
 |---|---|---|
 | ´a1 * r ** n´ untuk suku ke-n | memberi suku sesudahnya | pakai ´r ** (n - 1)´, atau beri indeks dari 0 |
-| Rumus jumlah dengan ´r == 1´ | ZeroDivisionError di Python, ´NaN´ atau ´Infinity´ di JavaScript | tangani ´r == 1´ secara terpisah: jumlahnya ´n * a1´ |
+| Rumus jumlah dengan ´r == 1´ | ZeroDivisionError di Python, ´NaN´ di JavaScript | tangani ´r == 1´ secara terpisah: jumlahnya ´n * a1´ |
 | ´^´ untuk pangkat | itu XOR, bukan pangkat | pakai ´**´, seperti pada artikel [bilangan biner](article:binary-numbers#bitwise-operators) |
 | Pangkat besar sebagai float | ´2.0 ** 1024´ menimbulkan OverflowError di Python dan ´Infinity´ di JavaScript | pakai bilangan bulat, ´BigInt´, atau ´Fraction´ |
 | Pangkat kecil sebagai float | ´0.5 ** 1075´ adalah 0 | pakai ´Fraction´ atau ´Decimal´ |
@@ -609,20 +609,20 @@ Pecahan eksak menghindari pembulatan float, seperti pada artikel [bilangan rasio
         {
           kind: 'text',
           text: L(
-            T`**Geometric progressions appear in the oldest mathematics, and the idea that infinitely many terms can add to a finite number took the Greeks centuries to accept.**
+            T`**Geometric progressions appear in the oldest mathematics, and the idea that infinitely many terms can add up to a finite number puzzled thinkers for centuries.**
 
 - **c. 1550 BCE.** Problem 79 of the Rhind Papyrus lists seven houses, each with seven cats, each killing seven mice, and so on: the powers of 7 and their sum, 19607.
 - **5th century BCE.** Zeno's paradoxes of motion, such as Achilles and the tortoise, puzzled the Greeks because they seemed to add infinitely many steps.
-- **c. 300 BCE.** Euclid's *Elements*, Book IX, proposition 35, gives the sum of terms in geometric progression in the language of proportions, the first proof of the finite sum formula.
+- **c. 300 BCE.** Euclid's *Elements*, Book IX, proposition 35, gives the sum of terms in geometric progression in the language of proportions, the earliest known proof of the finite sum formula.
 - **c. 250 BCE.** Archimedes, in the *Quadrature of the Parabola*, summed $1+\frac14+\frac1{16}+\cdots=\frac43$ to find the area of a parabolic segment, an early use of an infinite series with the sum found by a careful argument.
 - **1683.** Jacob Bernoulli found the number $e$ as the limit of compound interest $\left(1+\frac1n\right)^n$.
 
 A well-known legend tells of the inventor of chess who asked a king for one grain of rice on the first square, two on the second and so on, and so asked for more than the kingdom could ever supply. The tale is old, with versions told in Arabic sources by the 13th century, and it remains the most memorable way to feel how fast $2^{n}$ grows.`,
-            T`**Barisan geometri muncul dalam matematika tertua, dan gagasan bahwa tak berhingga banyak suku dapat berjumlah bilangan berhingga membutuhkan berabad-abad bagi bangsa Yunani untuk menerimanya.**
+            T`**Barisan geometri muncul dalam matematika tertua, dan gagasan bahwa tak berhingga banyak suku dapat berjumlah bilangan berhingga membingungkan para pemikir selama berabad-abad.**
 
 - **Sekitar 1550 SM.** Soal 79 Papirus Rhind mendaftar tujuh rumah, masing-masing dengan tujuh kucing, masing-masing membunuh tujuh tikus, dan seterusnya: pangkat 7 dan jumlahnya, 19607.
 - **Abad ke-5 SM.** Paradoks gerak Zeno, seperti Achilles dan kura-kura, membingungkan bangsa Yunani karena tampak menjumlahkan tak berhingga banyak langkah.
-- **Sekitar 300 SM.** *Elements* Euclid, Buku IX, proposisi 35, memberi jumlah suku-suku dalam progresi geometri dalam bahasa perbandingan, bukti pertama rumus jumlah berhingga.
+- **Sekitar 300 SM.** *Elements* Euclid, Buku IX, proposisi 35, memberi jumlah suku-suku dalam progresi geometri dalam bahasa perbandingan, bukti tertua yang diketahui untuk rumus jumlah berhingga.
 - **Sekitar 250 SM.** Archimedes, dalam *Quadrature of the Parabola*, menjumlahkan $1+\frac14+\frac1{16}+\cdots=\frac43$ untuk mencari luas segmen parabola, penggunaan awal deret tak hingga dengan jumlah yang ditemukan lewat argumen yang cermat.
 - **1683.** Jacob Bernoulli menemukan bilangan $e$ sebagai limit bunga majemuk $\left(1+\frac1n\right)^n$.
 
@@ -799,14 +799,14 @@ Legenda terkenal bercerita tentang penemu catur yang meminta kepada raja satu bu
         {
           kind: 'text',
           text: L(
-            T`- **Definition:** $\frac{a_{n+1}}{a_n}=r$ is constant and no term is 0; each term is the geometric mean of its neighbors.
+            T`- **Definition:** $\frac{a_{n+1}}{a_n}=r$ is constant and no term is 0; in a sequence of positive terms each one is the geometric mean of its neighbors.
 - **n-th term:** $a_n=a_1r^{n-1}$, exponential in $n$; $|r|>1$ grows, $|r|<1$ decays, $r<0$ alternates.
 - **From two terms:** $r^{q-p}=\frac{a_q}{a_p}$ (one or two real ratios); $k$ means between $a$ and $b$: $r^{k+1}=\frac ba$.
 - **Sum of n terms:** $S_n=\dfrac{a_1(1-r^n)}{1-r}$ for $r\neq1$, and $na_1$ for $r=1$.
 - **Infinite series:** $S_\infty=\dfrac{a_1}{1-r}$ only for $|r|<1$; repeating decimals are such series.
 - **Percent change:** a rise of $p\%$ has $r=1+\frac p{100}$, a fall has $r=1-\frac p{100}$; compound interest is $P(1+i)^n$.
 - **Code:** ´a1 * r ** (n - 1)´; use integers, ´BigInt´ or ´Fraction´ to avoid float overflow and rounding.`,
-            T`- **Definisi:** $\frac{a_{n+1}}{a_n}=r$ konstan dan tidak ada suku 0; tiap suku adalah rata-rata geometri tetangganya.
+            T`- **Definisi:** $\frac{a_{n+1}}{a_n}=r$ konstan dan tidak ada suku 0; pada barisan bersuku positif tiap suku adalah rata-rata geometri tetangganya.
 - **Suku ke-n:** $a_n=a_1r^{n-1}$, eksponensial dalam $n$; $|r|>1$ tumbuh, $|r|<1$ meluruh, $r<0$ bergantian.
 - **Dari dua suku:** $r^{q-p}=\frac{a_q}{a_p}$ (satu atau dua rasio real); $k$ sisipan di antara $a$ dan $b$: $r^{k+1}=\frac ba$.
 - **Jumlah n suku:** $S_n=\dfrac{a_1(1-r^n)}{1-r}$ untuk $r\neq1$, dan $na_1$ untuk $r=1$.
@@ -825,7 +825,7 @@ Legenda terkenal bercerita tentang penemu catur yang meminta kepada raja satu bu
     { term: L('Geometric series', 'Deret geometri'), definition: L('The sum of the terms of a geometric sequence, finite or infinite.', 'Jumlah suku-suku barisan geometri, berhingga atau tak hingga.') },
     { term: L('Exponential growth', 'Pertumbuhan eksponensial'), definition: L('Growth in which a quantity is multiplied by the same factor greater than 1 in each period, as in a geometric sequence with ratio above 1.', 'Pertumbuhan yang besarannya dikali faktor yang sama lebih dari 1 tiap periode, seperti pada barisan geometri dengan rasio di atas 1.') },
     { term: L('Exponential decay', 'Peluruhan eksponensial'), definition: L('Decrease in which a quantity is multiplied by the same factor between 0 and 1 in each period, so it shrinks toward 0 but never reaches it.', 'Penurunan yang besarannya dikali faktor yang sama antara 0 dan 1 tiap periode, sehingga mengecil menuju 0 tetapi tidak pernah mencapainya.') },
-    { term: L('Geometric mean', 'Rata-rata geometri'), definition: L('For two positive numbers a and b, the number equal to the square root of a times b; each term of a geometric sequence is the geometric mean of its neighbors.', 'Untuk dua bilangan positif a dan b, bilangan yang sama dengan akar dari a kali b; tiap suku barisan geometri adalah rata-rata geometri tetangganya.') },
+    { term: L('Geometric mean', 'Rata-rata geometri'), definition: L('For two positive numbers a and b, the number equal to the square root of a times b; in a geometric sequence of positive terms, each term is the geometric mean of its neighbors.', 'Untuk dua bilangan positif a dan b, bilangan yang sama dengan akar dari a kali b; pada barisan geometri bersuku positif, tiap suku adalah rata-rata geometri tetangganya.') },
     { term: L('Partial sum', 'Jumlah parsial'), definition: L('The sum S sub n of the first n terms of a series.', 'Jumlah S indeks n dari n suku pertama sebuah deret.') },
     { term: L('Convergent series', 'Deret konvergen'), definition: L('A series whose partial sums approach a fixed finite number, called its sum; an infinite geometric series converges exactly when the ratio is smaller than 1 in size.', 'Deret yang jumlah parsialnya mendekati bilangan berhingga tetap, yang disebut jumlahnya; deret geometri tak hingga konvergen tepat bila rasionya berukuran kurang dari 1.') },
     { term: L('Divergent series', 'Deret divergen'), definition: L('A series whose partial sums do not approach a finite number, such as 1 plus 2 plus 4 plus 8 and so on.', 'Deret yang jumlah parsialnya tidak mendekati bilangan berhingga, seperti 1 ditambah 2 ditambah 4 ditambah 8 dan seterusnya.') },

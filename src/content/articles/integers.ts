@@ -704,13 +704,13 @@ factorize(360)    # [2, 2, 2, 3, 3, 5]`,
           lang: 'javascript',
           caption: L('JavaScript', 'JavaScript'),
           code: `-7 % 3                          // -1   the remainder takes the sign of the dividend
-((-7 % 3) + 3) % 3              // 2    the usual fix for a non-negative remainder
+;((-7 % 3) + 3) % 3             // 2    the usual fix for a non-negative remainder
 Math.trunc(-7 / 2)              // -3
 Math.floor(-7 / 2)              // -4
 Number.MAX_SAFE_INTEGER         // 9007199254740991
 2 ** 53 + 1 === 2 ** 53         // true: beyond 2^53 integers lose exactness
 2n ** 100n                      // 1267650600228229401496703205376n
--7n % 3n                        // -1n  BigInt behaves like Number here
+;-7n % 3n                       // -1n  BigInt behaves like Number here
 7n / 2n                         // 3n   BigInt division truncates`,
         },
         {

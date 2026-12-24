@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'barisan geometri, deret geometri, rasio barisan, rumus suku ke-n, rumus jumlah deret geometri, jumlah deret geometri tak hingga, deret konvergen, deret divergen, rata-rata geometri, sisipan geometri, mencari rasio dari dua suku, pertumbuhan eksponensial, peluruhan eksponensial, bunga majemuk, penyusutan, waktu paruh, desimal berulang menjadi pecahan, 0, 999 sama dengan 1, paradoks Zeno, beras di papan catur, barisan aritmetika dan geometri, rumus suku ke-n dan jumlah n suku, soal cerita deret geometri',
   },
   published: '2026-10-10',
-  updated: '2026-12-22',
+  updated: '2026-12-25',
   readingMinutes: 17,
   about: [
     { name: { en: 'Geometric progression', id: 'Barisan geometri' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Geometric_progression', id: 'https://id.wikipedia.org/wiki/Barisan_geometri' } },

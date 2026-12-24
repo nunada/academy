@@ -434,7 +434,7 @@ $\dfrac{x^2-9}{x+3}=\dfrac{(x-3)(x+3)}{x+3}=x-3$.
 
 $\dfrac{x^2-1}{x^2-x}=\dfrac{(x-1)(x+1)}{x(x-1)}=\dfrac{x+1}{x}$.
 
-**Pembatas.** Pecahan tidak terdefinisi di tempat penyebutnya nol, dan mencoret tidak menghapus hal itu. Pecahan pertama di atas tidak terdefinisi pada $x=-3$, padahal $x-3$ terdefinisi. Jadi pernyataan yang jujur adalah $\dfrac{x^2-9}{x+3}=x-3$ *untuk $x\neq-3$*. Coba $x=-3$ pada kode di bawah: bentuk aslinya memberi galat atau NaN.
+**Pembatas.** Pecahan tidak terdefinisi di tempat penyebutnya nol, dan mencoret tidak menghapus hal itu. Pecahan pertama di atas tidak terdefinisi pada $x=-3$, padahal $x-3$ terdefinisi. Jadi pernyataan yang jujur adalah $\dfrac{x^2-9}{x+3}=x-3$ *untuk $x\neq-3$*. Coba $x=-3$ pada kode di bawah: bentuk aslinya memberi error atau NaN.
 
 **Suku tidak boleh dicoret.** Pada $\dfrac{x+3}{3}$ angka 3 di atas adalah bagian dari sebuah jumlah, bukan faktor, sehingga tidak dicoret. Ujilah dengan $x=3$: pecahannya $\dfrac63=2$, sedangkan $x+1=4$. Yang benar adalah $\dfrac{x+3}{3}=\dfrac x3+1$.
 
@@ -773,12 +773,12 @@ Uji numerik seperti ´f(2)´ dapat menangkap penyederhanaan yang salah tetapi ti
           step: {
             kind: 'quiz',
             id: 'p6',
-            prompt: L('A phone plan costs 20 a month plus 3 for every extra gigabyte $g$. Which expression gives the monthly cost?', 'Paket telepon berbiaya 20 per bulan ditambah 3 untuk setiap gigabita tambahan $g$. Bentuk aljabar mana yang memberi biaya bulanan?'),
+            prompt: L('A phone plan costs 20 a month plus 3 for every extra gigabyte $g$. Which expression gives the monthly cost?', 'Paket telepon berbiaya 20 per bulan ditambah 3 untuk setiap gigabyte tambahan $g$. Bentuk aljabar mana yang memberi biaya bulanan?'),
             options: [L('$20+3g$', '$20+3g$'), L('$20g+3$', '$20g+3$'), L('$23g$', '$23g$'), L('$60g$', '$60g$')],
             answer: 0,
             explain: L(
               'The 20 is paid once, so it is a constant; the 3 is paid per gigabyte, so it multiplies $g$. The cost is $20+3g$.',
-              '20 dibayar sekali, jadi ia konstanta; 3 dibayar per gigabita, jadi ia mengalikan $g$. Biayanya $20+3g$.',
+              '20 dibayar sekali, jadi ia konstanta; 3 dibayar per gigabyte, jadi ia mengalikan $g$. Biayanya $20+3g$.',
             ),
             hint: L('Which amount depends on $g$, and which does not?', 'Jumlah mana yang bergantung pada $g$, dan mana yang tidak?'),
           },
@@ -961,7 +961,7 @@ Uji numerik seperti ´f(2)´ dapat menangkap penyederhanaan yang salah tetapi ti
       q: L('How do you expand and factor with Python?', 'Bagaimana menjabarkan dan memfaktorkan dengan Python?'),
       a: L(
         'Use the SymPy library. Create a symbol with symbols, then call expand to remove brackets, factor to write a product, and simplify to reduce a fraction. Plain Python cannot do this because it only calculates with numbers, and the caret is XOR, so write powers with a double asterisk.',
-        'Pakai library SymPy. Buat simbol dengan symbols, lalu panggil expand untuk menghilangkan kurung, factor untuk menulis hasil kali, dan simplify untuk menyederhanakan pecahan. Python biasa tidak dapat melakukannya karena hanya menghitung dengan bilangan, dan tanda sisipan adalah XOR, jadi tulis pangkat dengan dua tanda bintang.',
+        'Pakai library SymPy. Buat simbol dengan symbols, lalu panggil expand untuk menghilangkan kurung, factor untuk menulis hasil kali, dan simplify untuk menyederhanakan pecahan. Python biasa tidak dapat melakukannya karena hanya menghitung dengan bilangan, dan caret adalah XOR, jadi tulis pangkat dengan dua tanda bintang.',
       ),
     },
   ],

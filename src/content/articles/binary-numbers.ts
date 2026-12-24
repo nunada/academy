@@ -599,15 +599,15 @@ Ketik bilangan apa pun di bawah dan lihat ekspansinya dalam biner, oktal, atau h
           lang: 'javascript',
           caption: L('JavaScript', 'JavaScript'),
           code: `(10).toString(2)             // '1010'
-(255).toString(16)           // 'ff'
+;(255).toString(16)          // 'ff'
 parseInt('1011010', 2)       // 90
 0b1011010                    // 90
 5 & 3, 5 | 3, 5 ^ 3          // 1, 7, 6
 ~5                           // -6
 1 << 31                      // -2147483648: bitwise operators use 32-bit signed integers
-(1 << 31) >>> 0              // 2147483648: >>> reads the 32 bits as unsigned
--5 >>> 0                     // 4294967291
-(-5 >>> 0).toString(2)       // '11111111111111111111111111111011': two's complement in 32 bits
+;(1 << 31) >>> 0             // 2147483648: >>> reads the 32 bits as unsigned
+;-5 >>> 0                    // 4294967291
+;(-5 >>> 0).toString(2)      // '11111111111111111111111111111011': two's complement in 32 bits
 2 ** 32 >> 0                 // 0: the high bits are discarded
 2n ** 64n                    // 18446744073709551616n (BigInt has no 32-bit limit)`,
         },

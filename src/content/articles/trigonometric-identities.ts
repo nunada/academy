@@ -478,7 +478,7 @@ maxGap((x) => sin(2 * x), (x) => 2 * sin(x) * cos(x))[0] < 1e-12                
 maxGap((x) => sin(x + 25), (x) => sin(x) * cos(25) + cos(x) * sin(25))[0] < 1e-12              // true
 const [gap, at] = maxGap((x) => sin(2 * x), (x) => 2 * sin(x))
 ;[+gap.toFixed(4), at]                                                                          // [2.5981, 120]: not an identity
-+maxGap((x) => sin(x + 25), (x) => sin(x) + sin(25))[0].toFixed(4)                              // 0.8555: not an identity either
+;+maxGap((x) => sin(x + 25), (x) => sin(x) + sin(25))[0].toFixed(4)                             // 0.8555: not an identity either
 const R = Math.hypot(3, 4), phi = (Math.atan2(4, 3) * 180) / Math.PI
 ;[+R.toFixed(4), +phi.toFixed(4)]                                                               // [5, 53.1301]
 maxGap((x) => 3 * sin(x) + 4 * cos(x), (x) => R * sin(x + phi))[0] < 1e-12                      // true`,

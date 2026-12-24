@@ -482,7 +482,7 @@ Perhatikan bahwa "tiap baris 3 lebih banyak" dan "Rp50.000 lebih banyak tiap bul
           code: `const terms = (a1, d, n) => Array.from({ length: n }, (_, i) => a1 + i * d)
 terms(3, 4, 5)                               // [3, 7, 11, 15, 19]
 terms(3, 4, 5).reduce((s, x) => s + x, 0)    // 55
-(5 * (2 * 3 + 4 * 4)) / 2                    // 55, from S = n(2a + (n-1)d)/2
+;(5 * (2 * 3 + 4 * 4)) / 2                   // 55, from S = n(2a + (n-1)d)/2
 Array.from({ length: 4 }, (_, i) => i * 0.1) // [0, 0.1, 0.2, 0.30000000000000004]`,
         },
         {

@@ -429,7 +429,7 @@ Merasionalkan adalah kesepakatan, bukan koreksi: $\dfrac{1}{\sqrt{2}}$ dan $\dfr
 
 Taking the root first keeps the numbers small, which is why this order is best by hand.
 
-The exponent form is also the only way to combine roots with different indexes. Since $\sqrt{2}=2^{1/2}$ and $\sqrt[3]{2}=2^{1/3}$, the product law gives $\sqrt{2}\cdot\sqrt[3]{2}=2^{1/2+1/3}=2^{5/6}=\sqrt[6]{32}$. Try your own below.`,
+The exponent form is also the easiest way to combine roots with different indexes. Since $\sqrt{2}=2^{1/2}$ and $\sqrt[3]{2}=2^{1/3}$, the product law gives $\sqrt{2}\cdot\sqrt[3]{2}=2^{1/2+1/3}=2^{5/6}=\sqrt[6]{32}$. Try your own below.`,
             T`**Akar adalah eksponen pecahan: $\sqrt[n]{a}=a^{1/n}$ dan $\sqrt[n]{a^m}=\left(\sqrt[n]{a}\right)^m=a^{m/n}$, sehingga setiap hukum eksponen juga berlaku untuk akar.**
 
 | Bentuk akar | Bentuk eksponen | Nilai |
@@ -448,7 +448,7 @@ The exponent form is also the only way to combine roots with different indexes. 
 
 Mengambil akar lebih dulu menjaga bilangan tetap kecil, itulah sebabnya urutan ini terbaik bila dihitung dengan tangan.
 
-Bentuk eksponen juga satu-satunya cara menggabungkan akar dengan indeks berbeda. Karena $\sqrt{2}=2^{1/2}$ dan $\sqrt[3]{2}=2^{1/3}$, hukum perkalian memberi $\sqrt{2}\cdot\sqrt[3]{2}=2^{1/2+1/3}=2^{5/6}=\sqrt[6]{32}$. Coba milikmu sendiri di bawah.`,
+Bentuk eksponen juga cara termudah menggabungkan akar dengan indeks berbeda. Karena $\sqrt{2}=2^{1/2}$ dan $\sqrt[3]{2}=2^{1/3}$, hukum perkalian memberi $\sqrt{2}\cdot\sqrt[3]{2}=2^{1/2+1/3}=2^{5/6}=\sqrt[6]{32}$. Coba milikmu sendiri di bawah.`,
           ),
         },
         { kind: 'widget', name: 'rootexp' },
@@ -593,7 +593,7 @@ Tiga nilai pertama persis menurut definisi dalam Sistem Satuan Internasional. No
           kind: 'text',
           text: L(
             T`**In Python and JavaScript the power operator is a double asterisk, not the caret (which is bitwise XOR), and a root is a power of ´1/n´ or a function such as ´math.sqrt´ and ´Math.cbrt´.**`,
-            T`**Di Python dan JavaScript operator pangkat adalah tanda bintang ganda, bukan tanda sisipan (yang merupakan XOR bitwise), dan akar adalah pangkat ´1/n´ atau sebuah fungsi seperti ´math.sqrt´ dan ´Math.cbrt´.**`,
+            T`**Di Python dan JavaScript operator pangkat adalah tanda bintang ganda, bukan caret (yang merupakan XOR bitwise), dan akar adalah pangkat ´1/n´ atau sebuah fungsi seperti ´math.sqrt´ dan ´Math.cbrt´.**`,
           ),
         },
         {
@@ -626,8 +626,8 @@ Tiga nilai pertama persis menurut definisi dalam Sistem Satuan Internasional. No
 2 ** -3               // 0.125
 Math.sqrt(72)         // 8.48528137423857
 Math.cbrt(-8)         // -2
-(-8) ** (1 / 3)       // NaN
-(-2) ** 2             // 4   (-2 ** 2 is a SyntaxError)
+;(-8) ** (1 / 3)      // NaN
+;(-2) ** 2            // 4   (-2 ** 2 is a SyntaxError)
 Math.sqrt(2) ** 2     // 2.0000000000000004
 2n ** 100n            // 1267650600228229401496703205376n (BigInt stays exact)`,
         },
@@ -1021,7 +1021,7 @@ Pakai ´math.isqrt´ di Python bila kamu membutuhkan bagian bulat dari akar kuad
       q: L('How do you calculate a power in Python?', 'Bagaimana menghitung pangkat di Python?'),
       a: L(
         'Use the double asterisk operator, which gives 1024 for two to the power ten, or the pow function. The caret is not a power in Python: it is bitwise XOR. For square roots use math.sqrt, and for the whole-number part of a square root use math.isqrt.',
-        'Pakai operator dua tanda bintang, yang memberi 1024 untuk dua pangkat sepuluh, atau fungsi pow. Tanda sisipan bukan pangkat di Python: itu XOR bitwise. Untuk akar kuadrat pakai math.sqrt, dan untuk bagian bulat dari akar kuadrat pakai math.isqrt.',
+        'Pakai operator dua tanda bintang, yang memberi 1024 untuk dua pangkat sepuluh, atau fungsi pow. Caret bukan pangkat di Python: itu XOR bitwise. Untuk akar kuadrat pakai math.sqrt, dan untuk bagian bulat dari akar kuadrat pakai math.isqrt.',
       ),
     },
     {

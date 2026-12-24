@@ -637,7 +637,7 @@ const [root, steps] = bisect((x) => Math.cos(x) - x, 0, 1)
 
 let x = 1                                  // Newton: x - f(x)/f'(x) with f = cos x - x
 for (let i = 0; i < 4; i++) x -= (Math.cos(x) - x) / (-Math.sin(x) - 1)
-+x.toFixed(10)                             // 0.7390851332`,
+;+x.toFixed(10)                            // 0.7390851332`,
         },
         {
           kind: 'code',

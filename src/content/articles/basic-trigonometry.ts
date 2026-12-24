@@ -763,8 +763,8 @@ const cosDeg = (d) => sinDeg(90 - d)
 ;[Math.sin(rad(30)), sinDeg(30)]                        // [0.49999999999999994, 0.5]
 ;[Math.cos(rad(90)), cosDeg(90)]                        // [6.123233995736766e-17, 0]
 Math.tan(rad(90))                                       // 16331239353195370, not "undefined"
-+(40 * Math.tan(rad(35))).toFixed(2)                    // 28.01
-+deg(Math.atan2(8, 100)).toFixed(2)                     // 4.57
+;+(40 * Math.tan(rad(35))).toFixed(2)                   // 28.01
+;+deg(Math.atan2(8, 100)).toFixed(2)                    // 4.57
 ;[deg(Math.asin(0.5)), 180 - deg(Math.asin(0.5))].map((x) => +x.toFixed(6))   // [30, 150]
 ;[sinDeg(210), sinDeg(-30), cosDeg(120)]                // [-0.5, -0.5, -0.5]`,
         },

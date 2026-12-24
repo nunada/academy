@@ -75,7 +75,7 @@ A **root** (or solution) is a number that makes the equation true. For $x^2-5x+6
 
 The last one can be multiplied by $-1$ to give $x^2+4x-5=0$, with the same roots; a positive $a$ is usually easier to work with.
 
-**Three methods** solve every quadratic equation, and the next three sections show them on the same kind of examples: factoring, completing the square, and the quadratic formula. Pick an equation below and switch between the methods to see that they agree.`,
+**Three methods** solve quadratic equations: factoring, completing the square and the quadratic formula. The next three sections show them on the same kind of examples; the last two work for every quadratic equation. Pick an equation below and switch between the methods to see that they agree.`,
             T`**Persamaan kuadrat dalam $x$ adalah persamaan yang dapat ditulis sebagai**
 $$ax^2+bx+c=0,\quad a\ne0,$$
 **dengan $a$, $b$, dan $c$ bilangan, yaitu koefisien. Pangkat tertinggi $x$ adalah $2$; kata kuadrat berasal dari bahasa Latin quadratus, persegi.** Bila $a=0$, suku $x^2$ hilang dan yang tersisa adalah persamaan linear, yang penyelesaiannya paling banyak satu.
@@ -94,7 +94,7 @@ $$ax^2+bx+c=0,\quad a\ne0,$$
 
 Persamaan terakhir dapat dikalikan $-1$ menjadi $x^2+4x-5=0$, dengan akar yang sama; $a$ yang positif biasanya lebih mudah dikerjakan.
 
-**Tiga metode** menyelesaikan setiap persamaan kuadrat, dan tiga bagian berikutnya menunjukkannya pada contoh-contoh sejenis: pemfaktoran, melengkapkan kuadrat, dan rumus abc. Pilih sebuah persamaan di bawah dan berpindahlah antarmetode untuk melihat bahwa hasilnya sama.`,
+**Tiga metode** menyelesaikan persamaan kuadrat: pemfaktoran, melengkapkan kuadrat, dan rumus abc. Tiga bagian berikutnya menunjukkannya pada contoh-contoh sejenis; dua yang terakhir berlaku untuk setiap persamaan kuadrat. Pilih sebuah persamaan di bawah dan berpindahlah antarmetode untuk melihat bahwa hasilnya sama.`,
           ),
         },
         { kind: 'widget', name: 'qdsolve' },
@@ -571,7 +571,7 @@ h = 0: D = 264.2 and t = -0.13 s or 3.19 s
 - **Al-Khwarizmi, about 820.** His book on al-jabr, the origin of the word algebra, sorts quadratic equations into six types and proves each rule with a completed square; $x^2+10x=39$ is his example.
 - **Cardano, 1545.** Asked to split $10$ into two parts with product $40$, he met the roots $5\pm\sqrt{-15}$, the first appearance of complex numbers, and called them useless.
 - **Viète, 1591.** François Viète wrote known numbers as letters too, so one formula covers every equation; his work also links the roots to the coefficients, the formulas named after him.
-- **Descartes, 1637.** La Géométrie fixed the notation still used: $x$ for the unknown, $a$, $b$, $c$ for the known numbers, and $x^2$ for the square.`,
+- **Descartes, 1637.** La Géométrie fixed the notation still used: $x$ for the unknown, $a$, $b$, $c$ for the known numbers, and raised exponents for powers (though he often wrote $xx$ for a square).`,
             T`**Para juru tulis Babilonia menyelesaikan soal kuadrat hampir empat ribu tahun lalu dengan resep yang sebenarnya melengkapkan kuadrat; al-Khwarizmi menjelaskannya dengan persegi sekitar tahun $820$, dan rumus dalam huruf baru muncul bersama Viète dan Descartes.**
 - **Babilonia, sekitar 1800 SM.** Lempeng tanah liat seperti BM 13901 menanyakan sisi sebuah persegi bila luas ditambah sisinya diketahui, dan menyelesaikannya langkah demi langkah dengan membagi dua, mengkuadratkan, dan menarik akar kuadrat.
 - **Euclid, sekitar 300 SM.** Buku II Elements menyatakan identitas seperti $(a+b)^2=a^2+2ab+b^2$ sebagai fakta tentang persegi panjang dan persegi, dan Buku VI menyelesaikan soal kuadrat sebagai lukisan.
@@ -579,7 +579,7 @@ h = 0: D = 264.2 and t = -0.13 s or 3.19 s
 - **Al-Khwarizmi, sekitar 820.** Bukunya tentang al-jabr, asal kata aljabar, memilah persamaan kuadrat menjadi enam jenis dan membuktikan setiap aturannya dengan persegi yang dilengkapkan; $x^2+10x=39$ adalah contohnya.
 - **Cardano, 1545.** Ketika diminta membagi $10$ menjadi dua bagian yang hasil kalinya $40$, ia bertemu akar $5\pm\sqrt{-15}$, kemunculan pertama bilangan kompleks, dan menyebutnya tidak berguna.
 - **Viète, 1591.** François Viète menulis bilangan yang diketahui dengan huruf juga, sehingga satu rumus mencakup setiap persamaan; karyanya juga menghubungkan akar dengan koefisien, rumus yang kini memakai namanya.
-- **Descartes, 1637.** La Géométrie menetapkan notasi yang masih dipakai: $x$ untuk yang belum diketahui, $a$, $b$, $c$ untuk bilangan yang diketahui, dan $x^2$ untuk kuadratnya.`,
+- **Descartes, 1637.** La Géométrie menetapkan notasi yang masih dipakai: $x$ untuk yang belum diketahui, $a$, $b$, $c$ untuk bilangan yang diketahui, dan eksponen di atas untuk pangkat (walaupun ia sering menulis $xx$ untuk kuadrat).`,
           ),
         },
       ],

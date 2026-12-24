@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'persamaan kuadrat, cara menyelesaikan persamaan kuadrat, rumus abc, penurunan rumus abc, menyelesaikan persamaan kuadrat dengan pemfaktoran, sifat hasil kali nol, melengkapkan kuadrat sempurna, melengkapkan kuadrat dengan luas persegi, diskriminan persamaan kuadrat, jenis-jenis akar persamaan kuadrat, persamaan kuadrat tanpa akar real, akar imajiner persamaan kuadrat, titik puncak parabola, sumbu simetri parabola, definit positif, jumlah dan hasil kali akar, rumus vieta persamaan kuadrat, menyusun persamaan kuadrat baru, soal cerita persamaan kuadrat, tinggi benda yang dilempar ke atas, al-khwarizmi melengkapkan kuadrat, rumus abc di python, rumus abc bentuk stabil',
   },
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-25',
   readingMinutes: 16,
   about: [
     { name: { en: 'Quadratic equation', id: 'Persamaan kuadrat' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Quadratic_equation', id: 'https://en.wikipedia.org/wiki/Quadratic_equation' } },

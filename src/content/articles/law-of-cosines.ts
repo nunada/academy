@@ -491,12 +491,12 @@ function angleStable(a, b, c) {
 // the size of the sum of two forces whose directions make the angle theta (degrees)
 const resultant = (F1, F2, theta) => Math.sqrt(F1 * F1 + F2 * F2 + 2 * F1 * F2 * Math.cos(rad(theta)))
 
-+thirdSide(7, 10, 120).toFixed(4)                              // 14.7986
+;+thirdSide(7, 10, 120).toFixed(4)                             // 14.7986
 const [a, b, c] = [5, 7, 10]                                   // the largest angle first: the one opposite the longest side
 const C = angleNaive(a, b, c)
 const A = angleNaive(b, c, a)
 ;[+C.toFixed(2), +A.toFixed(2), +(180 - C - A).toFixed(2)]     // [111.8, 27.66, 40.54]
-+resultant(30, 40, 60).toFixed(2)                              // 60.83
+;+resultant(30, 40, 60).toFixed(2)                             // 60.83
 ;[+(angleNaive(1e8, 1e8, 1) * 1e6).toFixed(4), +(angleStable(1e8, 1e8, 1) * 1e6).toFixed(4)]   // [0, 0.573]`,
         },
         {

@@ -516,7 +516,7 @@ function riverWidth(L, alpha, beta) {
 solveAas(40, 65, 12).map((x) => +x.toFixed(4))                  // [12, 16.9196, 18.0326, 40, 65, 75]
 solveSsa(3, 5, 30).map((t) => [+t[4].toFixed(2), +t[5].toFixed(2), +t[2].toFixed(2)])   // [[56.44, 93.56, 5.99], [123.56, 26.44, 2.67]]
 ;[solveSsa(2, 5, 30).length, solveSsa(9, 5, 120).length]        // [0, 1]
-+riverWidth(100, 60, 70).toFixed(2)                              // 106.23`,
+;+riverWidth(100, 60, 70).toFixed(2)                             // 106.23`,
         },
         {
           kind: 'code',
