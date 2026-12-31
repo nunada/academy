@@ -112,7 +112,8 @@ const ERRORS = [
   ['sin(x) cos', 'argument'],
 ]
 
-const parseSamples = Array.from({ length: 6 }, () => [rnd(-700, 700), rnd(-700, 700)])
+// the first pair lies 0.02° from a pole of csc and cot, where the digits cancel
+const parseSamples = [[-179.98057780580734, -356.8347638561291], ...Array.from({ length: 6 }, () => [rnd(-700, 700), rnd(-700, 700)])]
 const catalogRows = M.CATALOG.map((c) => ({ id: c.id, le: c.le, re: c.re }))
 const proofRows = M.PROOFS.map((p) => ({ id: p.id, exprs: p.steps.map((s) => s.expr) }))
 const exactRows = M.EXACT_ANGLES.map((e) => ({ deg: e.deg, sin: e.sin.expr, cos: e.cos.expr, tan: e.tan.expr }))
@@ -290,9 +291,12 @@ PARSE.forEach(([user, full], i) => {
   if (!p.ok) return
   parseSamples.forEach(([x, y], j) => {
     const want = R.parse[i][j]
-    const got = M.evalNode(p.node, x, y).v
+    const { v: got, mag } = M.evalNode(p.node, x, y)
+    // beside a pole the numbers on the way are huge, csc^2(x)-cot^2(x) = 8.7e6 - 8.7e6, and a
+    // double keeps 16 digits of those, not of the small difference: allow that much and no more
+    const lost = 1e-14 * mag
     if (want === null) ok(Number.isNaN(got), `"${user}" at ${x}°, ${y}°: undefined in Python, ${got} here`)
-    else ok(near(got, want, 1e-9), `"${user}" at ${x}°, ${y}°: ${got} here, ${want} in Python for ${full}`)
+    else ok(near(got, want, 1e-9) || Math.abs(got - want) <= lost, `"${user}" at ${x}°, ${y}°: ${got} here, ${want} in Python for ${full}`)
   })
 })
 for (const [src, code] of ERRORS) {
