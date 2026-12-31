@@ -199,6 +199,10 @@ export interface Figure {
   items: FigItem[]
   readouts?: Readout[]
   caption?: Loc
+  /** Labels and texts to swap on the Indonesian side, by their English spelling.
+   *  A figure beside bilingual code needs it: the code there says `nama`, not
+   *  `name`. Anything not listed is drawn as written. */
+  labelsId?: Record<string, string>
   /** Drag a head to move it in 2D, drag anywhere to turn the scene in 3D. */
   interactive?: boolean
   /** Starting camera for a 3D figure: azimuth and elevation, in degrees. */

@@ -118,7 +118,10 @@ export const module4: Module = {
                 en: 'What is the difference between `any` and `unknown` here?',
                 id: 'Apa beda `any` dan `unknown` di sini?',
               },
-              code: 'function f(a: any, u: unknown) {\n  a.apa.saja();\n  u.apa.saja();\n}',
+              code: {
+                en: 'function f(a: any, u: unknown) {\n  a.foo.bar();\n  u.foo.bar();\n}',
+                id: 'function f(a: any, u: unknown) {\n  a.apa.saja();\n  u.apa.saja();\n}',
+              },
               options: [
                 { en: 'The first line is allowed, the second is refused', id: 'Baris pertama diizinkan, yang kedua ditolak' },
                 { en: 'Both are refused', id: 'Keduanya ditolak' },
@@ -367,13 +370,15 @@ export const module4: Module = {
                   '  readonly id: number;\n' +
                   '  color: Color;\n' +
                   '}\n\n' +
-                  'k.color = "blue";   // fine\n' +
-                  "k.id = 2;           // Cannot assign to 'id' because it is a read-only property.",
+                  'const b: Box = { id: 1, color: "red" };\n' +
+                  'b.color = "blue";   // fine\n' +
+                  "b.id = 2;           // Cannot assign to 'id' because it is a read-only property.",
                 id:
                   'interface Kotak {\n' +
                   '  readonly id: number;\n' +
                   '  warna: Warna;\n' +
                   '}\n\n' +
+                  'const k: Kotak = { id: 1, warna: "merah" };\n' +
                   'k.warna = "biru";   // baik\n' +
                   "k.id = 2;           // Cannot assign to 'id' because it is a read-only property.",
               },
@@ -426,8 +431,8 @@ export const module4: Module = {
               kind: 'order',
               id: 'o1',
               prompt: {
-                en: 'Assemble a list of allowed values and the type derived from it.',
-                id: 'Susun daftar nilai yang diizinkan dan tipe yang diturunkan darinya.',
+                en: 'Assemble, in this order: a list of allowed values, the type derived from it, and a function that uses the type.',
+                id: 'Susun dengan urutan ini: daftar nilai yang diizinkan, tipe yang diturunkan darinya, lalu fungsi yang memakai tipe itu.',
               },
               lines: {
                 en: [
@@ -446,12 +451,12 @@ export const module4: Module = {
                 ],
               },
               explain: {
-                en: 'The value comes first, because the type is read off it — not the other way round.',
-                id: 'Nilainya lebih dulu, karena tipenya dibaca darinya — bukan sebaliknya.',
+                en: 'The value comes first, because the type is read off it — not the other way round. Then the function can name the type.',
+                id: 'Nilainya lebih dulu, karena tipenya dibaca darinya — bukan sebaliknya. Lalu fungsinya bisa menyebut tipe itu.',
               },
               hint: {
-                en: 'A type derived with `typeof` has to have something to read from — think about which of these lines could not possibly type-check until an earlier one has already run.',
-                id: 'Tipe yang diturunkan dengan `typeof` harus punya sesuatu untuk dibaca — pikirkan baris mana yang sama sekali tak bisa lolos pemeriksaan tipe sampai baris sebelumnya sudah berjalan.',
+                en: 'A type derived with `typeof` has to have something to read from, so the list goes above it. Follow the order in the instruction.',
+                id: 'Tipe yang diturunkan dengan `typeof` harus punya sesuatu untuk dibaca, jadi daftarnya ada di atasnya. Ikuti urutan pada perintahnya.',
               },
             },
             {

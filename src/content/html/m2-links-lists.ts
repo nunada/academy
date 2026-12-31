@@ -326,7 +326,7 @@ export const module2: Module = {
         },
         hints: [
           { en: 'Order does not matter as long as everything sits inside the body.', id: 'Urutannya bebas asalkan semuanya berada di dalam body.' },
-          { en: 'A mail link is just an href starting with mailto:', id: 'Link surel hanyalah href yang diawali mailto:' },
+          { en: 'A mail link is just an href starting with mailto:', id: 'Link email hanyalah href yang diawali mailto:' },
           { en: 'Name the destination in the link text: `GitHub profile`, `Send email`.', id: 'Sebut tujuannya di teks link: `Profil GitHub`, `Kirim email`.' },
         ],
         solution: {

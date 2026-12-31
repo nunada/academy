@@ -82,12 +82,12 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'JSX compiles to JavaScript objects, and `class` cannot be a plain property name there without care. The rendered HTML still gets a normal `class`.',
-                id: 'JSX dikompilasi menjadi object JavaScript, dan `class` tak bisa jadi nama properti biasa di situ tanpa kerepotan. HTML hasilnya tetap mendapat `class` biasa.',
+                en: 'JSX is JavaScript, and there `class` already starts a class definition, so it cannot be used as a variable name when props are unpacked. React named the attribute `className` instead. The rendered HTML still gets a normal `class`.',
+                id: 'JSX adalah JavaScript, dan di sana `class` sudah dipakai untuk memulai definisi class, jadi ia tak bisa menjadi nama variabel saat props dibongkar. Karena itu React menamai atributnya `className`. HTML hasilnya tetap mendapat `class` biasa.',
               },
               hint: {
-                en: 'Think about what JSX compiles into — plain JavaScript objects — and whether a reserved word is available there as an ordinary property name.',
-                id: 'Pikirkan JSX dikompilasi menjadi apa — object JavaScript biasa — dan apakah kata kunci yang sudah dipakai bahasa itu bisa jadi nama properti biasa di situ.',
+                en: 'JSX lives inside JavaScript code. What does the word `class` already mean in that language?',
+                id: 'JSX hidup di dalam kode JavaScript. Apa arti kata `class` di bahasa itu sejak awal?',
               },
             },
             {
@@ -180,8 +180,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'A component is a function', id: 'Komponen adalah sebuah fungsi' },
               body: {
-                en: 'It takes data and returns JSX. The name must start with a capital letter — that is how JSX tells your component apart from a plain `<div>`. Written lowercase, React would look for an HTML tag by that name and render nothing.',
-                id: 'Ia menerima data dan mengembalikan JSX. Namanya harus diawali huruf kapital — begitulah JSX membedakan komponenmu dari `<div>` biasa. Ditulis huruf kecil, React akan mencari tag HTML bernama itu dan tidak merender apa pun.',
+                en: 'It takes data and returns JSX. The name must start with a capital letter — that is how JSX tells your component apart from a plain `<div>`. Written lowercase, React takes it for an HTML tag of that name and puts an empty, unknown tag on the page, so nothing shows.',
+                id: 'Ia menerima data dan mengembalikan JSX. Namanya harus diawali huruf kapital — begitulah JSX membedakan komponenmu dari `<div>` biasa. Ditulis huruf kecil, React menganggapnya tag HTML bernama itu dan menaruh tag kosong yang tak dikenal di halaman, jadi tak ada yang tampak.',
               },
               code: {
                 en: 'function Greeting() {\n  return <h1>Hello!</h1>;\n}\n\nReactDOM.createRoot(document.querySelector("#root")).render(<Greeting />);',
@@ -197,6 +197,7 @@ export const module1: Module = {
                 id: 'Atribut pada komponenmu tiba sebagai satu object. Membongkarnya di tanda tangan fungsi menjaga badannya tetap terbaca, dan membuat input-nya terlihat sekilas.',
               },
               figure: {
+                labelsId: { 'Greeting': 'Sapaan', name: 'nama', age: 'umur' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -233,11 +234,11 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'You wrote `function card() {...}` and `<card />` renders nothing. Why?',
-                id: 'Kamu menulis `function kartu() {...}` dan `<kartu />` tidak merender apa pun. Kenapa?',
+                en: 'You wrote `function card() {...}` and `<card />` shows nothing on the page. Why?',
+                id: 'Kamu menulis `function kartu() {...}` dan `<kartu />` tidak menampilkan apa pun di halaman. Kenapa?',
               },
               options: [
-                { en: 'Lowercase means React looks for an HTML tag named card', id: 'Huruf kecil membuat React mencari tag HTML bernama kartu' },
+                { en: 'Lowercase means React takes it for an HTML tag named card', id: 'Huruf kecil membuat React menganggapnya tag HTML bernama kartu' },
                 { en: 'A component must be an arrow function', id: 'Komponen harus arrow function' },
                 { en: 'It needs to be exported', id: 'Ia harus di-export' },
                 { en: 'Components cannot take zero props', id: 'Komponen tidak boleh tanpa props' },
@@ -255,7 +256,7 @@ export const module1: Module = {
             {
               kind: 'order',
               id: 'o1',
-              prompt: { en: 'Assemble a component and render it.', id: 'Susun sebuah komponen dan render ia.' },
+              prompt: { en: 'Assemble a component first, then the line that renders it.', id: 'Susun komponennya dulu, lalu baris yang merendernya.' },
               lines: {
                 en: [
                   'function Card({ name }) {',
@@ -273,12 +274,12 @@ export const module1: Module = {
                 ],
               },
               explain: {
-                en: 'The component must be defined before it is rendered, and the prop is passed as an attribute.',
-                id: 'Komponennya harus didefinisikan sebelum dirender, dan prop-nya dioper sebagai atribut.',
+                en: 'The component is defined first and rendered after that, and the prop is passed as an attribute.',
+                id: 'Komponennya didefinisikan dulu lalu dirender, dan prop-nya dioper sebagai atribut.',
               },
               hint: {
-                en: 'A component has to be defined somewhere before the line that renders it can refer to its name.',
-                id: 'Sebuah komponen harus didefinisikan lebih dulu di suatu tempat sebelum baris yang merendernya bisa merujuk ke namanya.',
+                en: 'Define first, render last. Inside the function, the return line sits between the opening and the closing brace.',
+                id: 'Definisikan dulu, render paling akhir. Di dalam fungsinya, baris return berada di antara kurung kurawal buka dan tutup.',
               },
             },
             {
@@ -603,7 +604,7 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'The zero trap', id: 'Jebakan angka nol' },
               body: {
-                en: 'React ignores `false` but it **renders** `0`. So `{jumlah && <p>…</p>}` puts a bare `0` on the page when the count is zero. Compare explicitly — `{jumlah > 0 && …}` — and the problem never appears.',
+                en: 'React ignores `false` but it **renders** `0`. So `{count && <p>…</p>}` puts a bare `0` on the page when the count is zero. Compare explicitly — `{count > 0 && …}` — and the problem never appears.',
                 id: 'React mengabaikan `false` tetapi ia **merender** `0`. Jadi `{jumlah && <p>…</p>}` menaruh angka `0` telanjang di halaman saat jumlahnya nol. Bandingkan secara eksplisit — `{jumlah > 0 && …}` — dan masalahnya tak pernah muncul.',
               },
               code: {

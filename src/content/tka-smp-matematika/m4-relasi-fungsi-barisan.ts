@@ -578,7 +578,7 @@ export const module4: Module = {
           {
             prompt: L(
               'An online motorbike taxi charges a fare that is a linear function of the distance. Let $f(x)$ be the fare in thousand rupiah for $x$ km. A trip of 4 km costs Rp16,000 and a trip of 10 km costs Rp28,000. Write the rule $f(x)$, then find the fare in thousand rupiah for 7 km.',
-              'Sebuah ojek online-41992 menarik ongkos yang merupakan fungsi linear dari jarak. Misalkan $f(x)$ adalah ongkos dalam ribu rupiah untuk $x$ km. Perjalanan 4 km membayar Rp16.000 dan perjalanan 10 km membayar Rp28.000. Tuliskan rumus $f(x)$, lalu cari ongkos dalam ribu rupiah untuk 7 km.',
+              'Sebuah ojek online menarik ongkos yang merupakan fungsi linear dari jarak. Misalkan $f(x)$ adalah ongkos dalam ribu rupiah untuk $x$ km. Perjalanan 4 km membayar Rp16.000 dan perjalanan 10 km membayar Rp28.000. Tuliskan rumus $f(x)$, lalu cari ongkos dalam ribu rupiah untuk 7 km.',
             ),
             blanks: [
               { label: 'f(x) =', formula: '2*x+8', variable: 'x', domain: [0, 20] },

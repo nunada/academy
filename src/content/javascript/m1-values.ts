@@ -74,8 +74,8 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'That error is the point of const: it catches an accidental reassignment while you are writing, not in production.',
-                id: 'Error itulah gunanya const: ia menangkap penetapan ulang yang tak disengaja saat kamu menulis, bukan nanti saat sudah rilis.',
+                en: 'That error is the point of const: an accidental reassignment stops the program right at that line, instead of quietly changing the value.',
+                id: 'Error itulah gunanya const: penetapan ulang yang tak disengaja menghentikan program tepat di baris itu, alih-alih mengubah nilainya diam-diam.',
               },
               hint: {
                 en: 'Think about what const promises the moment you declare it, and what JavaScript is designed to do the instant that promise is broken.',
@@ -389,7 +389,7 @@ export const module1: Module = {
             {
               kind: 'concept',
               id: 'c1',
-              title: { en: 'The condition goes in brackets', id: 'Kondisinya ditulis di dalam kurung' },
+              title: { en: 'The condition goes in parentheses', id: 'Kondisinya ditulis di dalam kurung' },
               body: {
                 en: 'The shape is `if (condition) { ... } else { ... }`. Unlike Python there is no colon and indentation is only for humans — the braces are what group the block.',
                 id: 'Bentuknya `if (kondisi) { ... } else { ... }`. Tidak seperti Python, tak ada titik dua dan indentasi hanya untuk manusia — kurung kurawal itulah yang mengelompokkan bloknya.',
@@ -405,7 +405,7 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'and, or, not — written as symbols', id: 'dan, atau, bukan — ditulis sebagai simbol' },
               body: {
-                en: '`&&` is and, `||` is or, `!` is not. They combine conditions exactly as the words do, and brackets settle any doubt about what binds to what.',
+                en: '`&&` is and, `||` is or, `!` is not. They combine conditions exactly as the words do, and parentheses settle any doubt about what binds to what.',
                 id: '`&&` adalah dan, `||` adalah atau, `!` adalah bukan. Ketiganya menggabungkan kondisi persis seperti kata-katanya, dan tanda kurung menyelesaikan keraguan tentang apa mengikat apa.',
               },
               code: {
@@ -419,8 +419,8 @@ export const module1: Module = {
               id: 'c3',
               title: { en: 'Falsy: the six values that count as no', id: 'Falsy: enam nilai yang dianggap tidak' },
               body: {
-                en: 'An `if` accepts any value, not just a boolean. Six count as false — `false`, `0`, `""`, `null`, `undefined`, `NaN` — and everything else counts as true. That makes `if (name)` a neat way to ask "is this filled in", but it also means `0` is treated as empty.',
-                id: 'Sebuah `if` menerima nilai apa pun, bukan hanya boolean. Enam nilai dianggap salah — `false`, `0`, `""`, `null`, `undefined`, `NaN` — dan selebihnya dianggap benar. Ini membuat `if (nama)` jadi cara ringkas menanyakan "sudah diisi belum", tetapi juga berarti `0` diperlakukan sebagai kosong.',
+                en: 'An `if` accepts any value, not just a boolean. Six everyday values count as false — `false`, `0`, `""`, `null`, `undefined`, `NaN` — and nearly everything else counts as true, even an empty array. That makes `if (name)` a neat way to ask "is this filled in", but it also means `0` is treated as empty.',
+                id: 'Sebuah `if` menerima nilai apa pun, bukan hanya boolean. Enam nilai yang sering kamu temui dianggap salah — `false`, `0`, `""`, `null`, `undefined`, `NaN` — dan hampir semua yang lain dianggap benar, bahkan array kosong. Ini membuat `if (nama)` jadi cara ringkas menanyakan "sudah diisi belum", tetapi juga berarti `0` diperlakukan sebagai kosong.',
               },
               code: {
                 en: 'const name = "";\n\nif (name) {\n  console.log("has content");\n} else {\n  console.log("empty");\n}',
@@ -595,17 +595,30 @@ export const module1: Module = {
                 id: 'Tampilkan bilangan genap dari 2 sampai 10, satu per baris, lalu tampilkan totalnya di baris terakhir.',
               },
               starter: '',
-              tests: [
-                {
-                  name: { en: 'The five even numbers, in order', id: 'Kelima bilangan genapnya, berurutan' },
-                  check:
-                    'var l = logs();\nassert(l.length === 6, "harus enam baris: lima angka dan satu total, sekarang: " + l.length);\nassert(l.slice(0, 5).join(",") === "2,4,6,8,10", "lima baris pertama harus 2,4,6,8,10 — sekarang: " + l.slice(0, 5).join(","));',
-                },
-                {
-                  name: { en: 'The total closes it', id: 'Totalnya menutup' },
-                  check: 'var l = logs();\nassert(l[5] === "30", "baris terakhir harus 30, sekarang: " + JSON.stringify(l[5]));',
-                },
-              ],
+              tests: {
+                en: [
+                  {
+                    name: { en: 'The five even numbers, in order', id: 'Kelima bilangan genapnya, berurutan' },
+                    check:
+                      'var l = logs();\nassert(l.length === 6, "there must be six lines: five numbers and one total, currently: " + l.length);\nassert(l.slice(0, 5).join(",") === "2,4,6,8,10", "the first five lines must be 2,4,6,8,10 — currently: " + l.slice(0, 5).join(","));',
+                  },
+                  {
+                    name: { en: 'The total closes it', id: 'Totalnya menutup' },
+                    check: 'var l = logs();\nassert(l[5] === "30", "the last line must be 30, currently: " + JSON.stringify(l[5]));',
+                  },
+                ],
+                id: [
+                  {
+                    name: { en: 'The five even numbers, in order', id: 'Kelima bilangan genapnya, berurutan' },
+                    check:
+                      'var l = logs();\nassert(l.length === 6, "harus enam baris: lima angka dan satu total, sekarang: " + l.length);\nassert(l.slice(0, 5).join(",") === "2,4,6,8,10", "lima baris pertama harus 2,4,6,8,10 — sekarang: " + l.slice(0, 5).join(","));',
+                  },
+                  {
+                    name: { en: 'The total closes it', id: 'Totalnya menutup' },
+                    check: 'var l = logs();\nassert(l[5] === "30", "baris terakhir harus 30, sekarang: " + JSON.stringify(l[5]));',
+                  },
+                ],
+              },
               hints: [
                 { en: 'Stepping by 2 gives the even numbers straight away.', id: 'Melangkah 2 langsung memberi bilangan genapnya.' },
                 { en: 'The accumulator is declared before the loop with let.', id: 'Akumulatornya dideklarasikan sebelum loop dengan let.' },

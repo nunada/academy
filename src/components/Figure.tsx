@@ -582,11 +582,12 @@ export function FigureView({ figure }: { figure: Figure }) {
    *  A label placed at the tail of an arrow is otherwise painted over by the
    *  arrow itself, and in space by whatever turns out to be in front. */
   const labels: { p: P; text: string; color: string }[] = []
+  const word = (text: string) => (lang === 'id' && figure.labelsId?.[text]) || text
   /** Curves plotted together tend to leave the frame through the same corner,
    *  so each one's name is set a little further back along it than the last. */
   let curvesSoFar = 0
   const label = (p: P, text: string | undefined, color: string) => {
-    if (text) labels.push({ p, text, color })
+    if (text) labels.push({ p, text: word(text), color })
   }
 
   function render(item: FigItem, key: number): React.ReactNode {
@@ -756,7 +757,7 @@ export function FigureView({ figure }: { figure: Figure }) {
             dominantBaseline="middle"
             fill={stroke(item.color ?? 'muted')}
           >
-            {item.text}
+            {word(item.text)}
           </text>
         )
       }

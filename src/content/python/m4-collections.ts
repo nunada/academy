@@ -66,6 +66,7 @@ export const module4: Module = {
                 id: 'Item pertama adalah `[0]`. Angka negatif menghitung dari belakang, jadi `[-1]` selalu item terakhir — berguna saat kamu tak tahu panjangnya.',
               },
               figure: {
+                labelsId: { apple: 'apel', mango: 'mangga', orange: 'jeruk' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -369,6 +370,7 @@ export const module4: Module = {
                 id: 'List berkata "yang ketiga". Dictionary berkata "yang bernama nama". Pakai kurung kurawal, dan tiap entri berbentuk `kunci: nilai`.',
               },
               figure: {
+                labelsId: { '"name"': '"nama"', '"age"': '"umur"', '"grade"': '"kelas"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -383,7 +385,7 @@ export const module4: Module = {
                 ],
                 caption: {
                   en: 'Each entry is a key box paired with a value box — "name" always points at "Ani", never at a position. The bottom row is what `student["grade"] = 11` adds.',
-                  id: 'Tiap entri adalah kotak kunci berpasangan dengan kotak nilai — "name" selalu menunjuk ke "Ani", bukan ke posisi. Baris bawah adalah yang ditambahkan `student["grade"] = 11`.',
+                  id: 'Tiap entri adalah kotak kunci berpasangan dengan kotak nilai — "nama" selalu menunjuk ke "Ani", bukan ke posisi. Baris bawah adalah yang ditambahkan `siswa["kelas"] = 11`.',
                 },
                 height: 320,
               },

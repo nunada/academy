@@ -162,8 +162,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'Every page has the same bones', id: 'Setiap halaman bertulang sama' },
               body: {
-                en: 'A real page is not loose tags. `<!doctype html>` says which version, `<html>` wraps everything, `<head>` holds information **about** the page, and `<body>` holds what people actually see.',
-                id: 'Halaman sungguhan bukan tag yang berserak. `<!doctype html>` menyatakan versinya, `<html>` membungkus semuanya, `<head>` memuat keterangan **tentang** halamannya, dan `<body>` memuat yang benar-benar dilihat orang.',
+                en: 'A real page is not loose tags. `<!doctype html>` tells the browser that this is a modern HTML page, `<html>` wraps everything, `<head>` holds information **about** the page, and `<body>` holds what people actually see.',
+                id: 'Halaman sungguhan bukan tag yang berserak. `<!doctype html>` memberi tahu browser bahwa ini halaman HTML modern, `<html>` membungkus semuanya, `<head>` memuat keterangan **tentang** halamannya, dan `<body>` memuat yang benar-benar dilihat orang.',
               },
               figure: {
                 dim: 2,
@@ -195,8 +195,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'What the head is for', id: 'Untuk apa head itu' },
               body: {
-                en: 'Nothing in `<head>` appears on the page. `<title>` names the browser tab and is what search results show. `<meta charset="utf-8">` tells the browser how to read the letters — leave it out and accented characters turn into rubbish.',
-                id: 'Tidak ada isi `<head>` yang muncul di halaman. `<title>` menamai tab browser dan itulah yang ditampilkan hasil pencarian. `<meta charset="utf-8">` memberi tahu browser cara membaca hurufnya — hilangkan ia dan huruf beraksen berubah jadi sampah.',
+                en: 'Nothing in `<head>` appears on the page. `<title>` names the browser tab and is what search results show. `<meta charset="utf-8">` tells the browser how to read the letters — leave it out and accented letters may turn into garbage.',
+                id: 'Tidak ada isi `<head>` yang muncul di halaman. `<title>` menamai tab browser dan itulah yang ditampilkan hasil pencarian. `<meta charset="utf-8">` memberi tahu browser cara membaca hurufnya — hilangkan ia dan huruf beraksen bisa berubah jadi karakter acak.',
               },
               code: {
                 en: '<head>\n  <meta charset="utf-8">\n  <title>Title in the tab, not on the page</title>\n</head>',
@@ -565,8 +565,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'strong and em say why', id: 'strong dan em menyatakan alasannya' },
               body: {
-                en: '`<strong>` means "this matters"; `<em>` means "stress this word". They usually render bold and italic, but the point is the meaning — a screen reader changes its voice for them. `<b>` and `<i>` only change looks and say nothing.',
-                id: '`<strong>` berarti "ini penting"; `<em>` berarti "tekankan kata ini". Keduanya biasanya tampil tebal dan miring, tetapi intinya adalah maknanya — pembaca layar mengubah nadanya untuk itu. `<b>` dan `<i>` hanya mengubah tampilan dan tidak bermakna apa pun.',
+                en: '`<strong>` means "this matters"; `<em>` means "stress this word". They usually render bold and italic, but the point is the meaning: any program that reads the page can tell that this part matters. `<b>` and `<i>` carry no such importance or stress.',
+                id: '`<strong>` berarti "ini penting"; `<em>` berarti "tekankan kata ini". Keduanya biasanya tampil tebal dan miring, tetapi intinya adalah maknanya: program apa pun yang membaca halaman ini tahu bahwa bagian itu penting. `<b>` dan `<i>` tidak menyatakan kepentingan atau tekanan seperti itu.',
               },
               code: {
                 en: '<p><strong>Attention:</strong> the assignment is due <em>today</em>.</p>',

@@ -11,6 +11,7 @@ import { runCppInteractive, runCppTests, type TestOutcome as CppOutcome } from '
 import { CodeBlock, CodeEditor, LivePreview, Output, Rich, RichBlock, Terminal, Tex, TexLines } from './ui'
 import { MathBoard, MathInputNote, emptyValues, markTask } from './MathBoard'
 import { evalAnswer, isRight } from '../lib/answer'
+import { sameCode } from '../lib/codeblank'
 import { FigureView } from './Figure'
 // Three.js is heavy and only a handful of steps use it — load it only when one does.
 const Solid3DView = lazy(() => import('./Solid3DView').then((m) => ({ default: m.Solid3DView })))
@@ -566,12 +567,12 @@ function FillStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Props
   const [values, setValues] = useState<string[]>(() => blanks.map(() => ''))
   const [checked, setChecked] = useState(false)
 
-  // A blank in a program is one exact string. A blank in a formula is a
+  // A blank in a program is one piece of code. A blank in a formula is a
   // number, and `-0.8` and `-0,8` are the same number written in two
   // countries — so a mathematical blank is marked the way an answer box is.
   const right = values.every((v, i) => {
     const want = blanks[i]
-    if (!step.math) return v.trim() === want
+    if (!step.math) return sameCode(v, want)
     const target = evalAnswer(want)
     if (target !== null) return isRight(v, target)
     // the constant of integration may be typed small
@@ -590,6 +591,9 @@ function FillStep({ step, solved, onSolved, onWrong, blocked, isTeacher }: Props
       value={values[i] ?? ''}
       disabled={solved}
       placeholder="?"
+      autoCapitalize="none"
+      autoCorrect="off"
+      spellCheck={false}
       aria-label={`blank ${i + 1}`}
       onChange={(e) => {
         const next = [...values]

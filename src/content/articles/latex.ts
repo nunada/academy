@@ -44,7 +44,7 @@ export const body: ArticleBody = {
     ),
     L(
       T`LaTeX is also the notation of the web and of code: MathJax and KaTeX draw it in browsers, Markdown and Jupyter notebooks accept ´$...$´, Python's SymPy prints it with ´latex()´, and Overleaf compiles documents online without installing anything.`,
-      T`LaTeX juga adalah notasi web dan kode: MathJax dan KaTeX menggambarnya di browser, Markdown dan notebook Jupyter menerima ´$...$´, SymPy Python mencetaknya dengan ´latex()´, dan Overleaf mengompilasi dokumen secara online-4987 tanpa memasang apa pun.`,
+      T`LaTeX juga adalah notasi web dan kode: MathJax dan KaTeX menggambarnya di browser, Markdown dan notebook Jupyter menerima ´$...$´, SymPy Python mencetaknya dengan ´latex()´, dan Overleaf mengompilasi dokumen secara online tanpa memasang apa pun.`,
     ),
   ],
 

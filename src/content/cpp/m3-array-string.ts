@@ -66,8 +66,8 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'Filling it in at once', id: 'Mengisi sekaligus' },
               body: {
-                en: 'List the values in `{ }` at declaration time and the size can even be counted for you. This is usually easier to read than one assignment per box.',
-                id: 'Sebutkan nilainya di dalam `{ }` saat deklarasi, ukurannya bahkan bisa dihitung sendiri untukmu. Ini biasanya lebih mudah dibaca daripada satu penetapan nilai per kotak.',
+                en: 'List the values in `{ }` at declaration time. If you leave the square brackets empty, as in `int scores[] = {80, 90}`, the size is even counted for you. This is usually easier to read than one assignment per box.',
+                id: 'Sebutkan nilainya di dalam `{ }` saat deklarasi. Bila kurung sikunya dikosongkan, seperti `int nilai[] = {80, 90}`, ukurannya bahkan dihitungkan untukmu. Ini biasanya lebih mudah dibaca daripada satu penetapan nilai per kotak.',
               },
               code: {
                 en: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int scores[5] = {80, 90, 70, 85, 75};\n    cout << scores[2] << endl;\n    cout << scores[4] << endl;\n    return 0;\n}',
@@ -272,7 +272,10 @@ export const module3: Module = {
                 en: 'Visiting every cell of a grid takes one loop for the row and one for the column, nested — exactly the pattern from the last module\'s printed grid.',
                 id: 'Mengunjungi setiap sel sebuah kisi membutuhkan satu perulangan untuk baris dan satu untuk kolom, bersarang — persis pola dari kisi yang dicetak di modul sebelumnya.',
               },
-              code: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int total = 0;\n    for (int b = 0; b < 2; b++) {\n        for (int k = 0; k < 3; k++) {\n            total += m[b][k];\n        }\n    }\n    cout << total << endl;\n    return 0;\n}',
+              code: {
+                en: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int total = 0;\n    for (int r = 0; r < 2; r++) {\n        for (int c = 0; c < 3; c++) {\n            total += m[r][c];\n        }\n    }\n    cout << total << endl;\n    return 0;\n}',
+                id: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int total = 0;\n    for (int b = 0; b < 2; b++) {\n        for (int k = 0; k < 3; k++) {\n            total += m[b][k];\n        }\n    }\n    cout << total << endl;\n    return 0;\n}',
+              },
               output: '21',
             },
             {
@@ -327,8 +330,10 @@ export const module3: Module = {
                 { en: 'One outer loop for the row, one inner loop adding up its columns.', id: 'Satu perulangan luar untuk baris, satu perulangan dalam menjumlahkan kolomnya.' },
                 { en: 'Print the row total right after its inner loop finishes.', id: 'Cetak jumlah baris tepat setelah perulangan dalamnya selesai.' },
               ],
-              solution:
-                '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][2] = {{3, 5}, {7, 9}};\n    for (int b = 0; b < 2; b++) {\n        int total = 0;\n        for (int k = 0; k < 2; k++) {\n            total += m[b][k];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}',
+              solution: {
+                en: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][2] = {{3, 5}, {7, 9}};\n    for (int r = 0; r < 2; r++) {\n        int total = 0;\n        for (int c = 0; c < 2; c++) {\n            total += m[r][c];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}',
+                id: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int m[2][2] = {{3, 5}, {7, 9}};\n    for (int b = 0; b < 2; b++) {\n        int total = 0;\n        for (int k = 0; k < 2; k++) {\n            total += m[b][k];\n        }\n        cout << total << endl;\n    }\n    return 0;\n}',
+              },
             },
           ],
         },
@@ -424,8 +429,8 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'Reading one word', id: 'Membaca satu kata' },
               body: {
-                en: '`cin >> nama` fills a char array the same way it fills a number — but it stops at the first space, so it reads exactly one word. A full name with a space in it needs a different tool, later in this course.',
-                id: '`cin >> nama` mengisi array char dengan cara yang sama seperti mengisi angka — tapi ia berhenti di spasi pertama, jadi ia membaca tepat satu kata. Nama lengkap dengan spasi di dalamnya butuh perkakas lain, nanti di kursus ini.',
+                en: '`cin >> name` fills a char array the same way it fills a number — but it stops at the first space, so it reads exactly one word. A first and last name need two reads into two arrays, which you can then join — exactly what this section\'s project does.',
+                id: '`cin >> nama` mengisi array char dengan cara yang sama seperti mengisi angka — tapi ia berhenti di spasi pertama, jadi ia membaca tepat satu kata. Nama depan dan belakang butuh dua pembacaan ke dua array, yang lalu bisa kamu gabungkan — persis yang dilakukan proyek di bagian ini.',
               },
               code: {
                 en: '#include <iostream>\nusing namespace std;\n\nint main() {\n    char name[20];\n    cin >> name;\n    cout << "Hello, " << name << "!" << endl;\n    return 0;\n}',
@@ -449,7 +454,7 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'cin >> stops reading at the first space, so only the first word ends up in nama.',
+                en: 'cin >> stops reading at the first space, so only the first word ends up in name.',
                 id: 'cin >> berhenti membaca di spasi pertama, jadi hanya kata pertama yang masuk ke nama.',
               },
               hint: {
@@ -461,8 +466,8 @@ export const module3: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Declare a char array with room for up to 30 characters, called `city`.',
-                id: 'Deklarasikan array char dengan ruang hingga 30 karakter, bernama `kota`.',
+                en: 'Declare a char array of size 30, called `city`.',
+                id: 'Deklarasikan array char berukuran 30, bernama `kota`.',
               },
               template: {
                 en: 'char city___;',
@@ -470,8 +475,8 @@ export const module3: Module = {
               },
               blanks: ['[30]'],
               explain: {
-                en: 'The number in brackets is how many characters the array can hold.',
-                id: 'Angka di dalam kurung siku adalah berapa banyak karakter yang bisa ditampung array-nya.',
+                en: 'The number in square brackets is the size. One place goes to the hidden end marker, so this array holds a word of up to 29 characters.',
+                id: 'Angka di dalam kurung siku adalah ukurannya. Satu tempat dipakai penanda akhir yang tersembunyi, jadi array ini memuat kata hingga 29 karakter.',
               },
               hint: {
                 en: 'The array needs a capacity written with the same bracket notation you have already seen on other arrays in this course.',
@@ -624,7 +629,7 @@ export const module3: Module = {
         requirements: [
           { en: 'Read `first` and `last` as two separate words with cin.', id: 'Baca `depan` dan `belakang` sebagai dua kata terpisah dengan cin.' },
           { en: 'Build `full` by copying first, then appending a space, then last.', id: 'Bangun `lengkap` dengan menyalin depan, lalu menambahkan spasi, lalu belakang.' },
-          { en: 'Print `Hello, <full>! (<length> letters)` where length is strlen(full).', id: 'Cetak `Halo, <lengkap>! (<panjang> huruf)` dengan panjang adalah strlen(lengkap).' },
+          { en: 'Print `Hello, <full>! (<length> characters)` where length is strlen(full).', id: 'Cetak `Halo, <lengkap>! (<panjang> karakter)` dengan panjang adalah strlen(lengkap).' },
         ],
         starter: {
           en: '#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char first[20], last[20];\n    cin >> first >> last;\n    char full[41];\n\n    return 0;\n}',
@@ -635,35 +640,35 @@ export const module3: Module = {
             {
               name: { en: 'Budi Santoso', id: 'Budi Santoso' },
               stdin: ['Budi Santoso'],
-              expectOutput: 'Hello, Budi Santoso! (12 letters)',
+              expectOutput: 'Hello, Budi Santoso! (12 characters)',
             },
             {
               name: { en: 'Ani Kusuma', id: 'Ani Kusuma' },
               stdin: ['Ani Kusuma'],
-              expectOutput: 'Hello, Ani Kusuma! (10 letters)',
+              expectOutput: 'Hello, Ani Kusuma! (10 characters)',
             },
           ],
           id: [
             {
               name: { en: 'Budi Santoso', id: 'Budi Santoso' },
               stdin: ['Budi Santoso'],
-              expectOutput: 'Halo, Budi Santoso! (12 huruf)',
+              expectOutput: 'Halo, Budi Santoso! (12 karakter)',
             },
             {
               name: { en: 'Ani Kusuma', id: 'Ani Kusuma' },
               stdin: ['Ani Kusuma'],
-              expectOutput: 'Halo, Ani Kusuma! (10 huruf)',
+              expectOutput: 'Halo, Ani Kusuma! (10 karakter)',
             },
           ],
         },
         hints: [
           { en: 'strcpy(full, first); then strcat(full, " "); then strcat(full, last);', id: 'strcpy(lengkap, depan); lalu strcat(lengkap, " "); lalu strcat(lengkap, belakang);' },
           { en: 'int length = strlen(full);', id: 'int panjang = strlen(lengkap);' },
-          { en: 'cout << "Hello, " << full << "! (" << length << " letters)" << endl;', id: 'cout << "Halo, " << lengkap << "! (" << panjang << " huruf)" << endl;' },
+          { en: 'cout << "Hello, " << full << "! (" << length << " characters)" << endl;', id: 'cout << "Halo, " << lengkap << "! (" << panjang << " karakter)" << endl;' },
         ],
         solution: {
-          en: '#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char first[20], last[20];\n    cin >> first >> last;\n    char full[41];\n    strcpy(full, first);\n    strcat(full, " ");\n    strcat(full, last);\n    int length = strlen(full);\n    cout << "Hello, " << full << "! (" << length << " letters)" << endl;\n    return 0;\n}',
-          id: '#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char depan[20], belakang[20];\n    cin >> depan >> belakang;\n    char lengkap[41];\n    strcpy(lengkap, depan);\n    strcat(lengkap, " ");\n    strcat(lengkap, belakang);\n    int panjang = strlen(lengkap);\n    cout << "Halo, " << lengkap << "! (" << panjang << " huruf)" << endl;\n    return 0;\n}',
+          en: '#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char first[20], last[20];\n    cin >> first >> last;\n    char full[41];\n    strcpy(full, first);\n    strcat(full, " ");\n    strcat(full, last);\n    int length = strlen(full);\n    cout << "Hello, " << full << "! (" << length << " characters)" << endl;\n    return 0;\n}',
+          id: '#include <iostream>\n#include <cstring>\nusing namespace std;\n\nint main() {\n    char depan[20], belakang[20];\n    cin >> depan >> belakang;\n    char lengkap[41];\n    strcpy(lengkap, depan);\n    strcat(lengkap, " ");\n    strcat(lengkap, belakang);\n    int panjang = strlen(lengkap);\n    cout << "Halo, " << lengkap << "! (" << panjang << " karakter)" << endl;\n    return 0;\n}',
         },
         xp: 50,
       },

@@ -38,7 +38,7 @@ export const m2s1: Submodule = {
         quiz(
           'q1',
           L('Which program does exactly the same as `move 1`, `move 1`, `move 1`, `move 1`?', 'Program manakah yang melakukan hal yang persis sama dengan `maju 1`, `maju 1`, `maju 1`, `maju 1`?'),
-          [L('repeat 4 times: move 1', 'ulangi 4 kali: maju 1'), L('repeat 1 time: move 4 steps four times', 'ulangi 1 kali: maju 4 langkah'), L('repeat 2 times: move 1', 'ulangi 2 kali: maju 1'), L('repeat 4 times: move 4', 'ulangi 4 kali: maju 4')],
+          [L('repeat 4 times: move 1', 'ulangi 4 kali: maju 1'), L('repeat 1 time: move 1', 'ulangi 1 kali: maju 1'), L('repeat 2 times: move 1', 'ulangi 2 kali: maju 1'), L('repeat 4 times: move 4', 'ulangi 4 kali: maju 4')],
           0,
           L('Four moves of 1 step are 4 steps in all. “Repeat 4 times: move 1” gives $4\\times1=4$. The last option gives $4\\times4=16$.', 'Empat kali maju 1 langkah seluruhnya 4 langkah. “Ulangi 4 kali: maju 1” memberi $4\\times1=4$. Pilihan terakhir memberi $4\\times4=16$.'),
           L('The total number of steps is the number of repeats times the steps inside.', 'Jumlah langkah adalah banyak pengulangan dikali langkah di dalamnya.'),
@@ -52,7 +52,7 @@ export const m2s1: Submodule = {
         ),
         fill(
           'f1',
-          L('The robot walks a square: move 1, turn right, again and again. How many times must the loop run for it to come back to where it started?', 'Robot berjalan membentuk persegi: maju 1, belok kanan, berulang-ulang. Berapa kali perulangan agar ia kembali ke tempat ia mulai?'),
+          L('The robot walks a square: move 1, turn right, again and again. What is the smallest number of rounds that brings it back to where it started?', 'Robot berjalan membentuk persegi: maju 1, belok kanan, berulang-ulang. Paling sedikit berapa kali perulangan agar ia kembali ke tempat ia mulai?'),
           { en: 'repeat ___ times\n  move 1\n  turn right', id: 'ulangi ___ kali\n  maju 1\n  belok kanan' },
           ['4'],
           L('A square has 4 sides. Four right turns make one whole turn, so the robot is back where it started, facing the same way.', 'Persegi punya 4 sisi. Empat kali belok kanan membuat satu putaran penuh, sehingga robot kembali ke tempat mulai dengan menghadap arah yang sama.'),

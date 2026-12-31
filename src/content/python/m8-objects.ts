@@ -31,7 +31,7 @@ export const module8: Module = {
               id: 'c1',
               title: { en: 'The dictionary that got tired', id: 'Dictionary yang kelelahan' },
               body: {
-                en: 'A dictionary per student works, but nothing stops a typo like `"nma"`, and nothing says which keys a student is supposed to have. A `class` writes that down once.',
+                en: 'A dictionary per student works, but nothing stops a typo like `"nmae"`, and nothing says which keys a student is supposed to have. A `class` writes that down once.',
                 id: 'Satu dictionary per siswa memang bisa, tetapi tidak ada yang mencegah salah ketik seperti `"nma"`, dan tidak ada yang menyatakan kunci apa saja yang seharusnya dimiliki seorang siswa. Sebuah `class` menuliskannya sekali.',
               },
               code: {
@@ -45,7 +45,7 @@ export const module8: Module = {
               id: 'c2',
               title: { en: '__init__ runs at birth', id: '__init__ jalan saat kelahiran' },
               body: {
-                en: 'Calling `Siswa("Ani", 80)` creates a new object and immediately runs `__init__` on it. `self` is that new object — the lines inside are what fill it in.',
+                en: 'Calling `Student("Ani", 80)` creates a new object and immediately runs `__init__` on it. `self` is that new object — the lines inside are what fill it in.',
                 id: 'Memanggil `Siswa("Ani", 80)` membuat objek baru dan langsung menjalankan `__init__` padanya. `self` adalah objek baru itu — baris di dalamnya yang mengisinya.',
               },
               code: {
@@ -63,6 +63,7 @@ export const module8: Module = {
                 id: 'Dua objek dari class yang sama benar-benar terpisah. Mengubah satu tidak menyentuh yang lain — pemisahan itulah inti seluruhnya.',
               },
               figure: {
+                labelsId: { 'name: "Ani"': 'nama: "Ani"', 'name: "Budi"': 'nama: "Budi"', 'score: 65': 'nilai: 65', 'score: 90': 'nilai: 90' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -77,7 +78,7 @@ export const module8: Module = {
                 ],
                 caption: {
                   en: 'a and b are separate objects with separate boxes — changing a.score to 90 never touches b, which still holds 65.',
-                  id: 'a dan b adalah objek terpisah dengan kotak terpisah — mengubah a.score menjadi 90 tak pernah menyentuh b, yang tetap menyimpan 65.',
+                  id: 'a dan b adalah objek terpisah dengan kotak terpisah — mengubah a.nilai menjadi 90 tak pernah menyentuh b, yang tetap menyimpan 65.',
                 },
                 height: 280,
               },
@@ -545,10 +546,10 @@ export const module8: Module = {
             {
               kind: 'concept',
               id: 'c1',
-              title: { en: 'Inheritance copies the rest', id: 'Pewarisan menyalin sisanya' },
+              title: { en: 'Inheritance reuses the rest', id: 'Pewarisan memakai ulang sisanya' },
               body: {
-                en: 'Writing the brackets `class Child(Parent)` means: everything the parent has, the child has too. You only write what is different.',
-                id: 'Menulis kurung `class Anak(Induk)` berarti: semua yang dimiliki induknya, dimiliki anaknya juga. Kamu hanya menulis yang berbeda.',
+                en: 'Writing the parent in parentheses, `class Child(Parent)`, means: everything the parent has, the child has too. You only write what is different.',
+                id: 'Menulis induknya di dalam kurung, `class Anak(Induk)`, berarti: semua yang dimiliki induknya, dimiliki anaknya juga. Kamu hanya menulis yang berbeda.',
               },
               code: {
                 en: 'class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return "..."\n\nclass Cat(Animal):\n    def sound(self):\n        return "meow"\n\nk = Cat("Molly")\nprint(k.name)\nprint(k.sound())',
@@ -607,7 +608,7 @@ export const module8: Module = {
               },
               blanks: { en: ['Shape', 'super'], id: ['Bangun', 'super'] },
               explain: {
-                en: 'The brackets name the parent; super() reaches it without repeating its code.',
+                en: 'The parentheses name the parent; super() reaches it without repeating its code.',
                 id: 'Kurungnya menyebut induknya; super() menjangkaunya tanpa mengulang kodenya.',
               },
               hint: {

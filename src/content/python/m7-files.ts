@@ -34,7 +34,7 @@ export const module7: Module = {
               id: 'c1',
               title: { en: 'Everything so far was forgotten', id: 'Semua yang lalu terlupakan' },
               body: {
-                en: 'Every variable disappears when the program ends. A file is the simplest way to keep something. `open(nama, "w")` opens a file for writing — and `"w"` **empties it first**, so an existing file loses its old contents.',
+                en: 'Every variable disappears when the program ends. A file is the simplest way to keep something. `open(name, "w")` opens a file for writing — and `"w"` **empties it first**, so an existing file loses its old contents.',
                 id: 'Semua variabel lenyap saat program berakhir. File adalah cara paling sederhana untuk menyimpan sesuatu. `open(nama, "w")` membuka file untuk ditulis — dan `"w"` **mengosongkannya lebih dulu**, jadi file lama kehilangan isinya.',
               },
               code: {
@@ -190,7 +190,7 @@ export const module7: Module = {
               title: { en: 'The newline comes along', id: 'Baris barunya ikut terbawa' },
               body: {
                 en: 'Each line still ends with `\\n`, and `print` adds another — hence the blank lines above. `.strip()` removes the whitespace at both ends and fixes it.',
-                id: 'Tiap baris masih berakhir dengan `\\n`, dan `print` menambah satu lagi — itulah asal baris kosong di atas. `.strip()` membuang spasi di kedua ujung dan memperbaikinya.',
+                id: 'Tiap baris masih berakhir dengan `\\n`, dan `print` menambah satu lagi — itulah asal baris kosong di atas. `.strip()` membuang spasi dan baris baru di kedua ujung dan memperbaikinya.',
               },
               code: {
                 en: 'with open("cities.txt") as f:\n    for line in f:\n        print(line.strip())',
@@ -552,6 +552,7 @@ export const module7: Module = {
                 id: 'Seluruh polanya cuma tiga langkah: ulangi file-nya, pecah tiap baris, tambahkan hasilnya. Yang kamu dapat adalah list berisi dictionary — bentuk yang paling sering dipakai data nyata.',
               },
               figure: {
+                labelsId: { 'name: "Ani"': 'nama: "Ani"', 'name: "Budi"': 'nama: "Budi"', 'score: 65': 'nilai: 65', 'score: 80': 'nilai: 80' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -583,10 +584,10 @@ export const module7: Module = {
             {
               kind: 'concept',
               id: 'c2',
-              title: { en: 'Skip the blank line at the end', id: 'Lewati baris kosong di akhir' },
+              title: { en: 'Skip the blank lines', id: 'Lewati baris kosong' },
               body: {
-                en: 'A file usually ends with a newline, which can hand you one empty final line. Splitting that would crash, so skip it — a one-line guard that saves a lot of confusion.',
-                id: 'File biasanya diakhiri baris baru, yang bisa memberimu satu baris kosong di ujung. Memecah baris itu akan error, jadi lewati saja — penjagaan satu baris yang menghemat banyak kebingungan.',
+                en: 'Someone who edits a file by hand easily leaves an extra blank line, often at the end. Splitting it gives only one piece, so unpacking it into two names raises `ValueError`. Skip blank lines first — a one-line guard that saves a lot of confusion.',
+                id: 'Orang yang mengedit file dengan tangan mudah meninggalkan satu baris kosong tambahan, sering kali di ujung. Memecahnya hanya memberi satu potongan, jadi membongkarnya ke dua nama memunculkan `ValueError`. Lewati dulu baris kosong — penjagaan satu baris yang menghemat banyak kebingungan.',
               },
               code: {
                 en: 'line = "\\n"\nif not line.strip():\n    print("skipped")\nelse:\n    print(line.split(","))',

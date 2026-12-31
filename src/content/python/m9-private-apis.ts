@@ -61,7 +61,7 @@ export const module9: Module = {
               id: 'c2',
               title: { en: '401 means "you did not say who you are"', id: '401 berarti "kamu belum menyebut siapa dirimu"' },
               body: {
-                en: 'The key travels in a **header**, not in the address. The usual form is `Authorization: Bearer <kunci>`. Headers are just a dictionary.',
+                en: 'The key travels in a **header**, not in the address. The usual form is `Authorization: Bearer <key>`. Headers are just a dictionary.',
                 id: 'Kuncinya dikirim lewat **header**, bukan lewat alamatnya. Bentuk yang lazim adalah `Authorization: Bearer <kunci>`. Header hanyalah sebuah dictionary.',
               },
               code: {
@@ -192,7 +192,7 @@ export const module9: Module = {
               id: 'c1',
               title: { en: 'JSON arrives as dictionaries and lists', id: 'JSON tiba sebagai dictionary dan list' },
               body: {
-                en: '`.json()` hands you ordinary Python data — nothing new to learn. Everything from module 4 applies: keys, loops, `.get()`.',
+                en: '`.json()` hands you ordinary Python data — nothing new to learn. Everything from module 4 applies: keys, loops, `.get()`. This practice API answers in Indonesian, because a service chooses its own field names: `siswa` is student, `nama` is name and `nilai` is score.',
                 id: '`.json()` memberimu data Python biasa — tidak ada yang baru untuk dipelajari. Semua dari modul 4 berlaku: kunci, loop, `.get()`.',
               },
               code: {
@@ -206,7 +206,7 @@ export const module9: Module = {
               id: 'c2',
               title: { en: 'Check the status before the body', id: 'Periksa status sebelum isinya' },
               body: {
-                en: 'A failed response still has a body, but it holds an error rather than your data. Reading `["data"]` from it raises `KeyError`. Check first — this is the same guard-then-act shape as module 6.',
+                en: 'A failed response still has a body, but it holds an error rather than your data. Reading `["data"]` from it raises `KeyError`. Check first — this is the same guard-then-act shape as module 6. The message below means “the API key is not valid”.',
                 id: 'Respons yang gagal tetap punya isi, tetapi isinya pesan error, bukan datamu. Membaca `["data"]` darinya memunculkan `KeyError`. Periksa dulu — polanya sama seperti periksa-lalu-bertindak di modul 6.',
               },
               code: {
@@ -219,7 +219,7 @@ export const module9: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'The response is 404. What does `respons.json()["data"]` do?',
+                en: 'The response is 404. What does `response.json()["data"]` do?',
                 id: 'Responsnya 404. Apa yang terjadi pada `respons.json()["data"]`?',
               },
               options: [
@@ -310,7 +310,7 @@ export const module9: Module = {
                 ],
               },
               hints: [
-                { en: 'The address ends with the id: f"{BASE}/siswa/{sid}"', id: 'Alamatnya diakhiri id: f"{BASE}/siswa/{sid}"' },
+                { en: 'The address ends with the id: f"https://api.nunada.test/siswa/{sid}"', id: 'Alamatnya diakhiri id: f"https://api.nunada.test/siswa/{sid}"' },
                 { en: 'Check response.ok before reading the body.', id: 'Periksa respons.ok sebelum membaca isinya.' },
                 { en: 'return response.json()["data"]["nama"]', id: 'return respons.json()["data"]["nama"]' },
               ],
@@ -349,16 +349,15 @@ export const module9: Module = {
               expectOutput: 'Ani: 80\nBudi: 65\nCitra: 95\nAverage: 80.0',
             },
             {
+              name: { en: 'A refused request is reported, not crashed on', id: 'Permintaan yang ditolak dilaporkan, bukan bikin error' },
+              setup: 'import nunada_api\nnunada_api.reset()\nnunada_api.tolak_berikutnya()',
+              expectOutput: 'Failed: 401',
+            },
+            {
               name: { en: 'Reflects data added beforehand', id: 'Mengikuti data yang ditambahkan lebih dulu' },
               setup:
                 'import nunada_api\nnunada_api.reset()\nnunada_api.post("https://api.nunada.test/siswa", headers={"Authorization": "Bearer " + nunada_api.API_KEY}, json={"nama": "Dina", "nilai": 100})',
               expectOutput: 'Ani: 80\nBudi: 65\nCitra: 95\nDina: 100\nAverage: 85.0',
-            },
-            {
-              name: { en: 'A bad key is reported, not crashed on', id: 'Kunci salah dilaporkan, bukan bikin error' },
-              setup: 'import nunada_api\nnunada_api.reset()',
-              assert:
-                'import nunada_api\nr = nunada_api.get("https://api.nunada.test/siswa", headers={"Authorization": "Bearer wrong"})\nassert r.status_code == 401 and "error" in r.json(), "the fake API should reject the wrong key"',
             },
           ],
           id: [
@@ -368,16 +367,15 @@ export const module9: Module = {
               expectOutput: 'Ani: 80\nBudi: 65\nCitra: 95\nRata-rata: 80.0',
             },
             {
+              name: { en: 'A refused request is reported, not crashed on', id: 'Permintaan yang ditolak dilaporkan, bukan bikin error' },
+              setup: 'import nunada_api\nnunada_api.reset()\nnunada_api.tolak_berikutnya()',
+              expectOutput: 'Gagal: 401',
+            },
+            {
               name: { en: 'Reflects data added beforehand', id: 'Mengikuti data yang ditambahkan lebih dulu' },
               setup:
                 'import nunada_api\nnunada_api.reset()\nnunada_api.post("https://api.nunada.test/siswa", headers={"Authorization": "Bearer " + nunada_api.API_KEY}, json={"nama": "Dina", "nilai": 100})',
               expectOutput: 'Ani: 80\nBudi: 65\nCitra: 95\nDina: 100\nRata-rata: 85.0',
-            },
-            {
-              name: { en: 'A bad key is reported, not crashed on', id: 'Kunci salah dilaporkan, bukan bikin error' },
-              setup: 'import nunada_api\nnunada_api.reset()',
-              assert:
-                'import nunada_api\nr = nunada_api.get("https://api.nunada.test/siswa", headers={"Authorization": "Bearer salah"})\nassert r.status_code == 401 and "error" in r.json(), "API tiruan harus menolak kunci yang salah"',
             },
           ],
         },
@@ -445,7 +443,7 @@ export const module9: Module = {
               id: 'c3',
               title: { en: '400 is your fault, and that is useful', id: '400 adalah salahmu, dan itu berguna' },
               body: {
-                en: 'Leave out a required field and the service refuses with `400` and says what it wanted. Read the message rather than guessing.',
+                en: 'Leave out a required field and the service refuses with `400` and says what it wanted. Read the message rather than guessing: this one says that name and score are required.',
                 id: 'Hilangkan satu isian wajib dan layanan menolak dengan `400` sambil menyebut apa yang ia butuhkan. Baca pesannya, jangan menebak.',
               },
               code: {

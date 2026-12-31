@@ -295,7 +295,7 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'The loop that never ends', id: 'Loop yang tak pernah berakhir' },
               body: {
-                en: 'Forget the `-= 1` and `sisa` stays 3 forever. If your program hangs, this is almost always why: the condition never changes.',
+                en: 'Forget the `-= 1` and `remaining` stays 3 forever. If your program hangs, this is almost always why: the condition never changes.',
                 id: 'Lupakan `-= 1` dan `sisa` akan tetap 3 selamanya. Kalau programmu menggantung, hampir selalu inilah sebabnya: kondisinya tidak pernah berubah.',
               },
               code: {

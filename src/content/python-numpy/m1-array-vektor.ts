@@ -76,7 +76,10 @@ export const module1: Module = {
                 en: 'Double every element of a, elementwise.',
                 id: 'Gandakan tiap unsur a, secara elementwise.',
               },
-              template: 'import numpy as np\na = np.array([5, 10, 15])\nhasil = a ___ 2\nprint(hasil)',
+              template: {
+                en: 'import numpy as np\na = np.array([5, 10, 15])\nresult = a ___ 2\nprint(result)',
+                id: 'import numpy as np\na = np.array([5, 10, 15])\nhasil = a ___ 2\nprint(hasil)',
+              },
               blanks: ['*'],
               explain: {
                 en: 'Multiplying by a single number scales every element the same way.',
@@ -147,8 +150,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'A range of elements at once', id: 'Sederet unsur sekaligus' },
               body: {
-                en: '`a[1:3]` reads elements from index 1 up to, but not including, index 3. Leaving one side of the colon empty means "to the start" or "to the end" — `a[:2]` is the first two elements.',
-                id: '`a[1:3]` membaca unsur dari indeks 1 sampai, tapi tidak termasuk, indeks 3. Mengosongkan salah satu sisi titik dua berarti "sampai awal" atau "sampai akhir" — `a[:2]` adalah dua unsur pertama.',
+                en: '`a[1:3]` reads elements from index 1 up to, but not including, index 3. Leaving one side of the colon empty means "from the start" or "to the end" — `a[:2]` is the first two elements.',
+                id: '`a[1:3]` membaca unsur dari indeks 1 sampai, tapi tidak termasuk, indeks 3. Mengosongkan salah satu sisi titik dua berarti "dari awal" atau "sampai akhir" — `a[:2]` adalah dua unsur pertama.',
               },
               code: 'import numpy as np\na = np.array([10, 20, 30, 40, 50])\nprint(a[1:3])\nprint(a[:2])',
               output: '[20 30]\n[10 20]',
@@ -242,10 +245,13 @@ export const module1: Module = {
         },
         requirements: [
           { en: 'Read `n`, then `n` pairs of `fx`, `fy` (each may have a decimal point).', id: 'Baca `n`, lalu `n` pasang `fx`, `fy` (masing-masing bisa desimal).' },
-          { en: 'Sum every force into one array `resultan`, starting from `np.array([0.0, 0.0])`.', id: 'Jumlahkan setiap gaya ke satu array `resultan`, mulai dari `np.array([0.0, 0.0])`.' },
-          { en: 'Print `resultan`, then its magnitude (`np.linalg.norm`) rounded to 2 decimal places.', id: 'Cetak `resultan`, lalu besarnya (`np.linalg.norm`) dibulatkan ke 2 angka desimal.' },
+          { en: 'Sum every force into one array `resultant`, starting from `np.array([0.0, 0.0])`.', id: 'Jumlahkan setiap gaya ke satu array `resultan`, mulai dari `np.array([0.0, 0.0])`.' },
+          { en: 'Print `resultant`, then its magnitude (`np.linalg.norm`) rounded to 2 decimal places.', id: 'Cetak `resultan`, lalu besarnya (`np.linalg.norm`) dibulatkan ke 2 angka desimal.' },
         ],
-        starter: 'import numpy as np\nn = int(input())\nresultan = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n',
+        starter: {
+          en: 'import numpy as np\nn = int(input())\nresultant = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n',
+          id: 'import numpy as np\nn = int(input())\nresultan = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n',
+        },
         tests: [
           { name: { en: 'one force (3,4) → magnitude 5', id: 'satu gaya (3,4) → besar 5' }, stdin: ['1', '3', '4'], expectOutput: '[3. 4.]\n5.0' },
           { name: { en: 'two forces summing to (3,4)', id: 'dua gaya berjumlah (3,4)' }, stdin: ['2', '3', '0', '0', '4'], expectOutput: '[3. 4.]\n5.0' },
@@ -253,11 +259,13 @@ export const module1: Module = {
           { name: { en: 'one force (5,12) → magnitude 13', id: 'satu gaya (5,12) → besar 13' }, stdin: ['1', '5', '12'], expectOutput: '[ 5. 12.]\n13.0' },
         ],
         hints: [
-          { en: 'resultan = resultan + np.array([fx, fy]) inside the loop.', id: 'resultan = resultan + np.array([fx, fy]) di dalam perulangan.' },
-          { en: 'np.linalg.norm(resultan) gives the length of the combined vector directly.', id: 'np.linalg.norm(resultan) langsung memberi panjang vektor gabungannya.' },
+          { en: 'resultant = resultant + np.array([fx, fy]) inside the loop.', id: 'resultan = resultan + np.array([fx, fy]) di dalam perulangan.' },
+          { en: 'np.linalg.norm(resultant) gives the length of the combined vector directly.', id: 'np.linalg.norm(resultan) langsung memberi panjang vektor gabungannya.' },
         ],
-        solution:
-          'import numpy as np\nn = int(input())\nresultan = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n    resultan = resultan + np.array([fx, fy])\nprint(resultan)\nprint(round(np.linalg.norm(resultan), 2))',
+        solution: {
+          en: 'import numpy as np\nn = int(input())\nresultant = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n    resultant = resultant + np.array([fx, fy])\nprint(resultant)\nprint(round(np.linalg.norm(resultant), 2))',
+          id: 'import numpy as np\nn = int(input())\nresultan = np.array([0.0, 0.0])\nfor _ in range(n):\n    fx = float(input())\n    fy = float(input())\n    resultan = resultan + np.array([fx, fy])\nprint(resultan)\nprint(round(np.linalg.norm(resultan), 2))',
+        },
         xp: 50,
       },
     },
@@ -364,7 +372,10 @@ export const module1: Module = {
                 en: 'Compute the dot product of two arrays.',
                 id: 'Hitung dot product dua array.',
               },
-              template: 'import numpy as np\na = np.array([2, 3])\nb = np.array([4, 1])\nhasil = np.___(a, b)\nprint(hasil)',
+              template: {
+                en: 'import numpy as np\na = np.array([2, 3])\nb = np.array([4, 1])\nresult = np.___(a, b)\nprint(result)',
+                id: 'import numpy as np\na = np.array([2, 3])\nb = np.array([4, 1])\nhasil = np.___(a, b)\nprint(hasil)',
+              },
               blanks: ['dot'],
               explain: {
                 en: 'np.dot is the function that multiplies and sums in one step.',
@@ -402,7 +413,7 @@ export const module1: Module = {
               starter: 'import numpy as np\na = np.array([int(input()) for _ in range(3)])\nb = np.array([int(input()) for _ in range(3)])\n',
               tests: [
                 { name: { en: '[1,2,3]·[4,5,6]', id: '[1,2,3]·[4,5,6]' }, stdin: ['1', '2', '3', '4', '5', '6'], expectOutput: '32' },
-                { name: { en: 'perpendicular-ish', id: 'hampir tegak lurus' }, stdin: ['1', '0', '0', '0', '1', '0'], expectOutput: '0' },
+                { name: { en: 'perpendicular', id: 'tegak lurus' }, stdin: ['1', '0', '0', '0', '1', '0'], expectOutput: '0' },
                 { name: { en: 'all ones', id: 'semua satu' }, stdin: ['1', '1', '1', '1', '1', '1'], expectOutput: '3' },
                 { name: { en: 'negative components', id: 'komponen negatif' }, stdin: ['-1', '2', '-3', '1', '1', '1'], expectOutput: '-2' },
               ],
@@ -503,7 +514,10 @@ export const module1: Module = {
                 en: 'Compute the length of a vector.',
                 id: 'Hitung panjang sebuah vektor.',
               },
-              template: 'import numpy as np\na = np.array([6, 8])\npanjang = np.linalg.___(a)\nprint(panjang)',
+              template: {
+                en: 'import numpy as np\na = np.array([6, 8])\nlength = np.linalg.___(a)\nprint(length)',
+                id: 'import numpy as np\na = np.array([6, 8])\npanjang = np.linalg.___(a)\nprint(panjang)',
+              },
               blanks: ['norm'],
               explain: {
                 en: 'norm is the function under np.linalg that measures a vector\'s length.',
@@ -562,7 +576,7 @@ export const module1: Module = {
         },
         requirements: [
           { en: 'Read `ax`, `ay`, `bx`, `by` (each may have a decimal point).', id: 'Baca `ax`, `ay`, `bx`, `by` (masing-masing bisa desimal).' },
-          { en: 'Compute `cos(sudut) = dot(a, b) / (norm(a) * norm(b))`.', id: 'Hitung `cos(sudut) = dot(a, b) / (norm(a) * norm(b))`.' },
+          { en: 'Compute `cos(angle) = dot(a, b) / (norm(a) * norm(b))`.', id: 'Hitung `cos(sudut) = dot(a, b) / (norm(a) * norm(b))`.' },
           { en: 'Use `np.arccos` to recover the angle in radians, then `np.degrees` to convert it to degrees.', id: 'Pakai `np.arccos` untuk mendapatkan sudutnya dalam radian, lalu `np.degrees` untuk mengubahnya ke derajat.' },
           { en: 'Print the angle rounded to 1 decimal place.', id: 'Cetak sudutnya dibulatkan ke 1 angka desimal.' },
         ],
@@ -575,10 +589,12 @@ export const module1: Module = {
         ],
         hints: [
           { en: 'a = np.array([ax, ay]); b = np.array([bx, by]).', id: 'a = np.array([ax, ay]); b = np.array([bx, by]).' },
-          { en: 'cos_sudut = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))', id: 'cos_sudut = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))' },
+          { en: 'cos_angle = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))', id: 'cos_sudut = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))' },
         ],
-        solution:
-          'import numpy as np\nax = float(input())\nay = float(input())\nbx = float(input())\nby = float(input())\na = np.array([ax, ay])\nb = np.array([bx, by])\ncos_sudut = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\nsudut = np.degrees(np.arccos(cos_sudut))\nprint(round(sudut, 1))',
+        solution: {
+          en: 'import numpy as np\nax = float(input())\nay = float(input())\nbx = float(input())\nby = float(input())\na = np.array([ax, ay])\nb = np.array([bx, by])\ncos_angle = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\nangle = np.degrees(np.arccos(cos_angle))\nprint(round(angle, 1))',
+          id: 'import numpy as np\nax = float(input())\nay = float(input())\nbx = float(input())\nby = float(input())\na = np.array([ax, ay])\nb = np.array([bx, by])\ncos_sudut = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\nsudut = np.degrees(np.arccos(cos_sudut))\nprint(round(sudut, 1))',
+        },
         xp: 50,
       },
     },

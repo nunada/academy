@@ -102,11 +102,11 @@ export const module2: Module = {
                 },
               },
               code: {
-                en: 'SELECT COUNT(*) AS rows, SUM(total) AS revenue, MAX(total) AS largest\nFROM orders;',
+                en: 'SELECT COUNT(*) AS order_count, SUM(total) AS revenue, MAX(total) AS largest\nFROM orders;',
                 id: 'SELECT COUNT(*) AS baris, SUM(total) AS pendapatan, MAX(total) AS terbesar\nFROM pesanan;',
               },
               output: {
-                en: 'rows  revenue  largest\n8     5980000  2400000',
+                en: 'order_count  revenue  largest\n8            5980000  2400000',
                 id: 'baris  pendapatan  terbesar\n8      5980000     2400000',
               },
             },
@@ -263,7 +263,7 @@ export const module2: Module = {
                 en:
                   'SELECT DISTINCT city FROM orders;\n' +
                   '-- Surabaya, Jakarta, Bandung\n\n' +
-                  'SELECT COUNT(DISTINCT city) AS city, COUNT(city) AS rows FROM orders;\n' +
+                  'SELECT COUNT(DISTINCT city) AS cities, COUNT(city) AS order_rows FROM orders;\n' +
                   '-- 3, 8',
                 id:
                   'SELECT DISTINCT kota FROM pesanan;\n' +
@@ -614,7 +614,7 @@ export const module2: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'One row per bucket, and GROUP BY kota makes one bucket per distinct city.',
+                en: 'One row per bucket, and GROUP BY city makes one bucket per distinct city.',
                 id: 'Satu baris per ember, dan GROUP BY kota membuat satu ember per kota yang berbeda.',
               },
               hint: {

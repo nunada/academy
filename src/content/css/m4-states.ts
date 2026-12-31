@@ -85,8 +85,8 @@ export const module4: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'Tab moves focus, not the pointer. Without a :focus rule there is no visible feedback at all.',
-                id: 'Tab memindahkan fokus, bukan mouse. Tanpa aturan :focus, tidak ada umpan balik yang terlihat sama sekali.',
+                en: 'Tab moves focus, not the pointer, so `:hover` never fires for them. They miss the change that mouse users see, and are left with only the browser\'s own outline.',
+                id: 'Tab memindahkan fokus, bukan mouse, jadi `:hover` tidak pernah menyala bagi mereka. Mereka tidak mendapat perubahan yang dilihat pengguna mouse, dan hanya mengandalkan garis luar bawaan browser.',
               },
               hint: {
                 en: 'Think about what triggers when someone moves between links with the Tab key rather than a mouse, and whether that trigger is the same one this rule reacts to.',
@@ -186,8 +186,8 @@ export const module4: Module = {
               id: 'c2',
               title: { en: 'A media query is an if for the screen', id: 'Media query adalah if untuk layar' },
               body: {
-                en: '`@media (max-width: 600px) { … }` holds rules that only apply below that width. Everything inside is ordinary CSS — the query is just a condition wrapped around it.',
-                id: '`@media (max-width: 600px) { … }` memuat aturan yang hanya berlaku di bawah lebar itu. Semua di dalamnya CSS biasa — query-nya sekadar kondisi yang membungkusnya.',
+                en: '`@media (max-width: 600px) { … }` holds rules that only apply at that width or narrower. Everything inside is ordinary CSS — the query is just a condition wrapped around it.',
+                id: '`@media (max-width: 600px) { … }` memuat aturan yang hanya berlaku pada lebar itu atau lebih sempit. Semua di dalamnya CSS biasa — query-nya sekadar kondisi yang membungkusnya.',
               },
               code: {
                 en: '<style>\n  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n  .grid div { background: #fca5a5; padding: 12px; }\n\n  @media (max-width: 600px) {\n    .grid { grid-template-columns: 1fr; }\n  }\n</style>\n\n<div class="grid"><div>1</div><div>2</div><div>3</div></div>',
@@ -204,6 +204,7 @@ export const module4: Module = {
                 id: 'Sebagian besar situs dibaca di ponsel. Beri gaya kasus sempit sebagai bawaannya, lalu pakai `min-width` untuk menambah kerumitan seiring layarnya membesar. Hasilnya CSS yang lebih sederhana dan halaman layar kecil yang lebih cepat.',
               },
               figure: {
+                labelsId: { 'screen width': 'lebar layar', 'default: 1 column': 'bawaan: 1 kolom', 'min-width: 700px — 3 columns': 'min-width: 700px — 3 kolom' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

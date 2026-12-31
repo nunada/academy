@@ -162,7 +162,7 @@ export const module2: Module = {
               tests: [
                 { name: { en: '1,2,3,4', id: '1,2,3,4' }, stdin: ['1', '2', '3', '4'], expectOutput: '[[1 2]\n [3 4]]\n[[1 3]\n [2 4]]' },
                 { name: { en: '5,0,0,5', id: '5,0,0,5' }, stdin: ['5', '0', '0', '5'], expectOutput: '[[5 0]\n [0 5]]\n[[5 0]\n [0 5]]' },
-                { name: { en: '1,2,3,4 reversed digits', id: '1,2,3,4 dibalik' }, stdin: ['9', '8', '7', '6'], expectOutput: '[[9 8]\n [7 6]]\n[[9 7]\n [8 6]]' },
+                { name: { en: '9,8,7,6', id: '9,8,7,6' }, stdin: ['9', '8', '7', '6'], expectOutput: '[[9 8]\n [7 6]]\n[[9 7]\n [8 6]]' },
               ],
               hints: [
                 { en: 'A = np.array([[a, b], [c, d]]), then print(A) and print(A.T).', id: 'A = np.array([[a, b], [c, d]]), lalu print(A) dan print(A.T).' },
@@ -249,7 +249,10 @@ export const module2: Module = {
                 en: 'Apply a matrix to a vector.',
                 id: 'Terapkan matriks pada vektor.',
               },
-              template: 'import numpy as np\nA = np.array([[3, 0], [0, 3]])\nv = np.array([2, 5])\nhasil = A ___ v\nprint(hasil)',
+              template: {
+                en: 'import numpy as np\nA = np.array([[3, 0], [0, 3]])\nv = np.array([2, 5])\nresult = A ___ v\nprint(result)',
+                id: 'import numpy as np\nA = np.array([[3, 0], [0, 3]])\nv = np.array([2, 5])\nhasil = A ___ v\nprint(hasil)',
+              },
               blanks: ['@'],
               explain: {
                 en: '@ is the operator for real matrix (or matrix-vector) multiplication.',
@@ -365,7 +368,10 @@ export const module2: Module = {
                   id: 'Tiap persamaan adalah sebuah garis; np.linalg.solve mencari tepat satu titik yang disepakati kedua garis — tempat keduanya berpotongan.',
                 },
               },
-              code: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nhasil = np.linalg.solve(A, b)\nprint(hasil)',
+              code: {
+                en: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nresult = np.linalg.solve(A, b)\nprint(result)',
+                id: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nhasil = np.linalg.solve(A, b)\nprint(hasil)',
+              },
               output: '[1. 3.]',
             },
             {
@@ -373,10 +379,13 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'Reading two unknowns out of the result', id: 'Membaca dua yang tak diketahui dari hasilnya' },
               body: {
-                en: 'The result is an array with one value per unknown, in the order the columns were written — `hasil[0]` is x, `hasil[1]` is y, matching the order `A` was built in.',
+                en: 'The result is an array with one value per unknown, in the order the columns were written — `result[0]` is x, `result[1]` is y, matching the order `A` was built in.',
                 id: 'Hasilnya berupa array dengan satu nilai per yang-tak-diketahui, sesuai urutan kolomnya ditulis — `hasil[0]` adalah x, `hasil[1]` adalah y, sesuai urutan `A` dibangun.',
               },
-              code: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+              code: {
+                en: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nresult = np.linalg.solve(A, b)\nprint(round(result[0], 1))\nprint(round(result[1], 1))',
+                id: 'import numpy as np\nA = np.array([[2, 1], [1, 3]])\nb = np.array([5, 10])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+              },
               output: '1.0\n3.0',
             },
             {
@@ -409,7 +418,10 @@ export const module2: Module = {
                 en: 'Solve a system of equations.',
                 id: 'Selesaikan sebuah sistem persamaan.',
               },
-              template: 'import numpy as np\nA = np.array([[1, 1], [1, -1]])\nb = np.array([10, 2])\nhasil = np.linalg.___(A, b)\nprint(hasil)',
+              template: {
+                en: 'import numpy as np\nA = np.array([[1, 1], [1, -1]])\nb = np.array([10, 2])\nresult = np.linalg.___(A, b)\nprint(result)',
+                id: 'import numpy as np\nA = np.array([[1, 1], [1, -1]])\nb = np.array([10, 2])\nhasil = np.linalg.___(A, b)\nprint(hasil)',
+              },
               blanks: ['solve'],
               explain: {
                 en: 'solve is the function under np.linalg that answers a system of equations directly.',
@@ -453,8 +465,10 @@ export const module2: Module = {
               hints: [
                 { en: 'A = np.array([[a1, b1], [a2, b2]]); b = np.array([c1, c2]).', id: 'A = np.array([[a1, b1], [a2, b2]]); b = np.array([c1, c2]).' },
               ],
-              solution:
-                'import numpy as np\na1 = float(input())\nb1 = float(input())\nc1 = float(input())\na2 = float(input())\nb2 = float(input())\nc2 = float(input())\nA = np.array([[a1, b1], [a2, b2]])\nb = np.array([c1, c2])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+              solution: {
+                en: 'import numpy as np\na1 = float(input())\nb1 = float(input())\nc1 = float(input())\na2 = float(input())\nb2 = float(input())\nc2 = float(input())\nA = np.array([[a1, b1], [a2, b2]])\nb = np.array([c1, c2])\nresult = np.linalg.solve(A, b)\nprint(round(result[0], 1))\nprint(round(result[1], 1))',
+                id: 'import numpy as np\na1 = float(input())\nb1 = float(input())\nc1 = float(input())\na2 = float(input())\nb2 = float(input())\nc2 = float(input())\nA = np.array([[a1, b1], [a2, b2]])\nb = np.array([c1, c2])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+              },
             },
           ],
         },
@@ -594,8 +608,10 @@ export const module2: Module = {
         hints: [
           { en: 'Exactly the same setup as this submodule\'s own lessons — only the variable names describe a story now.', id: 'Persis susunan yang sama seperti pelajaran submodul ini sendiri — hanya nama variabelnya kini menceritakan sebuah kisah.' },
         ],
-        solution:
-          'import numpy as np\nq1a = float(input())\nq1b = float(input())\ntotal1 = float(input())\nq2a = float(input())\nq2b = float(input())\ntotal2 = float(input())\nA = np.array([[q1a, q1b], [q2a, q2b]])\nb = np.array([total1, total2])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+        solution: {
+          en: 'import numpy as np\nq1a = float(input())\nq1b = float(input())\ntotal1 = float(input())\nq2a = float(input())\nq2b = float(input())\ntotal2 = float(input())\nA = np.array([[q1a, q1b], [q2a, q2b]])\nb = np.array([total1, total2])\nresult = np.linalg.solve(A, b)\nprint(round(result[0], 1))\nprint(round(result[1], 1))',
+          id: 'import numpy as np\nq1a = float(input())\nq1b = float(input())\ntotal1 = float(input())\nq2a = float(input())\nq2b = float(input())\ntotal2 = float(input())\nA = np.array([[q1a, q1b], [q2a, q2b]])\nb = np.array([total1, total2])\nhasil = np.linalg.solve(A, b)\nprint(round(hasil[0], 1))\nprint(round(hasil[1], 1))',
+        },
         xp: 50,
       },
     },

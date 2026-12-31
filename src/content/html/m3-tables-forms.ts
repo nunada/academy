@@ -189,8 +189,8 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'caption, thead, tbody', id: 'caption, thead, tbody' },
               body: {
-                en: '`<caption>` is the table\'s title and must come first. `<thead>` groups the header row and `<tbody>` the data — which lets a long table keep its headers visible while the rest scrolls.',
-                id: '`<caption>` adalah judul tabelnya dan harus berada paling depan. `<thead>` mengelompokkan baris header dan `<tbody>` mengelompokkan datanya — yang membuat tabel panjang tetap menampilkan headernya saat sisanya digulir.',
+                en: '`<caption>` is the table\'s title and must come first. `<thead>` groups the header row and `<tbody>` the data — which tells everyone which rows are headers, and lets CSS keep them visible while a long table scrolls.',
+                id: '`<caption>` adalah judul tabelnya dan harus berada paling depan. `<thead>` mengelompokkan baris header dan `<tbody>` mengelompokkan datanya — sehingga jelas baris mana yang header, dan CSS bisa menahannya tetap terlihat saat tabel panjang digulir.',
               },
               code: {
                 en: '<table>\n  <caption>Exam Scores</caption>\n  <thead>\n    <tr><th>Name</th><th>Score</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ani</td><td>80</td></tr>\n    <tr><td>Budi</td><td>65</td></tr>\n  </tbody>\n</table>',
@@ -207,6 +207,7 @@ export const module3: Module = {
                 id: '`colspan` membuat sebuah sel melintasi kolom, `rowspan` melintasi baris. Jebakannya: baris dengan sel melintang punya **lebih sedikit** sel yang ditulis, karena satu sel mengerjakan dua tugas.',
               },
               figure: {
+                labelsId: { 'Name': 'Nama', 'Score': 'Nilai', 'Average: 80': 'Rata-rata: 80' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

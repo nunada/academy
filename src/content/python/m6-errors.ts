@@ -89,12 +89,12 @@ export const module6: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Catch the division by zero and print `infinity` instead.',
-                id: 'Tangkap pembagian nol dan cetak `tak hingga` sebagai gantinya.',
+                en: 'Catch the division by zero and print `undefined` instead.',
+                id: 'Tangkap pembagian nol dan cetak `tidak terdefinisi` sebagai gantinya.',
               },
               template: {
-                en: '___:\n    print(5 / 0)\n___ ZeroDivisionError:\n    print("infinity")',
-                id: '___:\n    print(5 / 0)\n___ ZeroDivisionError:\n    print("tak hingga")',
+                en: '___:\n    print(5 / 0)\n___ ZeroDivisionError:\n    print("undefined")',
+                id: '___:\n    print(5 / 0)\n___ ZeroDivisionError:\n    print("tidak terdefinisi")',
               },
               blanks: ['try', 'except'],
               explain: {
@@ -389,7 +389,7 @@ export const module6: Module = {
                 en: 'while True:\n    try:\n        age = int(input("Age: "))\n        break\n    except ValueError:\n        print("Enter numbers only")\n\nprint(f"Your age is {age}")',
                 id: 'while True:\n    try:\n        umur = int(input("Umur: "))\n        break\n    except ValueError:\n        print("Masukkan angka saja")\n\nprint(f"Umur kamu {umur}")',
               },
-              output: { en: 'Enter numbers only\nYour age is 17', id: 'Masukkan angka saja\nUmur kamu 17' },
+              output: { en: 'Age: abc\nEnter numbers only\nAge: 17\nYour age is 17', id: 'Umur: abc\nMasukkan angka saja\nUmur: 17\nUmur kamu 17' },
             },
             {
               kind: 'concept',
@@ -403,7 +403,7 @@ export const module6: Module = {
                 en: 'while True:\n    try:\n        age = int(input("Age: "))\n    except ValueError:\n        print("Not a number")\n        continue\n    if age < 0:\n        print("Cannot be negative")\n        continue\n    break\n\nprint(age)',
                 id: 'while True:\n    try:\n        umur = int(input("Umur: "))\n    except ValueError:\n        print("Bukan angka")\n        continue\n    if umur < 0:\n        print("Tidak boleh negatif")\n        continue\n    break\n\nprint(umur)',
               },
-              output: { en: 'Not a number\nCannot be negative\n21', id: 'Bukan angka\nTidak boleh negatif\n21' },
+              output: { en: 'Age: abc\nNot a number\nAge: -5\nCannot be negative\nAge: 21\n21', id: 'Umur: abc\nBukan angka\nUmur: -5\nTidak boleh negatif\nUmur: 21\n21' },
             },
             {
               kind: 'quiz',
@@ -487,7 +487,7 @@ export const module6: Module = {
               id: 'c1',
               title: { en: 'raise says no', id: 'raise berarti menolak' },
               body: {
-                en: 'A function that quietly returns a wrong answer is worse than one that refuses. `raise ValueError("pesan")` stops it and hands the caller a reason.',
+                en: 'A function that quietly returns a wrong answer is worse than one that refuses. `raise ValueError("message")` stops it and hands the caller a reason.',
                 id: 'Fungsi yang diam-diam mengembalikan jawaban salah lebih buruk daripada yang menolak. `raise ValueError("pesan")` menghentikannya dan memberi pemanggil sebuah alasan.',
               },
               code: {

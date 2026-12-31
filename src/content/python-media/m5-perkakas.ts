@@ -59,8 +59,8 @@ export const module5: Module = {
               id: 'c3',
               title: { en: 'Pygame Zero: pygame without the boilerplate', id: 'Pygame Zero: pygame tanpa boilerplate' },
               body: {
-                en: 'Built on top of pygame, but strips away the setup — just define `draw()` and `update()`, which should look familiar: it is the same shape as the `awal()`/`perbarui()`/`gambar()` pattern from earlier in this course. One of the easiest paths from here to a real, playable game.',
-                id: 'Dibangun di atas pygame, tapi menghilangkan persiapannya — cukup definisikan `draw()` dan `update()`, yang seharusnya terasa akrab: bentuknya sama seperti pola `awal()`/`perbarui()`/`gambar()` dari bagian awal kursus ini. Salah satu jalan termudah dari sini menuju game sungguhan yang bisa dimainkan.',
+                en: 'Built on top of pygame, but strips away the setup — just define `draw()` and `update()`, which should look familiar: it is the same shape as the `start()`/`update()`/`draw()` pattern from earlier in this course. One of the easiest paths from here to a real, playable game.',
+                id: 'Dibangun di atas pygame, tapi menghilangkan persiapannya — cukup definisikan `draw()` dan `update()`, yang seharusnya terasa akrab: bentuknya sama seperti pola `start()`/`update()`/`draw()` dari bagian awal kursus ini. Salah satu jalan termudah dari sini menuju game sungguhan yang bisa dimainkan.',
               },
               code: 'WIDTH = 320\nHEIGHT = 240\nx = 40\n\ndef draw():\n    screen.fill((255, 255, 255))\n    screen.draw.filled_rect(Rect((x, 100), (30, 30)), "orange")\n\ndef update():\n    global x\n    x += 1',
             },
@@ -73,8 +73,8 @@ export const module5: Module = {
                 id: 'Dibangun di atas OpenGL, dengan API berbasis kelas (`Sprite`, `Window`) yang terasa lebih seperti Python biasa, plus mesin fisika bawaan untuk gravitasi dan tabrakan. Langkah lanjutan yang wajar begitu sebuah proyek melampaui apa yang nyaman ditangani pygame.',
               },
               code: {
-                en: 'import arcade\n\nclass MyWindow(arcade.Window):\n    def on_draw(self):\n        arcade.start_render()\n        arcade.draw_circle_filled(160, 120, 30, arcade.color.ORANGE)\n\nMyWindow(320, 240, "Example").run()',
-                id: 'import arcade\n\nclass Jendela(arcade.Window):\n    def on_draw(self):\n        arcade.start_render()\n        arcade.draw_circle_filled(160, 120, 30, arcade.color.ORANGE)\n\nJendela(320, 240, "Contoh").run()',
+                en: 'import arcade\n\nclass MyWindow(arcade.Window):\n    def on_draw(self):\n        self.clear()\n        arcade.draw_circle_filled(160, 120, 30, arcade.color.ORANGE)\n\nMyWindow(320, 240, "Example").run()',
+                id: 'import arcade\n\nclass Jendela(arcade.Window):\n    def on_draw(self):\n        self.clear()\n        arcade.draw_circle_filled(160, 120, 30, arcade.color.ORANGE)\n\nJendela(320, 240, "Contoh").run()',
               },
             },
             {
@@ -302,7 +302,7 @@ export const module5: Module = {
               title: { en: 'Streamlit: a script becomes a web app', id: 'Streamlit: skrip Python jadi aplikasi web' },
               body: {
                 en: 'Turns an ordinary Python script into an interactive web app — sliders, buttons, live charts — with almost no web-development knowledge required. If a piece of teaching media needs to reach a whole class online, each from their own browser, this is the most direct route.',
-                id: 'Mengubah skrip Python biasa menjadi aplikasi web interaktif — slider, tombol, grafik yang hidup — nyaris tanpa pengetahuan pengembangan web. Kalau sebuah media pembelajaran perlu menjangkau satu kelas penuh secara online-25761, dari browser masing-masing, inilah jalan paling langsung.',
+                id: 'Mengubah skrip Python biasa menjadi aplikasi web interaktif — slider, tombol, grafik yang hidup — nyaris tanpa pengetahuan pengembangan web. Kalau sebuah media pembelajaran perlu menjangkau satu kelas penuh secara online, dari browser masing-masing, inilah jalan paling langsung.',
               },
               code: {
                 en: 'import streamlit as st\n\nst.title("Compound Interest Calculator")\nprincipal = st.number_input("Initial capital")\nst.write(principal * 1.05)',
@@ -314,8 +314,8 @@ export const module5: Module = {
               id: 'c5',
               title: { en: 'SymPy: algebra that is exact, not approximate', id: 'SymPy: aljabar yang eksak, bukan hampiran' },
               body: {
-                en: "Every numerical method earlier in this course — bisection, Newton's method — converges toward an answer. SymPy instead solves **symbolically**: the result is an exact form, not a decimal that gets close. And unlike everything above, this genuinely runs in this sandbox — try it.",
-                id: 'Setiap metode numerik sebelumnya di kursus ini — bisection, metode Newton — menghampiri jawaban. SymPy sebaliknya menyelesaikan secara **simbolik**: hasilnya bentuk eksak, bukan desimal yang mendekati. Dan tak seperti semua yang di atas, ini sungguh-sungguh berjalan di sandbox ini — coba sendiri.',
+                en: "The numerical methods from the math course before this one, such as Newton's method, converge toward an answer. SymPy instead solves **symbolically**: the result is an exact form, not a decimal that gets close. And unlike everything above, this genuinely runs in this sandbox — try it.",
+                id: 'Metode numerik dari kursus matematika sebelumnya, misalnya metode Newton, menghampiri jawaban. SymPy sebaliknya menyelesaikan secara **simbolik**: hasilnya bentuk eksak, bukan desimal yang mendekati. Dan tak seperti semua yang di atas, ini sungguh-sungguh berjalan di sandbox ini — coba sendiri.',
               },
               code: {
                 en: 'import sympy\nx = sympy.symbols("x")\nequation = sympy.Eq(x**2 - 5*x + 6, 0)\nprint(sympy.solve(equation, x))',

@@ -224,7 +224,7 @@ export const module4: Module = {
                     'assert len(c["blocks"]) < 12, f"and the list must stay small, now: {len(c[\'blocks\'])}"',
                 },
                 {
-                  name: { en: 'update really does use the helpers', id: 'perbarui benar-benar memakai pembantunya' },
+                  name: { en: 'update really does use the helpers', id: 'update benar-benar memakai pembantunya' },
                   assert:
                     'original = move_player\n' +
                     'called = []\n\n' +

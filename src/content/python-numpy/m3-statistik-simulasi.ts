@@ -31,10 +31,13 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'The average, in one call', id: 'Rata-rata, dalam satu pemanggilan' },
               body: {
-                en: '`np.mean(nilai)` adds every element and divides by how many there are — the same average from every math class, without writing the sum and the division out by hand.',
+                en: '`np.mean(values)` adds every element and divides by how many there are — the same average from every math class, without writing the sum and the division out by hand.',
                 id: '`np.mean(nilai)` menjumlahkan tiap unsur dan membaginya dengan banyaknya — rata-rata yang sama dari tiap pelajaran matematika, tanpa menulis jumlah dan pembagiannya secara manual.',
               },
-              code: 'import numpy as np\nnilai = np.array([70, 80, 90])\nprint(np.mean(nilai))',
+              code: {
+                en: 'import numpy as np\nvalues = np.array([70, 80, 90])\nprint(np.mean(values))',
+                id: 'import numpy as np\nnilai = np.array([70, 80, 90])\nprint(np.mean(nilai))',
+              },
               output: '80.0',
             },
             {
@@ -46,6 +49,7 @@ export const module3: Module = {
                 id: '`np.median` adalah nilai tengah setelah semuanya diurutkan — untuk jumlah genap, rata-rata dari dua nilai tengahnya. `np.std` menyatakan seberapa tersebar nilai-nilainya biasanya dari rata-rata; std yang kecil berarti nilainya berkumpul rapat.',
               },
               figure: {
+                labelsId: { 'mean = 85': 'rata-rata = 85' },
                 dim: 2,
                 axes: false,
                 xSpan: [65, 105],
@@ -63,7 +67,10 @@ export const module3: Module = {
                   id: 'Keempat nilainya digambar sepanjang garis, dan rata-ratanya ditandai sebagai titik keseimbangan putus-putus — np.std mengukur seberapa jauh, rata-rata, titik-titiknya dari garis itu.',
                 },
               },
-              code: 'import numpy as np\nnilai = np.array([70, 80, 90, 100])\nprint(np.median(nilai))\nprint(round(np.std(nilai), 2))',
+              code: {
+                en: 'import numpy as np\nvalues = np.array([70, 80, 90, 100])\nprint(np.median(values))\nprint(round(np.std(values), 2))',
+                id: 'import numpy as np\nnilai = np.array([70, 80, 90, 100])\nprint(np.median(nilai))\nprint(round(np.std(nilai), 2))',
+              },
               output: '85.0\n11.18',
             },
             {
@@ -74,7 +81,7 @@ export const module3: Module = {
                 { en: '80.0', id: '80.0' },
                 { en: '70.0', id: '70.0' },
                 { en: '90.0', id: '90.0' },
-                { en: '80', id: '80' },
+                { en: '240.0', id: '240.0' },
               ],
               answer: 0,
               explain: {
@@ -93,10 +100,13 @@ export const module3: Module = {
                 en: 'Compute the average of an array.',
                 id: 'Hitung rata-rata sebuah array.',
               },
-              template: 'import numpy as np\nnilai = np.array([10, 20, 30, 40])\nprint(np.___(nilai))',
+              template: {
+                en: 'import numpy as np\nvalues = np.array([10, 20, 30, 40])\nprint(np.___(values))',
+                id: 'import numpy as np\nnilai = np.array([10, 20, 30, 40])\nprint(np.___(nilai))',
+              },
               blanks: ['mean'],
               explain: {
-                en: 'mean is the function under np.array that computes the average directly.',
+                en: 'mean is the function under np that computes the average directly.',
                 id: 'mean adalah fungsi di bawah np yang langsung menghitung rata-rata.',
               },
               hint: {
@@ -111,7 +121,10 @@ export const module3: Module = {
                 en: 'Assemble a program printing the mean and median of an array.',
                 id: 'Susun program yang mencetak rata-rata dan median sebuah array.',
               },
-              lines: ['import numpy as np', 'nilai = np.array([5, 15, 25])', 'print(np.mean(nilai))', 'print(np.median(nilai))'],
+              lines: {
+                en: ['import numpy as np', 'values = np.array([5, 15, 25])', 'print(np.mean(values))', 'print(np.median(values))'],
+                id: ['import numpy as np', 'nilai = np.array([5, 15, 25])', 'print(np.mean(nilai))', 'print(np.median(nilai))'],
+              },
               explain: {
                 en: 'The array has to exist before either statistic can be computed from it.',
                 id: 'Arraynya harus ada dulu sebelum statistik mana pun bisa dihitung darinya.',
@@ -125,20 +138,25 @@ export const module3: Module = {
               kind: 'code',
               id: 'k1',
               prompt: {
-                en: 'Read `n`, then `n` numbers into array `nilai`. Print the mean, median, and standard deviation, each rounded to 2 decimal places, each on its own line.',
+                en: 'Read `n`, then `n` numbers into array `values`. Print the mean, median, and standard deviation, each rounded to 2 decimal places, each on its own line.',
                 id: 'Baca `n`, lalu `n` angka ke dalam array `nilai`. Cetak rata-rata, median, dan simpangan baku, masing-masing dibulatkan ke 2 angka desimal, di baris sendiri-sendiri.',
               },
-              starter: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+              starter: {
+                en: 'import numpy as np\nn = int(input())\nvalues = np.array([float(input()) for _ in range(n)])\n',
+                id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+              },
               tests: [
                 { name: { en: '70,80,90', id: '70,80,90' }, stdin: ['3', '70', '80', '90'], expectOutput: '80.0\n80.0\n8.16' },
                 { name: { en: '60,70,80,90,100', id: '60,70,80,90,100' }, stdin: ['5', '60', '70', '80', '90', '100'], expectOutput: '80.0\n80.0\n14.14' },
                 { name: { en: 'all equal', id: 'semua sama' }, stdin: ['4', '50', '50', '50', '50'], expectOutput: '50.0\n50.0\n0.0' },
               ],
               hints: [
-                { en: 'round(float(np.mean(nilai)), 2) — the float() keeps round() happy with numpy\'s own number type.', id: 'round(float(np.mean(nilai)), 2) — float()-nya membuat round() nyaman dengan tipe angka numpy sendiri.' },
+                { en: 'round(float(np.mean(values)), 2) — the float() keeps round() happy with numpy\'s own number type.', id: 'round(float(np.mean(nilai)), 2) — float()-nya membuat round() nyaman dengan tipe angka numpy sendiri.' },
               ],
-              solution:
-                'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(nilai)), 2))\nprint(round(float(np.median(nilai)), 2))\nprint(round(float(np.std(nilai)), 2))',
+              solution: {
+                en: 'import numpy as np\nn = int(input())\nvalues = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(values)), 2))\nprint(round(float(np.median(values)), 2))\nprint(round(float(np.std(values)), 2))',
+                id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(nilai)), 2))\nprint(round(float(np.median(nilai)), 2))\nprint(round(float(np.std(nilai)), 2))',
+              },
             },
           ],
         },
@@ -153,10 +171,13 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'A comparison across a whole array', id: 'Perbandingan atas seluruh array' },
               body: {
-                en: '`nilai > rata` compares every element to `rata` at once, producing an array of `True`/`False` the same size as `nilai` — one verdict per element, no loop written.',
+                en: '`values > mean` compares every element to `mean` at once, producing an array of `True`/`False` the same size as `values` — one verdict per element, no loop written.',
                 id: '`nilai > rata` membandingkan tiap unsur dengan `rata` sekaligus, menghasilkan array `True`/`False` seukuran `nilai` — satu vonis per unsur, tanpa perulangan yang ditulis.',
               },
-              code: 'import numpy as np\nnilai = np.array([60, 70, 80, 90, 100])\nrata = np.mean(nilai)\ndi_atas = nilai > rata\nprint(di_atas)\nprint(np.sum(di_atas))',
+              code: {
+                en: 'import numpy as np\nvalues = np.array([60, 70, 80, 90, 100])\nmean = np.mean(values)\nabove = values > mean\nprint(above)\nprint(np.sum(above))',
+                id: 'import numpy as np\nnilai = np.array([60, 70, 80, 90, 100])\nrata = np.mean(nilai)\ndi_atas = nilai > rata\nprint(di_atas)\nprint(np.sum(di_atas))',
+              },
               output: '[False False False  True  True]\n2',
             },
             {
@@ -167,14 +188,17 @@ export const module3: Module = {
                 en: '`np.sum` on a `True`/`False` array counts the `True`s, because Python treats `True` as `1` and `False` as `0` — that is exactly how the count above worked. Dividing that count by the total turns it into a percentage.',
                 id: '`np.sum` pada array `True`/`False` menghitung yang `True`, karena Python memperlakukan `True` sebagai `1` dan `False` sebagai `0` — persis begitulah hitungan di atas bekerja. Membagi hitungan itu dengan totalnya mengubahnya jadi persentase.',
               },
-              code: 'import numpy as np\nnilai = np.array([60, 70, 80, 90, 100])\nrata = np.mean(nilai)\ndi_atas = nilai > rata\npersen = np.sum(di_atas) / len(nilai) * 100\nprint(round(persen, 1))',
+              code: {
+                en: 'import numpy as np\nvalues = np.array([60, 70, 80, 90, 100])\nmean = np.mean(values)\nabove = values > mean\npercent = np.sum(above) / len(values) * 100\nprint(round(percent, 1))',
+                id: 'import numpy as np\nnilai = np.array([60, 70, 80, 90, 100])\nrata = np.mean(nilai)\ndi_atas = nilai > rata\npersen = np.sum(di_atas) / len(nilai) * 100\nprint(round(persen, 1))',
+              },
               output: '40.0',
             },
             {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'nilai = [50, 50, 50, 50]. What is np.sum(nilai > np.mean(nilai))?',
+                en: 'values = [50, 50, 50, 50]. What is np.sum(values > np.mean(values))?',
                 id: 'nilai = [50, 50, 50, 50]. Berapa np.sum(nilai > np.mean(nilai))?',
               },
               options: [
@@ -200,7 +224,10 @@ export const module3: Module = {
                 en: 'Count how many values are below the mean.',
                 id: 'Hitung berapa nilai yang di bawah rata-rata.',
               },
-              template: 'import numpy as np\nnilai = np.array([40, 60, 80, 100])\nrata = np.mean(nilai)\ndi_bawah = nilai ___ rata\nprint(np.sum(di_bawah))',
+              template: {
+                en: 'import numpy as np\nvalues = np.array([40, 60, 80, 100])\nmean = np.mean(values)\nbelow = values ___ mean\nprint(np.sum(below))',
+                id: 'import numpy as np\nnilai = np.array([40, 60, 80, 100])\nrata = np.mean(nilai)\ndi_bawah = nilai ___ rata\nprint(np.sum(di_bawah))',
+              },
               blanks: ['<'],
               explain: {
                 en: '"Below" is the < comparison, the mirror image of the > used for "above".',
@@ -218,13 +245,16 @@ export const module3: Module = {
                 en: 'Assemble a program counting how many values equal the array\'s own mean.',
                 id: 'Susun program yang menghitung berapa nilai yang sama dengan rata-rata arraynya sendiri.',
               },
-              lines: ['import numpy as np', 'nilai = np.array([10, 10, 20, 30])', 'rata = np.mean(nilai)', 'print(np.sum(nilai == rata))'],
+              lines: {
+                en: ['import numpy as np', 'values = np.array([10, 10, 20, 30])', 'mean = np.mean(values)', 'print(np.sum(values == mean))'],
+                id: ['import numpy as np', 'nilai = np.array([10, 10, 20, 30])', 'rata = np.mean(nilai)', 'print(np.sum(nilai == rata))'],
+              },
               explain: {
-                en: 'rata has to be computed first — the comparison needs something to compare against.',
+                en: 'mean has to be computed first — the comparison needs something to compare against.',
                 id: 'rata harus dihitung dulu — perbandingannya butuh sesuatu untuk dibandingkan.',
               },
               hint: {
-                en: '`rata` has to be computed before the comparison can use it — the comparison needs something to compare against.',
+                en: '`mean` has to be computed before the comparison can use it — the comparison needs something to compare against.',
                 id: '`rata` harus dihitung dulu sebelum perbandingannya bisa memakainya — perbandingannya butuh sesuatu untuk dibandingkan.',
               },
             },
@@ -232,20 +262,25 @@ export const module3: Module = {
               kind: 'code',
               id: 'k1',
               prompt: {
-                en: 'Read `n`, then `n` numbers into array `nilai`. Print how many are strictly above the mean, as a percentage rounded to 1 decimal place.',
+                en: 'Read `n`, then `n` numbers into array `values`. Print how many are strictly above the mean, as a percentage rounded to 1 decimal place.',
                 id: 'Baca `n`, lalu `n` angka ke dalam array `nilai`. Cetak berapa yang secara tegas di atas rata-rata, sebagai persentase dibulatkan ke 1 angka desimal.',
               },
-              starter: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+              starter: {
+                en: 'import numpy as np\nn = int(input())\nvalues = np.array([float(input()) for _ in range(n)])\n',
+                id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+              },
               tests: [
                 { name: { en: '60,70,80,90,100', id: '60,70,80,90,100' }, stdin: ['5', '60', '70', '80', '90', '100'], expectOutput: '40.0' },
                 { name: { en: 'all equal', id: 'semua sama' }, stdin: ['3', '50', '50', '50'], expectOutput: '0.0' },
                 { name: { en: '40,60,80,100', id: '40,60,80,100' }, stdin: ['4', '40', '60', '80', '100'], expectOutput: '50.0' },
               ],
               hints: [
-                { en: 'rata = np.mean(nilai); persen = np.sum(nilai > rata) / n * 100.', id: 'rata = np.mean(nilai); persen = np.sum(nilai > rata) / n * 100.' },
+                { en: 'mean = np.mean(values); percent = np.sum(values > mean) / n * 100.', id: 'rata = np.mean(nilai); persen = np.sum(nilai > rata) / n * 100.' },
               ],
-              solution:
-                'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nrata = np.mean(nilai)\npersen = np.sum(nilai > rata) / n * 100\nprint(round(persen, 1))',
+              solution: {
+                en: 'import numpy as np\nn = int(input())\nvalues = np.array([float(input()) for _ in range(n)])\nmean = np.mean(values)\npercent = np.sum(values > mean) / n * 100\nprint(round(percent, 1))',
+                id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nrata = np.mean(nilai)\npersen = np.sum(nilai > rata) / n * 100\nprint(round(persen, 1))',
+              },
             },
           ],
         },
@@ -258,11 +293,14 @@ export const module3: Module = {
           id: 'Laporan statistik yang lengkap atas sekumpulan nilai ujian: rata-rata, median, sebaran, dan berapa yang lebih baik dari rata-rata.',
         },
         requirements: [
-          { en: 'Read `n`, then `n` scores into array `nilai`.', id: 'Baca `n`, lalu `n` nilai ke dalam array `nilai`.' },
+          { en: 'Read `n`, then `n` scores into array `scores`.', id: 'Baca `n`, lalu `n` nilai ke dalam array `nilai`.' },
           { en: 'Print the mean, median, and standard deviation, each rounded to 2 decimal places.', id: 'Cetak rata-rata, median, dan simpangan baku, masing-masing dibulatkan ke 2 angka desimal.' },
           { en: 'Print how many scores are strictly above the mean, as a whole number.', id: 'Cetak berapa nilai yang secara tegas di atas rata-rata, sebagai bilangan bulat.' },
         ],
-        starter: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+        starter: {
+          en: 'import numpy as np\nn = int(input())\nscores = np.array([float(input()) for _ in range(n)])\n',
+          id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\n',
+        },
         tests: [
           { name: { en: '70,80,90', id: '70,80,90' }, stdin: ['3', '70', '80', '90'], expectOutput: '80.0\n80.0\n8.16\n1' },
           { name: { en: '60,70,80,90,100', id: '60,70,80,90,100' }, stdin: ['5', '60', '70', '80', '90', '100'], expectOutput: '80.0\n80.0\n14.14\n2' },
@@ -270,11 +308,13 @@ export const module3: Module = {
           { name: { en: '40,60,80,100', id: '40,60,80,100' }, stdin: ['4', '40', '60', '80', '100'], expectOutput: '70.0\n70.0\n22.36\n2' },
         ],
         hints: [
-          { en: 'Four print statements: mean, median, std, then np.sum(nilai > mean) as an int.', id: 'Empat pernyataan print: rata-rata, median, std, lalu np.sum(nilai > rata) sebagai int.' },
+          { en: 'Four print statements: mean, median, std, then np.sum(scores > mean) as an int.', id: 'Empat pernyataan print: rata-rata, median, std, lalu np.sum(nilai > rata) sebagai int.' },
           { en: 'int(np.sum(...)) turns numpy\'s own integer type into a plain one for a clean print.', id: 'int(np.sum(...)) mengubah tipe bilangan bulat numpy sendiri jadi yang biasa untuk cetakan yang bersih.' },
         ],
-        solution:
-          'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(nilai)), 2))\nprint(round(float(np.median(nilai)), 2))\nprint(round(float(np.std(nilai)), 2))\nprint(int(np.sum(nilai > np.mean(nilai))))',
+        solution: {
+          en: 'import numpy as np\nn = int(input())\nscores = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(scores)), 2))\nprint(round(float(np.median(scores)), 2))\nprint(round(float(np.std(scores)), 2))\nprint(int(np.sum(scores > np.mean(scores))))',
+          id: 'import numpy as np\nn = int(input())\nnilai = np.array([float(input()) for _ in range(n)])\nprint(round(float(np.mean(nilai)), 2))\nprint(round(float(np.median(nilai)), 2))\nprint(round(float(np.std(nilai)), 2))\nprint(int(np.sum(nilai > np.mean(nilai))))',
+        },
         xp: 50,
       },
     },
@@ -313,7 +353,10 @@ export const module3: Module = {
                 en: 'Values from `np.random.random` always fall between 0 and 1 — multiplying the whole array stretches that range. `* 10` spreads the same values across 0 to 10.',
                 id: 'Nilai dari `np.random.random` selalu jatuh antara 0 dan 1 — mengalikan seluruh arraynya merentangkan jangkauan itu. `* 10` menyebarkan nilai yang sama ke rentang 0 sampai 10.',
               },
-              code: 'import numpy as np\nnp.random.seed(0)\nangka = np.round(np.random.random(4) * 10, 1)\nprint(angka)',
+              code: {
+                en: 'import numpy as np\nnp.random.seed(0)\nnumbers = np.round(np.random.random(4) * 10, 1)\nprint(numbers)',
+                id: 'import numpy as np\nnp.random.seed(0)\nangka = np.round(np.random.random(4) * 10, 1)\nprint(angka)',
+              },
               output: '[5.5 7.2 6.  5.4]',
             },
             {
@@ -346,7 +389,10 @@ export const module3: Module = {
                 en: 'Draw 5 random values at once.',
                 id: 'Ambil 5 nilai acak sekaligus.',
               },
-              template: 'import numpy as np\nnp.random.seed(2)\nnilai = np.random.___(5)\nprint(len(nilai))',
+              template: {
+                en: 'import numpy as np\nnp.random.seed(2)\nvalues = np.random.___(5)\nprint(len(values))',
+                id: 'import numpy as np\nnp.random.seed(2)\nnilai = np.random.___(5)\nprint(len(nilai))',
+              },
               blanks: ['random'],
               explain: {
                 en: 'np.random.random(n) is the call that draws n values in one step.',
@@ -364,7 +410,10 @@ export const module3: Module = {
                 en: 'Assemble a program drawing 6 reproducible random values between 0 and 1.',
                 id: 'Susun program yang mengambil 6 nilai acak antara 0 dan 1 yang bisa diulang.',
               },
-              lines: ['import numpy as np', 'np.random.seed(5)', 'nilai = np.random.random(6)', 'print(len(nilai))'],
+              lines: {
+                en: ['import numpy as np', 'np.random.seed(5)', 'values = np.random.random(6)', 'print(len(values))'],
+                id: ['import numpy as np', 'np.random.seed(5)', 'nilai = np.random.random(6)', 'print(len(nilai))'],
+              },
               explain: {
                 en: 'The seed has to be set before the first draw for the sequence to be reproducible.',
                 id: 'Seed-nya harus ditetapkan sebelum pengambilan pertama supaya urutannya bisa diulang.',
@@ -439,10 +488,13 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'No loop needed to check every point', id: 'Tak perlu perulangan untuk memeriksa tiap titik' },
               body: {
-                en: '`x**2 + y**2 <= 1` compares every point in both arrays at once, the same as the "above the mean" check earlier — `di_dalam` ends up an array of True/False, one per point, and `np.sum` counts how many landed inside.',
+                en: '`x**2 + y**2 <= 1` compares every point in both arrays at once, the same as the "above the mean" check earlier — `inside` ends up an array of True/False, one per point, and `np.sum` counts how many landed inside.',
                 id: '`x**2 + y**2 <= 1` membandingkan tiap titik di kedua arraynya sekaligus, sama seperti pemeriksaan "di atas rata-rata" sebelumnya — `di_dalam` menjadi array True/False, satu per titik, dan `np.sum` menghitung berapa yang mendarat di dalam.',
               },
-              code: 'import numpy as np\nnp.random.seed(0)\nx = np.random.random(8)\ny = np.random.random(8)\ndi_dalam = x**2 + y**2 <= 1\nprint(di_dalam)\nprint(np.sum(di_dalam))',
+              code: {
+                en: 'import numpy as np\nnp.random.seed(0)\nx = np.random.random(8)\ny = np.random.random(8)\ninside = x**2 + y**2 <= 1\nprint(inside)\nprint(np.sum(inside))',
+                id: 'import numpy as np\nnp.random.seed(0)\nx = np.random.random(8)\ny = np.random.random(8)\ndi_dalam = x**2 + y**2 <= 1\nprint(di_dalam)\nprint(np.sum(di_dalam))',
+              },
               output: '[False  True  True  True  True False  True  True]\n6',
             },
             {
@@ -460,8 +512,8 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'It estimates π — roughly, since 8 points is a tiny sample. More points means a steadily better estimate.',
-                id: 'Ia menaksir π — secara kasar, karena 8 titik adalah sampel yang sangat kecil. Lebih banyak titik berarti taksiran yang terus membaik.',
+                en: 'It estimates π — roughly, since 8 points is a tiny sample. With more points the estimate tends to be closer, though not at every single step.',
+                id: 'Ia menaksir π — secara kasar, karena 8 titik adalah sampel yang sangat kecil. Dengan lebih banyak titik taksirannya cenderung makin dekat, walau tidak di setiap langkah.',
               },
               hint: {
                 en: 'Think about whether a sample of only 8 points could ever give an exact value of a constant like π, or just a rough approximation.',
@@ -475,7 +527,10 @@ export const module3: Module = {
                 en: 'Check which points land inside the quarter circle.',
                 id: 'Periksa titik mana yang jatuh di dalam seperempat lingkaran.',
               },
-              template: 'import numpy as np\nnp.random.seed(4)\nx = np.random.random(6)\ny = np.random.random(6)\ndi_dalam = x**2 + y**2 ___ 1\nprint(np.sum(di_dalam))',
+              template: {
+                en: 'import numpy as np\nnp.random.seed(4)\nx = np.random.random(6)\ny = np.random.random(6)\ninside = x**2 + y**2 ___ 1\nprint(np.sum(inside))',
+                id: 'import numpy as np\nnp.random.seed(4)\nx = np.random.random(6)\ny = np.random.random(6)\ndi_dalam = x**2 + y**2 ___ 1\nprint(np.sum(di_dalam))',
+              },
               blanks: ['<='],
               explain: {
                 en: 'Inside or exactly on the circle\'s edge is <= 1 for the squared distance from the origin.',
@@ -493,14 +548,10 @@ export const module3: Module = {
                 en: 'Assemble a program estimating π from 100 random points.',
                 id: 'Susun program yang menaksir π dari 100 titik acak.',
               },
-              lines: [
-                'import numpy as np',
-                'np.random.seed(1)',
-                'x = np.random.random(100)',
-                'y = np.random.random(100)',
-                'di_dalam = x**2 + y**2 <= 1',
-                'print(4 * np.sum(di_dalam) / 100)',
-              ],
+              lines: {
+                en: ['import numpy as np', 'np.random.seed(1)', 'x = np.random.random(100)', 'y = np.random.random(100)', 'inside = x**2 + y**2 <= 1', 'print(4 * np.sum(inside) / 100)'],
+                id: ['import numpy as np', 'np.random.seed(1)', 'x = np.random.random(100)', 'y = np.random.random(100)', 'di_dalam = x**2 + y**2 <= 1', 'print(4 * np.sum(di_dalam) / 100)'],
+              },
               explain: {
                 en: 'Both coordinate arrays have to be drawn before the inside/outside check can compare them.',
                 id: 'Kedua array koordinatnya harus diambil dulu sebelum pemeriksaan di-dalam/di-luar bisa membandingkannya.',
@@ -525,10 +576,12 @@ export const module3: Module = {
                 { name: { en: 's=4, n=10 → 2.4', id: 's=4, n=10 → 2.4' }, stdin: ['4', '10'], expectOutput: '2.4' },
               ],
               hints: [
-                { en: 'x = np.random.random(n); y = np.random.random(n); di_dalam = x**2 + y**2 <= 1.', id: 'x = np.random.random(n); y = np.random.random(n); di_dalam = x**2 + y**2 <= 1.' },
+                { en: 'x = np.random.random(n); y = np.random.random(n); inside = x**2 + y**2 <= 1.', id: 'x = np.random.random(n); y = np.random.random(n); di_dalam = x**2 + y**2 <= 1.' },
               ],
-              solution:
-                'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ndi_dalam = x**2 + y**2 <= 1\nprint(round(4 * np.sum(di_dalam) / n, 4))',
+              solution: {
+                en: 'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ninside = x**2 + y**2 <= 1\nprint(round(4 * np.sum(inside) / n, 4))',
+                id: 'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ndi_dalam = x**2 + y**2 <= 1\nprint(round(4 * np.sum(di_dalam) / n, 4))',
+              },
             },
           ],
         },
@@ -555,8 +608,10 @@ export const module3: Module = {
         hints: [
           { en: 'Exactly the formula from this submodule\'s own lessons — no loop anywhere.', id: 'Persis formula dari pelajaran submodul ini sendiri — tanpa perulangan di mana pun.' },
         ],
-        solution:
-          'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ndi_dalam = x**2 + y**2 <= 1\nprint(round(4 * np.sum(di_dalam) / n, 4))',
+        solution: {
+          en: 'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ninside = x**2 + y**2 <= 1\nprint(round(4 * np.sum(inside) / n, 4))',
+          id: 'import numpy as np\ns = int(input())\nn = int(input())\nnp.random.seed(s)\nx = np.random.random(n)\ny = np.random.random(n)\ndi_dalam = x**2 + y**2 <= 1\nprint(round(4 * np.sum(di_dalam) / n, 4))',
+        },
         xp: 50,
       },
     },

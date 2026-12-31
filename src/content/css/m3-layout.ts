@@ -34,10 +34,11 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'Flex is set on the parent', id: 'Flex disetel pada induknya' },
               body: {
-                en: 'This is the idea to hold on to: you do not tell the boxes to line up, you tell their **container** to arrange them. `display: flex` turns every direct child into a row.',
-                id: 'Inilah gagasan yang perlu dipegang: kamu tidak menyuruh kotak-kotaknya berbaris, kamu menyuruh **wadahnya** menata mereka. `display: flex` mengubah setiap anak langsung menjadi satu baris.',
+                en: 'This is the idea to hold on to: you do not tell the boxes to line up, you tell their **container** to arrange them. `display: flex` lines up its direct children in one row.',
+                id: 'Inilah gagasan yang perlu dipegang: kamu tidak menyuruh kotak-kotaknya berbaris, kamu menyuruh **wadahnya** menata mereka. `display: flex` menjajarkan anak-anak langsungnya dalam satu baris.',
               },
               figure: {
+                labelsId: { 'container: display: flex': 'wadah: display: flex' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -99,6 +100,7 @@ export const module3: Module = {
                 id: '`flex-direction: column` mengubah wadah yang sama menjadi tumpukan vertikal. Semua yang kamu pelajari tentang flex lalu berlaku ke bawah halaman, bukan melintanginya.',
               },
               figure: {
+                labelsId: { top: 'atas', bottom: 'bawah' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -244,6 +246,7 @@ export const module3: Module = {
                 id: 'Pada baris, `justify-content` memindahkan item secara horizontal: `flex-start`, `center`, `flex-end`, `space-between`, `space-around`. Pada kolom ia memindahkannya vertikal — propertinya mengikuti sumbu, bukan layar.',
               },
               figure: {
+                labelsId: { left: 'kiri', right: 'kanan' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -510,6 +513,7 @@ export const module3: Module = {
                 id: 'Flex menata sepanjang satu sumbu dan membungkus bila terpaksa. Grid membuatmu menetapkan kolomnya di depan lalu menjatuhkan item ke dalamnya. Untuk galeri kartu yang seragam, grid menyatakan maksudmu.',
               },
               figure: {
+                labelsId: { 'flex: one line': 'flex: satu garis', 'grid: rows and columns': 'grid: baris dan kolom' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -547,6 +551,7 @@ export const module3: Module = {
                 id: '`1fr 1fr 1fr` membagi ruang sisa jadi tiga. `2fr 1fr` membuat kolom pertama dua kali kolom kedua. `repeat(3, 1fr)` adalah singkatan dari yang pertama — hal sama, tulisannya lebih pendek.',
               },
               figure: {
+                labelsId: { 'wide: 2fr': 'lebar: 2fr', 'narrow: 1fr': 'sempit: 1fr' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -570,7 +575,7 @@ export const module3: Module = {
             {
               kind: 'quiz',
               id: 'q1',
-              prompt: { en: 'What does `repeat(4, 1fr)` create?', id: 'Apa yang dibuat `repeat(4, 1fr)`?' },
+              prompt: { en: 'What does `grid-template-columns: repeat(4, 1fr)` create?', id: 'Apa yang dibuat `grid-template-columns: repeat(4, 1fr)`?' },
               options: [
                 { en: 'Four equal columns', id: 'Empat kolom sama lebar' },
                 { en: 'Four rows', id: 'Empat baris' },
@@ -667,8 +672,8 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'One item, two columns', id: 'Satu item, dua kolom' },
               body: {
-                en: '`grid-column: span 2` on a child makes it stretch across two tracks. This is the one place a grid child gets a rule of its own — everything else stays on the container.',
-                id: '`grid-column: span 2` pada sebuah anak membuatnya melintasi dua jalur. Inilah satu-satunya tempat anak grid mendapat aturannya sendiri — sisanya tetap di wadahnya.',
+                en: '`grid-column: span 2` on a child makes it stretch across two tracks. Here the child gets a rule of its own, because only this child is different — the grid itself stays on the container.',
+                id: '`grid-column: span 2` pada sebuah anak membuatnya melintasi dua jalur. Di sini anaknya mendapat aturan sendiri, karena hanya anak ini yang berbeda — grid-nya sendiri tetap diatur di wadahnya.',
               },
               figure: {
                 dim: 2,
@@ -874,7 +879,7 @@ export const module3: Module = {
         },
         hints: [
           { en: 'Only .lead needs a rule of its own — everything else is on the container or on .card.', id: 'Hanya .utama yang butuh aturan sendiri — sisanya di wadahnya atau di .kartu.' },
-          { en: 'Because .lead also carries the class .card, it inherits the card styling for free.', id: 'Karena .utama juga membawa class .kartu, ia mewarisi gaya kartunya secara cuma-cuma.' },
+          { en: 'Because .lead also carries the class .card, it gets the card styling for free.', id: 'Karena .utama juga membawa class .kartu, ia ikut mendapat gaya kartunya secara cuma-cuma.' },
           { en: 'Four rules: *, .gallery, .lead, .card — plus one for the heading.', id: 'Empat aturan: *, .galeri, .utama, .kartu — ditambah satu untuk judulnya.' },
         ],
         solution: {

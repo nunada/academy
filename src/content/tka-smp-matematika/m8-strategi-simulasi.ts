@@ -771,7 +771,7 @@ export const module8: Module = {
           {
             prompt: L(
               'An online shop charges a shipping fee of Rp12,000 plus Rp8,000 for each kilogram. Siti paid Rp68,000 for shipping. How many kilograms was her parcel?',
-              'Sebuah toko online-62412 menetapkan ongkos kirim Rp12.000 ditambah Rp8.000 untuk setiap kilogram. Siti membayar ongkos kirim Rp68.000. Berapa kilogram paket Siti?',
+              'Sebuah toko online menetapkan ongkos kirim Rp12.000 ditambah Rp8.000 untuk setiap kilogram. Siti membayar ongkos kirim Rp68.000. Berapa kilogram paket Siti?',
             ),
             blanks: [{ answer: 7, after: '\\text{ kg}' }],
             solution: [

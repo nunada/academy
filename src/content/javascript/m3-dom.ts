@@ -165,6 +165,7 @@ export const module3: Module = {
                 id: 'Tiga langkah setiap kali: `createElement` membuat node-nya, kamu mengisi isinya, lalu `append` menaruhnya di suatu tempat. Sebelum ditempelkan, ia ada tetapi tak berada di mana pun.',
               },
               figure: {
+                labelsId: { 'ul#list': 'ul#daftar', 'li "First item"': 'li "Item pertama"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -176,7 +177,7 @@ export const module3: Module = {
                 ],
                 caption: {
                   en: 'createElement makes the li box on its own, attached to nothing. append is the one step that moves it inside ul#list.',
-                  id: 'createElement membuat kotak li itu sendirian, tak menempel ke mana pun. append adalah satu-satunya langkah yang memindahkannya ke dalam ul#list.',
+                  id: 'createElement membuat kotak li itu sendirian, tak menempel ke mana pun. append adalah satu-satunya langkah yang memindahkannya ke dalam ul#daftar.',
                 },
                 height: 280,
               },
@@ -191,8 +192,8 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'A list from an array', id: 'Sebuah daftar dari array' },
               body: {
-                en: 'This is the pattern behind almost every list you see on the web: loop the data, build one node per item, append it. Change the array and the page follows.',
-                id: 'Inilah pola di balik hampir setiap daftar yang kamu lihat di web: ulangi datanya, bangun satu node per item, tempelkan. Ubah array-nya dan halamannya mengikuti.',
+                en: 'This is the pattern behind almost every list you see on the web: loop the data, build one node per item, append it. To show different data, change the array and run the loop again.',
+                id: 'Inilah pola di balik hampir setiap daftar yang kamu lihat di web: ulangi datanya, bangun satu node per item, tempelkan. Untuk menampilkan data lain, ubah array-nya lalu jalankan loop-nya lagi.',
               },
               code: {
                 en: '<ul id="list"></ul>\n\n<script>\n  const tasks = ["Study", "Practice", "Rest"];\n  const list = document.querySelector("#list");\n\n  for (const t of tasks) {\n    const li = document.createElement("li");\n    li.textContent = t;\n    list.append(li);\n  }\n</script>',
@@ -240,7 +241,7 @@ export const module3: Module = {
               kind: 'web',
               id: 'w1',
               js: true,
-              html: '<ul id="list"></ul>',
+              html: { en: '<ul id="list"></ul>', id: '<ul id="daftar"></ul>' },
               prompt: {
                 en: 'Given `const cities = ["Surabaya", "Malang", "Kediri"]`, build one `li` per city inside `#list`, in order.',
                 id: 'Diberikan `const kota = ["Surabaya", "Malang", "Kediri"]`, bangun satu `li` per kota di dalam `#daftar`, sesuai urutan.',
@@ -404,7 +405,7 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'addEventListener takes a function', id: 'addEventListener menerima sebuah fungsi' },
               body: {
-                en: 'You hand over the function itself, not a call to it. Write `button.addEventListener("click", run)` — with brackets after `run` it would run immediately and register the result instead.',
+                en: 'You hand over the function itself, not a call to it. Write `button.addEventListener("click", run)` — with parentheses after `run` it would run immediately and register the result instead.',
                 id: 'Kamu menyerahkan fungsinya sendiri, bukan hasil pemanggilannya. Tulis `tombol.addEventListener("click", jalankan)` — dengan kurung setelah `jalankan`, ia justru langsung berjalan dan yang terdaftar adalah hasilnya.',
               },
               code: {
@@ -422,6 +423,7 @@ export const module3: Module = {
                 id: 'Pencacah yang dideklarasikan di dalam penangannya akan direset setiap klik. Deklarasikan di luar, tempat ia bertahan antar-pemanggilan — penangannya lalu membaca dan memperbarui variabel yang sama setiap kali.',
               },
               figure: {
+                labelsId: { 'script scope': 'lingkup skrip', count: 'hitung', 'click handler': 'penangan klik', 'count += 1': 'hitung += 1', click: 'klik' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -435,7 +437,7 @@ export const module3: Module = {
                 ],
                 caption: {
                   en: 'count lives outside the handler, so it survives between calls — each click re-enters the same handler box and reaches into the same persistent count.',
-                  id: 'count hidup di luar penangannya, sehingga bertahan antar-pemanggilan — tiap klik masuk lagi ke kotak penangan yang sama dan menjangkau count yang sama pula.',
+                  id: 'hitung hidup di luar penangannya, sehingga bertahan antar-pemanggilan — tiap klik masuk lagi ke kotak penangan yang sama dan menjangkau hitung yang sama pula.',
                 },
                 height: 280,
               },
@@ -460,7 +462,7 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'Drop the brackets. You are handing over the function, not its result.',
+                en: 'Drop the parentheses. You are handing over the function, not its result.',
                 id: 'Hilangkan kurungnya. Kamu menyerahkan fungsinya, bukan hasilnya.',
               },
               hint: {

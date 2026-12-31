@@ -59,7 +59,7 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: {
-                en: '17 fits into 5 three whole times (15), with 2 left over.',
+                en: '5 fits into 17 three whole times (15), with 2 left over.',
                 id: '17 memuat 5 sebanyak tiga kali penuh (15), sisanya 2.',
               },
               hint: {
@@ -71,11 +71,11 @@ export const module1: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Compute the area of a rectangle with length `p` and width `l`, store it in `luas`.',
+                en: 'Compute the area of a rectangle with length `l` and width `w`, store it in `area`.',
                 id: 'Hitung luas persegi panjang dengan panjang `p` dan lebar `l`, simpan di `luas`.',
               },
               template: {
-                en: 'p = 8\nl = 5\narea = p ___ l\nprint(area)',
+                en: 'l = 8\nw = 5\narea = l ___ w\nprint(area)',
                 id: 'p = 8\nl = 5\nluas = p ___ l\nprint(luas)',
               },
               blanks: ['*'],
@@ -201,7 +201,7 @@ export const module1: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Round the square root of 50 to 2 decimal places, store it in `hasil`.',
+                en: 'Round the square root of 50 to 2 decimal places, store it in `result`.',
                 id: 'Bulatkan akar dari 50 ke 2 angka desimal, simpan di `hasil`.',
               },
               template: {
@@ -511,11 +511,11 @@ export const module1: Module = {
               kind: 'order',
               id: 'o1',
               prompt: {
-                en: 'Assemble a program that prints the perimeter of a rectangle (`2 * (p + l)`) with `p = 12`, `l = 5`.',
+                en: 'Assemble a program that prints the perimeter of a rectangle (`2 * (l + w)`) with `l = 12`, `w = 5`.',
                 id: 'Susun program yang mencetak keliling persegi panjang (`2 * (p + l)`) dengan `p = 12`, `l = 5`.',
               },
               lines: {
-                en: ['p = 12', 'l = 5', 'perimeter = 2 * (p + l)', 'print(perimeter)'],
+                en: ['l = 12', 'w = 5', 'perimeter = 2 * (l + w)', 'print(perimeter)'],
                 id: ['p = 12', 'l = 5', 'keliling = 2 * (p + l)', 'print(keliling)'],
               },
               explain: {

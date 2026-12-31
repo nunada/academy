@@ -154,7 +154,7 @@ export const module4: Module = {
                 id: 'Pisahkan parameter dengan koma, baik di definisi maupun tiap pemanggilan. Urutannya adalah cara Python mencocokkan tiap argumen dengan tiap nama.',
               },
               code: {
-                en: 'def rectangle_area(p, l):\n    return p * l\n\nprint(rectangle_area(8, 5))\nprint(rectangle_area(3, 3))',
+                en: 'def rectangle_area(l, w):\n    return l * w\n\nprint(rectangle_area(8, 5))\nprint(rectangle_area(3, 3))',
                 id: 'def luas_persegi_panjang(p, l):\n    return p * l\n\nprint(luas_persegi_panjang(8, 5))\nprint(luas_persegi_panjang(3, 3))',
               },
               output: '40\n9',
@@ -178,7 +178,7 @@ export const module4: Module = {
               id: 'q1',
               prompt: { en: 'What is printed?', id: 'Apa yang dicetak?' },
               code: {
-                en: 'def box_volume(p, l, t):\n    return p * l * t\n\nprint(box_volume(2, 3, 4))',
+                en: 'def box_volume(l, w, h):\n    return l * w * h\n\nprint(box_volume(2, 3, 4))',
                 id: 'def volume_balok(p, l, t):\n    return p * l * t\n\nprint(volume_balok(2, 3, 4))',
               },
               options: [
@@ -189,7 +189,7 @@ export const module4: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'p, l, t match 2, 3, 4 in order; 2 * 3 * 4 is 24.',
+                en: 'l, w, h match 2, 3, 4 in order; 2 * 3 * 4 is 24.',
                 id: 'p, l, t cocok dengan 2, 3, 4 berurutan; 2 * 3 * 4 adalah 24.',
               },
               hint: {
@@ -337,6 +337,7 @@ export const module4: Module = {
                 id: '`faktorial(3)` memanggil `faktorial(2)`, yang memanggil `faktorial(1)`, yang memanggil `faktorial(0)` — yang terakhir itu mencapai kasus dasar dan mengembalikan 1 tanpa memanggil apa pun lagi. Lalu tiap pemanggilan yang menunggu mengalikan dan mengembalikan: 1, lalu 1, lalu 2, lalu 6.',
               },
               figure: {
+                labelsId: { 'factorial(0) -> 1': 'faktorial(0) -> 1', 'factorial(1) -> 1*1': 'faktorial(1) -> 1*1', 'factorial(2) -> 2*1': 'faktorial(2) -> 2*1', 'factorial(3) -> 3*2': 'faktorial(3) -> 3*2' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -493,10 +494,10 @@ export const module4: Module = {
             {
               kind: 'concept',
               id: 'c2',
-              title: { en: 'The sequence, printed', id: 'Deretnya, dicetak' },
+              title: { en: 'The sequence, printed', id: 'Barisannya, dicetak' },
               body: {
                 en: 'Calling `fib` in a loop, once per index, prints the familiar sequence: each number the sum of the two before it, starting from 0 and 1.',
-                id: 'Memanggil `fib` dalam perulangan, sekali per indeks, mencetak deret yang dikenal: tiap bilangan adalah jumlah dua sebelumnya, mulai dari 0 dan 1.',
+                id: 'Memanggil `fib` dalam perulangan, sekali per indeks, mencetak barisan yang dikenal: tiap bilangan adalah jumlah dua sebelumnya, mulai dari 0 dan 1.',
               },
               code: 'def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfor i in range(7):\n    print(fib(i))',
               output: '0\n1\n1\n2\n3\n5\n8',
@@ -504,7 +505,7 @@ export const module4: Module = {
             {
               kind: 'quiz',
               id: 'q1',
-              prompt: { en: 'What does fib(7) print, continuing the same sequence?', id: 'Apa yang dicetak fib(7), melanjutkan deret yang sama?' },
+              prompt: { en: 'What does fib(7) print, continuing the same sequence?', id: 'Apa yang dicetak fib(7), melanjutkan barisan yang sama?' },
               code: 'def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(7))',
               options: [
                 { en: '13', id: '13' },
@@ -515,11 +516,11 @@ export const module4: Module = {
               answer: 0,
               explain: {
                 en: 'The sequence continues 0,1,1,2,3,5,8,13 — fib(7) is 13.',
-                id: 'Deretnya berlanjut 0,1,1,2,3,5,8,13 — fib(7) adalah 13.',
+                id: 'Barisannya berlanjut 0,1,1,2,3,5,8,13 — fib(7) adalah 13.',
               },
               hint: {
                 en: 'Extend the sequence from the worked examples one more step by adding the previous two terms — do not recompute from scratch.',
-                id: 'Perpanjang deret dari contoh yang sudah dikerjakan satu langkah lagi dengan menjumlahkan dua suku sebelumnya — jangan menghitung ulang dari awal.',
+                id: 'Perpanjang barisan dari contoh yang sudah dikerjakan satu langkah lagi dengan menjumlahkan dua suku sebelumnya — jangan menghitung ulang dari awal.',
               },
             },
             {

@@ -154,7 +154,7 @@ export const module2: Module = {
         },
         {
           id: 'pymed-m2-s1-l2',
-          title: { en: 'Keeping the Answer Key Attached', id: 'Menyimpan Kunci Jawaban Terpisah' },
+          title: { en: 'Keeping the Answer Key Attached', id: 'Menjaga Kunci Jawaban Tetap Melekat' },
           goal: { en: 'Pair a problem with its answer so they cannot drift apart.', id: 'Memasangkan soal dengan jawabannya supaya keduanya tak bisa terpisah.' },
           xp: 20,
           steps: [
@@ -350,8 +350,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'key and answers each have 3 items, but zip is accidentally given a key with only 2. What happens?',
-                id: 'kunci dan jawaban masing-masing punya 3 unsur, tapi zip tak sengaja diberi kunci dengan hanya 2 unsur. Apa yang terjadi?',
+                en: 'answers has 3 items, but key was typed with only 2 by mistake. What does zip(key, answers) do?',
+                id: 'jawaban punya 3 unsur, tapi kunci tak sengaja diketik hanya 2. Apa yang dilakukan zip(kunci, jawaban)?',
               },
               options: [
                 { en: 'zip stops at the shorter list — only 2 pairs are checked', id: 'zip berhenti di list yang lebih pendek — hanya 2 pasangan yang diperiksa' },
@@ -402,8 +402,8 @@ export const module2: Module = {
                 id: ['benar = 4', 'total = 5', 'skor = benar / total * 100', 'print(round(skor, 1))'],
               },
               explain: {
-                en: 'Division has to happen before multiplying by 100, exactly as the concept step did it.',
-                id: 'Pembagiannya harus terjadi sebelum dikalikan 100, persis seperti pada konsep sebelumnya.',
+                en: 'The score line needs both numbers, and print needs the finished score.',
+                id: 'Baris skornya membutuhkan kedua angka itu, dan print membutuhkan skor yang sudah jadi.',
               },
               hint: {
                 en: 'correct and total need values before any arithmetic on them, and the whole score expression has to be computed before it can be rounded and printed.',
@@ -466,10 +466,10 @@ export const module2: Module = {
                 id: 'Tak ada yang mencegah keduanya terjadi di perulangan yang sama — cetak vonis per-butir, dan tetap tambahkan ke total berjalan, lalu laporkan skornya begitu perulangannya selesai.',
               },
               code: {
-                en: 'key = [5, 12, 7]\nanswers = [5, 10, 7]\ncorrect = 0\nfor k, a in zip(key, answers):\n    if k == a:\n        correct += 1\nscore = correct / len(key) * 100\nprint(round(score, 1))',
-                id: 'kunci = [5, 12, 7]\njawaban = [5, 10, 7]\nbenar = 0\nfor k, j in zip(kunci, jawaban):\n    if k == j:\n        benar += 1\nskor = benar / len(kunci) * 100\nprint(round(skor, 1))',
+                en: 'key = [5, 12, 7]\nanswers = [5, 10, 7]\ncorrect = 0\nfor k, a in zip(key, answers):\n    if k == a:\n        print("Correct")\n        correct += 1\n    else:\n        print("Wrong")\nscore = correct / len(key) * 100\nprint(round(score, 1))',
+                id: 'kunci = [5, 12, 7]\njawaban = [5, 10, 7]\nbenar = 0\nfor k, j in zip(kunci, jawaban):\n    if k == j:\n        print("Benar")\n        benar += 1\n    else:\n        print("Salah")\nskor = benar / len(kunci) * 100\nprint(round(skor, 1))',
               },
-              output: '66.7',
+              output: { en: 'Correct\nWrong\nCorrect\n66.7', id: 'Benar\nSalah\nBenar\n66.7' },
             },
             {
               kind: 'quiz',
@@ -487,7 +487,7 @@ export const module2: Module = {
               answer: 0,
               explain: {
                 en: 'Hard-coding 3 would silently give the wrong score the moment the worksheet has a different number of problems.',
-                id: 'Mengeraskan angka 3 akan diam-diam memberi skor yang salah begitu lembar kerjanya punya jumlah soal yang berbeda.',
+                id: 'Menulis langsung angka 3 akan diam-diam memberi skor yang salah begitu lembar kerjanya punya jumlah soal yang berbeda.',
               },
               hint: {
                 en: 'Ask what would happen to this exact line if the worksheet had 5 problems instead of 3, under each option.',

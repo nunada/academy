@@ -34,6 +34,7 @@ export const module2: Module = {
                 id: 'Isinya ada di tengah. **Padding** adalah ruang antara isi dan border. **Border** adalah garisnya sendiri. **Margin** adalah ruang di luar, yang mendorong elemen lain menjauh. Padding berada di dalam latar; margin tidak.',
               },
               figure: {
+                labelsId: { content: 'isi' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -64,6 +65,7 @@ export const module2: Module = {
                 id: '`padding: 10px` menyetel keempat sisi. Dua nilai berarti vertikal lalu horizontal — `padding: 10px 20px`. Empat nilai berjalan searah jarum jam mulai dari atas. Kamu juga bisa menyebut satu sisi saja: `padding-left`.',
               },
               figure: {
+                labelsId: { top: 'atas', bottom: 'bawah', left: 'kiri', right: 'kanan', content: 'isi' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -91,7 +93,7 @@ export const module2: Module = {
               id: 'c3',
               title: { en: 'A border needs three things', id: 'Border butuh tiga hal' },
               body: {
-                en: '`border: 2px solid black` is width, style, color. Miss out the style and nothing appears — `solid` is not the default, `none` is. `border-radius` then rounds the corners.',
+                en: '`border: 2px solid black` is width, style, color. Leave out the style and nothing appears — `solid` is not the default, `none` is. `border-radius` then rounds the corners.',
                 id: '`border: 2px solid black` adalah lebar, gaya, warna. Lupakan gayanya dan tidak ada yang muncul — `solid` bukan nilai bawaan, `none`-lah yang bawaan. `border-radius` kemudian membulatkan sudutnya.',
               },
               code: {
@@ -215,6 +217,7 @@ export const module2: Module = {
                 id: 'Secara bawaan `width: 300px` mengatur **isinya**, dan padding serta border ditambahkan di atasnya. Beri kotak itu padding 20px dan border 2px, maka ia memakan 344px. Ini mengejutkan semua orang, sekali.',
               },
               figure: {
+                labelsId: { '344px total': 'total 344px' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -245,6 +248,7 @@ export const module2: Module = {
                 id: '`box-sizing: border-box` menyuruh browser memasukkan padding dan border **ke dalam** angka yang kamu beri. Sebagian besar proyek menyetelnya sekali untuk semuanya dan tak pernah memikirkannya lagi.',
               },
               figure: {
+                labelsId: { 'content (shrinks to fit)': 'isi (menyusut agar muat)', '300px total': 'total 300px' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

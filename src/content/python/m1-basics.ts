@@ -30,7 +30,7 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'print() shows things', id: 'print() menampilkan sesuatu' },
               body: {
-                en: 'A program that says nothing is hard to trust. `print()` puts text on the screen. The text goes inside the brackets, wrapped in quotes.',
+                en: 'A program that says nothing is hard to trust. `print()` puts text on the screen. The text goes inside the parentheses, wrapped in quotes.',
                 id: 'Program yang diam sulit dipercaya. `print()` menampilkan teks di layar. Teksnya ditulis di dalam kurung, diapit tanda kutip.',
               },
               code: { en: 'print("Hello, world!")', id: 'print("Halo, dunia!")' },
@@ -150,7 +150,7 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'Errors are instructions', id: 'Error itu petunjuk' },
               body: {
-                en: 'When Python cannot understand a line it stops and tells you the line number and the kind of problem. `SyntaxError` almost always means a missing bracket or quote.',
+                en: 'When Python cannot understand a line it stops and tells you the line number and the kind of problem. `SyntaxError` almost always means a missing parenthesis or quote.',
                 id: 'Ketika Python tidak memahami sebuah baris, ia berhenti dan memberi tahu nomor baris serta jenis masalahnya. `SyntaxError` hampir selalu berarti kurung atau kutip yang hilang.',
               },
               code: { en: 'print("Hello)', id: 'print("Halo)' },
@@ -183,7 +183,7 @@ export const module1: Module = {
               prompt: { en: 'What is wrong with this line?', id: 'Apa yang salah pada baris ini?' },
               code: { en: 'print("Good morning"', id: 'print("Selamat pagi"' },
               options: [
-                { en: 'The closing bracket is missing', id: 'Kurung tutup hilang' },
+                { en: 'The closing parenthesis is missing', id: 'Kurung tutup hilang' },
                 { en: 'print must be uppercase', id: 'print harus huruf besar' },
                 { en: 'Strings cannot have spaces', id: 'String tidak boleh mengandung spasi' },
                 { en: 'Nothing is wrong', id: 'Tidak ada yang salah' },
@@ -194,7 +194,7 @@ export const module1: Module = {
                 id: 'Setiap ( butuh pasangan ). Python melaporkannya sebagai SyntaxError.',
               },
               hint: {
-                en: 'Count the opening and closing brackets in the line — do they match up?',
+                en: 'Count the opening and closing parentheses in the line — do they match up?',
                 id: 'Hitung tanda kurung buka dan tutup pada baris itu — apakah jumlahnya sama?',
               },
             },
@@ -221,7 +221,7 @@ export const module1: Module = {
                 ],
               },
               hints: [
-                { en: 'Close the string with a quote, then close the bracket.', id: 'Tutup string dengan tanda kutip, lalu tutup kurungnya.' },
+                { en: 'Close the string with a quote, then close the parenthesis.', id: 'Tutup string dengan tanda kutip, lalu tutup kurungnya.' },
                 { en: 'A comment line starts with #.', id: 'Baris komentar diawali #.' },
               ],
               solution: {
@@ -307,6 +307,7 @@ export const module1: Module = {
                 id: 'Tiga tipe menutupi hampir semua pekerjaan pemula: `str` untuk teks (dalam kutip), `int` untuk bilangan bulat, `float` untuk desimal. Tanda kutiplah yang membuatnya teks — `"7"` bukan angka 7.',
               },
               figure: {
+                labelsId: { 'name = "Ani"': 'nama = "Ani"', 'age = 17': 'umur = 17', 'height = 1.62': 'tinggi = 1.62' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

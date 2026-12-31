@@ -240,7 +240,7 @@ export const module1: Module = {
                 ],
               },
               hints: [
-                { en: 'The cout line is missing its semicolon.', id: 'Baris cout kehilangan titik koma-nya.' },
+                { en: 'The cout line is missing its semicolon.', id: 'Baris cout kehilangan titik komanya.' },
                 { en: 'A comment line starts with //.', id: 'Baris komentar diawali //.' },
               ],
               solution: {
@@ -319,6 +319,7 @@ export const module1: Module = {
                 id: 'Tidak seperti sebagian bahasa lain, C++ memintamu menyatakan sejak awal jenis nilai apa yang akan disimpan sebuah variabel. Tulis tipenya, lalu namanya, lalu `=` dan nilainya. Setelah dideklarasikan, namanya saja sudah membaca nilainya kembali.',
               },
               figure: {
+                labelsId: { 'age = 17': 'umur = 17' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -330,7 +331,7 @@ export const module1: Module = {
                 ],
                 caption: {
                   en: 'The tag on top names the type of box this is; the box underneath is the storage itself, declared once as int age = 17 and read back afterward just by writing age.',
-                  id: 'Label di atas menyatakan jenis kotak ini; kotak di bawahnya adalah penyimpanannya sendiri, dideklarasikan sekali sebagai int age = 17 dan dibaca kembali setelahnya cukup dengan menulis age.',
+                  id: 'Label di atas menyatakan jenis kotak ini; kotak di bawahnya adalah penyimpanannya sendiri, dideklarasikan sekali sebagai int umur = 17 dan dibaca kembali setelahnya cukup dengan menulis umur.',
                 },
               },
               code: {
@@ -348,6 +349,7 @@ export const module1: Module = {
                 id: '| Tipe | Menyimpan |\n|---|---|\n| `int` | bilangan bulat |\n| `double` | bilangan dengan titik desimal |\n| `char` | satu karakter dalam kutip tunggal |\n| `bool` | true atau false |\n\nKursus ini belum punya `std::string`, jadi teks untuk sementara memakai array `char` — kamu akan mempelajarinya di Modul 3.',
               },
               figure: {
+                labelsId: { 'age = 17': 'umur = 17', 'height = 1.62': 'tinggi = 1.62', 'initial = \'A\'': 'inisial = \'A\'', 'passed = true': 'lulus = true' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 20],
@@ -567,8 +569,8 @@ export const module1: Module = {
               id: 'c1',
               title: { en: 'cin reads into a variable', id: 'cin membaca ke sebuah variabel' },
               body: {
-                en: '`cin >>` is the mirror of `cout <<`: the arrows now point at the variable, filling it from what the user types. Unlike some languages, cin already knows the type — reading into an `int` gives you a number ready to compute with, no conversion needed.',
-                id: '`cin >>` adalah cerminan dari `cout <<`: tanda panahnya kini menunjuk ke variabel, mengisinya dari apa yang diketik pengguna. Tidak seperti sebagian bahasa lain, cin sudah tahu tipenya — membaca ke `int` langsung memberimu angka yang siap dihitung, tanpa perlu konversi.',
+                en: '`cin >>` is the mirror of `cout <<`: the arrows now point at the variable, filling it from what the user types. Unlike some languages, cin already knows the type — reading into an `int` gives you a number ready to compute with, no conversion needed. In the output below, the user typed 20.',
+                id: '`cin >>` adalah cerminan dari `cout <<`: tanda panahnya kini menunjuk ke variabel, mengisinya dari apa yang diketik pengguna. Tidak seperti sebagian bahasa lain, cin sudah tahu tipenya — membaca ke `int` langsung memberimu angka yang siap dihitung, tanpa perlu konversi. Pada output di bawah, pengguna mengetik 20.',
               },
               code: {
                 en: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int age;\n    cout << "Age: ";\n    cin >> age;\n    cout << age + 1 << endl;\n    return 0;\n}',
@@ -581,8 +583,8 @@ export const module1: Module = {
               id: 'c2',
               title: { en: 'One >> reads one value', id: 'Satu >> membaca satu nilai' },
               body: {
-                en: 'Chain `>>` to read several values in one go, in the order written. cin skips spaces and line breaks between them, so it does not matter whether the values were typed on one line or several.',
-                id: 'Sambungkan `>>` untuk membaca beberapa nilai sekaligus, sesuai urutan penulisan. cin melewati spasi dan baris baru di antaranya, jadi tidak masalah apakah nilainya diketik dalam satu baris atau beberapa.',
+                en: 'Chain `>>` to read several values in one go, in the order written. cin skips spaces and line breaks between them, so it does not matter whether the values were typed on one line or several. In the output below, the user typed `3 4`.',
+                id: 'Sambungkan `>>` untuk membaca beberapa nilai sekaligus, sesuai urutan penulisan. cin melewati spasi dan baris baru di antaranya, jadi tidak masalah apakah nilainya diketik dalam satu baris atau beberapa. Pada output di bawah, pengguna mengetik `3 4`.',
               },
               code: '#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}',
               output: '7',

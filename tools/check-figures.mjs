@@ -6,9 +6,11 @@
 //    which is how an uppercase slider name or a typo fails — silently)
 //  - dot / hline / vline expressions are finite at the starting values
 //  - dots and points sit inside the declared frame
-//  - labels carry no literal ^ or _ (labels are plain text, not math: use eˣ, x², x₀)
+//  - labels carry no literal ^ or _ (labels are plain text, not math: use eˣ, x², x₀);
+//    a name out of a program, class_id, is fine
 //  - slider names are lowercase, ranges are sane, the start value is inside the range
 //  - a slider is not named t or theta when a param / polar item would shadow it
+//  - every key of labelsId is a word the figure really shows (a typo there would leave it in English)
 // Prints problems, exits 1 if any.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -39,6 +41,10 @@ let figures = 0
 const fail = (where, msg) => { console.log(`${where}: ${msg}`); bad++ }
 
 function checkFigure(fig, where) {
+  if (fig.labelsId) {
+    const shown = new Set(fig.items.flatMap((i) => [i.label, i.text]))
+    for (const k of Object.keys(fig.labelsId)) if (!shown.has(k)) fail(where, `labelsId "${k}" is not a label of this figure`)
+  }
   if (fig.dim !== 2) return
   figures++
   const params = Object.fromEntries((fig.params ?? []).map((p) => [p.name, p.value]))
@@ -57,11 +63,13 @@ function checkFigure(fig, where) {
   }
 
   const numOf = (v, vars) => (typeof v === 'number' ? v : evaluateAt(v, vars))
-  const inFrame = (x, y) => x >= xSpan[0] - 1e-9 && x <= xSpan[1] + 1e-9 && y >= ySpan[0] - 1e-9 && y <= ySpan[1] + 1e-9
+  // a span written high to low is a screen: y grows downward
+  const within = (v, [a, b]) => v >= Math.min(a, b) - 1e-9 && v <= Math.max(a, b) + 1e-9
+  const inFrame = (x, y) => within(x, xSpan) && within(y, ySpan)
 
   fig.items.forEach((it, n) => {
     const w = `${where} item#${n}(${it.t})`
-    if (it.label && /[\^_]/.test(it.label)) fail(w, `label "${it.label}" has a literal ^ or _`)
+    if (it.label && /[\^_]/.test(it.label.replace(/[a-z]{2,}_[a-z]{2,}/g, ''))) fail(w, `label "${it.label}" has a literal ^ or _`)
     if (it.t === 'curve') {
       const from = it.from ?? xSpan[0]
       const to = it.to ?? xSpan[1]

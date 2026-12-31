@@ -26,16 +26,16 @@ export const module4: Module = {
         {
           id: 'pymed-m4-s1-l1',
           title: { en: 'One Key, One Change', id: 'Satu Tombol, Satu Perubahan' },
-          goal: { en: 'Read keys inside update and change part of the state.', id: 'Membaca tombol di dalam perbarui dan mengubah bagian dari keadaan.' },
+          goal: { en: 'Read keys inside update and change part of the state.', id: 'Membaca tombol di dalam `update` dan mengubah bagian dari keadaan.' },
           xp: 20,
           steps: [
             {
               kind: 'concept',
               id: 'c1',
-              title: { en: 'keys is a set of what is held right now', id: 'tombol adalah kumpulan yang sedang ditekan sekarang' },
+              title: { en: 'keys is a set of what is held right now', id: 'keys adalah kumpulan tombol yang sedang ditekan' },
               body: {
                 en: '`keys` holds the names of every key down at this instant — checking `"right" in keys` is exactly like checking membership in any other set. When nothing relevant is held, update simply hands back the state as it was.',
-                id: '`tombol` menyimpan nama tiap tombol yang sedang ditekan saat ini — memeriksa `"kanan" in tombol` persis seperti memeriksa keanggotaan di set mana pun. Kalau tak ada yang relevan sedang ditekan, perbarui sekadar mengembalikan keadaannya seperti semula.',
+                id: '`keys` menyimpan nama tiap tombol yang sedang ditekan saat ini, dalam bahasa Inggris: `"right"` kanan, `"left"` kiri, `"up"` atas, `"down"` bawah. Memeriksa `"right" in keys` persis seperti memeriksa keanggotaan di set mana pun. Kalau tak ada yang relevan sedang ditekan, `update` sekadar mengembalikan keadaannya seperti semula.',
               },
               code:
                 'def update(state, keys, dt):\n    if "right" in keys:\n        state = dict(state)\n        state["x"] += 1\n    return state\n\nprint(update({"x": 5}, {"right"}, 0.1))\nprint(update({"x": 5}, set(), 0.1))',
@@ -57,10 +57,10 @@ export const module4: Module = {
               id: 'q1',
               prompt: {
                 en: 'update checks "right" in keys. keys is {"right", "up"} — both keys are held. What happens?',
-                id: 'perbarui memeriksa "kanan" in tombol. tombol adalah {"kanan", "atas"} — kedua tombol sedang ditekan. Apa yang terjadi?',
+                id: 'update memeriksa "right" in keys. keys adalah {"right", "up"} — kedua tombol sedang ditekan. Apa yang terjadi?',
               },
               options: [
-                { en: 'The check is True, since "right" is one of the members', id: 'Pemeriksaannya True, karena "kanan" salah satu anggotanya' },
+                { en: 'The check is True, since "right" is one of the members', id: 'Pemeriksaannya True, karena "right" salah satu anggotanya' },
                 { en: 'The check is False, since more than one key is held', id: 'Pemeriksaannya False, karena lebih dari satu tombol ditekan' },
                 { en: 'It raises an error', id: 'Ia melempar error' },
                 { en: 'It depends on the order the keys were pressed', id: 'Bergantung urutan tombolnya ditekan' },
@@ -97,8 +97,8 @@ export const module4: Module = {
               kind: 'order',
               id: 'o1',
               prompt: {
-                en: 'Assemble an update that increases y when "up" is held, floored at 0.',
-                id: 'Susun perbarui yang menambah y ketika "atas" ditekan, dengan batas bawah 0.',
+                en: 'Assemble an update that decreases y when "up" is held, never going below 0.',
+                id: 'Susun `update` yang mengurangi y ketika "up" ditekan, tidak pernah di bawah 0.',
               },
               lines: [
                 'def update(state, keys, dt):',
@@ -108,8 +108,8 @@ export const module4: Module = {
                 '    return state',
               ],
               explain: {
-                en: '"up" moves y toward 0 on this canvas — the floor still has to be checked with max.',
-                id: '"atas" menggerakkan y menuju 0 pada kanvas ini — batas bawahnya tetap harus diperiksa dengan max.',
+                en: 'y = 0 is the top edge of the canvas, so "up" decreases y — the floor still has to be checked with max.',
+                id: 'y = 0 ada di tepi atas kanvas, jadi "up" mengurangi y — batas bawahnya tetap harus diperiksa dengan max.',
               },
               hint: {
                 en: 'The dict copy has to happen before the key can be modified on it, and the floor check has to wrap around the whole updated expression, not stand alone.',
@@ -121,7 +121,7 @@ export const module4: Module = {
               id: 'k1',
               prompt: {
                 en: 'The state holds `n`. Write `start()` returning `{"n": 3}`. Write `update` so that holding "right" adds 1 to n, capped at 10; nothing else changes n. Write `draw` returning one text showing `str(n)`.',
-                id: 'Keadaannya menyimpan `n`. Tulis `start()` yang mengembalikan `{"n": 3}`. Tulis `update` sehingga menekan "kanan" menambah 1 ke n, dengan batas atas 10; selain itu n tak berubah. Tulis `draw` yang mengembalikan satu text menampilkan `str(n)`.',
+                id: 'Keadaannya menyimpan `n`. Tulis `start()` yang mengembalikan `{"n": 3}`. Tulis `update` sehingga menekan "right" menambah 1 ke n, dengan batas atas 10; selain itu n tak berubah. Tulis `draw` yang mengembalikan satu text menampilkan `str(n)`.',
               },
               starter:
                 'def start():\n    return {}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    return []\n',
@@ -131,7 +131,7 @@ export const module4: Module = {
                   assert: 'k = start()\nassert k.get("n") == 3, f\'start()["n"] must be 3, now: {k.get("n")}\'',
                 },
                 {
-                  name: { en: 'holding right adds 1', id: 'menekan kanan menambah 1' },
+                  name: { en: 'holding right adds 1', id: 'menekan right menambah 1' },
                   assert: 'k = update({"n": 3}, {"right"}, 0.1)\nassert k.get("n") == 4, f\'n must become 4, now: {k.get("n")}\'',
                 },
                 {
@@ -149,7 +149,7 @@ export const module4: Module = {
                 },
               ],
               hints: [
-                { en: 'state["n"] = min(10, state["n"] + 1) inside the "right" branch.', id: 'state["n"] = min(10, state["n"] + 1) di dalam cabang "kanan".' },
+                { en: 'state["n"] = min(10, state["n"] + 1) inside the "right" branch.', id: 'state["n"] = min(10, state["n"] + 1) di dalam cabang "right".' },
                 { en: "draw's text must be a string: str(n), not n by itself.", id: 'Teks pada draw harus string: str(n), bukan n begitu saja.' },
               ],
               solution:
@@ -319,9 +319,9 @@ export const module4: Module = {
         },
         requirements: [
           { en: 'The state holds `numerator` and `denominator`. `start()` returns `{"numerator": 1, "denominator": 4}`.', id: 'Keadaannya menyimpan `numerator` dan `denominator`. `start()` mengembalikan `{"numerator": 1, "denominator": 4}`.' },
-          { en: '"right" adds 1 to numerator, capped at denominator. "left" subtracts 1, floored at 0.', id: '"kanan" menambah 1 ke pembilang, dengan batas atas penyebut. "kiri" mengurangi 1, dengan batas bawah 0.' },
-          { en: '"up" adds 1 to denominator, capped at 12. "down" subtracts 1, floored at 1.', id: '"atas" menambah 1 ke penyebut, dengan batas atas 12. "bawah" mengurangi 1, dengan batas bawah 1.' },
-          { en: 'draw draws denominator segments, the first numerator of them filled — the same shape as the lesson.', id: 'draw menggambar denominator segmen, numerator pertama di antaranya terisi — bentuk yang sama seperti di pelajaran.' },
+          { en: '"right" adds 1 to numerator, capped at denominator. "left" subtracts 1, floored at 0.', id: '"right" menambah 1 ke `numerator`, dengan batas atas `denominator`. "left" mengurangi 1, dengan batas bawah 0.' },
+          { en: '"up" adds 1 to denominator, capped at 12. "down" subtracts 1, floored at 1. If the numerator is then larger than the denominator, lower it to the denominator.', id: '"up" menambah 1 ke `denominator`, dengan batas atas 12. "down" mengurangi 1, dengan batas bawah 1. Bila sesudah itu `numerator` lebih besar daripada `denominator`, turunkan ia menjadi sama dengan `denominator`.' },
+          { en: 'draw draws denominator segments, the first numerator of them filled — the same shape as the lesson.', id: 'draw menggambar `denominator` segmen, `numerator` pertama di antaranya terisi — bentuk yang sama seperti di pelajaran.' },
         ],
         starter: 'def start():\n    return {}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    return []\n',
         tests: [
@@ -330,39 +330,44 @@ export const module4: Module = {
             assert: 'k = start()\nassert k.get("numerator") == 1 and k.get("denominator") == 4, f"start() is wrong: {k}"',
           },
           {
-            name: { en: 'right raises numerator', id: 'kanan menaikkan pembilang' },
+            name: { en: 'right raises numerator', id: 'right menaikkan numerator' },
             assert: 'k = update({"numerator": 1, "denominator": 4}, {"right"}, 0.1)\nassert k.get("numerator") == 2 and k.get("denominator") == 4, f"wrong: {k}"',
           },
           {
-            name: { en: 'numerator is capped at denominator', id: 'pembilang dibatasi sampai penyebut' },
+            name: { en: 'numerator is capped at denominator', id: 'numerator dibatasi sampai denominator' },
             assert: 'k = update({"numerator": 4, "denominator": 4}, {"right"}, 0.1)\nassert k.get("numerator") == 4, f"numerator must not pass denominator, now: {k.get(\'numerator\')}"',
           },
           {
-            name: { en: 'left lowers numerator, floored at 0', id: 'kiri menurunkan pembilang, batas bawah 0' },
+            name: { en: 'left lowers numerator, floored at 0', id: 'left menurunkan numerator, batas bawah 0' },
             assert:
               'k = update({"numerator": 0, "denominator": 4}, {"left"}, 0.1)\nassert k.get("numerator") == 0, f"numerator must not go negative, now: {k.get(\'numerator\')}"\nk2 = update({"numerator": 2, "denominator": 4}, {"left"}, 0.1)\nassert k2.get("numerator") == 1, f"wrong: {k2}"',
           },
           {
-            name: { en: 'up raises denominator, capped at 12', id: 'atas menaikkan penyebut, batas atas 12' },
+            name: { en: 'up raises denominator, capped at 12', id: 'up menaikkan denominator, batas atas 12' },
             assert:
               'k = update({"numerator": 1, "denominator": 4}, {"up"}, 0.1)\nassert k.get("denominator") == 5, f"wrong: {k}"\nk2 = update({"numerator": 1, "denominator": 12}, {"up"}, 0.1)\nassert k2.get("denominator") == 12, f"denominator must not pass 12, now: {k2.get(\'denominator\')}"',
           },
           {
-            name: { en: 'down lowers denominator, floored at 1', id: 'bawah menurunkan penyebut, batas bawah 1' },
+            name: { en: 'down lowers denominator, floored at 1', id: 'down menurunkan denominator, batas bawah 1' },
             assert: 'k = update({"numerator": 1, "denominator": 1}, {"down"}, 0.1)\nassert k.get("denominator") == 1, f"denominator must not go below 1, now: {k.get(\'denominator\')}"',
           },
           {
-            name: { en: 'draw reflects the current fraction', id: 'gambar mencerminkan pecahan saat ini' },
+            name: { en: 'the numerator never ends up above the denominator', id: 'numerator tidak pernah melebihi denominator' },
+            assert: 'k = update({"numerator": 4, "denominator": 4}, {"down"}, 0.1)\nassert k.get("numerator") == 3 and k.get("denominator") == 3, f"4/4 with down must become 3/3, now: {k}"',
+          },
+          {
+            name: { en: 'draw reflects the current fraction', id: 'draw mencerminkan pecahan saat ini' },
             assert:
               'a = draw({"numerator": 3, "denominator": 5})\nassert len(a) == 5, f"must be 5 segments, now: {len(a)}"\nfilled = sum(1 for p in a if p.get("color") == "#437649")\nassert filled == 3, f"must be 3 filled segments, now: {filled}"',
           },
         ],
         hints: [
-          { en: 'Four independent if-branches in update, one per key — reuse min/max from the lesson for each cap.', id: 'Empat cabang if independen di perbarui, satu per tombol — pakai ulang min/max dari pelajaran untuk tiap batasnya.' },
+          { en: 'Four independent if-branches in update, one per key — reuse min/max from the lesson for each cap.', id: 'Empat cabang if independen di `update`, satu per tombol — pakai ulang min/max dari pelajaran untuk tiap batasnya.' },
+          { en: 'After the four branches, one more min keeps the numerator from passing the denominator.', id: 'Sesudah keempat cabang, satu min lagi menjaga numerator agar tidak melebihi denominator.' },
           { en: 'draw is exactly the loop from lesson 2, unchanged.', id: 'draw persis perulangan dari pelajaran 2, tanpa perubahan.' },
         ],
         solution:
-          'def start():\n    return {"numerator": 1, "denominator": 4}\n\ndef update(state, keys, dt):\n    state = dict(state)\n    if "right" in keys:\n        state["numerator"] = min(state["denominator"], state["numerator"] + 1)\n    if "left" in keys:\n        state["numerator"] = max(0, state["numerator"] - 1)\n    if "up" in keys:\n        state["denominator"] = min(12, state["denominator"] + 1)\n    if "down" in keys:\n        state["denominator"] = max(1, state["denominator"] - 1)\n    return state\n\ndef draw(state):\n    numerator, denominator = state["numerator"], state["denominator"]\n    commands = []\n    for i in range(denominator):\n        color = "#437649" if i < numerator else "#e5e5e5"\n        commands.append({"shape": "box", "x": 40 + i * 20, "y": 100, "w": 18, "h": 30, "color": color})\n    return commands',
+          'def start():\n    return {"numerator": 1, "denominator": 4}\n\ndef update(state, keys, dt):\n    state = dict(state)\n    if "right" in keys:\n        state["numerator"] = min(state["denominator"], state["numerator"] + 1)\n    if "left" in keys:\n        state["numerator"] = max(0, state["numerator"] - 1)\n    if "up" in keys:\n        state["denominator"] = min(12, state["denominator"] + 1)\n    if "down" in keys:\n        state["denominator"] = max(1, state["denominator"] - 1)\n    state["numerator"] = min(state["numerator"], state["denominator"])\n    return state\n\ndef draw(state):\n    numerator, denominator = state["numerator"], state["denominator"]\n    commands = []\n    for i in range(denominator):\n        color = "#437649" if i < numerator else "#e5e5e5"\n        commands.append({"shape": "box", "x": 40 + i * 20, "y": 100, "w": 18, "h": 30, "color": color})\n    return commands',
         xp: 50,
       },
     },
@@ -425,14 +430,14 @@ export const module4: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'With m=1, c=0, the point at math x=0 lands at screen (160, 120) — the exact center. Why is that not a coincidence?',
-                id: 'Dengan m=1, c=0, titik pada x matematis=0 mendarat di layar (160, 120) — tepat di tengah. Mengapa itu bukan kebetulan?',
+                en: 'With m=1, c=0, the point at math x=0 lands at screen (160, 120) — the exact center. Why does it land there?',
+                id: 'Dengan m=1, c=0, titik pada x matematis=0 mendarat di layar (160, 120) — tepat di tengah. Mengapa mendaratnya di sana?',
               },
               options: [
                 { en: 'f(0) = 0, and (0, 0) in math coordinates is exactly the screen\'s center by the formula\'s design', id: 'f(0) = 0, dan (0, 0) dalam koordinat matematis persis pusat layar menurut rancangan formulanya' },
-                { en: 'It only works for m=1', id: 'Hanya berlaku untuk m=1' },
-                { en: 'It only works for c=0', id: 'Hanya berlaku untuk c=0' },
-                { en: 'It is a coincidence', id: 'Itu memang kebetulan' },
+                { en: 'Because the slope m is 1; with m=2 the point would land elsewhere', id: 'Karena kemiringan m bernilai 1; dengan m=2 titiknya mendarat di tempat lain' },
+                { en: 'Because the first point of any line is always drawn at the center', id: 'Karena titik pertama garis mana pun selalu digambar di tengah' },
+                { en: 'It is a coincidence of these numbers', id: 'Itu kebetulan dari angka-angka ini' },
               ],
               answer: 0,
               explain: {
@@ -523,7 +528,7 @@ export const module4: Module = {
         {
           id: 'pymed-m4-s2-l2',
           title: { en: 'Changing the Slope With a Key', id: 'Mengubah Kemiringan dengan Tombol' },
-          goal: { en: 'Let right and left tilt the line.', id: 'Biarkan kanan dan kiri memiringkan garisnya.' },
+          goal: { en: 'Let right and left tilt the line.', id: 'Biarkan "right" dan "left" memiringkan garisnya.' },
           xp: 20,
           steps: [
             {
@@ -532,7 +537,7 @@ export const module4: Module = {
               title: { en: 'A key changes one number in the state', id: 'Tombol mengubah satu angka di keadaan' },
               body: {
                 en: 'Nothing about drawing the line has to change — only `m` does, by a fixed step, whenever "right" or "left" is held. The very same draw() from the last lesson keeps working, because it always reads m fresh from the state.',
-                id: 'Tak ada yang perlu berubah dari cara menggambar garisnya — hanya `m` yang berubah, sebesar langkah tetap, tiap kali "kanan" atau "kiri" ditekan. draw() yang persis sama dari pelajaran lalu tetap berjalan, karena ia selalu membaca m segar dari keadaan.',
+                id: 'Tak ada yang perlu berubah dari cara menggambar garisnya — hanya `m` yang berubah, sebesar langkah tetap, tiap kali "right" atau "left" ditekan. draw() yang persis sama dari pelajaran lalu tetap berjalan, karena ia selalu membaca m segar dari keadaan.',
               },
               code:
                 'def update(state, keys, dt):\n    state = dict(state)\n    if "right" in keys:\n        state["m"] += 0.5\n    if "left" in keys:\n        state["m"] -= 0.5\n    return state\n\nprint(update({"m": 1, "c": 0}, {"right"}, 0.1))',
@@ -544,7 +549,7 @@ export const module4: Module = {
               title: { en: 'Two keys, two directions, one variable', id: 'Dua tombol, dua arah, satu variabel' },
               body: {
                 en: 'right and left each check independently — both can theoretically be held at once, in which case they cancel out, which is a perfectly reasonable thing for opposite keys to do.',
-                id: 'kanan dan kiri masing-masing diperiksa secara independen — keduanya bisa saja ditekan bersamaan, yang membuat efeknya saling meniadakan, dan itu wajar saja untuk sepasang tombol yang berlawanan.',
+                id: '"right" dan "left" masing-masing diperiksa secara independen — keduanya bisa saja ditekan bersamaan, yang membuat efeknya saling meniadakan, dan itu wajar saja untuk sepasang tombol yang berlawanan.',
               },
               code:
                 'def update(state, keys, dt):\n    state = dict(state)\n    if "right" in keys:\n        state["m"] += 0.5\n    if "left" in keys:\n        state["m"] -= 0.5\n    return state\n\nprint(update({"m": 2, "c": 0}, {"right", "left"}, 0.1))',
@@ -555,7 +560,7 @@ export const module4: Module = {
               id: 'q1',
               prompt: {
                 en: 'm starts at 2 and "left" is held for one call to update. What is m afterward?',
-                id: 'm mulai dari 2 dan "kiri" ditekan untuk satu pemanggilan perbarui. Berapa m setelahnya?',
+                id: 'm mulai dari 2 dan "left" ditekan untuk satu pemanggilan update. Berapa m setelahnya?',
               },
               options: [
                 { en: '1.5', id: '1.5' },
@@ -566,11 +571,11 @@ export const module4: Module = {
               answer: 0,
               explain: {
                 en: '"left" subtracts 0.5 — 2 minus 0.5 is 1.5.',
-                id: '"kiri" mengurangi 0.5 — 2 dikurangi 0.5 adalah 1.5.',
+                id: '"left" mengurangi 0.5 — 2 dikurangi 0.5 adalah 1.5.',
               },
               hint: {
                 en: "Apply the update rule for \"left\" directly to the starting value of m, the same way the concept code does it.",
-                id: 'Terapkan aturan pembaruan untuk "kiri" langsung ke nilai awal m, dengan cara yang sama seperti kode konsepnya.',
+                id: 'Terapkan aturan pembaruan untuk "left" langsung ke nilai awal m, dengan cara yang sama seperti kode konsepnya.',
               },
             },
             {
@@ -584,7 +589,7 @@ export const module4: Module = {
               blanks: ['"left"'],
               explain: {
                 en: 'Decreasing is what "left" does, matching how it lowers x elsewhere in this course.',
-                id: 'Mengurangi adalah yang dilakukan "kiri", selaras dengan bagaimana ia menurunkan x di tempat lain di kursus ini.',
+                id: 'Mengurangi adalah yang dilakukan "left", selaras dengan bagaimana ia menurunkan x di tempat lain di kursus ini.',
               },
               hint: {
                 en: 'You are checking for the key that should trigger a decrease — which key name does that by this course\'s convention?',
@@ -596,7 +601,7 @@ export const module4: Module = {
               id: 'o1',
               prompt: {
                 en: 'Assemble an update that changes c instead of m, with up/down.',
-                id: 'Susun perbarui yang mengubah c alih-alih m, dengan atas/bawah.',
+                id: 'Susun `update` yang mengubah c alih-alih m, dengan "up"/"down".',
               },
               lines: [
                 'def update(state, keys, dt):',
@@ -613,7 +618,7 @@ export const module4: Module = {
               },
               hint: {
                 en: 'The dict has to be copied before either key\'s branch can modify a field on it, and each `if` stands independently, the same shape as the m/right/left version.',
-                id: 'Dict-nya harus disalin dulu sebelum cabang tombol mana pun bisa mengubah field di dalamnya, dan tiap `if` berdiri independen, bentuk yang sama seperti versi m/kanan/kiri.',
+                id: 'Dict-nya harus disalin dulu sebelum cabang tombol mana pun bisa mengubah field di dalamnya, dan tiap `if` berdiri independen, bentuk yang sama seperti versi m/right/left.',
               },
             },
             {
@@ -621,17 +626,17 @@ export const module4: Module = {
               id: 'k1',
               prompt: {
                 en: 'The state holds `m` and `c` as in the last lesson. Write `update` so "right" adds 0.5 to m and "left" subtracts 0.5 — nothing else changes. Reuse `start()` and `draw` from the last lesson unchanged.',
-                id: 'Keadaannya menyimpan `m` dan `c` seperti pada pelajaran lalu. Tulis `update` sehingga "kanan" menambah 0.5 ke m dan "kiri" mengurangi 0.5 — selain itu tak berubah. Pakai ulang `start()` dan `draw` dari pelajaran lalu tanpa perubahan.',
+                id: 'Keadaannya menyimpan `m` dan `c` seperti pada pelajaran lalu. Tulis `update` sehingga "right" menambah 0.5 ke m dan "left" mengurangi 0.5 — selain itu tak berubah. Pakai ulang `start()` dan `draw` dari pelajaran lalu tanpa perubahan.',
               },
               starter:
                 'def start():\n    return {"m": 1, "c": 0}\n\ndef update(state, keys, dt):\n    return state\n\ndef draw(state):\n    m, c = state["m"], state["c"]\n    points_x = [-3, 0, 3]\n    points = []\n    for x in points_x:\n        y = m * x + c\n        points.append((160 + x * 20, 120 - y * 20))\n    commands = []\n    for i in range(len(points) - 1):\n        x1, y1 = points[i]\n        x2, y2 = points[i + 1]\n        commands.append({"shape": "line", "x1": x1, "y1": y1, "x2": x2, "y2": y2, "thickness": 2})\n    return commands\n',
               tests: [
                 {
-                  name: { en: 'right raises m by 0.5', id: 'kanan menaikkan m sebesar 0.5' },
+                  name: { en: 'right raises m by 0.5', id: 'right menaikkan m sebesar 0.5' },
                   assert: 'k = update({"m": 1, "c": 0}, {"right"}, 0.1)\nassert abs(k.get("m") - 1.5) < 0.0001 and k.get("c") == 0, f"wrong: {k}"',
                 },
                 {
-                  name: { en: 'left lowers m by 0.5', id: 'kiri menurunkan m sebesar 0.5' },
+                  name: { en: 'left lowers m by 0.5', id: 'left menurunkan m sebesar 0.5' },
                   assert: 'k = update({"m": 1, "c": 0}, {"left"}, 0.1)\nassert abs(k.get("m") - 0.5) < 0.0001, f"wrong: {k}"',
                 },
                 {
@@ -639,7 +644,7 @@ export const module4: Module = {
                   assert: 'k = update({"m": 2, "c": 0}, {"right", "left"}, 0.1)\nassert abs(k.get("m") - 2) < 0.0001, f"wrong: {k}"',
                 },
                 {
-                  name: { en: 'c is never touched by right/left', id: 'c tak pernah disentuh kanan/kiri' },
+                  name: { en: 'c is never touched by right/left', id: 'c tak pernah disentuh right/left' },
                   assert: 'k = update({"m": 1, "c": 3}, {"right"}, 0.1)\nassert k.get("c") == 3, f"c should not change, now: {k.get(\'c\')}"',
                 },
                 {
@@ -662,12 +667,12 @@ export const module4: Module = {
         title: { en: 'Interactive Function Plot', id: 'Peraga Grafik Fungsi Interaktif' },
         brief: {
           en: 'Combine both lessons: right/left tilt the line, up/down shift it, and draw always reflects both.',
-          id: 'Gabungkan kedua pelajaran: kanan/kiri memiringkan garisnya, atas/bawah menggesernya, dan gambar selalu mencerminkan keduanya.',
+          id: 'Gabungkan kedua pelajaran: "right"/"left" memiringkan garisnya, "up"/"down" menggesernya, dan `draw` selalu mencerminkan keduanya.',
         },
         requirements: [
           { en: 'The state holds `m` and `c`. `start()` returns `{"m": 1, "c": 0}`.', id: 'Keadaannya menyimpan `m` dan `c`. `start()` mengembalikan `{"m": 1, "c": 0}`.' },
-          { en: '"right" adds 0.5 to m, "left" subtracts 0.5.', id: '"kanan" menambah 0.5 ke m, "kiri" mengurangi 0.5.' },
-          { en: '"up" adds 1 to c, "down" subtracts 1.', id: '"atas" menambah 1 ke c, "bawah" mengurangi 1.' },
+          { en: '"right" adds 0.5 to m, "left" subtracts 0.5.', id: '"right" menambah 0.5 ke m, "left" mengurangi 0.5.' },
+          { en: '"up" adds 1 to c, "down" subtracts 1.', id: '"up" menambah 1 ke c, "down" mengurangi 1.' },
           { en: 'draw draws the two connected line segments exactly as module 4\'s lessons (sampling x = -3, 0, 3).', id: 'draw menggambar dua ruas garis tersambung persis seperti pelajaran modul 4 (mencuplik x = -3, 0, 3).' },
         ],
         starter:
@@ -678,19 +683,19 @@ export const module4: Module = {
             assert: 'k = start()\nassert k.get("m") == 1 and k.get("c") == 0, f"start() is wrong: {k}"',
           },
           {
-            name: { en: 'right raises m by 0.5', id: 'kanan menaikkan m sebesar 0.5' },
+            name: { en: 'right raises m by 0.5', id: 'right menaikkan m sebesar 0.5' },
             assert: 'k = update({"m": 1, "c": 0}, {"right"}, 0.1)\nassert abs(k.get("m") - 1.5) < 0.0001 and k.get("c") == 0, f"wrong: {k}"',
           },
           {
-            name: { en: 'left lowers m by 0.5', id: 'kiri menurunkan m sebesar 0.5' },
+            name: { en: 'left lowers m by 0.5', id: 'left menurunkan m sebesar 0.5' },
             assert: 'k = update({"m": 1, "c": 0}, {"left"}, 0.1)\nassert abs(k.get("m") - 0.5) < 0.0001, f"wrong: {k}"',
           },
           {
-            name: { en: 'up raises c by 1', id: 'atas menaikkan c sebesar 1' },
+            name: { en: 'up raises c by 1', id: 'up menaikkan c sebesar 1' },
             assert: 'k = update({"m": 1, "c": 0}, {"up"}, 0.1)\nassert k.get("c") == 1 and abs(k.get("m") - 1) < 0.0001, f"wrong: {k}"',
           },
           {
-            name: { en: 'down lowers c by 1', id: 'bawah menurunkan c sebesar 1' },
+            name: { en: 'down lowers c by 1', id: 'down menurunkan c sebesar 1' },
             assert: 'k = update({"m": 1, "c": 0}, {"down"}, 0.1)\nassert k.get("c") == -1, f"wrong: {k}"',
           },
           {
@@ -699,13 +704,13 @@ export const module4: Module = {
               'k = update({"m": 1, "c": 0}, {"right", "up"}, 0.1)\nassert abs(k.get("m") - 1.5) < 0.0001 and k.get("c") == 1, f"wrong: {k}"',
           },
           {
-            name: { en: 'draw reflects a shifted, tilted line', id: 'gambar mencerminkan garis yang bergeser dan miring' },
+            name: { en: 'draw reflects a shifted, tilted line', id: 'draw mencerminkan garis yang bergeser dan miring' },
             assert:
               'a = draw({"m": 0, "c": 2})\nassert len(a) == 2, f"must be 2 line segments, now: {len(a)}"\npoints = {(a[0]["x1"], a[0]["y1"]), (a[0]["x2"], a[0]["y2"]), (a[1]["x2"], a[1]["y2"])}\nassert (160, 80) in points, f"with m=0, c=2, the line must pass through (160, 80), points present: {points}"',
           },
         ],
         hints: [
-          { en: 'Four independent if-checks in update — two for m, two for c.', id: 'Empat pemeriksaan if independen di perbarui — dua untuk m, dua untuk c.' },
+          { en: 'Four independent if-checks in update — two for m, two for c.', id: 'Empat pemeriksaan if independen di `update` — dua untuk m, dua untuk c.' },
           { en: 'draw is unchanged from the lessons — it already reads both m and c from the state.', id: 'draw tak berubah dari pelajaran — ia sudah membaca m maupun c dari keadaan.' },
         ],
         solution:

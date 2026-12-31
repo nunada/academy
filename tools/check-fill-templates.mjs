@@ -5,7 +5,8 @@
 // square root, an exponent, a matrix or \begin..\end block, or a $..$ pair in a sentence — is not, and
 // leaves broken TeX on both sides of the box ("\sqrt{" and "}").
 // Rewrite such a template so the blank is at the top level (e.g. "x^{___}" → ask for the exponent in a
-// sentence, or write the step so the box is not inside the group). Exit 1 on problems.
+// sentence, or write the step so the box is not inside the group).
+// It also tests how a code blank is marked (src/lib/codeblank.ts). Exit 1 on problems.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -27,6 +28,7 @@ fs.writeFileSync(
   [
     ...courses.map((c) => `export { modules as ${c.replace(/-/g, '_')} } from '${q(`src/content/${c}/index.ts`)}'`),
     `export { parseFillTemplate, brokenPieces, countBlanks } from '${q('src/lib/fillTemplate.ts')}'`,
+    `export { sameCode } from '${q('src/lib/codeblank.ts')}'`,
   ].join('\n'),
 )
 const out = path.join(tmp, 'e.mjs')
@@ -54,6 +56,17 @@ function problems(template, math, blankCount) {
   return found
 }
 
+// what a code blank forgives, and what it must not
+for (const [typed, want, ok] of [
+  [' print ', 'print', true], ['Print', 'print', false], ["'city'", '"city"', true], ['“city”', '"city"', true],
+  ['"City"', '"city"', false], ['" city"', '"city"', false], ["state['name']", 'state["name"]', true],
+  ['{ 1.5,2.5, 3.5 }', '{1.5, 2.5, 3.5}', true], ['[ 2 ]', '[2]', true], ['group  by', 'GROUP BY', true],
+  ['groupby', 'GROUP BY', false], ['from', 'FROM', true], ['t', 'T', false], ['<t>', '<T>', false],
+  ['FF', 'ff', true], ['> =', '>=', false], ['', 'n', false],
+]) {
+  if (mod.sameCode(typed, want) !== ok) { bad++; console.log(`sameCode(${typed}, ${want}) should be ${ok}`) }
+}
+
 for (const c of courses) {
   for (const m of mod[c.replace(/-/g, '_')]) {
     for (const s of m.submodules) {
@@ -65,6 +78,10 @@ for (const c of courses) {
             const answers = isLoc(st.blanks) ? st.blanks[lang] : st.blanks
             if (typeof t !== 'string' || !t.includes('___')) continue
             checked++
+            if (!st.math && ['cpp', 'sql'].includes(c) && answers.some((a) => /["']/.test(a))) {
+              bad++
+              console.log(`${c}/${l.id}/${st.id}(${lang}): a blank holds quotes, and codeblank.ts takes ' for "`)
+            }
             for (const msg of problems(t, !!st.math, answers.length)) {
               bad++
               console.log(`${c}/${l.id}/${st.id}(${lang}): ${msg}: ${t.slice(0, 90)}`)

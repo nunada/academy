@@ -103,7 +103,7 @@ export const module4: Module = {
               kind: 'cpp',
               id: 'w1',
               prompt: {
-                en: 'Write `int area(int p, int l)` returning the area of a rectangle, then use it to print the area of an 8 by 5 rectangle.',
+                en: 'Write `int area(int w, int h)` returning the area of a rectangle, then use it to print the area of an 8 by 5 rectangle.',
                 id: 'Tulis `int luas(int p, int l)` yang mengembalikan luas persegi panjang, lalu pakai untuk mencetak luas persegi panjang berukuran 8 kali 5.',
               },
               starter: {
@@ -112,11 +112,11 @@ export const module4: Module = {
               },
               tests: [{ name: { en: '8 x 5 → 40', id: '8 x 5 → 40' }, expectOutput: '40' }],
               hints: [
-                { en: 'int area(int p, int l) { return p * l; }', id: 'int luas(int p, int l) { return p * l; }' },
+                { en: 'int area(int w, int h) { return w * h; }', id: 'int luas(int p, int l) { return p * l; }' },
                 { en: 'cout << area(8, 5) << endl;', id: 'cout << luas(8, 5) << endl;' },
               ],
               solution: {
-                en: '#include <iostream>\nusing namespace std;\n\nint area(int p, int l) {\n    return p * l;\n}\n\nint main() {\n    cout << area(8, 5) << endl;\n    return 0;\n}',
+                en: '#include <iostream>\nusing namespace std;\n\nint area(int w, int h) {\n    return w * h;\n}\n\nint main() {\n    cout << area(8, 5) << endl;\n    return 0;\n}',
                 id: '#include <iostream>\nusing namespace std;\n\nint luas(int p, int l) {\n    return p * l;\n}\n\nint main() {\n    cout << luas(8, 5) << endl;\n    return 0;\n}',
               },
             },
@@ -243,10 +243,10 @@ export const module4: Module = {
             {
               kind: 'concept',
               id: 'c2',
-              title: { en: 'A change inside the function stays outside it', id: 'Perubahan di dalam fungsi tetap ada di luarnya' },
+              title: { en: 'A change inside the function shows outside it', id: 'Perubahan di dalam fungsi terlihat juga di luarnya' },
               body: {
                 en: 'This is different from an `int` parameter, which the function only ever gets a copy of. An array parameter reaches the same boxes the caller has — so writing to `arr[i]` inside the function really does change the caller\'s array.',
-                id: 'Ini berbeda dari parameter `int`, yang hanya pernah diberi salinan oleh fungsinya. Parameter array menjangkau kotak yang sama yang dimiliki pemanggil — jadi menulis ke `arr[i]` di dalam fungsi benar-benar mengubah array milik pemanggil.',
+                id: 'Ini berbeda dari parameter `int`, yang hanya diterima fungsinya sebagai salinan. Parameter array menjangkau kotak yang sama yang dimiliki pemanggil — jadi menulis ke `arr[i]` di dalam fungsi benar-benar mengubah array milik pemanggil.',
               },
               code: {
                 en: '#include <iostream>\nusing namespace std;\n\nvoid doubleValues(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        arr[i] = arr[i] * 2;\n    }\n}\n\nint main() {\n    int values[3] = {1, 2, 3};\n    doubleValues(values, 3);\n    for (int i = 0; i < 3; i++) cout << values[i] << " ";\n    cout << endl;\n    return 0;\n}',
@@ -379,7 +379,7 @@ export const module4: Module = {
               id: 'c1',
               title: { en: 'Every variable lives somewhere', id: 'Setiap variabel hidup di suatu tempat' },
               body: {
-                en: 'A variable is a value sitting in memory, and `&nama` asks for the address it sits at rather than the value itself. A pointer variable, declared with a `*` after its type, is built to hold exactly that kind of address.',
+                en: 'A variable is a value sitting in memory, and `&name` asks for the address it sits at rather than the value itself. A pointer variable, declared with a `*` after its type, is built to hold exactly that kind of address.',
                 id: 'Variabel adalah sebuah nilai yang duduk di memori, dan `&nama` meminta alamat tempatnya duduk, bukan nilainya sendiri. Variabel pointer, dideklarasikan dengan `*` setelah tipenya, dibangun untuk menyimpan persis alamat semacam itu.',
               },
               figure: {
@@ -500,6 +500,7 @@ export const module4: Module = {
                 id: 'Sebuah fungsi biasanya bekerja pada salinan dari apa yang diberikan padanya — mengubah parameter di dalam fungsi tak pernah menjangkau variabel milik pemanggil sendiri. Ini mudah dilihat dengan mencoba menukar dua angka dengan cara biasa, dan menyaksikannya gagal.',
               },
               figure: {
+                labelsId: { 'a (copy)': 'a (salinan)', 'b (copy)': 'b (salinan)', 'copied in': 'disalin' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 13],
@@ -533,6 +534,7 @@ export const module4: Module = {
                 id: 'Berikan fungsinya alamat-alamatnya, dengan `int *a`, dan `*a` di dalamnya menjangkau langsung balik ke variabel milik pemanggil. Kini pertukarannya benar-benar terjadi di tempat yang seharusnya.',
               },
               figure: {
+                labelsId: { 'a (points at x)': 'a (menunjuk x)', 'b (points at y)': 'b (menunjuk y)' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 13],
@@ -659,7 +661,7 @@ export const module4: Module = {
                 ],
                 caption: {
                   en: 'arr never carries the array around — it holds only the address of the first box, values[0]; arr[i] steps that many boxes further along the same row.',
-                  id: 'arr tak pernah membawa array itu sekeliling — ia hanya menyimpan alamat kotak pertama, nilai[0]; arr[i] melangkah sejauh itu ke kotak lebih jauh di baris yang sama.',
+                  id: 'arr tak pernah membawa seluruh array-nya — ia hanya menyimpan alamat kotak pertama, nilai[0]; arr[i] melangkah sejauh itu ke kotak lebih jauh di baris yang sama.',
                 },
               },
               code: {

@@ -540,7 +540,7 @@ export const module3: Module = {
           id: 'Semua yang sudah ada dalam satu game: tiga nyawa, sesaat keringanan, dan dunia yang makin sulit selama kamu bertahan.',
         },
         requirements: [
-          { en: '`start()` returns `{"x": 152.0, "blocks": [], "i": 0, "remaining": 0.0, "time": 0.0, "lives": 3, "mercy": 0.0}`.', id: '`start()` mengembalikan `{"x": 152.0, "balok": [], "i": 0, "sisa": 0.0, "waktu": 0.0, "nyawa": 3, "kebal": 0.0}`.' },
+          { en: '`start()` returns `{"x": 152.0, "blocks": [], "i": 0, "remaining": 0.0, "time": 0.0, "lives": 3, "mercy": 0.0}`.', id: '`start()` mengembalikan `{"x": 152.0, "blocks": [], "i": 0, "remaining": 0.0, "time": 0.0, "lives": 3, "mercy": 0.0}`: balok, sisa waktu ke balok berikutnya, waktu bertahan, nyawa, dan sisa waktu kebal.' },
           { en: '`spawn_delay(time)` is `0.9 - time * 0.02`, never below `0.3`.', id: '`spawn_delay(time)` adalah `0.9 - time * 0.02`, tak pernah di bawah `0.3`.' },
           { en: '`speed(time)` is `110 + time * 3`, never above `260` — the blocks fall faster as well as more often.', id: '`speed(time)` adalah `110 + time * 3`, tak pernah di atas `260` — baloknya jatuh lebih cepat sekaligus lebih sering.' },
           { en: 'The clock only runs while `lives` is above zero. When it reaches zero the game is over and nothing moves any more.', id: 'Jamnya hanya berjalan selagi `lives` di atas nol. Ketika ia mencapai nol permainannya usai dan tak ada lagi yang bergerak.' },

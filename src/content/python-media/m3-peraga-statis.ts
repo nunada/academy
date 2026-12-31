@@ -93,8 +93,8 @@ export const module3: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Complete the label so its text comes from the state, not a fixed string.',
-                id: 'Lengkapi labelnya agar teksnya berasal dari keadaan, bukan string tetap.',
+                en: 'Complete the label so its text is the value stored under the key `name` in the state, not a fixed string.',
+                id: 'Lengkapi labelnya agar teksnya adalah nilai yang tersimpan dengan kunci `name` pada keadaan, bukan string tetap.',
               },
               template:
                 'def draw(state):\n    return [\n        {"shape": "text", "x": 10, "y": 10, "text": ___, "size": 12},\n    ]',
@@ -193,6 +193,7 @@ export const module3: Module = {
                 id: 'Pilih satu sudut sebagai titik asal `(x, y)`, lalu kedua sudut lain mengikuti dari panjang kedua sisi siku: `(x + base, y)` di sepanjang alas, `(x, y - height)` tegak ke atas — ke atas, jadi y-nya lebih kecil, bukan lebih besar.',
               },
               figure: {
+                labelsId: { hypotenuse: 'sisi miring' },
                 dim: 2,
                 ticks: true,
                 xSpan: [-1, 5],

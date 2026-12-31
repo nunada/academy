@@ -59,14 +59,14 @@ export const module1: Module = {
               },
               code: {
                 en:
-                  'const name = "Nunada";   // string, without being told\n' +
-                  'const year = 2024;       // number\n\n' +
+                  'let name = "Nunada";     // string, without being told\n' +
+                  'let year = 2024;         // number\n\n' +
                   "function greet(name) {   // ...but this one? TypeScript can't guess.\n" +
                   '  return "Hello, " + name;\n' +
                   '}',
                 id:
-                  'const nama = "Nunada";   // string, tanpa diberi tahu\n' +
-                  'const tahun = 2024;      // number\n\n' +
+                  'let nama = "Nunada";     // string, tanpa diberi tahu\n' +
+                  'let tahun = 2024;        // number\n\n' +
                   'function sapa(nama) {    // ...tapi yang ini? TypeScript tidak bisa menebak.\n' +
                   '  return "Halo, " + nama;\n' +
                   '}',
@@ -127,7 +127,7 @@ export const module1: Module = {
               },
               template: {
                 en: 'function double(n: ___): ___ {\n  return n * 2;\n}',
-                id: 'function dua(n: ___): ___ {\n  return n * 2;\n}',
+                id: 'function gandakan(n: ___): ___ {\n  return n * 2;\n}',
               },
               blanks: ['number', 'number'],
               explain: {
@@ -203,7 +203,7 @@ export const module1: Module = {
               hints: [
                 { en: 'The compiler is complaining about the parameter, not the body.', id: 'Kompilernya mengeluhkan parameternya, bukan isi fungsinya.' },
                 { en: 'The annotation goes right after the name: `name: string`.', id: 'Keterangannya ditulis tepat setelah namanya: `nama: string`.' },
-                { en: 'The return type goes after the brackets: `function greet(name: string): string`.', id: 'Tipe kembaliannya ditulis setelah kurungnya: `function sapa(nama: string): string`.' },
+                { en: 'The return type goes after the parentheses: `function greet(name: string): string`.', id: 'Tipe kembaliannya ditulis setelah kurungnya: `function sapa(nama: string): string`.' },
               ],
               solution: {
                 en: 'function greet(name: string): string {\n  return `Hello, ${name}!`;\n}',
@@ -313,7 +313,7 @@ export const module1: Module = {
               id: 'o1',
               prompt: {
                 en: 'Assemble a function with one required and one defaulted parameter.',
-                id: 'Susun fungsi dengan satu parameter wajib dan satu berpilai bawaan.',
+                id: 'Susun fungsi dengan satu parameter wajib dan satu bernilai bawaan.',
               },
               lines: {
                 en: [
@@ -578,7 +578,7 @@ export const module1: Module = {
           { en: 'The starter has no annotations at all, so it does not compile. Read the errors — they name the parameter.', id: 'Kode awalnya sama sekali tak punya keterangan tipe, jadi ia tak bisa dikompilasi. Baca error-nya — ia menyebut parameternya.' },
           { en: 'Height in cm becomes meters: height / 100.', id: 'Tinggi dalam cm menjadi meter: tinggi / 100.' },
           { en: 'One decimal place: Math.round(x * 10) / 10.', id: 'Satu angka desimal: Math.round(x * 10) / 10.' },
-          { en: 'The bands are open at the bottom and closed at the top: below 18.5 is Underweight, and 18.5 itself is already Normal.', id: 'Rentangnya terbuka di bawah dan tertutup di atas: di bawah 18,5 itu Kurus, dan 18,5 sendiri sudah Normal.' },
+          { en: 'Each band includes its lower limit and leaves out its upper one: below 18.5 is Underweight, and 18.5 itself is already Normal.', id: 'Tiap rentang memuat batas bawahnya dan tidak memuat batas atasnya: di bawah 18,5 itu Kurus, dan 18,5 sendiri sudah Normal.' },
         ],
         solution: {
           en:

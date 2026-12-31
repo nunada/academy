@@ -746,8 +746,8 @@ export const module1: Module = {
               kind: 'game',
               id: 'g1',
               prompt: {
-                en: 'A 20 by 20 player in `#24463d`, starting at the center of the field, moving at **120 pixels per second** in whichever directions are held. It may leave the field for now.',
-                id: 'Pemain 20 kali 20 berwarna `#24463d`, mulai di tengah lapangan, bergerak **120 piksel per detik** ke arah mana pun yang sedang ditekan. Untuk sekarang ia boleh keluar lapangan.',
+                en: 'A 20 by 20 player in `#24463d`, starting at the center of the field (`x` 160, `y` 120), moving at **120 pixels per second** in whichever directions are held. It may leave the field for now.',
+                id: 'Pemain 20 kali 20 berwarna `#24463d`, mulai di tengah lapangan (`x` 160, `y` 120), bergerak **120 piksel per detik** ke arah mana pun yang sedang ditekan. Untuk sekarang ia boleh keluar lapangan.',
               },
               starter:
                 'SPEED = 120\n\n' +

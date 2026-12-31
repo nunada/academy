@@ -29,7 +29,7 @@ export const module5: Module = {
               id: 'c1',
               title: { en: 'Defining is not running', id: 'Mendefinisikan bukan menjalankan' },
               body: {
-                en: '`def` only **describes** the work. Nothing happens until you call the name with brackets — and you may call it as often as you like.',
+                en: '`def` only **describes** the work. Nothing happens until you call the name with parentheses — and you may call it as often as you like.',
                 id: '`def` hanya **menjelaskan** pekerjaannya. Tidak ada yang terjadi sampai kamu memanggil namanya dengan kurung — dan kamu boleh memanggilnya sesering yang kamu mau.',
               },
               code: {
@@ -43,7 +43,7 @@ export const module5: Module = {
               id: 'c2',
               title: { en: 'Parameters carry values in', id: 'Parameter membawa nilai masuk' },
               body: {
-                en: 'Names inside the brackets are placeholders. Whatever you pass at call time lands in them.',
+                en: 'Names inside the parentheses are placeholders. Whatever you pass at call time lands in them.',
                 id: 'Nama di dalam kurung adalah tempat kosong. Apa pun yang kamu berikan saat memanggil akan masuk ke sana.',
               },
               code: {
@@ -77,13 +77,13 @@ export const module5: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Define a function `area` taking `p` and `l`, then call it.',
+                en: 'Define a function `area` taking `l` and `w`, then call it.',
                 id: 'Definisikan fungsi `luas` yang menerima `p` dan `l`, lalu panggil.',
               },
-              template: { en: '___ area(p, l):\n    print(p * l)\n\n___(4, 5)', id: '___ luas(p, l):\n    print(p * l)\n\n___(4, 5)' },
+              template: { en: '___ area(l, w):\n    print(l * w)\n\n___(4, 5)', id: '___ luas(p, l):\n    print(p * l)\n\n___(4, 5)' },
               blanks: { en: ['def', 'area'], id: ['def', 'luas'] },
               explain: {
-                en: 'def introduces the definition; the bare name with brackets calls it.',
+                en: 'def introduces the definition; the bare name with parentheses calls it.',
                 id: 'def memperkenalkan definisinya; nama polos dengan kurung memanggilnya.',
               },
               hint: {
@@ -140,7 +140,7 @@ export const module5: Module = {
                 id: 'Fungsi yang mencetak adalah jalan buntu — kamu tak bisa mengolah angkanya. Fungsi yang `return` menyerahkan nilainya kembali sehingga bisa kamu simpan, tambahkan, atau cetak nanti.',
               },
               code: {
-                en: 'def area(p, l):\n    return p * l\n\nresult = area(4, 5)\nprint(result + 10)',
+                en: 'def area(l, w):\n    return l * w\n\nresult = area(4, 5)\nprint(result + 10)',
                 id: 'def luas(p, l):\n    return p * l\n\nhasil = luas(4, 5)\nprint(hasil + 10)',
               },
               output: '30',
@@ -441,6 +441,7 @@ export const module5: Module = {
                 id: 'Variabel yang dibuat di dalam fungsi lenyap saat fungsi berakhir. Keterpisahan itu justru keunggulan — dua fungsi bisa sama-sama memakai `i` tanpa pernah bentrok.',
               },
               figure: {
+                labelsId: { 'calculate()': 'hitung()', 'outside: NameError': 'di luar: NameError' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -452,7 +453,7 @@ export const module5: Module = {
                 ],
                 caption: {
                   en: 'total lives only inside calculate()\'s box — the moment the function ends, it is gone. Outside, that name never existed.',
-                  id: 'total hanya hidup di dalam kotak calculate() — begitu fungsinya berakhir, ia lenyap. Di luar, nama itu tak pernah ada.',
+                  id: 'total hanya hidup di dalam kotak hitung() — begitu fungsinya berakhir, ia lenyap. Di luar, nama itu tak pernah ada.',
                 },
                 height: 260,
               },

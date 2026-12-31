@@ -243,7 +243,7 @@ export const module3: Module = {
               },
               hints: [
                 { en: 'The starter compiles. What it does not do is remember what it was given.', id: 'Kode awalnya lolos kompilasi. Yang tidak ia lakukan adalah mengingat apa yang tadi diberikan padanya.' },
-                { en: 'Declare `<T>` after the function name, before the round brackets.', id: 'Deklarasikan `<T>` setelah nama fungsinya, sebelum kurung bulatnya.' },
+                { en: 'Declare `<T>` after the function name, before the parentheses.', id: 'Deklarasikan `<T>` setelah nama fungsinya, sebelum kurung bulatnya.' },
                 { en: 'findById needs a constraint, because it reads `.id` inside: `<T extends { id: number }>`.', id: 'cariId butuh batasan, karena ia membaca `.id` di dalamnya: `<T extends { id: number }>`.' },
               ],
               solution: {
@@ -303,16 +303,18 @@ export const module3: Module = {
                   'type Result<T> =\n' +
                   '  | { ok: true; data: T }\n' +
                   '  | { ok: false; message: string };\n\n' +
-                  'const h: Result<number> = { ok: true, data: 7 };\n\n' +
-                  "h.data;            // Property 'data' does not exist on type 'Result<number>'.\n" +
-                  'if (h.ok) h.data;  // fine',
+                  'function show(r: Result<number>) {\n' +
+                  "  r.data;            // Property 'data' does not exist on type 'Result<number>'.\n" +
+                  '  if (r.ok) r.data;  // fine\n' +
+                  '}',
                 id:
                   'type Hasil<T> =\n' +
                   '  | { ok: true; data: T }\n' +
                   '  | { ok: false; pesan: string };\n\n' +
-                  'const h: Hasil<number> = { ok: true, data: 7 };\n\n' +
-                  "h.data;            // Property 'data' does not exist on type 'Hasil<number>'.\n" +
-                  'if (h.ok) h.data;  // baik',
+                  'function tampilkan(h: Hasil<number>) {\n' +
+                  "  h.data;            // Property 'data' does not exist on type 'Hasil<number>'.\n" +
+                  '  if (h.ok) h.data;  // baik\n' +
+                  '}',
               },
             },
             {
@@ -320,19 +322,21 @@ export const module3: Module = {
               id: 'c3',
               title: { en: 'Record for a keyed collection', id: 'Record untuk koleksi berkunci' },
               body: {
-                en: '`Record<K, V>` is an object used as a lookup: every key of type K maps to a value of type V. `Record<string, number>` is "any string name, always a number" — a dictionary whose values are all checked, unlike a plain object where each key is its own little surprise.',
-                id: '`Record<K, V>` adalah objek yang dipakai sebagai tabel pencarian: tiap kunci bertipe K memetakan ke nilai bertipe V. `Record<string, number>` berarti "nama string apa pun, selalu berupa angka" — kamus yang semua nilainya terperiksa, tak seperti objek biasa yang tiap kuncinya jadi kejutan kecil sendiri.',
+                en: '`Record<K, V>` is an object used as a lookup: every key of type K maps to a value of type V. `Record<string, number>` is "any string name, always a number" — a dictionary whose values are all checked. One thing it does not check: with `string` keys, a key that was never stored is still typed `number`, though its value is `undefined`. Test with `in` first when a key may be missing.',
+                id: '`Record<K, V>` adalah objek yang dipakai sebagai tabel pencarian: tiap kunci bertipe K memetakan ke nilai bertipe V. `Record<string, number>` berarti "nama string apa pun, selalu berupa angka" — kamus yang semua nilainya terperiksa. Satu hal yang tidak ia periksa: dengan kunci `string`, kunci yang tak pernah disimpan tetap bertipe `number`, padahal nilainya `undefined`. Uji dulu dengan `in` bila sebuah kunci mungkin tidak ada.',
               },
               code: {
                 en:
                   'const stock: Record<string, number> = { pencil: 40, marker: 0 };\n' +
-                  'stock.pencil.toFixed(0);   // safe: the value is a number\n\n' +
+                  'stock.pencil.toFixed(0);   // the value is a number\n' +
+                  'if ("eraser" in stock) stock.eraser.toFixed(0);   // may be missing: check\n\n' +
                   'type Size = "small" | "large";\n' +
                   'const cost: Record<Size, number> = { small: 0, large: 10000 };\n' +
                   '// leaving out one of the keys is an error',
                 id:
                   'const stok: Record<string, number> = { pensil: 40, spidol: 0 };\n' +
-                  'stok.pensil.toFixed(0);   // aman: nilainya number\n\n' +
+                  'stok.pensil.toFixed(0);   // nilainya number\n' +
+                  'if ("penghapus" in stok) stok.penghapus.toFixed(0);   // mungkin tidak ada: periksa\n\n' +
                   'type Ukuran = "kecil" | "besar";\n' +
                   'const biaya: Record<Ukuran, number> = { kecil: 0, besar: 10000 };\n' +
                   '// menghilangkan salah satu kuncinya adalah error',
@@ -736,6 +740,7 @@ export const module3: Module = {
                 id: 'Untuk `{ nama: string; umur: number }`, `keyof` dari tipe itu adalah `"nama" | "umur"` — union literal, dihitung dari bentuknya alih-alih diketik ulang. Ganti nama sebuah properti dan union-nya ikut; tak ada yang tertinggal.',
               },
               figure: {
+                labelsId: { 'name: string; age: number': 'nama: string; umur: number', '"name"': '"nama"', '"age"': '"umur"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 14],
@@ -849,8 +854,8 @@ export const module3: Module = {
                   'function get(obj: Record<string, unknown>, key: string): unknown {\n' +
                   '  return obj[key];\n' +
                   '}\n\n' +
-                  'function getMany(obj: Record<string, unknown>, key: string[]): unknown[] {\n' +
-                  '  return key.map((k) => obj[k]);\n' +
+                  'function getMany(obj: Record<string, unknown>, keys: string[]): unknown[] {\n' +
+                  '  return keys.map((k) => obj[k]);\n' +
                   '}\n',
                 id:
                   'function ambil(obj: Record<string, unknown>, kunci: string): unknown {\n' +
@@ -954,8 +959,8 @@ export const module3: Module = {
                   'function get<T, K extends keyof T>(obj: T, key: K): T[K] {\n' +
                   '  return obj[key];\n' +
                   '}\n\n' +
-                  'function getMany<T, K extends keyof T>(obj: T, key: K[]): T[K][] {\n' +
-                  '  return key.map((k) => obj[k]);\n' +
+                  'function getMany<T, K extends keyof T>(obj: T, keys: K[]): T[K][] {\n' +
+                  '  return keys.map((k) => obj[k]);\n' +
                   '}',
                 id:
                   'function ambil<T, K extends keyof T>(obj: T, kunci: K): T[K] {\n' +
@@ -1068,12 +1073,12 @@ export const module3: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'A patch argument, and a summary shape.',
-                id: 'Argumen tambalan, dan bentuk ringkasan.',
+                en: 'A patch argument that may carry only some of the fields, and a summary shape with just two of them. (`declare function` gives the signature without the body.)',
+                id: 'Argumen tambalan yang boleh hanya memuat sebagian field, dan bentuk ringkasan yang hanya memuat dua di antaranya. (`declare function` menyatakan tanda tangannya tanpa isi fungsinya.)',
               },
               template: {
-                en: 'function change(p: User, u: ___<User>): User;\ntype Card = ___<User, "id" | "name">;',
-                id: 'function ubah(p: Pengguna, u: ___<Pengguna>): Pengguna;\ntype Kartu = ___<Pengguna, "id" | "nama">;',
+                en: 'declare function change(p: User, u: ___<User>): User;\ntype Card = ___<User, "id" | "name">;',
+                id: 'declare function ubah(p: Pengguna, u: ___<Pengguna>): Pengguna;\ntype Kartu = ___<Pengguna, "id" | "nama">;',
               },
               blanks: ['Partial', 'Pick'],
               explain: {

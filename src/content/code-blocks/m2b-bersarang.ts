@@ -99,8 +99,8 @@ export const m2s2: Submodule = {
           'c2',
           L('Step by Step: A Stair That Gives Stars', 'Contoh Bertahap: Tangga yang Memberi Bintang'),
           L(
-            'On a staircase where each lower landing holds a star, one piece is:\n\n1. Step 1: move 1; 2. turn right; 3. move 1 (now on the star); 4. pick up; 5. turn left.\n\nThe robot ends facing the way it started, one stair lower. So the piece can simply be repeated.\n\nThe piece has **5 blocks**, so the whole staircase needs only the repeat block and these 5: **6 blocks**.',
-            'Pada tangga yang tiap pijakan bawahnya berisi bintang, satu potongan adalah:\n\n1. Langkah 1: maju 1; 2. belok kanan; 3. maju 1 (kini di atas bintang); 4. ambil; 5. belok kiri.\n\nRobot berakhir menghadap arah semula, satu anak tangga lebih rendah. Jadi potongan itu tinggal diulang.\n\nPotongannya **5 blok**, jadi seluruh tangga hanya memerlukan blok ulangi dan 5 blok ini: **6 blok**.',
+            'On a staircase where each lower landing holds a star, one piece is:\n\n`move 1`, `turn right`, `move 1` (now on the star), `pick up`, `turn left`.\n\nThe robot ends facing the way it started, one stair lower. So the piece can simply be repeated.\n\nThe piece has **5 blocks**, so the whole staircase needs only the repeat block and these 5: **6 blocks**.',
+            'Pada tangga yang tiap pijakan bawahnya berisi bintang, satu potongan adalah:\n\n`maju 1`, `belok kanan`, `maju 1` (kini di atas bintang), `ambil`, `belok kiri`.\n\nRobot berakhir menghadap arah semula, satu anak tangga lebih rendah. Jadi potongan itu tinggal diulang.\n\nPotongannya **5 blok**, jadi seluruh tangga hanya memerlukan blok ulangi dan 5 blok ini: **6 blok**.',
           ),
         ),
         quiz(

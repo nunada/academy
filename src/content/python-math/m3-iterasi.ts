@@ -432,7 +432,7 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'Repeat until it stops changing much', id: 'Ulangi sampai tak banyak berubah lagi' },
               body: {
-                en: 'Instead of copying the update line a fixed number of times, a `while` loop repeats it until `tebak * tebak` is close enough to `n` — within `0.0001`, say. `abs()` measures "close" in either direction.',
+                en: 'Instead of copying the update line a fixed number of times, a `while` loop repeats it until `guess * guess` is close enough to `n` — within `0.0001`, say. `abs()` measures "close" in either direction.',
                 id: 'Alih-alih menyalin baris pembaruannya berkali-kali, perulangan `while` mengulanginya sampai `tebak * tebak` cukup dekat dengan `n` — dalam jarak `0.0001`, misalnya. `abs()` mengukur "dekat" dari kedua arah.',
               },
               code: {
@@ -510,8 +510,8 @@ export const module3: Module = {
                 ],
               },
               explain: {
-                en: 'Same shape as the concept step, with a starting guess of 1.0 instead of n / 2 — Newton\'s method does not need a particular starting point, only a nonzero one.',
-                id: 'Bentuknya sama seperti pada konsep sebelumnya, dengan tebakan awal 1.0 alih-alih n / 2 — metode Newton tidak butuh titik awal tertentu, hanya yang bukan nol.',
+                en: 'Same shape as the concept step, with a starting guess of 1.0 instead of n / 2 — Newton\'s method does not need a particular starting point, only a positive one. (A negative start leads to the negative root.)',
+                id: 'Bentuknya sama seperti pada konsep sebelumnya, dengan tebakan awal 1.0 alih-alih n / 2 — metode Newton tidak butuh titik awal tertentu, hanya yang positif. (Tebakan awal negatif menuju akar yang negatif.)',
               },
               hint: {
                 en: 'guess needs a starting value before the while condition can test it, and the update line only ever runs as the body of that same loop — think about what must exist before each check.',

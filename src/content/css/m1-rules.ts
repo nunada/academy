@@ -220,6 +220,7 @@ export const module1: Module = {
                 id: 'Selektor yang lebih spesifik menang: id mengalahkan class, class mengalahkan elemen. Hanya ketika kespesifikannya seri, aturan yang belakangan menang. Melawan ini dengan `!important` adalah kebiasaan yang sebaiknya tak pernah dimulai.',
               },
               figure: {
+                labelsId: { '#id — highest': '#id — tertinggi', 'p (element)': 'p (elemen)' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

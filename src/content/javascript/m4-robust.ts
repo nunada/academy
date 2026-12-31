@@ -43,7 +43,7 @@ export const module4: Module = {
               id: 'c2',
               title: { en: 'throw refuses, loudly', id: 'throw menolak, dengan lantang' },
               body: {
-                en: 'A function that quietly returns a wrong answer is worse than one that refuses. `throw new Error("pesan")` stops it and hands the caller a reason they can read.',
+                en: 'A function that quietly returns a wrong answer is worse than one that refuses. `throw new Error("message")` stops it and hands the caller a reason they can read.',
                 id: 'Fungsi yang diam-diam mengembalikan jawaban salah lebih buruk daripada yang menolak. `throw new Error("pesan")` menghentikannya dan memberi pemanggil alasan yang bisa dibaca.',
               },
               code: {

@@ -63,8 +63,8 @@ export const module2: Module = {
               id: 'c3',
               title: { en: 'Hand over the function, do not call it', id: 'Serahkan fungsinya, jangan panggil' },
               body: {
-                en: '`onClick={increment}` registers the handler. `onClick={increment()}` calls it during rendering and registers whatever it returned — which usually means the state updates once immediately and then never again, or loops forever.',
-                id: '`onClick={naik}` mendaftarkan penangannya. `onClick={naik()}` memanggilnya saat perenderan dan mendaftarkan apa pun hasilnya — yang biasanya berarti state-nya berubah sekali langsung lalu tak pernah lagi, atau berputar tanpa henti.',
+                en: '`onClick={increment}` registers the handler. `onClick={increment()}` calls it during rendering and registers whatever it returned. Setting state while rendering makes React render again, and again, until it stops with the error “Too many re-renders”.',
+                id: '`onClick={naik}` mendaftarkan penangannya. `onClick={naik()}` memanggilnya saat perenderan dan mendaftarkan apa pun hasilnya. Menyetel state saat merender membuat React merender lagi, dan lagi, sampai ia berhenti dengan error “Too many re-renders”.',
               },
               code: {
                 en: '// wrong: called during render\n// <button onClick={setCount(count + 1)}>\n\n// correct: function handed over\n// <button onClick={() => setCount(count + 1)}>',
@@ -206,8 +206,8 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'Replace, never modify', id: 'Ganti, jangan ubah' },
               body: {
-                en: 'React decides whether to re-render by comparing the old value with the new one. `push` returns the same array it was given, so React sees no change and the screen stays still. Build a new array instead — the spread does exactly that.',
-                id: 'React memutuskan perlu tidaknya render ulang dengan membandingkan nilai lama dan baru. `push` mengembalikan array yang sama, jadi React tidak melihat perubahan dan layarnya diam. Bangun array baru — operator sebar melakukan tepat itu.',
+                en: 'React decides whether to re-render by comparing the old value with the new one. `push` changes the array in place, so it is still the same array: React sees no change and the screen stays still. Build a new array instead — the spread does exactly that.',
+                id: 'React memutuskan perlu tidaknya render ulang dengan membandingkan nilai lama dan baru. `push` mengubah array itu di tempat, jadi array-nya tetap yang itu juga: React tidak melihat perubahan dan layarnya diam. Bangun array baru — operator sebar melakukan tepat itu.',
               },
               code: {
                 en: '// does not re-render\n// list.push(item); setList(list);\n\n// correct\nsetList([...list, item]);\nsetList(list.filter((x) => x.id !== id));',
@@ -223,6 +223,7 @@ export const module2: Module = {
                 id: 'Sebar object lamanya, lalu timpa bidang yang sedang kamu ubah. Hasilnya object yang berbeda, dan itulah yang memberi tahu React bahwa sesuatu terjadi.',
               },
               figure: {
+                labelsId: { 'old profile': 'profil lama', 'new profile': 'profil baru', 'setProfile': 'setProfil' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -582,6 +583,7 @@ export const module2: Module = {
                 id: 'Sebuah anak tidak bisa mengubah state induknya secara langsung, dan tidak bisa mengoper apa pun ke atas. Yang bisa ia lakukan adalah memanggil fungsi yang diberikan induknya — sehingga induknya tetap memegang kendali atas datanya sendiri.',
               },
               figure: {
+                labelsId: { 'Parent': 'Induk', 'Button': 'Tombol', 'props: onAdd': 'props: onTambah', 'calls onAdd()': 'memanggil onTambah()' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],

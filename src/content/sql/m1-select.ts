@@ -72,6 +72,7 @@ export const module1: Module = {
               },
               code: SCHEMA,
               figure: {
+                labelsId: { title: 'judul', author: 'penulis', price: 'harga' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 12],
@@ -182,11 +183,11 @@ export const module1: Module = {
               kind: 'fill',
               id: 'f1',
               prompt: {
-                en: 'Complete the query that returns the author and the year, with the author labeled `by`.',
+                en: 'Complete the query that returns the author and the year, with the author labeled `writer`.',
                 id: 'Lengkapi kueri yang mengembalikan penulis dan tahun, dengan penulis dilabeli `oleh`.',
               },
               template: {
-                en: 'SELECT author ___ by, year ___ book;',
+                en: 'SELECT author ___ writer, year ___ book;',
                 id: 'SELECT penulis ___ oleh, tahun ___ buku;',
               },
               blanks: ['AS', 'FROM'],
@@ -323,7 +324,7 @@ export const module1: Module = {
               id: 'c3',
               title: { en: 'AND, OR, NOT', id: 'AND, OR, NOT' },
               body: {
-                en: 'Join conditions with `AND` (both must hold) and `OR` (either will do). `AND` binds tighter than `OR`, so when you mix them, use brackets and say what you mean — that unwritten bracket is one of the most common wrong answers in SQL.',
+                en: 'Join conditions with `AND` (both must hold) and `OR` (either will do). `AND` binds tighter than `OR`, so when you mix them, use parentheses and say what you mean — that unwritten pair is one of the most common wrong answers in SQL.',
                 id: 'Gabungkan kondisi dengan `AND` (keduanya harus benar) dan `OR` (salah satu cukup). `AND` mengikat lebih kuat daripada `OR`, jadi saat kamu mencampurnya, pakai kurung dan katakan maksudmu — kurung yang tak ditulis itu salah satu jawaban salah paling umum di SQL.',
               },
               code: {

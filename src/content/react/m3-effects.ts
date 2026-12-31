@@ -40,6 +40,7 @@ export const module3: Module = {
                 id: 'Komponen yang dipakai dengan tag pembuka dan penutup menerima semua yang ada di antaranya sebagai prop `children`. Itulah yang membuatmu bisa menulis pembungkus sekali dan mengisinya dengan apa pun.',
               },
               figure: {
+                labelsId: { 'Card': 'Kartu' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -547,8 +548,8 @@ export const module3: Module = {
               id: 'c2',
               title: { en: 'The dependency array decides when', id: 'Array dependensi menentukan kapannya' },
               body: {
-                en: '`[]` runs it once, after the first render. `[nama]` runs it again whenever `nama` changes. Leaving the array out entirely runs it after **every** render — usually a mistake, and often an infinite loop when the effect sets state.',
-                id: '`[]` menjalankannya sekali, setelah render pertama. `[nama]` menjalankannya lagi setiap `nama` berubah. Menghilangkan array-nya sama sekali menjalankannya setelah **tiap** render — biasanya keliru, dan sering jadi perulangan tanpa henti bila efeknya menyetel state.',
+                en: '`[]` runs it once, after the first render. `[name]` runs it again whenever `name` changes. Leaving the array out entirely runs it after **every** render — usually a mistake, and often an infinite loop when the effect sets state to a new value each time.',
+                id: '`[]` menjalankannya sekali, setelah render pertama. `[nama]` menjalankannya lagi setiap `nama` berubah. Menghilangkan array-nya sama sekali menjalankannya setelah **tiap** render — biasanya keliru, dan sering jadi perulangan tanpa henti bila efeknya selalu menyetel state ke nilai baru.',
               },
               code: {
                 en: 'React.useEffect(() => {\n  console.log("just once");\n}, []);',
@@ -572,8 +573,8 @@ export const module3: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'An effect with no dependency array sets state. What happens?',
-                id: 'Sebuah efek tanpa array dependensi menyetel state. Apa yang terjadi?',
+                en: 'An effect with no dependency array runs `setCount(count + 1)`. What happens?',
+                id: 'Sebuah efek tanpa array dependensi menjalankan `setHitung(hitung + 1)`. Apa yang terjadi?',
               },
               options: [
                 { en: 'An endless loop: set, render, run, set…', id: 'Perulangan tanpa henti: setel, render, jalan, setel…' },

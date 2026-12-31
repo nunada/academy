@@ -57,6 +57,7 @@ export const module2: Module = {
                 id: 'Tipe `"kecil"` memuat tepat satu nilai: string `"kecil"`. Sendirian itu tak berguna; sebagai union ia salah satu hal paling berguna di bahasanya. `"kecil" | "sedang" | "besar"` adalah himpunan string yang diizinkan, diperiksa di tiap pemanggilan, dieja benar atau tidak sama sekali.',
               },
               figure: {
+                labelsId: { '"small"': '"kecil"', '"medium"': '"sedang"', '"large"': '"besar"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 9],
@@ -294,6 +295,7 @@ export const module2: Module = {
                 id: 'Membandingkan dengan salah satu anggota union literal juga mempersempitnya, begitu pula `return` lebih awal: setelah `if (u === "kecil") return ...`, kompilernya tahu bahwa di bawah baris itu `u` hanya bisa `"sedang" | "besar"`. Ia terus mencatat sambil jalan.',
               },
               figure: {
+                labelsId: { '"small"': '"kecil"', '"medium"': '"sedang"', '"large"': '"besar"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 9],
@@ -372,30 +374,30 @@ export const module2: Module = {
               kind: 'order',
               id: 'o1',
               prompt: {
-                en: 'Assemble a function that narrows before it acts.',
-                id: 'Susun fungsi yang mempersempit sebelum bertindak.',
+                en: 'Assemble a function that counts the items in an array, or in a string whose items are separated by commas.',
+                id: 'Susun fungsi yang menghitung banyak item di sebuah array, atau di sebuah string yang item-itemnya dipisahkan koma.',
               },
               lines: {
                 en: [
-                  'function length(x: string | string[]): number {',
+                  'function countItems(x: string | string[]): number {',
                   '  if (Array.isArray(x)) {',
                   '    return x.length;',
                   '  }',
-                  '  return x.length;',
+                  '  return x.split(",").length;',
                   '}',
                 ],
                 id: [
-                  'function panjang(x: string | string[]): number {',
+                  'function banyakItem(x: string | string[]): number {',
                   '  if (Array.isArray(x)) {',
                   '    return x.length;',
                   '  }',
-                  '  return x.length;',
+                  '  return x.split(",").length;',
                   '}',
                 ],
               },
               explain: {
-                en: 'Both branches say `.length`, but they mean different things — and the compiler had to be shown which before it allowed either.',
-                id: 'Kedua cabangnya menulis `.length`, tetapi maknanya berbeda — dan kompilernya harus ditunjukkan yang mana sebelum membolehkan keduanya.',
+                en: 'Only a string has `split`. After the array case has returned, the compiler knows that `x` is a string, so it allows the last line.',
+                id: 'Hanya string yang punya `split`. Setelah kasus array sudah return, kompilernya tahu `x` adalah string, jadi ia membolehkan baris terakhirnya.',
               },
               hint: {
                 en: 'The function signature and its opening brace have to exist before anything inside can run, and the narrowing check has to come before the code that relies on it — think about what has to open before its own body, and what has to close last.',
@@ -736,6 +738,7 @@ export const module2: Module = {
                 id: 'Union berisi bentuk objek sulit dipersempit — `typeof` menyebut `"object"` untuk semuanya. Maka beri tiap anggota sebuah properti yang tipenya literal berbeda. Memeriksa satu properti itu memberi tahu kompilernya persis anggota mana yang sedang kamu pegang, dan tiap properti lain milik anggota itu jadi tersedia.',
               },
               figure: {
+                labelsId: { 'kind: "circle"': 'jenis: "lingkaran"', 'kind: "square"': 'jenis: "persegi"' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -1026,11 +1029,11 @@ export const module2: Module = {
               },
               code: {
                 en:
-                  'const el = find(id)!;   // bold\n' +
+                  'const el = find(id)!;   // risky\n' +
                   'const el = find(id);    // better\n' +
                   'if (el === null) return;',
                 id:
-                  'const el = cari(id)!;   // berani\n' +
+                  'const el = cari(id)!;   // berisiko\n' +
                   'const el = cari(id);    // lebih baik\n' +
                   'if (el === null) return;',
               },
@@ -1079,8 +1082,8 @@ export const module2: Module = {
                 id: 'Rantai opsionalnya menghentikan penelusuran; operator penggabung nullish-nya menyediakan penggantinya.',
               },
               hint: {
-                en: 'The first blank needs the character that safely stops a property chain when something along it might be missing; the second needs the operator from two concepts ago that supplies a fallback only for null or undefined.',
-                id: 'Titik kosong pertama butuh karakter yang menghentikan rantai properti dengan aman ketika sesuatu di sepanjangnya mungkin tak ada; yang kedua butuh operator dari dua konsep lalu yang menyediakan cadangan hanya untuk null atau undefined.',
+                en: 'The first blank needs the character that safely stops a property chain when something along it might be missing; the second needs the operator from this lesson that supplies a fallback only for null or undefined.',
+                id: 'Titik kosong pertama butuh karakter yang menghentikan rantai properti dengan aman ketika sesuatu di sepanjangnya mungkin tak ada; yang kedua butuh operator dari pelajaran ini yang menyediakan cadangan hanya untuk null atau undefined.',
               },
             },
             {
@@ -1273,7 +1276,7 @@ export const module2: Module = {
                 'assert(summarize({ kind: "system", code: 404 }) === "System #404", "got: " + JSON.stringify(summarize({ kind: "system", code: 404 })));',
             },
             {
-              name: { en: 'A note is appended in brackets', id: 'Catatannya ditambahkan dalam kurung' },
+              name: { en: 'A note is appended in parentheses', id: 'Catatannya ditambahkan dalam kurung' },
               check:
                 'assert(summarize({ kind: "system", code: 404, note: "not found" }) === "System #404 (not found)", "got: " + JSON.stringify(summarize({ kind: "system", code: 404, note: "not found" })));',
             },
@@ -1340,7 +1343,7 @@ export const module2: Module = {
                 'assert(ringkas({ jenis: "sistem", kode: 404 }) === "Sistem #404", "sekarang: " + JSON.stringify(ringkas({ jenis: "sistem", kode: 404 })));',
             },
             {
-              name: { en: 'A note is appended in brackets', id: 'Catatannya ditambahkan dalam kurung' },
+              name: { en: 'A note is appended in parentheses', id: 'Catatannya ditambahkan dalam kurung' },
               check:
                 'assert(ringkas({ jenis: "sistem", kode: 404, catatan: "tidak ditemukan" }) === "Sistem #404 (tidak ditemukan)", "sekarang: " + JSON.stringify(ringkas({ jenis: "sistem", kode: 404, catatan: "tidak ditemukan" })));',
             },
@@ -1403,7 +1406,7 @@ export const module2: Module = {
           { en: 'The starter is the shape this lesson exists to replace: one object with everything optional, where nothing can be checked.', id: 'Kode awalnya adalah bentuk yang keberadaan pelajaran ini justru untuk menggantikannya: satu objek dengan semuanya opsional, tempat tak ada yang bisa diperiksa.' },
           { en: 'Three members, each with its own `kind` literal, and only the fields that member really has.', id: 'Tiga anggota, masing-masing dengan literal `jenis`-nya sendiri, dan hanya field yang benar-benar dimiliki anggota itu.' },
           { en: 'A switch on `p.kind` inside each function gives you the right fields with no checking of your own.', id: 'Switch pada `p.jenis` di dalam tiap fungsinya memberimu field yang tepat tanpa perlu memeriksa sendiri.' },
-          { en: 'Only `note` stays optional — reach for `??` there, not for the tag.', id: 'Hanya `catatan` yang tetap opsional — pakai `??` di situ, bukan pada penandanya.' },
+          { en: 'Only `note` stays optional, so check that it is there before you add the parentheses.', id: 'Hanya `catatan` yang tetap opsional, jadi periksa dulu apakah ia ada sebelum menambahkan kurungnya.' },
         ],
         solution: {
           en:

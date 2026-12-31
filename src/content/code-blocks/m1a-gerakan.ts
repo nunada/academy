@@ -26,7 +26,7 @@ export const m1s1: Submodule = {
           L('Look Closely: A Robot That Follows Orders', 'Ayo Amati: Robot yang Menuruti Perintah'),
           L(
             'A **program** is a list of orders. In this course the orders are **blocks**, and a little robot carries them out on a map.\n\nThe robot always **faces** one way, shown by the pointed end of its body. A **move** block makes it walk forward, and the number in the block says how many **steps**.\n\n- A gray square is a wall. The robot cannot walk into it, or off the map.\n- The square with the green frame is the **goal**.\n\nPress a block in the palette and it joins your program. Press **Run** to watch the robot.',
-            '**Program** adalah daftar perintah. Di kursus ini perintahnya berupa **blok**, dan sebuah robot kecil melaksanakannya di atas peta.\n\nRobot selalu **menghadap** satu arah, ditunjukkan oleh ujung runcing badannya. Blok **maju** membuatnya berjalan ke depan, dan angka pada blok menyatakan berapa **langkah**.\n\n- Kotak gelap adalah tembok. Robot tidak bisa menabraknya, atau keluar dari peta.\n- Kotak berbingkai hijau adalah **garis finis**.\n\nTekan sebuah blok di palet dan blok itu masuk ke programmu. Tekan **Jalankan** untuk melihat robot bergerak.',
+            '**Program** adalah daftar perintah. Di kursus ini perintahnya berupa **blok**, dan sebuah robot kecil melaksanakannya di atas peta.\n\nRobot selalu **menghadap** satu arah, ditunjukkan oleh ujung runcing badannya. Blok **maju** membuatnya berjalan ke depan, dan angka pada blok menyatakan berapa **langkah**.\n\n- Kotak gelap adalah tembok. Robot tidak bisa memasukinya, atau keluar dari peta.\n- Kotak berbingkai hijau adalah **garis finis**.\n\nTekan sebuah blok di palet dan blok itu masuk ke programmu. Tekan **Jalankan** untuk melihat robot bergerak.',
           ),
           L('move 3', 'maju 3'),
         ),
@@ -50,7 +50,7 @@ export const m1s1: Submodule = {
         ),
         robot(
           'b1',
-          L('Take the robot to the goal. Count the squares between them.', 'Bawa robot ke garis finis. Hitung kotak di antara keduanya.'),
+          L('Take the robot to the goal. Count how many steps it needs.', 'Bawa robot ke garis finis. Hitung berapa langkah yang diperlukan.'),
           level({ worlds: ['>...G'], allowed: ['move'], reach: true }),
           prog([move(4)]),
           [L('The goal is 4 squares ahead of the robot.', 'Garis finis berada 4 kotak di depan robot.'), L('Press “move forward”, then change the number in the block to 4.', 'Tekan “maju”, lalu ubah angka pada blok menjadi 4.')],
@@ -73,7 +73,7 @@ export const m1s1: Submodule = {
           L('This time the robot faces left. Use only ONE block.', 'Kali ini robot menghadap ke kiri. Pakai hanya SATU blok.'),
           level({ worlds: ['G......<'], allowed: ['move'], reach: true, max: 1 }),
           prog([move(7)]),
-          [L('One block can walk many steps: change its number.', 'Satu blok bisa berjalan banyak langkah: ubah angkanya.'), L('Count the squares from the robot to the G.', 'Hitung kotak dari robot sampai G.')],
+          [L('One block can walk many steps: change its number.', 'Satu blok bisa berjalan banyak langkah: ubah angkanya.'), L('Count the steps from the robot to the goal.', 'Hitung langkah dari robot sampai garis finis.')],
         ),
       ],
     },

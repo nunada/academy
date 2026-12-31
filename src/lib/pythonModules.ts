@@ -50,16 +50,29 @@ _AWAL = {
 
 _data = dict((k, dict(v)) for k, v in _AWAL.items())
 _id_berikut = 4
+_tolak = False
 
 
 def reset():
     """Kembalikan data ke keadaan awal. Dipakai oleh pemeriksa antar-tes."""
-    global _data, _id_berikut
+    global _data, _id_berikut, _tolak
     _data = dict((k, dict(v)) for k, v in _AWAL.items())
     _id_berikut = 4
+    _tolak = False
+
+
+def tolak_berikutnya():
+    """Permintaan berikutnya (satu saja) ditolak dengan 401, seolah kuncinya
+    sudah tidak berlaku. Dipakai oleh pemeriksa."""
+    global _tolak
+    _tolak = True
 
 
 def _berwenang(headers):
+    global _tolak
+    if _tolak:
+        _tolak = False
+        return False
     if not headers:
         return False
     return headers.get("Authorization", "") == "Bearer " + API_KEY

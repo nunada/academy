@@ -244,8 +244,8 @@ export const module2: Module = {
         id: 'py-m2-s1-p',
         title: { en: 'Ticket eligibility', id: 'Kelayakan tiket' },
         brief: {
-          en: 'Decide whether someone may ride: they must be at least 120 cm tall and either 12 or older, or accompanied by an adult.',
-          id: 'Tentukan apakah seseorang boleh naik: tingginya minimal 120 cm dan usianya 12 tahun ke atas, atau ditemani orang dewasa.',
+          en: 'Decide whether someone may ride. They must be at least 120 cm tall. On top of that, they must be 12 or older, or accompanied by an adult.',
+          id: 'Tentukan apakah seseorang boleh naik. Tingginya harus minimal 120 cm. Selain itu, usianya harus 12 tahun ke atas atau ia ditemani orang dewasa.',
         },
         requirements: [
           { en: 'Read `height` (number) then `age` (number) then `accompanied` ("yes"/"no").', id: 'Baca `tinggi` (angka), lalu `umur` (angka), lalu `ditemani` ("ya"/"tidak").' },
@@ -278,6 +278,11 @@ export const module2: Module = {
               stdin: ['130', '8', 'no'],
               expectOutput: 'NOT ALLOWED',
             },
+            {
+              name: { en: '110 cm, 8, accompanied → NOT ALLOWED', id: '110 cm, 8, ditemani → TIDAK BOLEH' },
+              stdin: ['110', '8', 'yes'],
+              expectOutput: 'NOT ALLOWED',
+            },
           ],
           id: [
             {
@@ -300,11 +305,16 @@ export const module2: Module = {
               stdin: ['130', '8', 'tidak'],
               expectOutput: 'TIDAK BOLEH',
             },
+            {
+              name: { en: '110 cm, 8, accompanied → TIDAK BOLEH', id: '110 cm, 8, ditemani → TIDAK BOLEH' },
+              stdin: ['110', '8', 'ya'],
+              expectOutput: 'TIDAK BOLEH',
+            },
           ],
         },
         hints: [
           { en: 'Height is required no matter what, so it joins with `and`.', id: 'Tinggi wajib apa pun kondisinya, jadi digabung dengan `and`.' },
-          { en: 'The age-or-companion part needs its own brackets.', id: 'Bagian umur-atau-ditemani butuh kurungnya sendiri.' },
+          { en: 'The age-or-companion part needs its own parentheses.', id: 'Bagian umur-atau-ditemani butuh kurungnya sendiri.' },
           {
             en: 'allowed = height >= 120 and (age >= 12 or accompanied == "yes")',
             id: 'boleh = tinggi >= 120 and (umur >= 12 or ditemani == "ya")',
@@ -406,7 +416,7 @@ export const module2: Module = {
               },
               hint: {
                 en: '`age` has to be assigned before the `if` line can test it, and each indented print() has to directly follow the header line it belongs under.',
-                id: '`age` harus ditetapkan sebelum baris `if` bisa mengujinya, dan tiap print() yang menjorok harus langsung mengikuti baris header yang menaunginya.',
+                id: '`umur` harus ditetapkan sebelum baris `if` bisa mengujinya, dan tiap print() yang menjorok harus langsung mengikuti baris header yang menaunginya.',
               },
             },
             {

@@ -62,7 +62,7 @@ export const module2: Module = {
               title: { en: 'Arrow functions, shorter', id: 'Arrow function, lebih pendek' },
               body: {
                 en: 'The arrow form does the same job with less ceremony, and a single expression needs no braces or `return` at all. Both forms are everywhere in real code, so you need to read both.',
-                id: 'Bentuk panah melakukan pekerjaan sama dengan upacara lebih sedikit, dan satu ekspresi tunggal sama sekali tak butuh kurung kurawal atau `return`. Kedua bentuk ada di mana-mana pada kode nyata, jadi kamu perlu bisa membaca keduanya.',
+                id: 'Bentuk panah melakukan pekerjaan sama dengan penulisan yang lebih ringkas, dan satu ekspresi tunggal sama sekali tak butuh kurung kurawal atau `return`. Kedua bentuk ada di mana-mana pada kode nyata, jadi kamu perlu bisa membaca keduanya.',
               },
               code: {
                 en: 'const area = (w, h) => w * h;\nconst greet = (name) => `Hello, ${name}`;\n\nconsole.log(area(3, 4));\nconsole.log(greet("Ani"));',
@@ -76,7 +76,7 @@ export const module2: Module = {
               prompt: { en: 'What is logged?', id: 'Apa yang ditampilkan?' },
               code: {
                 en: 'function double(n) {\n  n * 2;\n}\n\nconsole.log(double(5));',
-                id: 'function dua(n) {\n  n * 2;\n}\n\nconsole.log(dua(5));',
+                id: 'function gandakan(n) {\n  n * 2;\n}\n\nconsole.log(gandakan(5));',
               },
               options: [
                 { en: 'undefined — the result is computed then thrown away', id: 'undefined — hasilnya dihitung lalu dibuang' },
@@ -198,6 +198,7 @@ export const module2: Module = {
                 id: 'Nama yang dideklarasikan di dalam fungsi lenyap saat fungsi itu berakhir. Keterpisahan itu justru keunggulan: dua fungsi bisa sama-sama memakai `i` tanpa pernah bentrok. Blok `{ ... }` melakukan hal sama untuk `let` dan `const`.',
               },
               figure: {
+                labelsId: { 'compute()': 'hitung()', 'other()': 'lain()', 'outside: undefined': 'di luar: undefined' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -231,7 +232,7 @@ export const module2: Module = {
               },
               code: {
                 en: 'const double = (n) => n * 2;\n\nfunction apply(fn, value) {\n  return fn(value);\n}\n\nconsole.log(apply(double, 21));',
-                id: 'const dua = (n) => n * 2;\n\nfunction terapkan(fn, nilai) {\n  return fn(nilai);\n}\n\nconsole.log(terapkan(dua, 21));',
+                id: 'const gandakan = (n) => n * 2;\n\nfunction terapkan(fn, nilai) {\n  return fn(nilai);\n}\n\nconsole.log(terapkan(gandakan, 21));',
               },
               output: { en: '42', id: '42' },
             },
@@ -459,6 +460,7 @@ export const module2: Module = {
                 id: 'Array berkata "yang ketiga"; object berkata "yang bernama nama". Jangkau isinya dengan titik. Meminta kunci yang tidak ada memberi `undefined`, bukan error.',
               },
               figure: {
+                labelsId: { 'name: "Ani"': 'nama: "Ani"', 'score: 88': 'nilai: 88' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -468,8 +470,8 @@ export const module2: Module = {
                   { t: 'poly', pts: [[5.5, 0.6], [8.9, 0.6], [8.9, 2.3], [5.5, 2.3]], color: 'b', label: 'score: 88' },
                 ],
                 caption: {
-                  en: "An object's boxes carry names, not positions, and sit in no particular order — there is no \"first\" property, only `name` and `score`.",
-                  id: 'Kotak sebuah object membawa nama, bukan posisi, dan tak ada urutan tertentu — tak ada properti "pertama", hanya `name` dan `score`.',
+                  en: "An object's boxes carry names, not positions. You reach each one by its name, `name` or `score`, never by \"the first one\".",
+                  id: 'Kotak sebuah object membawa nama, bukan posisi. Kamu menjangkau tiap kotak lewat namanya, `nama` atau `nilai`, bukan lewat "yang pertama".',
                 },
                 height: 260,
               },
@@ -488,6 +490,7 @@ export const module2: Module = {
                 id: 'Array berisi object adalah bentuk yang paling sering dipakai data nyata — sebuah daftar catatan. Semua yang kamu tahu tentang perulangan berlaku apa adanya di sini.',
               },
               figure: {
+                labelsId: { students: 'kelas', 'name: "Ani"': 'nama: "Ani"', 'name: "Budi"': 'nama: "Budi"', 'score: 65': 'nilai: 65', 'score: 88': 'nilai: 88' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 10],
@@ -859,7 +862,7 @@ export const module2: Module = {
           { en: '`average(students)` returns the average rounded to one decimal, or 0 when empty.', id: '`rataRata(kelas)` mengembalikan rata-rata dibulatkan satu desimal, atau 0 bila kosong.' },
           { en: '`best(students)` returns the record with the highest score, or null when empty.', id: '`terbaik(kelas)` mengembalikan catatan bernilai tertinggi, atau null bila kosong.' },
           { en: '`passed(students)` returns the records scoring 70 or more.', id: '`lulus(kelas)` mengembalikan catatan yang bernilai 70 ke atas.' },
-          { en: '`summarize(students)` returns `3 students, average 77.7, best Ani`.', id: '`ringkas(kelas)` mengembalikan `3 siswa, rata-rata 77.7, terbaik Ani`.' },
+          { en: '`summarize(students)` returns `3 students, average 77.7, best Ani`. You may assume its list is not empty.', id: '`ringkas(kelas)` mengembalikan `3 siswa, rata-rata 77.7, terbaik Ani`. Kamu boleh menganggap daftarnya tidak kosong.' },
         ],
         starter: {
           en: 'const example = [\n  { name: "Ani", score: 88 },\n  { name: "Budi", score: 65 },\n  { name: "Citra", score: 80 },\n];\n\nfunction total(students) {\n\n}\n\nfunction average(students) {\n\n}\n\nfunction best(students) {\n\n}\n\nfunction passed(students) {\n\n}\n\nfunction summarize(students) {\n\n}\n',
@@ -925,7 +928,7 @@ export const module2: Module = {
           { en: 'reduce gives you total in one line; the rest build on it.', id: 'reduce memberimu total dalam satu baris; sisanya dibangun di atasnya.' },
           { en: '`Math.round(x * 10) / 10` rounds to one decimal, and drops a trailing zero on its own.', id: '`Math.round(x * 10) / 10` membulatkan satu desimal, dan menghilangkan nol di ujung dengan sendirinya.' },
           { en: 'For best, reduce works too — keep whichever record has the bigger score.', id: 'Untuk terbaik, reduce juga bisa — simpan catatan mana pun yang nilainya lebih besar.' },
-          { en: 'summarize reuses the other four rather than recomputing anything.', id: 'ringkas memakai ulang empat fungsi lainnya alih-alih menghitung ulang.' },
+          { en: 'summarize calls average and best rather than recomputing anything.', id: 'ringkas memanggil rataRata dan terbaik alih-alih menghitung ulang.' },
         ],
         solution: {
           en: 'const example = [\n  { name: "Ani", score: 88 },\n  { name: "Budi", score: 65 },\n  { name: "Citra", score: 80 },\n];\n\nfunction total(students) {\n  return students.reduce((sum, s) => sum + s.score, 0);\n}\n\nfunction average(students) {\n  if (students.length === 0) {\n    return 0;\n  }\n  return Math.round((total(students) / students.length) * 10) / 10;\n}\n\nfunction best(students) {\n  if (students.length === 0) {\n    return null;\n  }\n  return students.reduce((top, s) => (s.score > top.score ? s : top));\n}\n\nfunction passed(students) {\n  return students.filter((s) => s.score >= 70);\n}\n\nfunction summarize(students) {\n  return `${students.length} students, average ${average(students)}, best ${best(students).name}`;\n}',

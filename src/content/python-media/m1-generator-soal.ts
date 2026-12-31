@@ -49,24 +49,24 @@ export const module1: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: {
-                en: 'random.seed(5) is set, then random.randint(1, 10) is called once. This is real, deterministic Python — the value is fixed for this seed.',
-                id: 'random.seed(5) diterapkan, lalu random.randint(1, 10) dipanggil sekali. Ini Python sungguhan dan deterministik — nilainya tetap untuk seed ini.',
+                en: 'You run this whole program three times. What do you see?',
+                id: 'Kamu menjalankan seluruh program ini tiga kali. Apa yang kamu lihat?',
               },
               code: 'import random\nrandom.seed(5)\nprint(random.randint(1, 10))',
               options: [
-                { en: '10', id: '10' },
-                { en: '5', id: '5' },
-                { en: '1', id: '1' },
-                { en: 'A different number every time this runs', id: 'Angka berbeda tiap kali ini dijalankan' },
+                { en: 'The same number all three times', id: 'Angka yang sama ketiga kalinya' },
+                { en: 'Always 5, because the seed is 5', id: 'Selalu 5, karena seed-nya 5' },
+                { en: 'Three different numbers, never repeating', id: 'Tiga angka berbeda, tidak pernah berulang' },
+                { en: 'A new random number each time, which may or may not repeat', id: 'Angka acak baru tiap kali, bisa berulang bisa tidak' },
               ],
               answer: 0,
               explain: {
-                en: 'Seeded, the sequence is fixed — running this exact code always prints 10.',
-                id: 'Dengan seed, urutannya tetap — menjalankan kode persis ini selalu mencetak 10.',
+                en: 'The seed fixes the whole sequence, so every run prints the same number (it happens to be 10). The seed only picks which sequence you get; it is not the number that comes out.',
+                id: 'Seed menetapkan seluruh urutannya, jadi tiap kali dijalankan angkanya sama (kebetulan 10). Seed hanya memilih urutan mana yang kamu dapat; ia bukan angka yang keluar.',
               },
               hint: {
-                en: "This is not a guess — Python's `random` module is deterministic once seeded, so this exact seed and this exact call always produce the exact same result. Rule out the option that denies that.",
-                id: 'Ini bukan tebakan — modul `random` Python deterministik begitu di-seed, jadi seed persis ini dan pemanggilan persis ini selalu menghasilkan hasil yang sama persis. Singkirkan pilihan yang menyangkal itu.',
+                en: 'Every run starts by setting the same seed. What does a seed do to the numbers that follow?',
+                id: 'Tiap kali dijalankan, program memasang seed yang sama lebih dulu. Apa pengaruh seed pada angka-angka sesudahnya?',
               },
             },
             {
@@ -165,25 +165,28 @@ export const module1: Module = {
             {
               kind: 'quiz',
               id: 'q1',
-              prompt: { en: 'What is printed?', id: 'Apa yang dicetak?' },
+              prompt: {
+                en: 'You run this whole program three times. What do you see?',
+                id: 'Kamu menjalankan seluruh program ini tiga kali. Apa yang kamu lihat?',
+              },
               code: {
                 en: 'import random\nrandom.seed(7)\ncolors = ["red", "blue", "green"]\nprint(random.choice(colors))',
                 id: 'import random\nrandom.seed(7)\nwarna = ["merah", "biru", "hijau"]\nprint(random.choice(warna))',
               },
               options: [
-                { en: 'blue', id: 'biru' },
-                { en: 'red', id: 'merah' },
-                { en: 'green', id: 'hijau' },
-                { en: 'A different color every time', id: 'Warna berbeda tiap kali' },
+                { en: 'The same color all three times', id: 'Warna yang sama ketiga kalinya' },
+                { en: 'Each color once', id: 'Tiap warna satu kali' },
+                { en: 'Always the first color in the list', id: 'Selalu warna pertama di list' },
+                { en: 'A new random color each time', id: 'Warna acak baru tiap kali' },
               ],
               answer: 0,
               explain: {
-                en: 'Seeded with 7, this exact sequence of calls always lands on "blue".',
-                id: 'Dengan seed 7, urutan pemanggilan persis ini selalu jatuh pada "biru".',
+                en: 'With the same seed, `random.choice` lands on the same item in every run (here it happens to be "blue").',
+                id: 'Dengan seed yang sama, `random.choice` jatuh pada unsur yang sama tiap kali dijalankan (di sini kebetulan "biru").',
               },
               hint: {
-                en: 'Same idea as before — a seeded call to `random.choice` on this exact list always returns the same one item; this is not a guess, it is fixed behavior.',
-                id: 'Ide yang sama seperti sebelumnya — pemanggilan `random.choice` yang di-seed pada list persis ini selalu mengembalikan unsur yang sama; ini bukan tebakan, melainkan perilaku yang tetap.',
+                en: 'The seed works for `random.choice` exactly as it did for `random.randint`.',
+                id: 'Seed bekerja pada `random.choice` persis seperti pada `random.randint`.',
               },
             },
             {

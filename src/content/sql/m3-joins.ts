@@ -125,6 +125,7 @@ export const module3: Module = {
                 id: '`JOIN` menyebut tabel keduanya dan `ON` menyatakan bagaimana satu baris di sini berpasangan dengan satu baris di sana. Hasilnya memuat kolom dari keduanya. Baris yang tak punya pasangan di salah satu sisi sekadar tidak ada — itulah yang membuatnya join **dalam**.',
               },
               figure: {
+                labelsId: { name: 'nama', 'class_id': 'kelas_id', class: 'kelas' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 15],
@@ -148,7 +149,7 @@ export const module3: Module = {
                 ],
                 caption: {
                   en: 'ON lines up a value in one table\'s key column with the matching value in the other\'s — here, `class_id` on the left with `id` on the right.',
-                  id: 'ON menjajarkan sebuah nilai di kolom kunci tabel yang satu dengan nilai yang cocok di tabel lainnya — di sini, `class_id` di kiri dengan `id` di kanan.',
+                  id: 'ON menjajarkan sebuah nilai di kolom kunci tabel yang satu dengan nilai yang cocok di tabel lainnya — di sini, `kelas_id` di kiri dengan `id` di kanan.',
                 },
               },
               code: {
@@ -186,9 +187,9 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT s.name AS student, k.name AS class\n' +
+                  'SELECT s.name AS student, c.name AS class\n' +
                   'FROM student s\n' +
-                  'JOIN class k ON k.id = s.class_id;',
+                  'JOIN class c ON c.id = s.class_id;',
                 id:
                   'SELECT s.nama AS siswa, k.nama AS kelas\n' +
                   'FROM siswa s\n' +
@@ -203,7 +204,7 @@ export const module3: Module = {
                 id: 'Ada 5 siswa, tapi salah satunya belum punya kelas. Berapa baris yang dikembalikan join dalam itu?',
               },
               code: {
-                en: 'SELECT s.name FROM student s JOIN class k ON k.id = s.class_id;',
+                en: 'SELECT s.name FROM student s JOIN class c ON c.id = s.class_id;',
                 id: 'SELECT s.nama FROM siswa s JOIN kelas k ON k.id = s.kelas_id;',
               },
               options: [
@@ -219,7 +220,7 @@ export const module3: Module = {
               },
               hint: {
                 en: 'An inner join only keeps rows where both sides found a match — think about what happens to the row for the student with no class_id to match against.',
-                id: 'Join dalam hanya menyimpan baris yang kedua sisinya menemukan pasangan — pikirkan apa yang terjadi pada baris siswa yang tak punya class_id untuk dipasangkan.',
+                id: 'Join dalam hanya menyimpan baris yang kedua sisinya menemukan pasangan — pikirkan apa yang terjadi pada baris siswa yang tak punya kelas_id untuk dipasangkan.',
               },
             },
             {
@@ -230,7 +231,7 @@ export const module3: Module = {
                 id: 'Lengkapi penggabungan antara kedua tabel.',
               },
               template: {
-                en: 'SELECT s.name, k.teacher FROM student s ___ class k ___ k.id = s.class_id;',
+                en: 'SELECT s.name, c.teacher FROM student s ___ class c ___ c.id = s.class_id;',
                 id: 'SELECT s.nama, k.guru FROM siswa s ___ kelas k ___ k.id = s.kelas_id;',
               },
               blanks: ['JOIN', 'ON'],
@@ -334,14 +335,14 @@ export const module3: Module = {
               },
               hints: [
                 { en: 'Two tables in the FROM: student, joined to class.', id: 'Dua tabel di FROM: siswa, digabung ke kelas.' },
-                { en: 'The rule is k.id = s.class_id — the key on one side, the id on the other.', id: 'Aturannya k.id = s.kelas_id — kuncinya di satu sisi, id-nya di sisi lain.' },
+                { en: 'The rule is c.id = s.class_id — the key on one side, the id on the other.', id: 'Aturannya k.id = s.kelas_id — kuncinya di satu sisi, id-nya di sisi lain.' },
                 { en: 'Both tables have `name`, so both need renaming with AS.', id: 'Kedua tabel punya `nama`, jadi keduanya perlu diganti nama dengan AS.' },
               ],
               solution: {
                 en:
-                  'SELECT s.name AS student, k.name AS class\n' +
+                  'SELECT s.name AS student, c.name AS class\n' +
                   'FROM student s\n' +
-                  'JOIN class k ON k.id = s.class_id\n' +
+                  'JOIN class c ON c.id = s.class_id\n' +
                   'ORDER BY s.name;',
                 id:
                   'SELECT s.nama AS siswa, k.nama AS kelas\n' +
@@ -368,10 +369,10 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT n.subject, n.score, s.name AS student, k.teacher\n' +
-                  'FROM grade n\n' +
-                  'JOIN student s ON s.id = n.student_id\n' +
-                  'JOIN class k ON k.id = s.class_id;',
+                  'SELECT g.subject, g.score, s.name AS student, c.teacher\n' +
+                  'FROM grade g\n' +
+                  'JOIN student s ON s.id = g.student_id\n' +
+                  'JOIN class c ON c.id = s.class_id;',
                 id:
                   'SELECT n.mapel, n.skor, s.nama AS siswa, k.guru\n' +
                   'FROM nilai n\n' +
@@ -389,11 +390,11 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT k.name AS class, COUNT(*) AS grade_count\n' +
-                  'FROM grade n\n' +
-                  'JOIN student s ON s.id = n.student_id\n' +
-                  'JOIN class k ON k.id = s.class_id\n' +
-                  'GROUP BY k.name;',
+                  'SELECT c.name AS class, COUNT(*) AS grade_count\n' +
+                  'FROM grade g\n' +
+                  'JOIN student s ON s.id = g.student_id\n' +
+                  'JOIN class c ON c.id = s.class_id\n' +
+                  'GROUP BY c.name;',
                 id:
                   'SELECT k.nama AS kelas, COUNT(*) AS banyak_nilai\n' +
                   'FROM nilai n\n' +
@@ -412,11 +413,11 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT k.name AS class, COUNT(*) AS grade_count\n' +
-                  'FROM grade n\n' +
-                  'JOIN student s ON s.id = n.student_id\n' +
-                  'JOIN class k ON k.id = s.class_id\n' +
-                  'GROUP BY k.name;',
+                  'SELECT c.name AS class, COUNT(*) AS grade_count\n' +
+                  'FROM grade g\n' +
+                  'JOIN student s ON s.id = g.student_id\n' +
+                  'JOIN class c ON c.id = s.class_id\n' +
+                  'GROUP BY c.name;',
                 id:
                   'SELECT k.nama AS kelas, COUNT(*) AS banyak_nilai\n' +
                   'FROM nilai n\n' +
@@ -449,10 +450,10 @@ export const module3: Module = {
               },
               lines: {
                 en: [
-                  'SELECT n.subject, ROUND(AVG(n.score), 2) AS average',
-                  'FROM grade n',
-                  'JOIN student s ON s.id = n.student_id',
-                  'GROUP BY n.subject',
+                  'SELECT g.subject, ROUND(AVG(g.score), 2) AS average',
+                  'FROM grade g',
+                  'JOIN student s ON s.id = g.student_id',
+                  'GROUP BY g.subject',
                   'ORDER BY average DESC;',
                 ],
                 id: [
@@ -550,15 +551,15 @@ export const module3: Module = {
               hints: [
                 { en: 'Start from `grade`, because that is where the scores live, then join your way to `class`.', id: 'Mulai dari `nilai`, karena di situlah skornya berada, lalu gabungkan sampai ke `kelas`.' },
                 { en: 'Two joins: grade → student, then student → class.', id: 'Dua join: nilai → siswa, lalu siswa → kelas.' },
-                { en: 'GROUP BY k.name, and ROUND(AVG(n.score), 2) for the average.', id: 'GROUP BY k.nama, dan ROUND(AVG(n.skor), 2) untuk rata-ratanya.' },
+                { en: 'GROUP BY c.name, and ROUND(AVG(g.score), 2) for the average.', id: 'GROUP BY k.nama, dan ROUND(AVG(n.skor), 2) untuk rata-ratanya.' },
               ],
               solution: {
                 en:
-                  'SELECT k.name AS class, ROUND(AVG(n.score), 2) AS average\n' +
-                  'FROM grade n\n' +
-                  'JOIN student s ON s.id = n.student_id\n' +
-                  'JOIN class k ON k.id = s.class_id\n' +
-                  'GROUP BY k.name\n' +
+                  'SELECT c.name AS class, ROUND(AVG(g.score), 2) AS average\n' +
+                  'FROM grade g\n' +
+                  'JOIN student s ON s.id = g.student_id\n' +
+                  'JOIN class c ON c.id = s.class_id\n' +
+                  'GROUP BY c.name\n' +
                   'ORDER BY average DESC;',
                 id:
                   'SELECT k.nama AS kelas, ROUND(AVG(n.skor), 2) AS rata_rata\n' +
@@ -588,7 +589,7 @@ export const module3: Module = {
           { en: 'One row per class, best average first.', id: 'Satu baris per kelas, rata-rata terbaik dulu.' },
         ],
         starter: {
-          en: 'SELECT n.subject, n.score\nFROM grade n\nJOIN student s ON s.id = n.student_id;\n',
+          en: 'SELECT g.subject, g.score\nFROM grade g\nJOIN student s ON s.id = g.student_id;\n',
           id: 'SELECT n.mapel, n.skor\nFROM nilai n\nJOIN siswa s ON s.id = n.siswa_id;\n',
         },
         tests: {
@@ -695,20 +696,20 @@ export const module3: Module = {
         },
         hints: [
           { en: 'Start the FROM at `grade` — every number you need lives there.', id: 'Mulai FROM-nya di `nilai` — semua angka yang kamu butuhkan ada di sana.' },
-          { en: 'Group by both `k.name` and `k.teacher`: the teacher is not an aggregate, so it must be a grouping column.', id: 'Kelompokkan berdasarkan `k.nama` dan `k.guru`: gurunya bukan agregat, jadi ia harus jadi kolom pengelompokan.' },
-          { en: 'MAX(n.score) for the best single score, ROUND(AVG(n.score), 2) for the average.', id: 'MAX(n.skor) untuk skor tunggal terbaik, ROUND(AVG(n.skor), 2) untuk rata-ratanya.' },
+          { en: 'Group by both `c.name` and `c.teacher`: the teacher is not an aggregate, so it must be a grouping column.', id: 'Kelompokkan berdasarkan `k.nama` dan `k.guru`: gurunya bukan agregat, jadi ia harus jadi kolom pengelompokan.' },
+          { en: 'MAX(g.score) for the best single score, ROUND(AVG(g.score), 2) for the average.', id: 'MAX(n.skor) untuk skor tunggal terbaik, ROUND(AVG(n.skor), 2) untuk rata-ratanya.' },
         ],
         solution: {
           en:
-            'SELECT k.name AS class,\n' +
-            '       k.teacher AS teacher,\n' +
+            'SELECT c.name AS class,\n' +
+            '       c.teacher AS teacher,\n' +
             '       COUNT(*) AS grade_count,\n' +
-            '       ROUND(AVG(n.score), 2) AS average,\n' +
-            '       MAX(n.score) AS highest\n' +
-            'FROM grade n\n' +
-            'JOIN student s ON s.id = n.student_id\n' +
-            'JOIN class k ON k.id = s.class_id\n' +
-            'GROUP BY k.name, k.teacher\n' +
+            '       ROUND(AVG(g.score), 2) AS average,\n' +
+            '       MAX(g.score) AS highest\n' +
+            'FROM grade g\n' +
+            'JOIN student s ON s.id = g.student_id\n' +
+            'JOIN class c ON c.id = s.class_id\n' +
+            'GROUP BY c.name, c.teacher\n' +
             'ORDER BY average DESC;',
           id:
             'SELECT k.nama AS kelas,\n' +
@@ -748,6 +749,7 @@ export const module3: Module = {
                 id: '`LEFT JOIN` mengembalikan tiap baris tabel kiri, berpasangan atau tidak. Ketika tak ada pasangan, kolom tabel kanannya kembali sebagai `NULL`. Tak ada yang hilang — dan "nol" jadi sesuatu yang bisa kamu lihat, bukan sesuatu yang lenyap.',
               },
               figure: {
+                labelsId: { class: 'kelas', student: 'siswa', 'class_id': 'kelas_id', '(none)': '(kosong)' },
                 dim: 2,
                 axes: false,
                 xSpan: [0, 15],
@@ -774,7 +776,7 @@ export const module3: Module = {
                 },
               },
               code: {
-                en: 'SELECT k.name AS class, s.name AS student\nFROM class k\nLEFT JOIN student s ON s.class_id = k.id;',
+                en: 'SELECT c.name AS class, s.name AS student\nFROM class c\nLEFT JOIN student s ON s.class_id = c.id;',
                 id: 'SELECT k.nama AS kelas, s.nama AS siswa\nFROM kelas k\nLEFT JOIN siswa s ON s.kelas_id = k.id;',
               },
               output: {
@@ -804,10 +806,10 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT k.name, COUNT(*) AS wrong, COUNT(s.id) AS correct\n' +
-                  'FROM class k\n' +
-                  'LEFT JOIN student s ON s.class_id = k.id\n' +
-                  'GROUP BY k.name;',
+                  'SELECT c.name, COUNT(*) AS wrong, COUNT(s.id) AS correct\n' +
+                  'FROM class c\n' +
+                  'LEFT JOIN student s ON s.class_id = c.id\n' +
+                  'GROUP BY c.name;',
                 id:
                   'SELECT k.nama, COUNT(*) AS salah, COUNT(s.id) AS benar\n' +
                   'FROM kelas k\n' +
@@ -827,7 +829,7 @@ export const module3: Module = {
                 id: 'Lima siswa, salah satunya tanpa kelas. Berapa baris yang dikembalikan ini?',
               },
               code: {
-                en: 'SELECT s.name, k.name FROM student s LEFT JOIN class k ON k.id = s.class_id;',
+                en: 'SELECT s.name, c.name FROM student s LEFT JOIN class c ON c.id = s.class_id;',
                 id: 'SELECT s.nama, k.nama FROM siswa s LEFT JOIN kelas k ON k.id = s.kelas_id;',
               },
               options: [
@@ -856,11 +858,11 @@ export const module3: Module = {
               },
               starter: {
                 en:
-                  'SELECT k.name AS class, COUNT(*) AS student_count\n' +
-                  'FROM class k\n' +
-                  'JOIN student s ON s.class_id = k.id\n' +
-                  'GROUP BY k.name\n' +
-                  'ORDER BY k.name;\n',
+                  'SELECT c.name AS class, COUNT(*) AS student_count\n' +
+                  'FROM class c\n' +
+                  'JOIN student s ON s.class_id = c.id\n' +
+                  'GROUP BY c.name\n' +
+                  'ORDER BY c.name;\n',
                 id:
                   'SELECT k.nama AS kelas, COUNT(*) AS banyak_siswa\n' +
                   'FROM kelas k\n' +
@@ -947,11 +949,11 @@ export const module3: Module = {
               ],
               solution: {
                 en:
-                  'SELECT k.name AS class, COUNT(s.id) AS student_count\n' +
-                  'FROM class k\n' +
-                  'LEFT JOIN student s ON s.class_id = k.id\n' +
-                  'GROUP BY k.name\n' +
-                  'ORDER BY k.name;',
+                  'SELECT c.name AS class, COUNT(s.id) AS student_count\n' +
+                  'FROM class c\n' +
+                  'LEFT JOIN student s ON s.class_id = c.id\n' +
+                  'GROUP BY c.name\n' +
+                  'ORDER BY c.name;',
                 id:
                   'SELECT k.nama AS kelas, COUNT(s.id) AS banyak_siswa\n' +
                   'FROM kelas k\n' +
@@ -973,7 +975,7 @@ export const module3: Module = {
               id: 'c1',
               title: { en: 'A subquery that returns one value', id: 'Subkueri yang mengembalikan satu nilai' },
               body: {
-                en: 'A query in brackets can stand wherever a value can. `(SELECT AVG(score) FROM grade)` produces a single number, and the outer query compares against it. This is the answer to "above average" — a question you cannot ask with a plain `WHERE`, because the average is not known until every row has been read.',
+                en: 'A query in parentheses can stand wherever a value can. `(SELECT AVG(score) FROM grade)` produces a single number, and the outer query compares against it. This is the answer to "above average" — a question you cannot ask with a plain `WHERE`, because the average is not known until every row has been read.',
                 id: 'Kueri dalam kurung boleh berdiri di mana pun sebuah nilai boleh berdiri. `(SELECT AVG(skor) FROM nilai)` menghasilkan satu angka, dan kueri luarnya membandingkan terhadapnya. Inilah jawaban untuk "di atas rata-rata" — pertanyaan yang tak bisa kamu ajukan dengan `WHERE` biasa, karena rata-ratanya belum diketahui sampai semua barisnya dibaca.',
               },
               code: {
@@ -1008,11 +1010,11 @@ export const module3: Module = {
               },
               code: {
                 en:
-                  'SELECT s.name, AVG(n.score) AS average\n' +
+                  'SELECT s.name, AVG(g.score) AS average\n' +
                   'FROM student s\n' +
-                  'JOIN grade n ON n.student_id = s.id\n' +
+                  'JOIN grade g ON g.student_id = s.id\n' +
                   'GROUP BY s.name\n' +
-                  'HAVING AVG(n.score) > (SELECT AVG(score) FROM grade);',
+                  'HAVING AVG(g.score) > (SELECT AVG(score) FROM grade);',
                 id:
                   'SELECT s.nama, AVG(n.skor) AS rata_rata\n' +
                   'FROM siswa s\n' +
@@ -1058,9 +1060,9 @@ export const module3: Module = {
               },
               starter: {
                 en:
-                  'SELECT s.name AS student, ROUND(AVG(n.score), 2) AS average\n' +
+                  'SELECT s.name AS student, ROUND(AVG(g.score), 2) AS average\n' +
                   'FROM student s\n' +
-                  'JOIN grade n ON n.student_id = s.id\n' +
+                  'JOIN grade g ON g.student_id = s.id\n' +
                   'GROUP BY s.name\n' +
                   'ORDER BY average DESC;\n',
                 id:
@@ -1143,15 +1145,15 @@ export const module3: Module = {
               hints: [
                 { en: 'The starter is the whole query except for one clause.', id: 'Starter-nya sudah seluruh kuerinya kecuali satu klausa.' },
                 { en: 'The condition is about a group, so it belongs in HAVING.', id: 'Kondisinya tentang sebuah kelompok, jadi tempatnya di HAVING.' },
-                { en: 'HAVING AVG(n.score) > (SELECT AVG(score) FROM grade)', id: 'HAVING AVG(n.skor) > (SELECT AVG(skor) FROM nilai)' },
+                { en: 'HAVING AVG(g.score) > (SELECT AVG(score) FROM grade)', id: 'HAVING AVG(n.skor) > (SELECT AVG(skor) FROM nilai)' },
               ],
               solution: {
                 en:
-                  'SELECT s.name AS student, ROUND(AVG(n.score), 2) AS average\n' +
+                  'SELECT s.name AS student, ROUND(AVG(g.score), 2) AS average\n' +
                   'FROM student s\n' +
-                  'JOIN grade n ON n.student_id = s.id\n' +
+                  'JOIN grade g ON g.student_id = s.id\n' +
                   'GROUP BY s.name\n' +
-                  'HAVING AVG(n.score) > (SELECT AVG(score) FROM grade)\n' +
+                  'HAVING AVG(g.score) > (SELECT AVG(score) FROM grade)\n' +
                   'ORDER BY average DESC;',
                 id:
                   'SELECT s.nama AS siswa, ROUND(AVG(n.skor), 2) AS rata_rata\n' +
@@ -1183,9 +1185,9 @@ export const module3: Module = {
         ],
         starter: {
           en:
-            'SELECT s.name AS student, k.name AS class\n' +
+            'SELECT s.name AS student, c.name AS class\n' +
             'FROM student s\n' +
-            'JOIN class k ON k.id = s.class_id\n' +
+            'JOIN class c ON c.id = s.class_id\n' +
             'ORDER BY s.name;\n',
           id:
             'SELECT s.nama AS siswa, k.nama AS kelas\n' +
@@ -1306,20 +1308,20 @@ export const module3: Module = {
         hints: [
           { en: 'Start the FROM at `student`: it is the side that must survive, so it goes on the left of both joins.', id: 'Mulai FROM-nya di `siswa`: itu sisi yang harus selamat, jadi ia ada di kiri kedua join-nya.' },
           { en: 'Two LEFT JOINs — one to class, one to grade.', id: 'Dua LEFT JOIN — satu ke kelas, satu ke nilai.' },
-          { en: 'COUNT(n.id), not COUNT(*), or the student with no scores will read as 1.', id: 'COUNT(n.id), bukan COUNT(*), atau siswa tanpa nilai akan terbaca 1.' },
+          { en: 'COUNT(g.id), not COUNT(*), or the student with no scores will read as 1.', id: 'COUNT(n.id), bukan COUNT(*), atau siswa tanpa nilai akan terbaca 1.' },
           { en: 'The school average is a subquery: (SELECT AVG(score) FROM grade). Subtract it, then round the whole thing.', id: 'Rata-rata sekolah adalah subkueri: (SELECT AVG(skor) FROM nilai). Kurangkan, lalu bulatkan keseluruhannya.' },
         ],
         solution: {
           en:
             'SELECT s.name AS student,\n' +
-            '       k.name AS class,\n' +
-            '       COUNT(n.id) AS grade_count,\n' +
-            '       ROUND(AVG(n.score), 2) AS average,\n' +
-            '       ROUND(AVG(n.score) - (SELECT AVG(score) FROM grade), 2) AS gap\n' +
+            '       c.name AS class,\n' +
+            '       COUNT(g.id) AS grade_count,\n' +
+            '       ROUND(AVG(g.score), 2) AS average,\n' +
+            '       ROUND(AVG(g.score) - (SELECT AVG(score) FROM grade), 2) AS gap\n' +
             'FROM student s\n' +
-            'LEFT JOIN class k ON k.id = s.class_id\n' +
-            'LEFT JOIN grade n ON n.student_id = s.id\n' +
-            'GROUP BY s.id, s.name, k.name\n' +
+            'LEFT JOIN class c ON c.id = s.class_id\n' +
+            'LEFT JOIN grade g ON g.student_id = s.id\n' +
+            'GROUP BY s.id, s.name, c.name\n' +
             'ORDER BY s.name;',
           id:
             'SELECT s.nama AS siswa,\n' +

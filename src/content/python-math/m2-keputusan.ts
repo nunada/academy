@@ -356,12 +356,12 @@ export const module2: Module = {
               id: 'c2',
               title: { en: 'or, and flipping with not', id: 'or, dan membalik dengan not' },
               body: {
-                en: '`or` is `True` when at least one side is. `not` flips a `True`/`False` to its opposite.',
-                id: '`or` bernilai `True` kalau setidaknya satu sisinya True. `not` membalik `True`/`False` ke lawannya.',
+                en: '`or` is `True` when at least one side is. `not` flips a `True`/`False` to its opposite. Below, `outside` asks whether x lies outside the range 0 to 10.',
+                id: '`or` bernilai `True` kalau setidaknya satu sisinya True. `not` membalik `True`/`False` ke lawannya. Di bawah ini, `di_luar` menanyakan apakah x berada di luar rentang 0 sampai 10.',
               },
               code: {
-                en: 'x = 3\nin_range = x < 0 or x > 10\nprint(in_range)\nprint(not in_range)',
-                id: 'x = 3\ndalam_rentang = x < 0 or x > 10\nprint(dalam_rentang)\nprint(not dalam_rentang)',
+                en: 'x = 3\noutside = x < 0 or x > 10\nprint(outside)\nprint(not outside)',
+                id: 'x = 3\ndi_luar = x < 0 or x > 10\nprint(di_luar)\nprint(not di_luar)',
               },
               output: 'False\nTrue',
             },
@@ -424,7 +424,7 @@ export const module2: Module = {
               },
               hint: {
                 en: 'score needs a value before it can be tested, and the combined condition has to be fully built before its result can be printed.',
-                id: 'score perlu punya nilai dulu sebelum bisa diuji, dan kondisi gabungannya harus selesai dibentuk dulu sebelum hasilnya bisa dicetak.',
+                id: 'skor perlu punya nilai dulu sebelum bisa diuji, dan kondisi gabungannya harus selesai dibentuk dulu sebelum hasilnya bisa dicetak.',
               },
             },
             {
@@ -607,7 +607,7 @@ export const module2: Module = {
               },
               hint: {
                 en: 'score needs a value before any threshold can be checked, and each `elif` only makes sense right after the condition before it in the same chain.',
-                id: 'score perlu punya nilai dulu sebelum ambang batas mana pun bisa diperiksa, dan tiap `elif` hanya masuk akal tepat setelah kondisi sebelumnya dalam rantai yang sama.',
+                id: 'nilai perlu punya isi dulu sebelum ambang batas mana pun bisa diperiksa, dan tiap `elif` hanya masuk akal tepat setelah kondisi sebelumnya dalam rantai yang sama.',
               },
             },
             {
