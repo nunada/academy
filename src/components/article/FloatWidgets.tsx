@@ -96,7 +96,7 @@ export function FloatBits() {
   const x = parseNumber(text)
   const tdec = (s: string): string => (lang === 'id' ? s.replace(/(\d)\.(\d)/g, '$1{,}$2') : s)
   let body
-  if (x === null) body = <p className="noline">{tc(L('Type a number such as 0.1, 1/3, 2^53 or 1e-310, or inf, NaN or -0.', 'Ketik bilangan seperti 0,1, 1/3, 2^53, atau 1e-310, atau inf, NaN, atau -0.'))}</p>
+  if (x === null) body = <p className="noline">{tc(L('Type a number such as 0.1, 1/3, 2^53 or 1e-310, or inf, NaN or -0.', 'Ketik bilangan seperti 0,1; 1/3; 2^53; atau 1e-310, atau inf, NaN, atau -0.'))}</p>
   else {
     const p: Fields = encode(x, f)
     const stored = decode(p, f)
@@ -323,7 +323,7 @@ export function FloatSum() {
           {tc(L('add a value n times', 'jumlahkan satu nilai n kali'))}
         </button>
         <button className={`chip ${mode === 'absorb' ? 'on' : ''}`} onClick={() => setMode('absorb')} aria-pressed={mode === 'absorb'}>
-          {tc(L('2^53 plus n ones', '2^53 ditambah n satu'))}
+          {tc(L('2^53 plus n ones', '2^53 ditambah 1 sebanyak n kali'))}
         </button>
         <button className={`chip ${prec === 'double' ? 'on' : ''}`} onClick={() => setPrec('double')} aria-pressed={prec === 'double'}>
           float64
@@ -384,7 +384,7 @@ export function FloatSum() {
             <p className="small">
               {mode === 'absorb'
                 ? tc(L('From 2^53 the gap between doubles is 2, so adding 1 to 2^53 changes nothing: the ones are absorbed one by one, while Kahan’s second number collects them. In float32 the same happens from 2^24.', 'Mulai dari 2^53 jarak antar double adalah 2, sehingga menambah 1 pada 2^53 tidak mengubah apa pun: satu-satu terserap, sedangkan bilangan kedua Kahan mengumpulkannya. Pada float32 hal yang sama terjadi mulai 2^24.'))
-                : tc(L('Each addition rounds, and the rounding errors do not cancel: the error of the sum grows with n. Kahan’s compensated sum keeps the lost part and stays within an ulp or two of the exact answer. The exact row is added as integers and rounded once. (The error columns for float32 are against the exact sum of the float64 values.)', 'Setiap penjumlahan membulatkan, dan galat pembulatan tidak saling menghapus: galat jumlah tumbuh bersama n. Jumlah Kahan menyimpan bagian yang hilang dan tetap dalam satu atau dua ulp dari jawaban tepat. Baris tepat dijumlahkan sebagai bilangan bulat dan dibulatkan sekali. (Kolom galat untuk float32 terhadap jumlah tepat nilai float64.)'))}
+                : tc(L('Each addition rounds, and the rounding errors pile up: the error of the sum tends to grow with n. Kahan’s compensated sum keeps the lost part and stays within an ulp or two of the exact answer. The exact row is added as integers and rounded once. (The error columns for float32 are against the exact sum of the float64 values.)', 'Setiap penjumlahan membulatkan, dan galat pembulatannya menumpuk: galat jumlah cenderung tumbuh bersama n. Jumlah Kahan menyimpan bagian yang hilang dan tetap dalam satu atau dua ulp dari jawaban tepat. Baris tepat dijumlahkan sebagai bilangan bulat dan dibulatkan sekali. (Kolom galat untuk float32 terhadap jumlah tepat nilai float64.)'))}
             </p>
           </div>
         </>

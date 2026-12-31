@@ -359,7 +359,7 @@ const R_PRESETS: RPreset[] = [
   { a: 2, b: 2, d: 1, name: { en: 'merge sort', id: 'merge sort' } },
   { a: 1, b: 2, d: 0, name: { en: 'binary search', id: 'pencarian biner' } },
   { a: 3, b: 2, d: 1, name: { en: 'Karatsuba multiplication', id: 'perkalian Karatsuba' } },
-  { a: 8, b: 2, d: 2, name: { en: 'matrix product, 8 blocks', id: 'perkalian matriks, 8 blok' } },
+  { a: 8, b: 2, d: 2, name: { en: 'matrix product, 8 block products', id: 'perkalian matriks, 8 perkalian blok' } },
   { a: 7, b: 2, d: 2, name: { en: 'Strassen', id: 'Strassen' } },
   { a: 1, b: 2, d: 1, name: { en: 'halve, then work n', id: 'bagi dua, lalu kerja n' } },
   { a: 2, b: 2, d: 0, name: { en: 'two halves, constant work', id: 'dua bagian, kerja konstan' } },

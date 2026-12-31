@@ -66,7 +66,7 @@ export function FibExplore() {
           {tc(L('Binet in doubles, round(φⁿ/√5):', 'Binet dalam double, round(φⁿ/√5):'))} <b style={{ overflowWrap: 'anywhere' }}>{groupNumber(BigInt(bin), lang)}</b> {binOk ? '✓' : `✗ ${tc(L('not F', 'bukan F'))}(${n})`}
         </p>
         <p className="small">
-          {tc(L('The ratio of neighbors approaches φ = 1.6180339887…, gaining about 0.42 of a decimal per step (twice log₁₀φ), and the formula in floating point goes wrong at n = 71.', 'Perbandingan tetangga mendekati φ = 1,6180339887…, bertambah sekitar 0,42 desimal per langkah (dua kali log₁₀φ), dan rumus dalam titik mengambang mulai salah pada n = 71.'))}
+          {tc(L('The ratio of neighbors approaches φ = 1.6180339887…, gaining about 0.42 of a decimal per step (twice log₁₀φ), and the formula in floating point goes wrong at n = 71.', 'Perbandingan tetangga mendekati φ = 1,6180339887…, bertambah sekitar 0,42 desimal per langkah (dua kali log₁₀φ), dan rumus dalam floating-point mulai salah pada n = 71.'))}
         </p>
         <p className="small muted" style={{ overflowWrap: 'anywhere' }}>
           F(0…20): {first.join(', ')}

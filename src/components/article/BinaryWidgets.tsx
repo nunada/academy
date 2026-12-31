@@ -388,7 +388,7 @@ export function BitwiseOperations() {
             .join('\n')}
         </pre>
         <p className="small muted">
-          {op === 'and' && tc(L('AND keeps a 1 only where both numbers have a 1: it is how a mask picks out bits.', 'AND mempertahankan angka 1 hanya di tempat kedua bilangan punya 1: begitulah topeng (mask) memilih bit.'))}
+          {op === 'and' && tc(L('AND keeps a 1 only where both numbers have a 1: it is how a mask picks out bits.', 'AND mempertahankan angka 1 hanya di tempat kedua bilangan punya 1: begitulah mask memilih bit.'))}
           {op === 'or' && tc(L('OR gives a 1 where either number has a 1: it switches bits on.', 'OR memberi 1 di tempat salah satu bilangan punya 1: ia menyalakan bit.'))}
           {op === 'xor' && tc(L('XOR gives a 1 where the bits differ: it flips bits, and x XOR x is always 0.', 'XOR memberi 1 di tempat bitnya berbeda: ia membalik bit, dan x XOR x selalu 0.'))}
           {op === 'not' && tc(L('NOT flips every bit of a byte, so ~a = 255 − a.', 'NOT membalik setiap bit dalam satu byte, sehingga ~a = 255 − a.'))}
@@ -442,7 +442,7 @@ export function BinaryFraction() {
   const point = sep === ',' ? '{,}' : '.'
 
   let body
-  if (!r || (r.n < 0n ? -r.n : r.n) > 10n ** 9n || r.d > 10n ** 9n) body = <p className="noline">{tc(L('Type a number such as 0.1, 3/8 or 5.75 (up to 9 digits).', 'Ketik bilangan seperti 0,1, 3/8, atau 5,75 (sampai 9 angka).'))}</p>
+  if (!r || (r.n < 0n ? -r.n : r.n) > 10n ** 9n || r.d > 10n ** 9n) body = <p className="noline">{tc(L('Type a number such as 0.1, 3/8 or 5.75 (up to 9 digits).', 'Ketik bilangan seperti 0,1; 3/8; atau 5,75 (sampai 9 angka).'))}</p>
   else {
     const e = expandBase(r, base, 60)
     const neg = e.negative ? '-' : ''
@@ -509,7 +509,7 @@ export function BinaryFraction() {
           </>
         )}
         {base === 2 && !e.terminating && (
-          <p className="small muted">{tc(L('A computer keeps only a fixed number of these binary digits, so it stores the nearest value it can: that is the reason 0.1 + 0.2 is not exactly 0.3.', 'Komputer hanya menyimpan sejumlah tetap angka biner ini, sehingga menyimpan nilai terdekat yang dapat disimpan: itulah sebabnya 0,1 + 0,2 tidak persis 0,3.'))}</p>
+          <p className="small muted">{tc(L('A computer keeps only a fixed number of these binary digits, so it stores the nearest value it can: that is the reason 0.1 + 0.2 is not exactly 0.3.', 'Komputer hanya menyimpan angka biner ini sampai banyak tertentu, sehingga menyimpan nilai terdekat yang dapat disimpan: itulah sebabnya 0,1 + 0,2 tidak persis 0,3.'))}</p>
         )}
         {base === 2 && e.terminating && !frac && (
           <p className="small muted">{tc(L('A fraction whose denominator is a power of 2 is stored exactly.', 'Pecahan yang penyebutnya pangkat 2 disimpan secara eksak.'))}</p>

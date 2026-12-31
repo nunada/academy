@@ -23,7 +23,7 @@ export const meta: ArticleMeta = {
     id: 'pencarian biner, algoritma pencarian biner, cara kerja pencarian biner, batas bawah dan batas atas, bisect_left bisect_right, algoritma pengurutan, selection sort insertion sort bubble sort, merge sort, quicksort, heapsort, pengurutan stabil, inversi, pencarian biner pada jawaban, metode bisection, timsort, mengurutkan di python dan javascript, cara menghindari error selisih satu pada pencarian biner, cara memilih algoritma pengurutan, beda quicksort dan merge sort',
   },
   published: '2026-10-22',
-  updated: '2026-10-22',
+  updated: '2026-12-31',
   readingMinutes: 21,
   about: [
     { name: { en: 'Binary search algorithm', id: 'Pencarian biner' }, sameAs: { en: 'https://en.wikipedia.org/wiki/Binary_search_algorithm', id: 'https://id.wikipedia.org/wiki/Pencarian_biner' } },

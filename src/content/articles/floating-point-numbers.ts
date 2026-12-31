@@ -18,7 +18,7 @@ const T = (s: TemplateStringsArray): string =>
 export const body: ArticleBody = {
   answer: L(
     T`**A floating-point number is a binary number in scientific notation, stored as a sign, an exponent and a fixed number of fraction bits, which is why it has a huge range but only about 16 decimal digits (for 64 bits).** Numbers are not evenly spaced: the gap doubles at every power of two, every operation rounds to the nearest value that fits, and the small errors can pile up, cancel digits or be absorbed.`,
-    T`**Bilangan floating-point adalah bilangan biner dalam notasi ilmiah, disimpan sebagai tanda, eksponen, dan sejumlah tetap bit pecahan, sehingga rentangnya sangat besar tetapi hanya sekitar 16 angka desimal (untuk 64 bit).** Bilangan tidak berjarak sama: jaraknya berlipat dua di setiap pangkat dua, setiap operasi membulatkan ke nilai terdekat yang muat, dan galat kecilnya dapat menumpuk, menghapus angka, atau terserap.`,
+    T`**Bilangan floating-point adalah bilangan biner dalam notasi ilmiah, disimpan sebagai tanda, eksponen, dan bit pecahan yang banyaknya tetap, sehingga rentangnya sangat besar tetapi hanya sekitar 16 angka desimal (untuk 64 bit).** Bilangan tidak berjarak sama: jaraknya berlipat dua di setiap pangkat dua, setiap operasi membulatkan ke nilai terdekat yang muat, dan galat kecilnya dapat menumpuk, menghapus angka, atau terserap.`,
   ),
 
   keyPoints: [
@@ -63,7 +63,7 @@ The point "floats" because the exponent $e$ moves it, so the same format holds t
 
 **Why not fixed point?** A fixed-point format keeps the point in one place, for example always $16$ binary digits after it. Then it cannot hold both $10^{30}$ and $10^{-30}$; floating point gives up some precision to cover that whole range.
 
-**The standard.** Almost all hardware follows IEEE 754. It defines a few binary formats, which differ in how many bits go to the exponent and to the fraction:
+**The standard.** Almost all hardware follows IEEE 754. It defines a few binary formats, which differ in how many bits go to the exponent and to the fraction (bfloat16 is not in the standard: it is a single cut down to 16 bits):
 
 | Format | Bits | Sign + exponent + fraction | Significant bits | Decimal digits | Largest value |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Titiknya "mengambang" karena eksponen $e$ menggesernya, sehingga format yang sam
 
 **Mengapa bukan titik tetap?** Format titik tetap menjaga titik di satu tempat, misalnya selalu $16$ angka biner setelahnya. Maka ia tidak dapat memuat $10^{30}$ dan $10^{-30}$ sekaligus; floating-point mengorbankan sebagian ketelitian untuk menjangkau seluruh rentang itu.
 
-**Standarnya.** Hampir semua hardware mengikuti IEEE 754. Ia mendefinisikan beberapa format biner, yang berbeda dalam banyaknya bit untuk eksponen dan untuk pecahan:
+**Standarnya.** Hampir semua hardware mengikuti IEEE 754. Ia mendefinisikan beberapa format biner, yang berbeda dalam banyaknya bit untuk eksponen dan untuk pecahan (bfloat16 tidak ada dalam standar: ia single yang dipotong menjadi 16 bit):
 
 | Format | Bit | Tanda + eksponen + pecahan | Bit signifikan | Angka desimal | Nilai terbesar |
 |---|---|---|---|---|---|
@@ -110,7 +110,7 @@ Banyaknya angka desimal adalah banyaknya bit signifikan dikali $\log_{10}2\appro
 
 **Two examples.** The number $-2.5=-1.25\times2^1$ has sign $1$, exponent field $1+1023=1024=10000000000_2$ and fraction $0100\ldots0$ (the $.25$ of $1.25$), so its pattern in hexadecimal is ´C004000000000000´. The number $0.1$ is $1.6000000000000000888\ldots\times2^{-4}$: sign $0$, exponent field $1019$, and a fraction that repeats $1001\,1001\ldots$ and is rounded up at the end, giving ´3FB999999999999A´. That last ´A´ is the rounding, and it is why the stored value is
 $$0.1000000000000000055511151231257827021181583404541015625,$$
-slightly more than $0.1$. For a single, the numbers are the same except that the bias is $127$ and there are $8$ and $23$ bits.
+slightly more than $0.1$. A single has the same layout, with $8$ exponent bits, $23$ fraction bits and the bias $127$.
 
 Type a number below and choose a format. The widget shows the three fields, the formula they stand for, the exact value that is stored, the error of the rounding and the neighbors above and below.`,
             T`**Sebuah double memiliki tiga bidang: 1 bit tanda, 11 bit eksponen, dan 52 bit pecahan, dan nilainya mengikuti bidang eksponen.**
@@ -121,7 +121,7 @@ Type a number below and choose a format. The widget shows the three fields, the 
 
 **Dua contoh.** Bilangan $-2{,}5=-1{,}25\times2^1$ bertanda $1$, bidang eksponen $1+1023=1024=10000000000_2$ dan pecahan $0100\ldots0$ (bagian $0{,}25$ dari $1{,}25$), sehingga polanya dalam heksadesimal adalah ´C004000000000000´. Bilangan $0{,}1$ adalah $1{,}6000000000000000888\ldots\times2^{-4}$: tanda $0$, bidang eksponen $1019$, dan pecahan yang berulang $1001\,1001\ldots$ dan dibulatkan ke atas di ujungnya, menghasilkan ´3FB999999999999A´. ´A´ terakhir itu adalah pembulatannya, dan itulah sebabnya nilai yang tersimpan adalah
 $$0{,}1000000000000000055511151231257827021181583404541015625,$$
-sedikit lebih dari $0{,}1$. Untuk single, bilangannya sama kecuali bias $127$ dan ada $8$ dan $23$ bit.
+sedikit lebih dari $0{,}1$. Single punya susunan yang sama, dengan $8$ bit eksponen, $23$ bit pecahan, dan bias $127$.
 
 Ketik sebuah bilangan di bawah dan pilih format. Widget menunjukkan tiga bidang, rumus yang diwakilinya, nilai tepat yang tersimpan, galat pembulatannya, dan tetangga di atas dan di bawah.`,
           ),
@@ -138,7 +138,7 @@ Ketik sebuah bilangan di bawah dan pilih format. Widget menunjukkan tiga bidang,
         {
           kind: 'text',
           text: L(
-            T`**Between two consecutive powers of two, $2^k$ and $2^{k+1}$, a format always has the same number of values ($2^{52}$ for a double), so the gap between neighbors is $2^{k-52}$ and doubles at each power of two.** Near $1$ the gap is $2^{-52}\approx2.2\times10^{-16}$; near $1000$ it is $1.1\times10^{-13}$; near $10^{16}$ it is $2$. The *relative* spacing, the gap divided by the number, stays between $2^{-53}$ and $2^{-52}$ everywhere, and that is what "about 16 digits" means. The gap between a number and the next one is called an *ulp*, the unit in the last place.
+            T`**Between two consecutive powers of two, $2^k$ and $2^{k+1}$, a format always has the same number of values ($2^{52}$ for a double), so the gap between neighbors is $2^{k-52}$ and doubles at each power of two.** Near $1$ the gap is $2^{-52}\approx2.2\times10^{-16}$; near $1000$ it is $1.1\times10^{-13}$; near $10^{16}$ it is $2$. The *relative* spacing, the gap divided by the number, stays between $2^{-53}$ and $2^{-52}$ for every normal number, and that is what "about 16 digits" means. The gap between a number and the next one is called an *ulp*, the unit in the last place.
 
 A format with very few bits shows it plainly. Take $1$ sign bit, $3$ exponent bits (bias $3$) and $2$ fraction bits. Its non-negative numbers are
 $$0,\ \tfrac1{16},\ \tfrac1{8},\ \tfrac3{16},\ \tfrac14,\ \tfrac5{16},\ \tfrac38,\ \tfrac7{16},\ \tfrac12,\ \tfrac58,\ \tfrac34,\ \tfrac78,\ 1,\ \tfrac54,\ \tfrac32,\ \tfrac74,\ 2,\ \ldots,\ 14.$$
@@ -147,7 +147,7 @@ Between $\frac14$ and $\frac12$ there are four numbers, spaced $\frac1{16}$ apar
 Two consequences matter in code. First, **integers are exact only up to $2^{53}$** in a double ($9\,007\,199\,254\,740\,992$) and up to $2^{24}=16\,777\,216$ in a single: above that the gap is $2$, so $2^{53}+1$ rounds back to $2^{53}$. Second, a large number *absorbs* a small one: ´1e16 + 1 == 1e16´ is true.
 
 Choose the number of bits below and slide through the numbers. The table gives the gap of each power of two.`,
-            T`**Di antara dua pangkat dua berurutan, $2^k$ dan $2^{k+1}$, suatu format selalu memiliki jumlah nilai yang sama ($2^{52}$ untuk double), sehingga jarak antartetangga adalah $2^{k-52}$ dan berlipat dua di setiap pangkat dua.** Di dekat $1$ jaraknya $2^{-52}\approx2{,}2\times10^{-16}$; di dekat $1000$ jaraknya $1{,}1\times10^{-13}$; di dekat $10^{16}$ jaraknya $2$. Jarak *relatif*, jarak dibagi bilangannya, tetap di antara $2^{-53}$ dan $2^{-52}$ di mana-mana, dan itulah arti "sekitar 16 angka". Jarak antara sebuah bilangan dan bilangan berikutnya disebut *ulp*, unit pada tempat terakhir.
+            T`**Di antara dua pangkat dua berurutan, $2^k$ dan $2^{k+1}$, suatu format selalu memiliki jumlah nilai yang sama ($2^{52}$ untuk double), sehingga jarak antartetangga adalah $2^{k-52}$ dan berlipat dua di setiap pangkat dua.** Di dekat $1$ jaraknya $2^{-52}\approx2{,}2\times10^{-16}$; di dekat $1000$ jaraknya $1{,}1\times10^{-13}$; di dekat $10^{16}$ jaraknya $2$. Jarak *relatif*, jarak dibagi bilangannya, tetap di antara $2^{-53}$ dan $2^{-52}$ untuk setiap bilangan normal, dan itulah arti "sekitar 16 angka". Jarak antara sebuah bilangan dan bilangan berikutnya disebut *ulp*, unit pada tempat terakhir.
 
 Format dengan sangat sedikit bit memperlihatkannya dengan jelas. Ambil $1$ bit tanda, $3$ bit eksponen (bias $3$), dan $2$ bit pecahan. Bilangan tak negatifnya adalah
 $$0,\ \tfrac1{16},\ \tfrac1{8},\ \tfrac3{16},\ \tfrac14,\ \tfrac5{16},\ \tfrac38,\ \tfrac7{16},\ \tfrac12,\ \tfrac58,\ \tfrac34,\ \tfrac78,\ 1,\ \tfrac54,\ \tfrac32,\ \tfrac74,\ 2,\ \ldots,\ 14.$$
@@ -187,7 +187,7 @@ dengan $\circ$ operasi apa pun dan $u=2^{-53}\approx1{,}11\times10^{-16}$ untuk 
 
 **Epsilon mesin.** Jarak antara $1$ dan double berikutnya adalah $2^{-52}\approx2{,}22\times10^{-16}$, disebut epsilon mesin (di Python ´sys.float_info.epsilon´, di JavaScript ´Number.EPSILON´); ia dua kali pembulatan satuan. Pada single nilainya $2^{-23}\approx1{,}19\times10^{-7}$ dan pada half $2^{-10}\approx9{,}8\times10^{-4}$.
 
-**Apa yang tepat.** Hasil sebuah operasi tepat bila muat: bilangan bulat sampai $2^{53}$, pecahan dengan pangkat dua di penyebut seperti $0{,}5$ dan $0{,}375$, dan apa pun dikali pangkat dua (kecuali overflow atau underflow). Itulah sebabnya $0{,}5+0{,}25=0{,}75$ benar dalam floating point sedangkan $0{,}1+0{,}2=0{,}3$ tidak: jumlah $0{,}1+0{,}2$ adalah $0{,}30000000000000004$, satu ulp di atas double yang terdekat dengan $0{,}3$.`,
+**Apa yang tepat.** Hasil sebuah operasi tepat bila muat: bilangan bulat sampai $2^{53}$, pecahan dengan pangkat dua di penyebut seperti $0{,}5$ dan $0{,}375$, dan apa pun dikali pangkat dua (kecuali overflow atau underflow). Itulah sebabnya $0{,}5+0{,}25=0{,}75$ benar dalam floating-point sedangkan $0{,}1+0{,}2=0{,}3$ tidak: jumlah $0{,}1+0{,}2$ adalah $0{,}30000000000000004$, satu ulp di atas double yang terdekat dengan $0{,}3$.`,
           ),
         },
       ],
@@ -204,19 +204,19 @@ dengan $\circ$ operasi apa pun dan $u=2^{-53}\approx1{,}11\times10^{-16}$ untuk 
             T`**IEEE 754 reserves some patterns for values that are not ordinary numbers, so that every operation has an answer and a long calculation does not stop at the first problem.**
 
 - **Infinity.** An exponent field of all ones with fraction $0$ is $\pm\infty$. It is the result of an overflow, such as ´Number.MAX_VALUE * 10´, and of dividing a non-zero number by zero in JavaScript or C. Python raises ´ZeroDivisionError´ for ´1 / 0.0´, but ´float('inf')´ exists, and NumPy returns ´inf´ with a warning.
-- **NaN**, "not a number". An exponent field of all ones with a non-zero fraction. It is the result of $0/0$, $\infty-\infty$ and $\sqrt{-1}$ (where these do not raise errors). NaN is *unordered*: it is not equal to anything, **not even itself**, so ´x != x´ is the test for NaN (or ´isnan´, ´Number.isNaN´, ´Object.is´), and every comparison with NaN is false. It spreads: any operation with a NaN gives NaN.
+- **NaN**, "not a number". An exponent field of all ones with a non-zero fraction. It is the result of $0/0$, $\infty-\infty$ and $\sqrt{-1}$ (where these do not raise errors). NaN is *unordered*: it is not equal to anything, **not even itself**, so ´x != x´ is the test for NaN (or ´isnan´, ´Number.isNaN´, ´Object.is´), and every other comparison with NaN is false. It spreads: almost any operation with a NaN gives NaN.
 - **Negative zero.** Sign $1$ with everything else $0$. It is equal to $0$ in comparisons, but $\frac1{+0}=+\infty$ and $\frac1{-0}=-\infty$, which keeps the sign of a limit that approaches $0$ from below.
 - **Subnormal numbers.** Without them the smallest positive double would be the smallest normal number $2^{-1022}\approx2.2\times10^{-308}$, with a gap to $0$ much larger than the gaps near it. The subnormal numbers (exponent field $0$) fill that gap evenly down to $2^{-1074}\approx4.9\times10^{-324}$, so underflow is *gradual*: $x-y=0$ happens only when $x=y$.
 
-**Overflow and underflow.** A result above the largest double, $1.7976931348623157\times10^{308}$, rounds to $\infty$; a result below half of $2^{-1074}$ rounds to $0$. In practice these appear in products and in exponentials, and the cure is to work with logarithms, or to scale: the length of a vector $\sqrt{x^2+y^2}$ overflows for $x=10^{200}$ although the answer does not, and ´hypot(x, y)´ avoids it.`,
+**Overflow and underflow.** A result more than half a gap above the largest double, $1.7976931348623157\times10^{308}$, rounds to $\infty$; a result below half of $2^{-1074}$ rounds to $0$. In practice these appear in products and in exponentials, and the cure is to work with logarithms, or to scale: the length of a vector $\sqrt{x^2+y^2}$ overflows for $x=10^{200}$ although the answer does not, and ´hypot(x, y)´ avoids it.`,
             T`**IEEE 754 mencadangkan beberapa pola untuk nilai yang bukan bilangan biasa, sehingga setiap operasi punya jawaban dan perhitungan panjang tidak berhenti pada masalah pertama.**
 
 - **Tak hingga.** Bidang eksponen berisi satu semua dengan pecahan $0$ adalah $\pm\infty$. Ia hasil overflow, seperti ´Number.MAX_VALUE * 10´, dan dari membagi bilangan tak nol dengan nol di JavaScript atau C. Python memunculkan ´ZeroDivisionError´ untuk ´1 / 0.0´, tetapi ´float('inf')´ ada, dan NumPy mengembalikan ´inf´ dengan peringatan.
-- **NaN**, "bukan bilangan". Bidang eksponen berisi satu semua dengan pecahan tak nol. Ia hasil $0/0$, $\infty-\infty$, dan $\sqrt{-1}$ (bila ini tidak memunculkan error). NaN *tak terurut*: ia tidak sama dengan apa pun, **bahkan tidak dengan dirinya sendiri**, sehingga ´x != x´ adalah uji untuk NaN (atau ´isnan´, ´Number.isNaN´, ´Object.is´), dan setiap perbandingan dengan NaN salah. Ia menular: operasi apa pun dengan NaN menghasilkan NaN.
+- **NaN**, "bukan bilangan". Bidang eksponen berisi satu semua dengan pecahan tak nol. Ia hasil $0/0$, $\infty-\infty$, dan $\sqrt{-1}$ (bila ini tidak memunculkan error). NaN *tak terurut*: ia tidak sama dengan apa pun, **bahkan tidak dengan dirinya sendiri**, sehingga ´x != x´ adalah uji untuk NaN (atau ´isnan´, ´Number.isNaN´, ´Object.is´), dan setiap perbandingan lain dengan NaN bernilai salah. Ia menular: hampir semua operasi dengan NaN menghasilkan NaN.
 - **Nol negatif.** Tanda $1$ dengan sisanya $0$. Ia sama dengan $0$ dalam perbandingan, tetapi $\frac1{+0}=+\infty$ dan $\frac1{-0}=-\infty$, yang menjaga tanda limit yang mendekati $0$ dari bawah.
 - **Bilangan subnormal.** Tanpa mereka, double positif terkecil adalah bilangan normal terkecil $2^{-1022}\approx2{,}2\times10^{-308}$, dengan celah ke $0$ jauh lebih besar daripada celah di dekatnya. Bilangan subnormal (bidang eksponen $0$) mengisi celah itu secara merata sampai $2^{-1074}\approx4{,}9\times10^{-324}$, sehingga underflow berlangsung *bertahap*: $x-y=0$ hanya terjadi ketika $x=y$.
 
-**Overflow dan underflow.** Hasil di atas double terbesar, $1{,}7976931348623157\times10^{308}$, dibulatkan ke $\infty$; hasil di bawah setengah $2^{-1074}$ dibulatkan ke $0$. Dalam praktik ini muncul pada hasil kali dan eksponensial, dan obatnya adalah bekerja dengan logaritma, atau menskalakan: panjang vektor $\sqrt{x^2+y^2}$ overflow untuk $x=10^{200}$ padahal jawabannya tidak, dan ´hypot(x, y)´ menghindarinya.`,
+**Overflow dan underflow.** Hasil yang melebihi double terbesar, $1{,}7976931348623157\times10^{308}$, lebih dari setengah jarak dibulatkan ke $\infty$; hasil di bawah setengah $2^{-1074}$ dibulatkan ke $0$. Dalam praktik ini muncul pada hasil kali dan eksponensial, dan obatnya adalah bekerja dengan logaritma, atau menskalakan: panjang vektor $\sqrt{x^2+y^2}$ overflow untuk $x=10^{200}$ padahal jawabannya tidak, dan ´hypot(x, y)´ menghindarinya.`,
           ),
         },
       ],
@@ -230,26 +230,26 @@ dengan $\circ$ operasi apa pun dan $u=2^{-53}\approx1{,}11\times10^{-16}$ untuk 
         {
           kind: 'text',
           text: L(
-            T`**Each addition rounds, and the rounding errors of a long sum do not cancel: they add up, and the error of a naive sum grows roughly in proportion to the number of terms.** Add $0.1$ ten times in a double, one at a time, and the result is $0.9999999999999999$; in a single it is $1.0000001192092896$. Add it a million times and a double gives $100000.00000133288$, off by $1.3\times10^{-6}$, about $90\,000$ ulps. The bound for $n$ terms is about $n\cdot u$ times the sum of the absolute values.
+            T`**Each addition rounds, and the rounding errors of a long sum pile up: in the worst case the error of a naive sum grows in proportion to the number of terms.** When the errors point both ways at random they partly cancel, and the error grows more like $\sqrt n$; adding the same number again and again gives errors that point the same way for long stretches. Add $0.1$ ten times in a double, one at a time, and the result is $0.9999999999999999$; in a single it is $1.0000001192092896$. Add it a million times and a double gives $100000.00000133288$, off by $1.3\times10^{-6}$, about $90\,000$ ulps. The bound for $n$ terms is about $n\cdot u$ times the sum of the absolute values.
 
 A large partial sum also **absorbs** small terms: once the total is $2^{53}$ the gap is $2$, so adding $1$ changes nothing, however many times you do it.
 
 **Three remedies.**
 1. **Kahan summation** keeps a second number $c$ that holds the part that was rounded away in the last addition, and puts it back in the next one:
-   $y=x_i-c$, $t=s+y$, $c=(t-s)-y$, $s=t$. The error then no longer grows with $n$: it stays within an ulp or two. A compiler that rearranges floating-point arithmetic freely can remove the compensation, so the option for strict arithmetic matters.
+   $y=x_i-c$, $t=s+y$, $c=(t-s)-y$, $s=t$. The error then hardly grows with $n$: when the terms have the same sign it stays within an ulp or two. A compiler that rearranges floating-point arithmetic freely can remove the compensation, so the option for strict arithmetic matters.
 2. **Pairwise summation** adds in a tree, so that the terms have a similar size and the error grows like $\log n$ instead of $n$. NumPy does this.
 3. **Exact summation.** Python's ´math.fsum´ returns the correctly rounded sum of the exact values by keeping partial sums that do not lose anything. It is the reference to use in tests.
 
 Since Python 3.12 the built-in ´sum´ of floats also uses a compensated algorithm, so ´sum([0.1] * 10)´ gives ´1.0´ there, whereas a plain loop still gives ´0.9999999999999999´.
 
 Try it below: pick a value, a count and a precision.`,
-            T`**Setiap penjumlahan membulatkan, dan galat pembulatan pada jumlah yang panjang tidak saling menghapus: ia menumpuk, dan galat jumlah naif tumbuh kira-kira sebanding dengan banyaknya suku.** Jumlahkan $0{,}1$ sepuluh kali pada double, satu per satu, dan hasilnya $0{,}9999999999999999$; pada single hasilnya $1{,}0000001192092896$. Jumlahkan sejuta kali dan double memberi $100000{,}00000133288$, meleset $1{,}3\times10^{-6}$, sekitar $90\,000$ ulp. Batas untuk $n$ suku sekitar $n\cdot u$ kali jumlah nilai mutlaknya.
+            T`**Setiap penjumlahan membulatkan, dan galat pembulatan pada jumlah yang panjang menumpuk: pada kasus terburuk galat jumlah naif tumbuh sebanding dengan banyaknya suku.** Bila arah galatnya acak, sebagian saling menghapus, dan galatnya tumbuh lebih seperti $\sqrt n$; menjumlahkan bilangan yang sama berulang kali memberi galat yang searah pada bentangan panjang. Jumlahkan $0{,}1$ sepuluh kali pada double, satu per satu, dan hasilnya $0{,}9999999999999999$; pada single hasilnya $1{,}0000001192092896$. Jumlahkan sejuta kali dan double memberi $100000{,}00000133288$, meleset $1{,}3\times10^{-6}$, sekitar $90\,000$ ulp. Batas untuk $n$ suku sekitar $n\cdot u$ kali jumlah nilai mutlaknya.
 
 Jumlah parsial yang besar juga **menyerap** suku kecil: begitu totalnya $2^{53}$ jaraknya $2$, sehingga menambah $1$ tidak mengubah apa pun, berapa kali pun kamu melakukannya.
 
 **Tiga obat.**
 1. **Penjumlahan Kahan** menyimpan bilangan kedua $c$ yang memuat bagian yang dibulatkan pada penjumlahan terakhir, dan memasukkannya kembali pada penjumlahan berikutnya:
-   $y=x_i-c$, $t=s+y$, $c=(t-s)-y$, $s=t$. Galatnya lalu tidak lagi tumbuh bersama $n$: ia tetap dalam satu atau dua ulp. Compiler yang menyusun ulang aritmetika floating-point dengan bebas dapat menghilangkan kompensasinya, sehingga opsi untuk aritmetika ketat penting.
+   $y=x_i-c$, $t=s+y$, $c=(t-s)-y$, $s=t$. Galatnya lalu hampir tidak tumbuh bersama $n$: bila semua suku bertanda sama, ia tetap dalam satu atau dua ulp. Compiler yang menyusun ulang aritmetika floating-point dengan bebas dapat menghilangkan kompensasinya, sehingga opsi untuk aritmetika ketat penting.
 2. **Penjumlahan berpasangan** menjumlahkan dalam pohon, sehingga suku-sukunya berukuran mirip dan galat tumbuh seperti $\log n$, bukan $n$. NumPy melakukannya.
 3. **Penjumlahan tepat.** ´math.fsum´ di Python mengembalikan jumlah nilai eksak yang dibulatkan dengan tepat dengan menyimpan jumlah parsial yang tidak kehilangan apa pun. Ia acuan yang dipakai dalam uji.
 
@@ -274,7 +274,7 @@ Cobalah di bawah: pilih nilai, jumlah, dan ketelitian.`,
 
 **Examples.**
 - $\dfrac{1-\cos x}{x^2}$ for $x=10^{-8}$: $\cos x=1-5\times10^{-17}$ rounds to $1$, so the naive formula gives $0$, and the true value is $\frac12$. Using $1-\cos x=2\sin^2\frac x2$ gives $0.5$.
-- $\dfrac{e^x-1}{x}$ for $x=10^{-15}$: $e^x$ rounds to $1.000000000000001$, and the naive formula gives $1.1102230246251565$ instead of $1$. The library function ´expm1(x)´ computes $e^x-1$ directly, and gives $1.0000000000000004$ (the last digit is rounding).
+- $\dfrac{e^x-1}{x}$ for $x=10^{-15}$: $e^x$ rounds to $1.000000000000001$, and the naive formula gives $1.1102230246251565$ instead of $1$. The library function ´expm1(x)´ computes $e^x-1$ directly, and gives $1.0000000000000004$, the double nearest to the true value $1+5\times10^{-16}$.
 - $\sqrt{x^2+1}-x$ for large $x$: for $x=10^8$ the naive formula gives $0$; the stable form $\dfrac1{\sqrt{x^2+1}+x}$ gives $5\times10^{-9}$.
 - The small root of $x^2-bx+1=0$ for $b=10^8$: $\frac{b-\sqrt{b^2-4}}{2}$ gives $7.45\times10^{-9}$, while the stable form $\frac{2}{b+\sqrt{b^2-4}}$ gives the correct $10^{-8}$ (the [stable quadratic formula](article:quadratic-equations#quadratics-in-code)).
 
@@ -285,7 +285,7 @@ Move $x$ in each of the four cases below and read the number of correct digits.`
 
 **Contoh.**
 - $\dfrac{1-\cos x}{x^2}$ untuk $x=10^{-8}$: $\cos x=1-5\times10^{-17}$ dibulatkan ke $1$, sehingga rumus naif memberi $0$, padahal nilai sebenarnya $\frac12$. Memakai $1-\cos x=2\sin^2\frac x2$ memberi $0{,}5$.
-- $\dfrac{e^x-1}{x}$ untuk $x=10^{-15}$: $e^x$ dibulatkan ke $1{,}000000000000001$, dan rumus naif memberi $1{,}1102230246251565$, bukan $1$. Fungsi library ´expm1(x)´ menghitung $e^x-1$ langsung, dan memberi $1{,}0000000000000004$ (angka terakhir adalah pembulatan).
+- $\dfrac{e^x-1}{x}$ untuk $x=10^{-15}$: $e^x$ dibulatkan ke $1{,}000000000000001$, dan rumus naif memberi $1{,}1102230246251565$, bukan $1$. Fungsi library ´expm1(x)´ menghitung $e^x-1$ langsung, dan memberi $1{,}0000000000000004$, double terdekat dengan nilai sebenarnya $1+5\times10^{-16}$.
 - $\sqrt{x^2+1}-x$ untuk $x$ besar: untuk $x=10^8$ rumus naif memberi $0$; bentuk stabil $\dfrac1{\sqrt{x^2+1}+x}$ memberi $5\times10^{-9}$.
 - Akar kecil $x^2-bx+1=0$ untuk $b=10^8$: $\frac{b-\sqrt{b^2-4}}{2}$ memberi $7{,}45\times10^{-9}$, sedangkan bentuk stabil $\frac{2}{b+\sqrt{b^2-4}}$ memberi $10^{-8}$ yang benar ([rumus abc yang stabil](article:quadratic-equations#quadratics-in-code)).
 
@@ -306,23 +306,23 @@ Geser $x$ pada tiap empat kasus di bawah dan baca banyaknya angka benar.`,
         {
           kind: 'text',
           text: L(
-            T`**Compare computed floats with a tolerance that has a relative part and an absolute part: $|a-b|\le\max\left(\text{rel}\cdot\max(|a|,|b|),\ \text{abs}\right)$.** This is what Python's ´math.isclose(a, b, rel_tol=1e-09, abs_tol=0.0)´ does, and what you write by hand in JavaScript and C++.
+            T`**Compare computed floats with a tolerance that has a relative part and an absolute part: $|a-b|$ may be at most the larger of $\text{rel}\cdot\max(|a|,|b|)$ and $\text{abs}$.** This is what Python's ´math.isclose(a, b, rel_tol=1e-09, abs_tol=0.0)´ does, and what you write by hand in JavaScript and C++.
 
 - A purely **absolute** tolerance such as $10^{-9}$ is wrong for large numbers: near $10^{16}$ two neighbors are $2$ apart, so no two different numbers are within $10^{-9}$, and near $10^{-12}$ everything is "equal".
 - A purely **relative** tolerance is wrong near zero: $10^{-300}$ and $0$ are not close in relative terms, although both are "zero" for the problem. So give an absolute part, as small as the scale of the data justifies, when the true value can be zero.
 - The relative part should be a few times the unit roundoff times the number of operations: $10^{-9}$ is a common choice for doubles, and about $10^{-5}$ for singles.
-- **ulps.** In tests of numerical code the distance in ulps, the number of floats between the two numbers, is a measure that scales with the size: ´0.1 + 0.2´ and ´0.3´ are $1$ ulp apart.
-- **Never loop on equality.** ´while x != 1.0: x += 0.1´ never ends, because $x$ steps over $1.0$ and goes on forever. Count with an integer, or loop while ´x < 1.0 - 1e-9´.
+- **ulps.** In tests of numerical code the distance in ulps, the number of steps from one float to the next that separate the two numbers, is a measure that scales with the size: ´0.1 + 0.2´ and ´0.3´ are $1$ ulp apart.
+- **Never loop on equality.** Starting from $0$, ´while x != 1.0: x += 0.1´ never ends, because $x$ steps over $1.0$ and goes on forever. Count with an integer, or loop while ´x < 1.0 - 1e-9´.
 - **NaN** is never close to anything, itself included; test for it separately.
 
 **Money.** Prices are not real numbers: they are integers of the smallest unit. Store cents, or use a decimal type (Python ´decimal.Decimal´, Java ´BigDecimal´, C# ´decimal´), where $0.1+0.2=0.3$ holds exactly because the base is $10$.`,
-            T`**Bandingkan float hasil hitung dengan toleransi yang memiliki bagian relatif dan bagian mutlak: $|a-b|\le\max\left(\text{rel}\cdot\max(|a|,|b|),\ \text{abs}\right)$.** Inilah yang dilakukan ´math.isclose(a, b, rel_tol=1e-09, abs_tol=0.0)´ di Python, dan yang kamu tulis sendiri di JavaScript dan C++.
+            T`**Bandingkan float hasil hitung dengan toleransi yang memiliki bagian relatif dan bagian mutlak: $|a-b|$ tidak boleh melebihi yang lebih besar di antara $\text{rel}\cdot\max(|a|,|b|)$ dan $\text{abs}$.** Inilah yang dilakukan ´math.isclose(a, b, rel_tol=1e-09, abs_tol=0.0)´ di Python, dan yang kamu tulis sendiri di JavaScript dan C++.
 
 - Toleransi **mutlak** murni seperti $10^{-9}$ salah untuk bilangan besar: di dekat $10^{16}$ dua tetangga berjarak $2$, sehingga tidak ada dua bilangan berbeda yang berjarak kurang dari $10^{-9}$, dan di dekat $10^{-12}$ semuanya "sama".
 - Toleransi **relatif** murni salah di dekat nol: $10^{-300}$ dan $0$ tidak dekat secara relatif, padahal keduanya "nol" bagi soalnya. Jadi beri bagian mutlak, sekecil yang dibenarkan skala datanya, bila nilai sebenarnya dapat nol.
 - Bagian relatif sebaiknya beberapa kali pembulatan satuan dikali banyaknya operasi: $10^{-9}$ pilihan umum untuk double, dan sekitar $10^{-5}$ untuk single.
-- **ulp.** Dalam uji kode numerik jarak dalam ulp, banyaknya float di antara kedua bilangan, adalah ukuran yang menyesuaikan dengan besarnya: ´0.1 + 0.2´ dan ´0.3´ berjarak $1$ ulp.
-- **Jangan pernah mengulang berdasarkan kesamaan.** ´while x != 1.0: x += 0.1´ tidak pernah berhenti, karena $x$ melangkahi $1{,}0$ dan terus berjalan. Hitung dengan bilangan bulat, atau ulangi selama ´x < 1.0 - 1e-9´.
+- **ulp.** Dalam uji kode numerik jarak dalam ulp, banyaknya langkah dari satu float ke float berikutnya yang memisahkan kedua bilangan, adalah ukuran yang menyesuaikan dengan besarnya: ´0.1 + 0.2´ dan ´0.3´ berjarak $1$ ulp.
+- **Jangan pernah mengulang berdasarkan kesamaan.** Dimulai dari $0$, ´while x != 1.0: x += 0.1´ tidak pernah berhenti, karena $x$ melangkahi $1{,}0$ dan terus berjalan. Hitung dengan bilangan bulat, atau ulangi selama ´x < 1.0 - 1e-9´.
 - **NaN** tidak pernah dekat dengan apa pun, termasuk dirinya; ujilah secara terpisah.
 
 **Uang.** Harga bukan bilangan real: ia bilangan bulat dari satuan terkecil. Simpan sen, atau pakai tipe desimal (´decimal.Decimal´ di Python, ´BigDecimal´ di Java, ´decimal´ di C#), tempat $0{,}1+0{,}2=0{,}3$ berlaku tepat karena basisnya $10$.`,
@@ -342,7 +342,7 @@ Geser $x$ pada tiap empat kasus di bawah dan baca banyaknya angka benar.`,
             T`**Use a double unless you have a reason not to; use less precision when memory and speed matter more than digits, and an exact type when the answer must be exact.**
 
 - **float64 (double):** the default for science and engineering and for most programs. About 16 digits and a range up to $10^{308}$.
-- **float32 (single):** graphics, games and GPUs, where $7$ digits are enough and halving the memory doubles the throughput. Be careful with sums of many terms and with integers above $2^{24}$ (it counts from $16\,777\,216$ upward in steps of $2$).
+- **float32 (single):** graphics, games and GPUs, where $7$ digits are enough and halving the memory can double the throughput. Be careful with sums of many terms and with integers above $2^{24}$ (it counts from $16\,777\,216$ upward in steps of $2$).
 - **float16 and bfloat16:** machine learning. Half precision has $11$ bits of precision and a maximum of $65504$; bfloat16 keeps the range of a single (8 exponent bits) with only $8$ bits of precision, which suits the large dynamic range of neural-network training. Both are used with care, often accumulating in float32.
 - **Decimal, integers, fractions:** money, counts and exact ratios. Python's ´fractions.Fraction´ and ´decimal.Decimal´ are exact for the numbers they can hold but slower.
 - **Arbitrary precision** (´mpmath´, ´BigDecimal´, GMP): when a calculation needs more digits than a double has, at a cost in speed.
@@ -351,7 +351,7 @@ Geser $x$ pada tiap empat kasus di bawah dan baca banyaknya angka benar.`,
             T`**Pakai double kecuali ada alasan untuk tidak; pakai ketelitian lebih rendah bila memori dan kecepatan lebih penting daripada angka, dan tipe eksak bila jawabannya harus eksak.**
 
 - **float64 (double):** bawaan untuk sains dan rekayasa dan untuk kebanyakan program. Sekitar 16 angka dan rentang sampai $10^{308}$.
-- **float32 (single):** grafika, permainan, dan GPU, tempat $7$ angka cukup dan separuh memori melipatduakan lajunya. Hati-hati dengan jumlah banyak suku dan dengan bilangan bulat di atas $2^{24}$ (ia mencacah dari $16\,777\,216$ ke atas dengan langkah $2$).
+- **float32 (single):** grafika, game, dan GPU, tempat $7$ angka cukup dan separuh memori dapat melipatduakan lajunya. Hati-hati dengan jumlah banyak suku dan dengan bilangan bulat di atas $2^{24}$ (ia mencacah dari $16\,777\,216$ ke atas dengan langkah $2$).
 - **float16 dan bfloat16:** pembelajaran mesin. Half punya ketelitian $11$ bit dan maksimum $65504$; bfloat16 mempertahankan rentang single (8 bit eksponen) dengan ketelitian hanya $8$ bit, yang cocok untuk rentang dinamis besar pelatihan jaringan saraf. Keduanya dipakai dengan hati-hati, sering dengan akumulasi dalam float32.
 - **Desimal, bilangan bulat, pecahan:** uang, hitungan, dan rasio eksak. ´fractions.Fraction´ dan ´decimal.Decimal´ di Python eksak untuk bilangan yang dapat mereka muat tetapi lebih lambat.
 - **Ketelitian sembarang** (´mpmath´, ´BigDecimal´, GMP): ketika perhitungan memerlukan lebih banyak angka daripada yang dimiliki double, dengan biaya kecepatan.
@@ -517,7 +517,7 @@ int main() {
 - **1930-an–1941.** Mesin Konrad Zuse, Z1 dan Z3, memakai floating-point biner, dengan tanda, eksponen, dan pecahan.
 - **1954.** IBM 704 memiliki aritmetika floating-point di hardware, dan sepanjang 1960-an dan 1970-an setiap pembuat memilih basis, ukuran, dan pembulatannya sendiri, sehingga program yang sama memberi jawaban berbeda di komputer berbeda.
 - **1980-an.** William Kahan, yang pernah mengerjakan koprosesor 8087 Intel, menjadi perancang utama **IEEE 754**, terbit pada 1985: format, pembulatan tepat, tak hingga, NaN, dan underflow bertahap. Kahan menerima Penghargaan Turing pada 1989.
-- **1994.** Bug FDIV Pentium, beberapa entri yang salah pada tabel yang dipakai pembagi, memberi hasil yang salah pada angka signifikan keempat atau kelima atau lebih jauh, dan menunjukkan bahwa hardware floating-point harus diuji secermat software; Intel menarik kembali cip itu.
+- **1994.** Bug FDIV Pentium, beberapa entri yang salah pada tabel yang dipakai pembagi, memberi hasil yang salah pada angka signifikan keempat atau kelima atau lebih jauh, dan menunjukkan bahwa hardware floating-point harus diuji secermat software; Intel menarik kembali chip itu.
 - **2008 dan 2019.** Standar direvisi: fused multiply-add (menghitung $a\times b+c$ dengan satu pembulatan), format desimal, half precision sebagai format pertukaran, dan aturan yang lebih jelas untuk NaN dan untuk operasi seperti minimum dan maksimum.
 - **2010-an.** bfloat16, dengan rentang eksponen single dan ketelitian hanya $8$ bit, dirancang untuk hardware pembelajaran mesin, dan half precision menjadi umum pada GPU.`,
           ),
@@ -748,7 +748,7 @@ int main() {
           step: {
             kind: 'quiz',
             id: 'p11',
-            prompt: L(T`Which is the best way to store a price such as 19.99 in a shop program?`, T`Mana cara terbaik menyimpan harga seperti 19,99 pada program toko?`),
+            prompt: L(T`Which is the best way to store a price such as 19.99 in a shop program?`, T`Mana cara terbaik menyimpan harga seperti 19,99 dolar pada program toko?`),
             options: [
               L(T`as the integer 1999 (cents), or with a decimal type`, T`sebagai bilangan bulat 1999 (sen), atau dengan tipe desimal`),
               L(T`as a float64, since it has 16 digits`, T`sebagai float64, karena ia memiliki 16 angka`),
@@ -809,7 +809,7 @@ int main() {
   ],
 
   glossary: [
-    { term: L('Floating-point number', 'Bilangan floating-point'), definition: L('A number stored as a sign, an exponent and a fixed number of significant bits, so that the point floats with the exponent.', 'Bilangan yang disimpan sebagai tanda, eksponen, dan sejumlah tetap bit signifikan, sehingga titiknya mengambang menurut eksponen.') },
+    { term: L('Floating-point number', 'Bilangan floating-point'), definition: L('A number stored as a sign, an exponent and a fixed number of significant bits, so that the point floats with the exponent.', 'Bilangan yang disimpan sebagai tanda, eksponen, dan bit signifikan yang banyaknya tetap, sehingga titiknya mengambang menurut eksponen.') },
     { term: L('IEEE 754', 'IEEE 754'), definition: L('The standard that defines the binary floating-point formats, correct rounding, infinities, NaN and gradual underflow used by almost all hardware.', 'Standar yang mendefinisikan format floating-point biner, pembulatan tepat, tak hingga, NaN, dan underflow bertahap yang dipakai hampir semua hardware.') },
     { term: L('Machine epsilon', 'Epsilon mesin'), definition: L('The gap between 1 and the next number of a format: 2 to the power minus 52 for a double.', 'Jarak antara 1 dan bilangan berikutnya dari sebuah format: 2 pangkat minus 52 untuk double.') },
     { term: L('Ulp', 'Ulp'), definition: L('The unit in the last place: the gap between a floating-point number and the next one.', 'Unit pada tempat terakhir: jarak antara sebuah bilangan floating-point dan bilangan berikutnya.') },
@@ -847,14 +847,14 @@ int main() {
       q: L('What is a floating-point number?', 'Apa itu bilangan floating-point?'),
       a: L(
         'It is a number stored in binary scientific notation: a sign, an exponent and a fixed number of fraction bits. The exponent moves the binary point, which gives a huge range, while the fixed number of bits limits the precision.',
-        'Itu adalah bilangan yang disimpan dalam notasi ilmiah biner: tanda, eksponen, dan sejumlah tetap bit pecahan. Eksponen menggeser titik biner, yang memberi rentang sangat besar, sedangkan jumlah bit tetap membatasi ketelitian.',
+        'Itu adalah bilangan yang disimpan dalam notasi ilmiah biner: tanda, eksponen, dan bit pecahan yang banyaknya tetap. Eksponen menggeser titik biner, yang memberi rentang sangat besar, sedangkan jumlah bit tetap membatasi ketelitian.',
       ),
     },
     {
       q: L('What is the difference between float and double?', 'Apa beda float dan double?'),
       a: L(
-        'A float usually means a 32-bit single with 24 bits of precision, about 7 decimal digits, and a double is a 64-bit number with 53 bits of precision, about 16 digits. Python and JavaScript numbers are doubles.',
-        'Float biasanya berarti single 32 bit dengan ketelitian 24 bit, sekitar 7 angka desimal, dan double adalah bilangan 64 bit dengan ketelitian 53 bit, sekitar 16 angka. Bilangan Python dan JavaScript adalah double.',
+        'A float usually means a 32-bit single with 24 bits of precision, about 7 decimal digits, and a double is a 64-bit number with 53 bits of precision, about 16 digits. A Python float and a JavaScript number are doubles.',
+        'Float biasanya berarti single 32 bit dengan ketelitian 24 bit, sekitar 7 angka desimal, dan double adalah bilangan 64 bit dengan ketelitian 53 bit, sekitar 16 angka. Tipe float Python dan tipe number JavaScript adalah double.',
       ),
     },
     {
@@ -874,8 +874,8 @@ int main() {
     {
       q: L('Why is NaN not equal to itself?', 'Mengapa NaN tidak sama dengan dirinya sendiri?'),
       a: L(
-        'IEEE 754 defines every comparison with NaN as false, because NaN stands for the lack of a value, and two missing values need not be the same. So testing x not equal to x is a way to detect NaN, as is a function like isnan.',
-        'IEEE 754 mendefinisikan setiap perbandingan dengan NaN sebagai salah, karena NaN menyatakan tiadanya nilai, dan dua nilai yang hilang tidak harus sama. Jadi menguji x tidak sama dengan x adalah cara mendeteksi NaN, seperti juga fungsi isnan.',
+        'IEEE 754 makes every comparison with NaN false, except not equal, because NaN stands for the lack of a value, and two missing values need not be the same. So testing x not equal to x is a way to detect NaN, as is a function like isnan.',
+        'IEEE 754 membuat setiap perbandingan dengan NaN bernilai salah, kecuali tidak sama dengan, karena NaN menyatakan tiadanya nilai, dan dua nilai yang hilang tidak harus sama. Jadi menguji x tidak sama dengan x adalah cara mendeteksi NaN, seperti juga fungsi isnan.',
       ),
     },
     {

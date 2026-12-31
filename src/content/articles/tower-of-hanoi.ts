@@ -18,13 +18,13 @@ const T = (s: TemplateStringsArray): string =>
 export const body: ArticleBody = {
   answer: L(
     T`**The Tower of Hanoi asks you to move a stack of $n$ discs of different sizes from one of three pegs to another, one disc at a time, never putting a larger disc on a smaller one; the best solution takes exactly $2^n-1$ moves.** The idea is recursive: move the top $n-1$ discs to the spare peg, move the largest disc, then move the $n-1$ discs back on top, so $T(n)=2T(n-1)+1$. Three discs need $7$ moves; $64$ discs need $18\,446\,744\,073\,709\,551\,615$.`,
-    T`**Menara Hanoi meminta kamu memindahkan tumpukan $n$ cakram berukuran berbeda dari satu di antara tiga tiang ke tiang lain, satu cakram sekali waktu, tanpa pernah menaruh cakram yang lebih besar di atas yang lebih kecil; solusi terbaiknya memerlukan tepat $2^n-1$ langkah.** Gagasannya rekursif: pindahkan $n-1$ cakram teratas ke tiang cadangan, pindahkan cakram terbesar, lalu pindahkan $n-1$ cakram itu kembali ke atasnya, sehingga $T(n)=2T(n-1)+1$. Tiga cakram memerlukan $7$ langkah; $64$ cakram memerlukan $18\,446\,744\,073\,709\,551\,615$.`,
+    T`**Menara Hanoi meminta kamu memindahkan tumpukan $n$ cakram berukuran berbeda dari satu di antara tiga tiang ke tiang lain, satu cakram setiap kali, tanpa pernah menaruh cakram yang lebih besar di atas yang lebih kecil; solusi terbaiknya memerlukan tepat $2^n-1$ langkah.** Gagasannya rekursif: pindahkan $n-1$ cakram teratas ke tiang cadangan, pindahkan cakram terbesar, lalu pindahkan $n-1$ cakram itu kembali ke atasnya, sehingga $T(n)=2T(n-1)+1$. Tiga cakram memerlukan $7$ langkah; $64$ cakram memerlukan $18\,446\,744\,073\,709\,551\,615$.`,
   ),
 
   keyPoints: [
     L(
       T`The rules: three pegs, $n$ discs of different sizes on the first, move one disc at a time, never a larger disc on a smaller one. The goal is the whole tower on another peg. Every assignment of discs to pegs is a legal position, so there are $3^n$ positions.`,
-      T`Aturannya: tiga tiang, $n$ cakram berukuran berbeda di tiang pertama, pindahkan satu cakram sekali waktu, tidak pernah cakram besar di atas yang kecil. Tujuannya seluruh menara di tiang lain. Setiap penugasan cakram ke tiang adalah posisi yang sah, sehingga ada $3^n$ posisi.`,
+      T`Aturannya: tiga tiang, $n$ cakram berukuran berbeda di tiang pertama, pindahkan satu cakram setiap kali, tidak pernah cakram besar di atas yang kecil. Tujuannya seluruh menara di tiang lain. Setiap penugasan cakram ke tiang adalah posisi yang sah, sehingga ada $3^n$ posisi.`,
     ),
     L(
       T`Recursive solution: solve $n-1$ discs onto the spare peg, move the largest, solve $n-1$ discs onto the target. The number of moves obeys $T(n)=2T(n-1)+1$, so $T(n)+1=2^n$ and $T(n)=2^n-1$: $7,15,31,63,\ldots$`,
@@ -76,7 +76,7 @@ Look at the table: the biggest disc moves once, in the middle, and the smallest 
 Play it below with three to seven discs. Click a peg (or use the buttons) to take the top disc, then click the peg to put it on. The hint button always makes the best next move *from whatever position you are in*.`,
             T`**Menara Hanoi adalah teka-teki dengan tiga tiang dan tumpukan cakram berukuran berbeda, dan tugasnya memindahkan seluruh tumpukan ke tiang lain dengan mengikuti dua aturan.** Pada awalnya cakram berada di tiang pertama, yang terbesar di dasar dan yang terkecil di atas, seperti kerucut. Aturannya
 
-1. pindahkan **satu cakram sekali waktu**, cakram teratas sebuah tiang; dan
+1. pindahkan **satu cakram setiap kali**, cakram teratas sebuah tiang; dan
 2. **jangan pernah menaruh cakram yang lebih besar di atas yang lebih kecil**.
 
 Tujuannya menara yang sama di tiang yang berbeda. Dengan $3$ cakram diperlukan $7$ langkah. Sebut tiangnya $A$, $B$, dan $C$, dan cakramnya $1$ (terkecil), $2$, dan $3$, memindahkan dari $A$ ke $C$:
@@ -126,7 +126,7 @@ Check: $T(1)=1$, $T(2)=3$, $T(3)=7$, $T(4)=15$, $T(5)=31$, $T(10)=1023$. Another
 - pindahkan cakram terbesar dari asal ke tujuan;
 - pindahkan $n-1$ cakram dari tiang cadangan ke **tujuan**, memakai asal sebagai cadangan.
 
-Rekursi berhenti pada $0$ cakram, yang tidak ada yang dikerjakan. Untuk tiga cakram resep itu terurai menjadi tujuh langkah pada tabel: pindahkan $2$ cakram $A\to B$ (tiga langkah: $1$ ke $C$, $2$ ke $B$, $1$ ke atas $B$), pindahkan cakram $3$ ke $C$, pindahkan $2$ cakram $B\to C$ (tiga lagi).
+Rekursi berhenti pada $0$ cakram, ketika tidak ada lagi yang perlu dikerjakan. Untuk tiga cakram resep itu terurai menjadi tujuh langkah pada tabel: pindahkan $2$ cakram $A\to B$ (tiga langkah: $1$ ke $C$, $2$ ke $B$, $1$ ke atas $B$), pindahkan cakram $3$ ke $C$, pindahkan $2$ cakram $B\to C$ (tiga lagi).
 
 **Menghitung langkahnya.** Misalkan $T(n)$ banyaknya langkah solusi ini. Kedua sub-solusi masing-masing $T(n-1)$ dan cakram terbesar satu langkah, sehingga
 $$T(0)=0,\qquad T(n)=2\,T(n-1)+1.$$
@@ -134,7 +134,7 @@ Tambahkan $1$ ke kedua ruas: $T(n)+1=2\,(T(n-1)+1)$, sehingga $T(n)+1$ berlipat 
 $$T(n)+1=2^n,\qquad T(n)=2^n-1.$$
 Periksa: $T(1)=1$, $T(2)=3$, $T(3)=7$, $T(4)=15$, $T(5)=31$, $T(10)=1023$. Cara lain melihatnya: cakram nomor $k$ (yang terkecil $1$) bergerak $2^{n-k}$ kali, dan $1+2+4+\cdots+2^{n-1}=2^n-1$ adalah [deret geometri](article:geometric-sequences-and-series#sum-of-a-geometric-series).
 
-**Apa yang dilakukan komputer.** Fungsi itu memanggil dirinya dua kali, sehingga ia membuat $2^{n+1}-1$ panggilan seluruhnya, tetapi *kedalaman* rekursinya hanya $n$: pada setiap saat call stack memuat satu panggilan untuk setiap ukuran dari $n$ turun ke yang sekarang. Jadi program dapat menyelesaikan $25$ cakram (33 juta langkah) tanpa kehabisan tumpukan, walau akan memakan waktu. Ini berbeda dari rekursi naif untuk [bilangan Fibonacci](article:fibonacci-numbers#computing), yang dapat diselamatkan dengan mengingat nilai: di sini jawabannya sendiri memuat $2^n-1$ langkah, sehingga tidak ada program yang bisa lebih cepat daripada itu.`,
+**Apa yang dilakukan komputer.** Fungsi itu memanggil dirinya dua kali, sehingga ia membuat $2^{n+1}-1$ panggilan seluruhnya, tetapi *kedalaman* rekursinya hanya $n$: pada setiap saat call stack memuat satu panggilan untuk setiap ukuran dari $n$ turun ke yang sekarang. Jadi program dapat menyelesaikan $25$ cakram (33 juta langkah) tanpa menghabiskan call stack, walau akan memakan waktu. Ini berbeda dari rekursi naif untuk [bilangan Fibonacci](article:fibonacci-numbers#computing), yang dapat diselamatkan dengan mengingat nilai: di sini jawabannya sendiri memuat $2^n-1$ langkah, sehingga tidak ada program yang bisa lebih cepat daripada itu.`,
           ),
         },
       ],
@@ -179,16 +179,16 @@ Jadi $M(n)\ge2^n-1$, yang dicapai oleh solusi rekursif. **Solusi terbaik memilik
         {
           kind: 'text',
           text: L(
-            T`**Far longer than the universe has existed: at one move a second, $2^{64}-1$ moves take about $5.85\times10^{11}$ years.** In the story Lucas's leaflet told in 1883, and a French science magazine retold in 1884, monks in a temple at Benares are moving $64$ golden discs between three diamond needles, one move at a time, and when they finish the world will end. The number of moves is
+            T`**Far longer than the universe has existed: at one move a second, $2^{64}-1$ moves take about $5.85\times10^{11}$ years.** In the story Lucas's leaflet told in 1883, and a French science magazine retold in 1884, priests in a temple at Benares are moving $64$ golden discs between three diamond needles, one move at a time, and when they finish the world will end. The number of moves is
 $$2^{64}-1=18\,446\,744\,073\,709\,551\,615.$$
 At one move a second that is $585$ billion years, about $42$ times the age of the universe ($13.8$ billion years). The doubling is what hurts: every extra disc doubles the time. At one move a second $10$ discs take $17$ minutes, $20$ discs $12$ days, $30$ discs $34$ years and $40$ discs $34\,800$ years. Even a computer that makes a billion moves a second would need $585$ years for $64$ discs.
 
-This is the standard picture of **exponential growth** (see [Big-O notation](article:big-o-notation#recurrences) for the growth classes): adding one disc multiplies the work by $2$, whereas for a polynomial cost like $n^2$ it would add a little. It is also why the legend is only a legend. Move the slider below to see the time for any number of discs, and how often each disc moves.`,
-            T`**Jauh lebih lama daripada keberadaan alam semesta: pada satu langkah per detik, $2^{64}-1$ langkah memerlukan sekitar $5{,}85\times10^{11}$ tahun.** Dalam cerita yang dituturkan selebaran Lucas pada 1883, dan diceritakan ulang majalah sains Prancis pada 1884, para biksu di sebuah kuil di Benares memindahkan $64$ cakram emas di antara tiga jarum berlian, satu langkah sekali waktu, dan ketika mereka selesai dunia akan berakhir. Banyaknya langkah adalah
+This is the standard picture of **exponential growth** (see [Big-O notation](article:big-o-notation#growth-rates) for the growth classes): adding one disc multiplies the work by $2$, whereas for a polynomial cost like $n^2$ it would add a little. It is also why the legend is only a legend. Move the slider below to see the time for any number of discs, and how often each disc moves.`,
+            T`**Jauh lebih lama daripada keberadaan alam semesta: pada satu langkah per detik, $2^{64}-1$ langkah memerlukan sekitar $5{,}85\times10^{11}$ tahun.** Dalam cerita yang dituturkan selebaran Lucas pada 1883, dan diceritakan ulang majalah sains Prancis pada 1884, para pendeta di sebuah kuil di Benares memindahkan $64$ cakram emas di antara tiga jarum berlian, satu langkah demi satu langkah, dan ketika mereka selesai dunia akan berakhir. Banyaknya langkah adalah
 $$2^{64}-1=18\,446\,744\,073\,709\,551\,615.$$
 Pada satu langkah per detik itu $585$ miliar tahun, sekitar $42$ kali usia alam semesta ($13{,}8$ miliar tahun). Penggandaannya yang menyakitkan: setiap cakram tambahan melipatduakan waktunya. Pada satu langkah per detik $10$ cakram memerlukan $17$ menit, $20$ cakram $12$ hari, $30$ cakram $34$ tahun, dan $40$ cakram $34\,800$ tahun. Bahkan komputer yang membuat semiliar langkah per detik memerlukan $585$ tahun untuk $64$ cakram.
 
-Ini gambaran baku **pertumbuhan eksponensial** (lihat [notasi Big-O](article:big-o-notation#recurrences) untuk kelas pertumbuhan): menambah satu cakram mengalikan kerja dengan $2$, sedangkan untuk biaya polinomial seperti $n^2$ ia hanya menambah sedikit. Itu juga sebabnya legenda hanyalah legenda. Geser penggeser di bawah untuk melihat waktu untuk sembarang banyak cakram, dan seberapa sering tiap cakram bergerak.`,
+Ini gambaran baku **pertumbuhan eksponensial** (lihat [notasi Big-O](article:big-o-notation#growth-rates) untuk kelas pertumbuhan): menambah satu cakram mengalikan kerja dengan $2$, sedangkan untuk biaya polinomial seperti $n^2$ ia hanya menambah sedikit. Itu juga sebabnya legenda hanyalah legenda. Geser penggeser di bawah untuk melihat waktu untuk sembarang banyak cakram, dan seberapa sering tiap cakram bergerak.`,
           ),
         },
         { kind: 'widget', name: 'hanoitime' },
@@ -216,7 +216,7 @@ This makes exactly the same moves as the recursion. It also lets a program write
 
 **The position after $m$ moves.** The recursion can be unrolled once per disc, from the largest down. If $m$ is below $2^{n-1}$ the largest disc has not moved yet, and the smaller discs are on their way to the spare peg; otherwise it is on the target, $2^{n-1}$ is taken off $m$, and the smaller discs are on their way to the target from the spare peg. The result gives the peg of each of the $n$ discs after any number of moves in $n$ steps, as the widget below does for up to $64$ discs.
 
-**Gray code.** Write each $m$ as its reflected binary Gray code $m\oplus\lfloor m/2\rfloor$ (the exclusive or of $m$ with itself shifted right). Consecutive Gray codes differ in exactly one bit, and the bit that changes at move $m$ is bit number $v$, the same ruler sequence. So bit $k$ of the Gray code of $m$ is $1$ when disc $k+1$ has moved an odd number of times so far. Frank Gray used the same code in a patent for telegraph signals (filed in 1947); Gray codes are used for position sensors, where only one bit may change at a time.
+**Gray code.** Write each $m$ as its reflected binary Gray code $m\oplus\lfloor m/2\rfloor$ (the exclusive or of $m$ with itself shifted right). Consecutive Gray codes differ in exactly one bit, and the bit that changes at move $m$ is bit number $v$ (counting from $0$ at the right), the same ruler sequence. So bit $k$ of the Gray code of $m$ is $1$ when disc $k+1$ has moved an odd number of times so far. Frank Gray used the same code in a patent on pulse code communication (filed in 1947); Gray codes are used for position sensors, where only one bit may change at a time.
 
 Type any move number below, or step through the moves.`,
             T`**Cakram yang bergerak pada langkah nomor $m$ dibaca dari bentuk biner $m$: ia adalah posisi bit $1$ terendah.** Beri nomor langkah $1,2,3,\ldots,2^n-1$ dan cakram $1$ (terkecil) sampai $n$. Maka langkah $m$ memindahkan cakram $v+1$, dengan $2^v$ pangkat dua terbesar yang membagi $m$ (banyaknya nol di ujung kanan $m$ dalam biner). Barisan cakramnya adalah *barisan penggaris*
@@ -232,7 +232,7 @@ Ini membuat langkah yang persis sama dengan rekursi. Ia juga memungkinkan progra
 
 **Posisi setelah $m$ langkah.** Rekursi dapat diurai sekali per cakram, dari yang terbesar ke bawah. Jika $m$ di bawah $2^{n-1}$ cakram terbesar belum bergerak, dan cakram yang lebih kecil sedang menuju tiang cadangan; jika tidak ia berada di tujuan, $2^{n-1}$ dikurangkan dari $m$, dan cakram yang lebih kecil sedang menuju tujuan dari tiang cadangan. Hasilnya memberi tiang setiap dari $n$ cakram setelah sembarang banyak langkah dalam $n$ langkah, seperti yang dilakukan widget di bawah untuk sampai $64$ cakram.
 
-**Kode Gray.** Tulis setiap $m$ sebagai kode Gray biner berpantulnya $m\oplus\lfloor m/2\rfloor$ (xor $m$ dengan dirinya yang digeser ke kanan). Kode Gray berurutan berbeda tepat satu bit, dan bit yang berubah pada langkah $m$ adalah bit nomor $v$, barisan penggaris yang sama. Jadi bit $k$ kode Gray $m$ bernilai $1$ bila cakram $k+1$ sudah bergerak sebanyak ganjil kali sejauh ini. Frank Gray memakai kode yang sama dalam paten untuk sinyal telegraf (diajukan 1947); kode Gray dipakai pada sensor posisi, yang hanya boleh berubah satu bit sekali waktu.
+**Kode Gray.** Tulis setiap $m$ sebagai kode Gray biner berpantulnya $m\oplus\lfloor m/2\rfloor$ (xor $m$ dengan dirinya yang digeser ke kanan). Kode Gray berurutan berbeda tepat satu bit, dan bit yang berubah pada langkah $m$ adalah bit nomor $v$ (dihitung dari $0$ di kanan), barisan penggaris yang sama. Jadi bit $k$ kode Gray $m$ bernilai $1$ bila cakram $k+1$ sudah bergerak sebanyak ganjil kali sejauh ini. Frank Gray memakai kode yang sama dalam paten tentang komunikasi kode pulsa (diajukan 1947); kode Gray dipakai pada sensor posisi, yang hanya boleh berubah satu bit setiap kali.
 
 Ketik nomor langkah mana pun di bawah, atau telusuri langkah-langkahnya.`,
           ),
@@ -255,7 +255,7 @@ The graph has these properties, which the widget lets you check by eye:
 - **$3^n$ points**, all the positions;
 - **$\frac{3^{n+1}-3}{2}$ lines**, since every position allows three moves except the three corner positions, where all discs are on one peg and only the top disc can move, to either of two pegs: $39$ lines for $3$ discs;
 - **three corners**: all discs on $A$, on $B$ or on $C$;
-- **the best solution is a path along one side** of the big triangle, from the top corner to the bottom right one, with $2^n-1$ steps, and it is the only shortest path between those corners: the number of moves cannot be shortened because there is nothing shorter to take;
+- **the best solution is a path along one side** of the big triangle, from the top corner to the bottom right one, with $2^n-1$ steps, and it is the only shortest path between those corners;
 - the **distance** between two positions is the length of a shortest path, and the largest distance in the graph is $2^n-1$.
 
 This explains the self-similarity of the recursion. It also links the puzzle to the Sierpiński triangle and to Pascal's triangle taken mod $2$, as the same pattern in different disguises. Choose the number of discs below and click any dot to see the position and its distance from a finished tower on each peg.`,
@@ -265,7 +265,7 @@ Graf itu memiliki sifat-sifat ini, yang dapat kamu periksa dengan mata lewat wid
 - **$3^n$ titik**, semua posisi;
 - **$\frac{3^{n+1}-3}{2}$ garis**, karena setiap posisi mengizinkan tiga langkah kecuali tiga posisi sudut, yang semua cakramnya di satu tiang dan hanya cakram teratas yang dapat bergerak, ke salah satu dari dua tiang: $39$ garis untuk $3$ cakram;
 - **tiga sudut**: semua cakram di $A$, di $B$, atau di $C$;
-- **solusi terbaik adalah jalur di sepanjang satu sisi** segitiga besar, dari sudut atas ke sudut kanan bawah, dengan $2^n-1$ langkah, dan ia satu-satunya jalur terpendek di antara kedua sudut itu: banyaknya langkah tidak dapat dipersingkat karena tidak ada yang lebih pendek untuk diambil;
+- **solusi terbaik adalah jalur di sepanjang satu sisi** segitiga besar, dari sudut atas ke sudut kanan bawah, dengan $2^n-1$ langkah, dan ia satu-satunya jalur terpendek di antara kedua sudut itu;
 - **jarak** antara dua posisi adalah panjang jalur terpendek, dan jarak terbesar dalam graf adalah $2^n-1$.
 
 Ini menjelaskan keserupaan-diri rekursi. Ia juga menghubungkan teka-teki ini dengan segitiga Sierpiński dan segitiga Pascal mod $2$, sebagai pola yang sama dalam samaran berbeda. Pilih banyak cakram di bawah dan klik titik mana pun untuk melihat posisinya dan jaraknya dari menara selesai di setiap tiang.`,
@@ -284,15 +284,15 @@ Ini menjelaskan keserupaan-diri rekursi. Ia juga menghubungkan teka-teki ini den
           kind: 'text',
           text: L(
             T`**With a fourth peg the puzzle becomes much easier, and the best number of moves is given by a recurrence of Frame and Stewart that was proved optimal for four pegs only in 2014.** The idea: move the top $k$ discs to a spare peg using all four pegs, then move the remaining $n-k$ discs to the target using only three pegs (one is occupied by the $k$ small discs), then move the $k$ discs onto the target, using all four pegs again. If $F(n,p)$ is the number of moves with $p$ pegs,
-$$F(n,3)=2^n-1,\qquad F(n,p)=\min_{1\le k<n}\Bigl(2\,F(k,p)+F(n-k,p-1)\Bigr).$$
-For four pegs this gives $1,3,5,9,13,17,25,33,41,49,\ldots$ for $n=1,2,3,\ldots$: the differences are $2,2,4,4,4,8,8,8,8,\ldots$, each power of two repeated one more time than the last. Compare three pegs: $1,3,7,15,31,\ldots$. For ten discs it is $49$ moves instead of $1023$, and for $20$ discs $289$ instead of $1\,048\,575$.
+$$F(n,3)=2^n-1,\qquad F(n,p)=\min_{1\le k<n}\Bigl(2\,F(k,p)+F(n-k,p-1)\Bigr),$$
+starting from $F(1,p)=1$. For four pegs this gives $1,3,5,9,13,17,25,33,41,49,\ldots$ for $n=1,2,3,\ldots$: the differences are $2,2,4,4,4,8,8,8,8,\ldots$, each power of two repeated one more time than the last. Compare three pegs: $1,3,7,15,31,\ldots$. For ten discs it is $49$ moves instead of $1023$, and for $20$ discs $289$ instead of $1\,048\,575$.
 
 The saving grows fast. **For $64$ discs, four pegs need $18\,433$ moves, five pegs $1535$ and six pegs $673$, against $18\,446\,744\,073\,709\,551\,615$ for three pegs**: at one move a second the four-peg tower takes about $5$ hours, and the five-peg tower about $26$ minutes.
 
 **What is known.** Henry Dudeney published a four-peg version, "Reve's puzzle", in 1907. In 1941 J. S. Frame and B. M. Stewart gave the recurrence above, independently. Whether it is optimal was an open problem for more than seventy years: Thierry Bousch proved it for four pegs in 2014. For five or more pegs the Frame–Stewart numbers are only conjectured to be best (a search over all positions confirms them for small cases). Pick the number of pegs and discs below.`,
             T`**Dengan tiang keempat teka-teki menjadi jauh lebih mudah, dan banyaknya langkah terbaik diberikan oleh rekurensi Frame dan Stewart yang baru terbukti optimal untuk empat tiang pada 2014.** Gagasannya: pindahkan $k$ cakram teratas ke tiang cadangan dengan memakai keempat tiang, lalu pindahkan $n-k$ cakram sisanya ke tujuan hanya dengan tiga tiang (satu ditempati $k$ cakram kecil), lalu pindahkan $k$ cakram itu ke tujuan, memakai keempat tiang lagi. Jika $F(n,p)$ adalah banyaknya langkah dengan $p$ tiang,
-$$F(n,3)=2^n-1,\qquad F(n,p)=\min_{1\le k<n}\Bigl(2\,F(k,p)+F(n-k,p-1)\Bigr).$$
-Untuk empat tiang ini memberi $1,3,5,9,13,17,25,33,41,49,\ldots$ untuk $n=1,2,3,\ldots$: selisihnya $2,2,4,4,4,8,8,8,8,\ldots$, setiap pangkat dua berulang satu kali lebih banyak daripada yang sebelumnya. Bandingkan tiga tiang: $1,3,7,15,31,\ldots$. Untuk sepuluh cakram itu $49$ langkah, bukan $1023$, dan untuk $20$ cakram $289$, bukan $1\,048\,575$.
+$$F(n,3)=2^n-1,\qquad F(n,p)=\min_{1\le k<n}\Bigl(2\,F(k,p)+F(n-k,p-1)\Bigr),$$
+dimulai dari $F(1,p)=1$. Untuk empat tiang ini memberi $1,3,5,9,13,17,25,33,41,49,\ldots$ untuk $n=1,2,3,\ldots$: selisihnya $2,2,4,4,4,8,8,8,8,\ldots$, setiap pangkat dua berulang satu kali lebih banyak daripada yang sebelumnya. Bandingkan tiga tiang: $1,3,7,15,31,\ldots$. Untuk sepuluh cakram itu $49$ langkah, bukan $1023$, dan untuk $20$ cakram $289$, bukan $1\,048\,575$.
 
 Penghematannya bertambah cepat. **Untuk $64$ cakram, empat tiang memerlukan $18\,433$ langkah, lima tiang $1535$, dan enam tiang $673$, dibandingkan $18\,446\,744\,073\,709\,551\,615$ untuk tiga tiang**: pada satu langkah per detik menara empat tiang memerlukan sekitar $5$ jam, dan menara lima tiang sekitar $26$ menit.
 
@@ -312,7 +312,7 @@ Penghematannya bertambah cepat. **Untuk $64$ cakram, empat tiang memerlukan $18\
           kind: 'text',
           text: L(
             T`**The recursive function is five lines in any language: solve $n-1$, move the largest disc, solve $n-1$ again, with the roles of the pegs rotated.** The Python program below returns the list of moves, checks that the loop version makes exactly the same moves, finds the disc of move $m$ from the lowest set bit, and computes the position after $m$ moves of a tower of $64$ discs without making them. The JavaScript and C++ programs repeat the recursion and the ruler sequence.`,
-            T`**Fungsi rekursifnya lima baris di bahasa apa pun: selesaikan $n-1$, pindahkan cakram terbesar, selesaikan $n-1$ lagi, dengan peran tiang diputar.** Program Python di bawah mengembalikan daftar langkah, memeriksa bahwa versi perulangan membuat langkah yang persis sama, mencari cakram langkah $m$ dari bit set terendah, dan menghitung posisi setelah $m$ langkah menara $64$ cakram tanpa melakukannya. Program JavaScript dan C++ mengulang rekursi dan barisan penggaris.`,
+            T`**Fungsi rekursifnya lima baris di bahasa apa pun: selesaikan $n-1$, pindahkan cakram terbesar, selesaikan $n-1$ lagi, dengan peran tiang diputar.** Program Python di bawah mengembalikan daftar langkah, memeriksa bahwa versi perulangan membuat langkah yang persis sama, mencari cakram langkah $m$ dari bit $1$ terendah, dan menghitung posisi setelah $m$ langkah menara $64$ cakram tanpa melakukannya. Program JavaScript dan C++ mengulang rekursi dan barisan penggaris.`,
           ),
         },
         {
@@ -693,15 +693,15 @@ disc 1: A -> C
           step: {
             kind: 'quiz',
             id: 'p10',
-            prompt: L(T`A tower of $5$ discs from $A$ to $C$ has had $15$ moves made. Where is the largest disc?`, T`Menara $5$ cakram dari $A$ ke $C$ sudah dilakukan $15$ langkah. Di mana cakram terbesar?`),
+            prompt: L(T`The best solution for $5$ discs from $A$ to $C$ has made $15$ moves. Where is the largest disc?`, T`Solusi terbaik untuk $5$ cakram dari $A$ ke $C$ sudah berjalan $15$ langkah. Di mana cakram terbesar?`),
             options: [
               L(T`still on $A$: it moves at move $16$`, T`masih di $A$: ia bergerak pada langkah $16$`),
               L(T`on $B$`, T`di $B$`),
               L(T`on $C$`, T`di $C$`),
-              L(T`it depends on the solution`, T`bergantung pada solusinya`),
+              L(T`on $B$ or on $C$, there is more than one best solution`, T`di $B$ atau di $C$, solusi terbaiknya lebih dari satu`),
             ],
             answer: 0,
-            explain: L(T`The largest disc moves once, at move $2^{5-1}=16$. After $15$ moves the four smaller discs are on $B$ and the largest is still on $A$. The solution is unique, so it does not depend on the solver.`, T`Cakram terbesar bergerak sekali, pada langkah $2^{5-1}=16$. Setelah $15$ langkah keempat cakram yang lebih kecil ada di $B$ dan yang terbesar masih di $A$. Solusinya tunggal, sehingga tidak bergantung pada pemecahnya.`),
+            explain: L(T`The largest disc moves once, at move $2^{5-1}=16$. After $15$ moves the four smaller discs are on $B$ and the largest is still on $A$. The best solution is unique, so there is only one possible answer.`, T`Cakram terbesar bergerak sekali, pada langkah $2^{5-1}=16$. Setelah $15$ langkah keempat cakram yang lebih kecil ada di $B$ dan yang terbesar masih di $A$. Solusi terbaiknya tunggal, sehingga hanya ada satu jawaban.`),
             hint: L(T`At which move number does the largest disc move?`, T`Pada langkah nomor berapa cakram terbesar bergerak?`),
           },
         },
@@ -755,11 +755,11 @@ disc 1: A -> C
 - **Graph:** the $3^n$ positions form a Sierpiński triangle, and the best solution is one side of it.
 - **More pegs:** Frame–Stewart $F(n,p)=\min(2F(k,p)+F(n-k,p-1))$, optimal for $p=4$ (2014): $64$ discs in $18\,433$ moves.
 - **History:** Lucas 1883, Dudeney 1907, Frame and Stewart 1941, Bousch 2014.`,
-            T`- **Aturan:** tiga tiang, satu cakram sekali waktu, tidak pernah cakram besar di atas yang kecil; $3^n$ posisi.
+            T`- **Aturan:** tiga tiang, satu cakram setiap kali, tidak pernah cakram besar di atas yang kecil; $3^n$ posisi.
 - **Rekursi:** selesaikan $n-1$ ke tiang cadangan, pindahkan yang terbesar, selesaikan $n-1$ ke atasnya; $T(n)=2T(n-1)+1$, sehingga $T(n)=2^n-1$.
 - **Optimal dan tunggal:** cakram terbesar harus bergerak, dengan semua yang lain di tiang ketiga sebelumnya dan kerja yang sama lagi sesudahnya: $M(n)\ge2M(n-1)+1$.
 - **Waktu:** $64$ cakram, $2^{64}-1$ langkah, $585$ miliar tahun pada satu langkah per detik; rekursinya sedalam $n$.
-- **Biner:** langkah $m$ memindahkan cakram $v+1$ untuk bit set terendah $2^v$ dari $m$; cakram $k$ bergerak $2^{n-k}$ kali; versi perulangan menggerakkan cakram terkecil searah setiap dua langkah; kode Gray.
+- **Biner:** langkah $m$ memindahkan cakram $v+1$ untuk bit $1$ terendah $2^v$ dari $m$; cakram $k$ bergerak $2^{n-k}$ kali; versi perulangan menggerakkan cakram terkecil searah setiap dua langkah; kode Gray.
 - **Graf:** $3^n$ posisi membentuk segitiga Sierpiński, dan solusi terbaik adalah satu sisinya.
 - **Lebih banyak tiang:** Frame–Stewart $F(n,p)=\min(2F(k,p)+F(n-k,p-1))$, optimal untuk $p=4$ (2014): $64$ cakram dalam $18\,433$ langkah.
 - **Sejarah:** Lucas 1883, Dudeney 1907, Frame dan Stewart 1941, Bousch 2014.`,
@@ -770,7 +770,7 @@ disc 1: A -> C
   ],
 
   glossary: [
-    { term: L('Tower of Hanoi', 'Menara Hanoi'), definition: L('A puzzle of moving a stack of discs between three pegs, one disc at a time, never putting a larger disc on a smaller one.', 'Teka-teki memindahkan tumpukan cakram di antara tiga tiang, satu cakram sekali waktu, tanpa pernah menaruh cakram yang lebih besar di atas yang lebih kecil.') },
+    { term: L('Tower of Hanoi', 'Menara Hanoi'), definition: L('A puzzle of moving a stack of discs between three pegs, one disc at a time, never putting a larger disc on a smaller one.', 'Teka-teki memindahkan tumpukan cakram di antara tiga tiang, satu cakram setiap kali, tanpa pernah menaruh cakram yang lebih besar di atas yang lebih kecil.') },
     { term: L('Recursion', 'Rekursi'), definition: L('A method of solving a problem by solving smaller copies of the same problem and combining the results.', 'Cara menyelesaikan masalah dengan menyelesaikan salinan masalah yang sama yang lebih kecil dan menggabungkan hasilnya.') },
     { term: L('Recurrence relation of moves', 'Relasi rekurensi langkah'), definition: L('The equation T(n) = 2T(n−1) + 1 for the number of moves of the best solution with n discs.', 'Persamaan T(n) = 2T(n−1) + 1 untuk banyaknya langkah solusi terbaik dengan n cakram.') },
     { term: L('Exponential growth', 'Pertumbuhan eksponensial'), definition: L('Growth in which each extra unit of input multiplies the cost by a constant, as each extra disc doubles the number of moves.', 'Pertumbuhan yang setiap satuan input tambahan mengalikan biaya dengan konstanta, seperti setiap cakram tambahan melipatduakan banyak langkah.') },
@@ -843,7 +843,7 @@ disc 1: A -> C
       q: L('How are the Tower of Hanoi and Gray code related?', 'Bagaimana hubungan Menara Hanoi dan kode Gray?'),
       a: L(
         'The disc moved at move m is given by the lowest set bit of m, the ruler sequence, and the same sequence tells which bit changes between consecutive Gray codes. So bit k of the Gray code of m shows whether disc k plus one has moved an odd number of times.',
-        'Cakram yang dipindah pada langkah m ditentukan oleh bit set terendah m, barisan penggaris, dan barisan yang sama menunjukkan bit mana yang berubah di antara kode Gray berurutan. Jadi bit k kode Gray m menunjukkan apakah cakram k ditambah satu sudah bergerak sebanyak ganjil kali.',
+        'Cakram yang dipindah pada langkah m ditentukan oleh bit 1 terendah m, barisan penggaris, dan barisan yang sama menunjukkan bit mana yang berubah di antara kode Gray berurutan. Jadi bit k kode Gray m menunjukkan apakah cakram k ditambah satu sudah bergerak sebanyak ganjil kali.',
       ),
     },
     {

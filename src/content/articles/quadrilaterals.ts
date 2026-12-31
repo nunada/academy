@@ -63,7 +63,7 @@ export const body: ArticleBody = {
     ),
     L(
       T`Test shapes with exact integers or fractions, never with floats: $0.7\cdot0.3-0.1\cdot2.1$ is not $0$ in floating point, although it is $0$ in mathematics.`,
-      T`Uji bangun dengan bilangan bulat atau pecahan eksak, jangan dengan float: $0{,}7\cdot0{,}3-0{,}1\cdot2{,}1$ bukan $0$ dalam titik mengambang, padahal dalam matematika hasilnya $0$.`,
+      T`Uji bangun dengan bilangan bulat atau pecahan eksak, jangan dengan float: $0{,}7\cdot0{,}3-0{,}1\cdot2{,}1$ bukan $0$ dalam floating-point, padahal dalam matematika hasilnya $0$.`,
     ),
   ],
 

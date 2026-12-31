@@ -39,8 +39,8 @@ export const body: ArticleBody = {
       T`Selection, insertion, dan bubble sort memerlukan sekitar $n^2$ langkah. Insertion dan bubble sort membuat perpindahan sebanyak inversi dalam daftar (pasangan yang salah urutan): $0$ bila terurut, $\frac{n(n-1)}{2}$ bila terbalik, rata-rata sekitar $\frac{n(n-1)}{4}$.`,
     ),
     L(
-      T`Merge sort uses at most $n\lceil\log_2n\rceil$ comparisons and $n$ extra cells, and is stable. Quicksort averages $2(n+1)H_n-4n\approx1.39\,n\log_2n$ comparisons but needs $\frac{n(n-1)}{2}$ when its pivots are always extreme. No comparison sort can beat $\log_2(n!)\approx n\log_2n-1.44n$.`,
-      T`Merge sort memakai paling banyak $n\lceil\log_2n\rceil$ perbandingan dan $n$ sel tambahan, dan stabil. Quicksort rata-rata $2(n+1)H_n-4n\approx1{,}39\,n\log_2n$ perbandingan tetapi memerlukan $\frac{n(n-1)}{2}$ bila pivotnya selalu ekstrem. Tidak ada pengurutan perbandingan yang mengalahkan $\log_2(n!)\approx n\log_2n-1{,}44n$.`,
+      T`Merge sort uses at most $n\lceil\log_2n\rceil$ comparisons and $n$ extra cells, and is stable. Quicksort averages $2(n+1)H_n-4n$ comparisons, about $1.39\,n\log_2n$ for large $n$, but needs $\frac{n(n-1)}{2}$ when its pivots are always extreme. No comparison sort can beat $\log_2(n!)\approx n\log_2n-1.44n$.`,
+      T`Merge sort memakai paling banyak $n\lceil\log_2n\rceil$ perbandingan dan $n$ sel tambahan, dan stabil. Quicksort rata-rata $2(n+1)H_n-4n$ perbandingan, sekitar $1{,}39\,n\log_2n$ untuk $n$ besar, tetapi memerlukan $\frac{n(n-1)}{2}$ bila pivotnya selalu ekstrem. Tidak ada pengurutan perbandingan yang mengalahkan $\log_2(n!)\approx n\log_2n-1{,}44n$.`,
     ),
     L(
       T`Real libraries use hybrids (Timsort in Python and for Java objects, introsort in C++). Ask for a stable sort when you sort by several keys in turn, and remember that JavaScript's ´[10, 9, 1].sort()´ compares text and gives ´[1, 10, 9]´.`,
@@ -104,7 +104,7 @@ The upper bound minus the lower bound is the number of copies of $x$: $7-4=3$. W
 
 **The template.** Start with ´lo = 0´, ´hi = n´ (one past the last index). While ´lo < hi´: take ´mid = lo + (hi - lo) // 2´; if ´a[mid] < x´ then ´lo = mid + 1´ (the lower bound is to the right of ´mid´), else ´hi = mid´ (´mid´ may be the answer, so keep it). When the loop ends, ´lo == hi´ is the answer. For the upper bound, change the test to ´a[mid] <= x´. The invariant is the whole proof: everything before ´lo´ is $<x$, everything from ´hi´ on is $\ge x$, and each step shrinks ´hi - lo´ by at least one, so the loop ends.
 
-**Where the off-by-one errors come from.** Mixing the two conventions: the closed interval ´lo <= i <= hi´ goes with ´hi = n - 1´, ´while lo <= hi´ and ´hi = mid - 1´; the half-open interval ´lo <= i < hi´ goes with ´hi = n´, ´while lo < hi´ and ´hi = mid´. Writing ´hi = mid´ in a closed interval can loop forever on two elements, and ´hi = mid - 1´ in a half-open one can skip the answer. Choose one and write the invariant as a comment. Jon Bentley found that most professional programmers he tried this on could not write a correct binary search, and Donald Knuth remarked that the first binary search was published in 1946 but a correct one for every length did not appear until 1962.
+**Where the off-by-one errors come from.** Mixing the two conventions: the closed interval ´lo <= i <= hi´ goes with ´hi = n - 1´, ´while lo <= hi´ and ´hi = mid - 1´; the half-open interval ´lo <= i < hi´ goes with ´hi = n´, ´while lo < hi´ and ´hi = mid´. Writing ´hi = mid´ in a closed interval can loop forever once ´lo == hi´, and ´hi = mid - 1´ in a half-open one can skip the answer. Choose one and write the invariant as a comment. Jon Bentley found that most professional programmers he tried this on could not write a correct binary search, and Donald Knuth remarked that the first binary search was published in 1946 but a correct one for every length did not appear until 1962.
 
 **The overflow bug.** The middle is the average of ´lo´ and ´hi´, and the obvious formula ´(lo + hi) / 2´ adds them first. In a language with 32-bit integers the sum of two valid indices can be larger than $2\,147\,483\,647$ and wrap around to a negative number (see [two's complement](article:binary-numbers#twos-complement)), as with ´lo = 1 500 000 000´ and ´hi = 2 000 000 000´. In 2006 Joshua Bloch reported that this had been in the binary search of the Java library for years. The safe form is ´lo + (hi - lo) / 2´: the difference is never larger than ´hi´.`,
             T`**Pakai satu template untuk setiap pertanyaan tentang posisi: simpan selang indeks setengah terbuka ´lo <= i < hi´ yang di dalamnya semua yang sebelum ´lo´ diketahui terlalu kecil dan semua dari ´hi´ ke belakang diketahui cukup besar.** Dengan nilai kembar, "cari $x$" tidak punya jawaban tunggal, tetapi "indeks pertama dengan $a[i]\ge x$" selalu punya. Pada daftar $[1,3,3,5,7,7,7,9,12]$:
@@ -118,7 +118,7 @@ Batas atas dikurangi batas bawah adalah banyaknya salinan $x$: $7-4=3$. Bila $x$
 
 **Template-nya.** Mulai dengan ´lo = 0´, ´hi = n´ (satu setelah indeks terakhir). Selama ´lo < hi´: ambil ´mid = lo + (hi - lo) // 2´; jika ´a[mid] < x´ maka ´lo = mid + 1´ (batas bawah ada di kanan ´mid´), jika tidak ´hi = mid´ (´mid´ mungkin jawabannya, jadi simpan). Ketika perulangan berakhir, ´lo == hi´ adalah jawabannya. Untuk batas atas, ubah ujinya menjadi ´a[mid] <= x´. Invarian adalah seluruh buktinya: semua sebelum ´lo´ bernilai $<x$, semua dari ´hi´ bernilai $\ge x$, dan setiap langkah memperkecil ´hi - lo´ sedikitnya satu, sehingga perulangan berakhir.
 
-**Dari mana error selisih satu berasal.** Dari mencampur dua konvensi: selang tertutup ´lo <= i <= hi´ berpasangan dengan ´hi = n - 1´, ´while lo <= hi´, dan ´hi = mid - 1´; selang setengah terbuka ´lo <= i < hi´ berpasangan dengan ´hi = n´, ´while lo < hi´, dan ´hi = mid´. Menulis ´hi = mid´ pada selang tertutup dapat berputar tanpa henti pada dua elemen, dan ´hi = mid - 1´ pada yang setengah terbuka dapat melewatkan jawabannya. Pilih satu dan tulis invariannya sebagai komentar. Jon Bentley mendapati bahwa kebanyakan programmer profesional yang ia uji tidak dapat menulis pencarian biner yang benar, dan Donald Knuth mengamati bahwa pencarian biner pertama diterbitkan pada 1946 tetapi yang benar untuk setiap panjang baru muncul pada 1962.
+**Dari mana error selisih satu berasal.** Dari mencampur dua konvensi: selang tertutup ´lo <= i <= hi´ berpasangan dengan ´hi = n - 1´, ´while lo <= hi´, dan ´hi = mid - 1´; selang setengah terbuka ´lo <= i < hi´ berpasangan dengan ´hi = n´, ´while lo < hi´, dan ´hi = mid´. Menulis ´hi = mid´ pada selang tertutup dapat berputar tanpa henti begitu ´lo == hi´, dan ´hi = mid - 1´ pada yang setengah terbuka dapat melewatkan jawabannya. Pilih satu dan tulis invariannya sebagai komentar. Jon Bentley mendapati bahwa kebanyakan programmer profesional yang ia uji tidak dapat menulis pencarian biner yang benar, dan Donald Knuth mengamati bahwa pencarian biner pertama diterbitkan pada 1946 tetapi yang benar untuk setiap panjang baru muncul pada 1962.
 
 **Error luapan.** Titik tengah adalah rata-rata ´lo´ dan ´hi´, dan rumus yang paling mudah, ´(lo + hi) / 2´, menjumlahkan keduanya lebih dulu. Dalam bahasa dengan bilangan bulat 32-bit, jumlah dua indeks yang sah dapat lebih besar daripada $2\,147\,483\,647$ dan berputar menjadi bilangan negatif (lihat [komplemen dua](article:binary-numbers#twos-complement)), seperti pada ´lo = 1 500 000 000´ dan ´hi = 2 000 000 000´. Pada 2006 Joshua Bloch melaporkan bahwa ini sudah bertahun-tahun ada dalam pencarian biner library Java. Bentuk yang aman adalah ´lo + (hi - lo) / 2´: selisihnya tidak pernah lebih besar daripada ´hi´.`,
           ),
@@ -134,7 +134,7 @@ Batas atas dikurangi batas bawah adalah banyaknya salinan $x$: $7-4=3$. Bila $x$
         {
           kind: 'text',
           text: L(
-            T`**Binary search needs no list at all, only a yes-or-no question that is false for small numbers and true for large ones: the answer is the place where it switches.** The question can be asked about any number, the list never has to exist, and the same loop finds the switch in about $\log_2$ of the number of candidates.
+            T`**Binary search needs no list at all, only a yes-or-no question whose answer switches once as the number grows, from no to yes or from yes to no: what you look for is the place where it switches.** The question can be asked about any number, the list never has to exist, and the same loop finds the switch in about $\log_2$ of the number of candidates.
 
 - **An integer square root.** The largest $r$ with $r^2\le N$: the test "$m^2\le N$" is true for $m$ up to $\lfloor\sqrt N\rfloor$ and false after. For $N=123\,456\,789$ the search between $0$ and $N$ needs $27$ tests to find $11\,111$ (since $11\,111^2=123\,454\,321$ and $11\,112^2=123\,476\,544$); counting up from zero would need $11\,111$. Any $N$ up to $10^{12}$ takes at most $40$ tests.
 - **Finding a bad commit.** ´git bisect´ asks you whether a version is good or bad; the history goes from good to bad once, so among $1000$ commits it finds the first bad one in $10$ tests.
@@ -143,19 +143,19 @@ Batas atas dikurangi batas bawah adalah banyaknya salinan $x$: $7-4=3$. Bila $x$
 
 **Bisection against Newton's method.** [Newton's method](article:newtons-method#convergence) doubles the number of correct digits at each step, which is far faster, but it needs a derivative and a good starting point and can leave the interval or cycle (see [when it fails](article:newtons-method#failures)). Bisection gains only one binary digit per step but cannot fail once the sign changes. Many solvers use both: bisection to be safe, Newton's method to be quick.
 
-**Floating-point caution.** With real numbers do not loop "until ´hi - lo < 1e-18´": near $1$ the doubles are $2.2\times10^{-16}$ apart (see [the spacing of floats](article:floating-point-numbers#spacing)), so ´hi - lo´ never gets below that and the loop never ends. Loop a fixed number of times ($60$ is enough for any bracket of doubles) or stop when ´mid´ equals ´lo´ or ´hi´.
+**Floating-point caution.** With real numbers do not loop "until ´hi - lo < 1e-18´": near $1$ the doubles are $2.2\times10^{-16}$ apart (see [the spacing of floats](article:floating-point-numbers#spacing)), so ´hi - lo´ stops shrinking there and the loop can run forever. Loop a fixed number of times ($52$ halvings bring $[1,2]$ down to neighboring doubles; a bracket much wider than its root needs more) or stop when ´mid´ equals ´lo´ or ´hi´.
 
 Try both kinds below: a formula and an interval, or an integer.`,
-            T`**Pencarian biner sama sekali tidak memerlukan daftar, hanya pertanyaan ya atau tidak yang salah untuk bilangan kecil dan benar untuk bilangan besar: jawabannya adalah tempat ia berganti.** Pertanyaan itu dapat diajukan tentang bilangan apa pun, daftarnya tidak perlu ada, dan perulangan yang sama menemukan pergantiannya dalam sekitar $\log_2$ banyaknya calon.
+            T`**Pencarian biner sama sekali tidak memerlukan daftar, hanya pertanyaan ya atau tidak yang jawabannya berganti sekali ketika bilangannya membesar, dari tidak ke ya atau dari ya ke tidak: yang dicari adalah tempat pergantian itu.** Pertanyaan itu dapat diajukan tentang bilangan apa pun, daftarnya tidak perlu ada, dan perulangan yang sama menemukan pergantiannya dalam sekitar $\log_2$ banyaknya calon.
 
 - **Akar kuadrat bulat.** $r$ terbesar dengan $r^2\le N$: ujinya "$m^2\le N$" benar untuk $m$ sampai $\lfloor\sqrt N\rfloor$ dan salah sesudahnya. Untuk $N=123\,456\,789$ pencarian antara $0$ dan $N$ memerlukan $27$ pengujian untuk menemukan $11\,111$ (karena $11\,111^2=123\,454\,321$ dan $11\,112^2=123\,476\,544$); menghitung naik dari nol memerlukan $11\,111$. $N$ mana pun sampai $10^{12}$ memerlukan paling banyak $40$ pengujian.
-- **Mencari komit yang rusak.** ´git bisect´ menanyakan apakah suatu versi baik atau rusak; riwayatnya beralih dari baik ke rusak sekali saja, sehingga di antara $1000$ komit ia menemukan yang pertama rusak dalam $10$ pengujian.
+- **Mencari commit yang rusak.** ´git bisect´ menanyakan apakah suatu versi baik atau rusak; riwayatnya beralih dari baik ke rusak sekali saja, sehingga di antara $1000$ commit ia menemukan yang pertama rusak dalam $10$ pengujian.
 - **Pertanyaan kapasitas.** "Berapa ukuran truk terkecil yang mengantar semuanya dalam $D$ hari?" Yang lebih besar selalu berhasil bila yang lebih kecil berhasil, jadi lakukan pencarian biner pada ukurannya, dan cukup tulis perulangan pengeceknya.
 - **Akar sebuah fungsi.** Jika $f$ kontinu dan $f(a)$ serta $f(b)$ berlawanan tanda, ada akar di antaranya. Lihat titik tengah, dan simpan separuh yang ujung-ujungnya masih berlawanan tanda. Inilah *bisection*: setiap langkah membagi dua kurungan dan menambah $\log_{10}2\approx0{,}30$ angka desimal, sehingga $50$ pembagian dua pada $[1,2]$ menjepit $\sqrt2$ sampai $2^{-50}\approx8{,}9\times10^{-16}$, sekitar lima belas angka.
 
 **Bisection melawan metode Newton.** [Metode Newton](article:newtons-method#convergence) menggandakan banyaknya angka benar pada setiap langkah, jauh lebih cepat, tetapi ia memerlukan turunan dan titik awal yang baik dan dapat keluar dari selang atau berputar (lihat [kapan ia gagal](article:newtons-method#failures)). Bisection hanya memperoleh satu angka biner per langkah tetapi tidak dapat gagal begitu tandanya berganti. Banyak penyelesai memakai keduanya: bisection agar aman, metode Newton agar cepat.
 
-**Kehati-hatian pada bilangan titik mengambang.** Dengan bilangan real jangan berulang "sampai ´hi - lo < 1e-18´": di sekitar $1$ jarak antardouble adalah $2{,}2\times10^{-16}$ (lihat [jarak antarbilangan titik mengambang](article:floating-point-numbers#spacing)), sehingga ´hi - lo´ tidak pernah lebih kecil daripada itu dan perulangan tidak pernah berakhir. Ulangi sebanyak tetap ($60$ cukup untuk kurungan double mana pun) atau berhenti ketika ´mid´ sama dengan ´lo´ atau ´hi´.
+**Kehati-hatian pada floating-point.** Dengan bilangan real jangan berulang "sampai ´hi - lo < 1e-18´": di sekitar $1$ jarak antardouble adalah $2{,}2\times10^{-16}$ (lihat [jarak antarbilangan floating-point](article:floating-point-numbers#spacing)), sehingga ´hi - lo´ berhenti mengecil di sana dan perulangan dapat berjalan tanpa henti. Ulangi dengan banyak langkah tetap ($52$ pembagian dua membawa $[1,2]$ sampai double yang bertetangga; kurungan yang jauh lebih lebar daripada akarnya memerlukan lebih banyak) atau berhenti ketika ´mid´ sama dengan ´lo´ atau ´hi´.
 
 Cobalah keduanya di bawah: sebuah rumus dan selang, atau sebuah bilangan bulat.`,
           ),
@@ -187,9 +187,9 @@ Choose an algorithm and an input below and play the bars. Gold bars are being co
 - **Insertion sort.** Ambil bilangan berikutnya dan geser ke kiri melewati setiap tetangga yang lebih besar, seperti yang kamu lakukan dengan kartu di tangan. Pada daftar terurut tiap bilangan dibandingkan sekali ($n-1$ perbandingan seluruhnya); pada daftar terbalik setiap bilangan bergeser sampai ujung.
 - **Bubble sort.** Berjalan menyusuri daftar sambil menukar tetangga yang salah urutan; bilangan terbesar terbawa ke ujung pada putaran pertama, yang terbesar berikutnya pada putaran kedua, dan seterusnya. Dengan penanda yang berhenti setelah putaran tanpa pertukaran, daftar terurut hanya memerlukan satu putaran.
 
-**Inversi menjelaskan biayanya.** *Inversi* adalah pasangan posisi $i<j$ dengan $a[i]>a[j]$. Daftar $[5,2,4,6,1,3]$ memiliki $9$: $(5,2)$, $(5,4)$, $(5,1)$, $(5,3)$, $(2,1)$, $(4,1)$, $(4,3)$, $(6,1)$, dan $(6,3)$. Daftar terurut memiliki $0$ dan daftar terbalik memiliki $\frac{n(n-1)}{2}$, semua pasangan; daftar acak memiliki sekitar setengahnya, $\frac{n(n-1)}{4}$. Menukar dua *tetangga* yang salah urutan menghilangkan tepat satu inversi, demikian pula satu geseran insertion sort. Jadi **bubble sort membuat pertukaran sebanyak inversi, dan insertion sort geseran sebanyak inversi, tepat**, dan metode apa pun yang hanya memindahkan tetangga memerlukan sekitar $\frac{n^2}{4}$ langkah pada daftar acak. Agar lebih cepat, pengurutan harus memindahkan elemen melintasi jarak jauh: itulah yang dilakukan merge sort dan quicksort.
+**Inversi menjelaskan biayanya.** *Inversi* adalah pasangan posisi $i<j$ dengan $a[i]>a[j]$. Daftar $[5,2,4,6,1,3]$ memiliki $9$: $(5,2)$, $(5,4)$, $(5,1)$, $(5,3)$, $(2,1)$, $(4,1)$, $(4,3)$, $(6,1)$, dan $(6,3)$. Daftar terurut memiliki $0$ dan daftar terbalik memiliki $\frac{n(n-1)}{2}$, semua pasangan; daftar acak memiliki sekitar setengahnya, $\frac{n(n-1)}{4}$. Menukar dua *tetangga* yang salah urutan menghilangkan tepat satu inversi, demikian pula satu geseran insertion sort. Jadi **banyaknya pertukaran bubble sort dan banyaknya geseran insertion sort tepat sama dengan banyaknya inversi**, dan metode apa pun yang hanya memindahkan tetangga memerlukan sekitar $\frac{n^2}{4}$ langkah pada daftar acak. Agar lebih cepat, pengurutan harus memindahkan elemen melintasi jarak jauh: itulah yang dilakukan merge sort dan quicksort.
 
-Pilih algoritma dan input di bawah lalu putar batangnya. Batang emas sedang dibandingkan, yang merah sedang pindah, dan yang hijau sudah di tempat akhirnya.`,
+Pilih algoritma dan input di bawah lalu putar animasinya. Batang emas sedang dibandingkan, yang merah sedang pindah, dan yang hijau sudah di tempat akhirnya.`,
           ),
         },
         { kind: 'widget', name: 'sortviz' },
@@ -212,7 +212,7 @@ The recursion halves the list until single elements (already sorted) remain, so 
 - **comparisons, worst case:** $n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1$, which is $17$ for $8$ numbers and $8977$ for $1000$;
 - **comparisons, already sorted:** about half as many, since one list runs out first: $12$ for $8$ numbers.
 
-**Properties.** Merge sort needs $O(n)$ extra memory for the merged output, it is *stable* (if two elements are equal, take the one from the left half first, which is the ´<=´ in the code below), and its cost barely depends on the input. It is the natural choice for linked lists and for data on disk or tape, which are read in order; it was the first computer sort, programmed by John von Neumann in 1945.`,
+**Properties.** Merge sort needs $O(n)$ extra memory for the merged output, it is *stable* (if two elements are equal, take the one from the left half first, which is the ´<=´ in the code below), and it takes about $n\log_2n$ steps on every input. It is the natural choice for linked lists and for data on disk or tape, which are read in order; it is one of the oldest computer sorts, programmed by John von Neumann in 1945.`,
             T`**Merge sort membagi daftar menjadi dua, mengurutkan setiap separuh dengan cara yang sama, lalu menggabungkan kedua separuh terurut itu menjadi satu.** Penggabungan adalah bagian yang mudah: dua daftar terurut memiliki elemen terkecilnya di depan, jadi bandingkan kedua depan itu, pindahkan yang lebih kecil ke output, dan ulangi. Menggabungkan daftar dengan panjang total $n$ memerlukan paling banyak $n-1$ perbandingan dan tepat $n$ penulisan.
 
 Rekursinya membagi dua daftar sampai tersisa elemen tunggal (yang sudah terurut), sehingga ada $\lceil\log_2n\rceil$ tingkat, dan setiap tingkat menggabungkan semua $n$ elemen sekali. Itu $n$ penulisan per tingkat dan totalnya sekitar $n\log_2n$. Rekurensinya $T(n)=2T(n/2)+n$, diselesaikan pada [bagian tentang rekurensi](article:big-o-notation#recurrences). Dalam angka eksak:
@@ -221,7 +221,7 @@ Rekursinya membagi dua daftar sampai tersisa elemen tunggal (yang sudah terurut)
 - **perbandingan, kasus terburuk:** $n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1$, yaitu $17$ untuk $8$ bilangan dan $8977$ untuk $1000$;
 - **perbandingan, sudah terurut:** sekitar setengahnya, karena satu daftar habis lebih dulu: $12$ untuk $8$ bilangan.
 
-**Sifat-sifatnya.** Merge sort memerlukan memori tambahan $O(n)$ untuk output gabungan, ia *stabil* (jika dua elemen sama, ambil yang dari separuh kiri lebih dulu, yaitu ´<=´ dalam kode di bawah), dan biayanya hampir tidak bergantung pada input. Ia pilihan yang wajar untuk linked list dan untuk data di cakram atau pita, yang dibaca berurutan; ia pengurutan komputer pertama, diprogram oleh John von Neumann pada 1945.`,
+**Sifat-sifatnya.** Merge sort memerlukan memori tambahan $O(n)$ untuk output gabungan, ia *stabil* (jika dua elemen sama, ambil yang dari separuh kiri lebih dulu, yaitu ´<=´ dalam kode di bawah), dan ia memerlukan sekitar $n\log_2n$ langkah pada setiap input. Ia pilihan yang wajar untuk linked list dan untuk data di disk atau pita, yang dibaca berurutan; ia salah satu pengurutan komputer tertua, diprogram oleh John von Neumann pada 1945.`,
           ),
         },
       ],
@@ -240,7 +240,7 @@ Rekursinya membagi dua daftar sampai tersisa elemen tunggal (yang sudah terurut)
 **What it costs.** A partition of $m$ elements makes $m-1$ comparisons. If the pivot splits the range roughly in half every time there are about $\log_2n$ levels of about $n$ comparisons each. If the pivot is always the smallest or the largest element, the two sides have sizes $0$ and $m-1$ and the total is
 $$(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2},$$
 quadratic. With the last element as the pivot this happens on an *already sorted* or reversed list, which is exactly the input people give. On a random list the average is
-$$2(n+1)H_n-4n\approx2n\ln n\approx1.39\,n\log_2n,$$
+$$2(n+1)H_n-4n\approx1.39\,n\log_2n-2.85\,n,$$
 where $H_n=1+\frac12+\cdots+\frac1n$. For $1000$ elements that is about $10\,986$ comparisons (against at most $8977$ for merge sort), and the chance of a very bad run is tiny.
 
 **What real implementations do.**
@@ -255,13 +255,13 @@ The sorting race below runs all six algorithms on the same input and counts comp
 **Biayanya.** Partisi $m$ elemen membuat $m-1$ perbandingan. Jika pivot membagi rentang kira-kira dua sama besar setiap kali, ada sekitar $\log_2n$ tingkat dengan sekitar $n$ perbandingan masing-masing. Jika pivot selalu elemen terkecil atau terbesar, kedua sisi berukuran $0$ dan $m-1$ dan totalnya
 $$(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2},$$
 kuadratik. Dengan elemen terakhir sebagai pivot, hal ini terjadi pada daftar yang *sudah terurut* atau terbalik, persis input yang sering diberikan orang. Pada daftar acak rata-ratanya
-$$2(n+1)H_n-4n\approx2n\ln n\approx1{,}39\,n\log_2n,$$
-dengan $H_n=1+\frac12+\cdots+\frac1n$. Untuk $1000$ elemen itu sekitar $10\,986$ perbandingan (dibandingkan paling banyak $8977$ untuk merge sort), dan peluang jalannya sangat buruk amat kecil.
+$$2(n+1)H_n-4n\approx1{,}39\,n\log_2n-2{,}85\,n,$$
+dengan $H_n=1+\frac12+\cdots+\frac1n$. Untuk $1000$ elemen itu sekitar $10\,986$ perbandingan (dibandingkan paling banyak $8977$ untuk merge sort), dan peluang mendapat hasil yang sangat buruk kecil sekali.
 
 **Yang dilakukan implementasi sungguhan.**
 - **Memilih pivot dengan baik:** elemen acak, atau median dari yang pertama, tengah, dan terakhir.
 - **Menangani kunci yang sama:** partisi tiga arah (lebih kecil, sama, lebih besar) menjaga daftar dengan sedikit nilai berbeda tidak melambat.
-- **Membatasi kerusakan:** *introsort* (David Musser, 1997) beralih ke heapsort jika rekursi terlalu dalam, sehingga kasus terburuknya $O(n\log n)$; ia ada di balik ´std::sort´ C++. Merekursi sisi yang lebih kecil lebih dulu menjaga call stack tetap $O(\log n)$.
+- **Membatasi kerusakan:** *introsort* (David Musser, 1997) beralih ke heapsort jika rekursi terlalu dalam, sehingga kasus terburuknya $O(n\log n)$; ia ada di balik ´std::sort´ C++. Memproses sisi yang lebih kecil lebih dulu secara rekursif menjaga call stack tetap $O(\log n)$.
 - **Quicksort tidak stabil**, dan ia mengurutkan di tempat, tanpa array tambahan. Sapuan yang ramah cache membuatnya lebih cepat daripada merge sort pada array dalam praktik, meskipun perbandingannya lebih banyak.
 
 Balapan pengurutan di bawah menjalankan keenam algoritma pada input yang sama dan menghitung perbandingan serta perpindahan.`,
@@ -311,7 +311,7 @@ Three properties decide the choice. **Stable**: equal keys keep their original o
 
 Tiga sifat menentukan pilihan. **Stabil**: kunci yang sama mempertahankan urutan awalnya, yang memungkinkan mengurutkan menurut beberapa kunci berturut-turut (urutkan menurut nama, lalu secara stabil menurut kota, dan setiap kota tetap terurut menurut nama). **Di tempat**: hanya memerlukan memori tambahan $O(1)$ atau $O(\log n)$. **Adaptif**: lebih cepat pada input yang hampir terurut, seperti insertion sort. *Heapsort* membangun max-heap di dalam array, lalu berulang kali menukar yang terbesar ke ujung dan memperbaiki heap: di tempat dan $O(n\log n)$ pada kasus terburuk, tetapi tidak stabil dan tidak ramah cache.
 
-**Sebuah batas dan cara mengelilinginya.** Pengurutan apa pun yang hanya *membandingkan* elemen memerlukan sedikitnya $\log_2(n!)\approx n\log_2n-1{,}44n$ perbandingan, karena $n!$ urutan yang mungkin harus dibedakan dengan jawaban ya atau tidak (gagasan batas bawah dalam [bagian tentang kasus](article:big-o-notation#cases)). Untuk $1000$ elemen itu $8530$ perbandingan, dan kasus terburuk merge sort, $8977$, hanya sekitar 5 persen di atasnya. Pengurutan yang tidak membandingkan bisa lebih cepat: *counting sort* menghitung berapa kali tiap nilai muncul ($O(n+k)$ untuk nilai di bawah $k$), dan *radix sort* mengurutkan angka demi angka dengan pengurutan stabil, begitulah cara pengurut kartu berlubang bekerja.
+**Sebuah batas dan cara menghindarinya.** Pengurutan apa pun yang hanya *membandingkan* elemen memerlukan sedikitnya $\log_2(n!)\approx n\log_2n-1{,}44n$ perbandingan, karena $n!$ urutan yang mungkin harus dibedakan dengan jawaban ya atau tidak (gagasan batas bawah dalam [bagian tentang kasus](article:big-o-notation#cases)). Untuk $1000$ elemen itu $8530$ perbandingan, dan kasus terburuk merge sort, $8977$, hanya sekitar 5 persen di atasnya. Pengurutan yang tidak membandingkan bisa lebih cepat: *counting sort* menghitung berapa kali tiap nilai muncul ($O(n+k)$ untuk nilai di bawah $k$), dan *radix sort* mengurutkan angka demi angka dengan pengurutan stabil, begitulah cara pengurut kartu berlubang bekerja.
 
 **Yang dilakukan library.**
 - **Python:** ´sorted(a)´ mengembalikan daftar baru dan ´a.sort()´ mengurutkan di tempat dan mengembalikan ´None´. Keduanya memakai *Timsort* (Tim Peters, 2002): ia menemukan bagian yang sudah berurutan, memperpanjang bagian pendek dengan insertion sort dan menggabungkan bagian-bagiannya, sehingga stabil, $O(n\log n)$, dan $O(n)$ pada input terurut.
@@ -370,7 +370,7 @@ def find(a, x):
 
 def isqrt(n):
     """The largest r with r * r <= n: a binary search on the answer, no list needed."""
-    lo, hi = 0, n
+    lo, hi = 0, n                      # the answer is always in lo..hi, ends included
     while lo < hi:
         mid = lo + (hi - lo + 1) // 2  # round up, so that lo = mid always makes progress
         if mid * mid <= n:
@@ -479,7 +479,7 @@ const a = [1, 3, 3, 5, 7, 7, 7, 9, 12]
 ;(1500000000 + 2000000000) >> 1               // -397483648: the sum overflowed 32 bits
 1500000000 + ((2000000000 - 1500000000) >> 1) // 1750000000
 
-// bisection: halve a bracket on which f changes sign (60 would be enough for any bracket of doubles)
+// bisection: halve a bracket on which f changes sign (52 halvings would reach neighboring doubles here)
 const f = (x) => x * x - 2
 let lo = 1, hi = 2
 for (let k = 0; k < 50; k++) {
@@ -549,7 +549,7 @@ int main() {
 - **1890s–1900s.** Herman Hollerith's punched-card machines tabulated the 1890 United States census, and the card sorters that followed sorted by one column at a time, the idea of radix sort.
 - **1945.** John von Neumann wrote merge sort for the EDVAC, the first sorting program for a stored-program computer.
 - **1946.** John Mauchly described binary search in a lecture series on computing at the Moore School; it is the earliest published description.
-- **1959.** Donald Shell published Shellsort, the first sort known to beat $n^2$ by comparing elements far apart. In the same year Tony Hoare invented quicksort, working in Moscow on machine translation; he published it in 1961.
+- **1959.** Donald Shell published Shellsort, one of the first in-place sorts to beat $n^2$, by comparing elements far apart. In the same year Tony Hoare invented quicksort, working in Moscow on machine translation; he published it in 1961.
 - **1962.** By Knuth's account, the first published binary search that is correct for every length of list appeared, sixteen years after the first.
 - **1964.** J. W. J. Williams published heapsort, and Robert Floyd soon showed how to build the heap in linear time.
 - **1997.** David Musser designed introsort, the quicksort that cannot degrade.
@@ -557,10 +557,10 @@ int main() {
 - **2006.** Joshua Bloch showed that the middle computed as ´(lo + hi) / 2´ in the Java library's binary search and merge sort could overflow for lists of more than $2^{30}$ elements.`,
             T`**Pengurutan lebih tua daripada komputer, karena mesin sensus dan bank memerlukannya, dan pencarian biner ternyata terkenal mudah salah ditulis.**
 
-- **1890-an–1900-an.** Mesin kartu berlubang Herman Hollerith mentabulasi sensus Amerika Serikat 1890, dan pengurut kartu yang menyusul mengurutkan satu kolom sekali waktu, gagasan radix sort.
+- **1890-an–1900-an.** Mesin kartu berlubang Herman Hollerith mentabulasi sensus Amerika Serikat 1890, dan pengurut kartu yang menyusul mengurutkan kolom satu per satu, gagasan radix sort.
 - **1945.** John von Neumann menulis merge sort untuk EDVAC, program pengurutan pertama untuk komputer program tersimpan.
 - **1946.** John Mauchly menguraikan pencarian biner dalam rangkaian kuliah tentang komputasi di Moore School; itulah uraian tertua yang diterbitkan.
-- **1959.** Donald Shell menerbitkan Shellsort, pengurutan pertama yang diketahui mengalahkan $n^2$ dengan membandingkan elemen yang berjauhan. Pada tahun yang sama Tony Hoare menemukan quicksort, ketika bekerja di Moskow pada penerjemahan mesin; ia menerbitkannya pada 1961.
+- **1959.** Donald Shell menerbitkan Shellsort, salah satu pengurutan di tempat pertama yang mengalahkan $n^2$, dengan membandingkan elemen yang berjauhan. Pada tahun yang sama Tony Hoare menemukan quicksort, ketika bekerja di Moskow pada penerjemahan mesin; ia menerbitkannya pada 1961.
 - **1962.** Menurut Knuth, pencarian biner pertama yang diterbitkan dan benar untuk setiap panjang daftar muncul, enam belas tahun sesudah yang pertama.
 - **1964.** J. W. J. Williams menerbitkan heapsort, dan Robert Floyd segera menunjukkan cara membangun heap dalam waktu linear.
 - **1997.** David Musser merancang introsort, quicksort yang tidak dapat memburuk.
@@ -585,7 +585,7 @@ int main() {
 |---|---|
 | ❌ Binary search works on any list | The list must be sorted, and indexing must be $O(1)$; on unsorted data the answer is simply wrong. |
 | ❌ ´mid = (lo + hi) / 2´ is always safe | With fixed-size integers the sum can overflow; write ´mid = lo + (hi - lo) / 2´. |
-| ❌ Use ´hi = mid - 1´ with ´while lo < hi´ | Mixing the closed and half-open conventions skips answers or loops forever; choose one and state the invariant. |
+| ❌ Use ´hi = mid - 1´ in the half-open template | Mixing the closed and half-open conventions skips answers or loops forever; choose one and state the invariant. |
 | ❌ Binary search returns the first match | It returns *a* match; for the first one use the lower bound (´bisect_left´). |
 | ❌ Bisect reals until ´hi - lo < 1e-18´ | Doubles near $1$ are $2.2\times10^{-16}$ apart, so the loop may never end; count iterations or compare ´mid´ with the ends. |
 | ❌ Bubble or insertion sort is fine for a million items | About $\frac{n^2}{2}=5\times10^{11}$ steps; they suit lists of a few dozen or nearly sorted ones. |
@@ -598,7 +598,7 @@ int main() {
 |---|---|
 | ❌ Pencarian biner bekerja pada daftar apa pun | Daftarnya harus terurut, dan pengindeksan harus $O(1)$; pada data tak terurut jawabannya sekadar salah. |
 | ❌ ´mid = (lo + hi) / 2´ selalu aman | Dengan bilangan bulat berukuran tetap jumlahnya bisa meluap; tulis ´mid = lo + (hi - lo) / 2´. |
-| ❌ Pakai ´hi = mid - 1´ dengan ´while lo < hi´ | Mencampur konvensi tertutup dan setengah terbuka melewatkan jawaban atau berputar tanpa henti; pilih satu dan nyatakan invariannya. |
+| ❌ Pakai ´hi = mid - 1´ pada template setengah terbuka | Mencampur konvensi tertutup dan setengah terbuka melewatkan jawaban atau berputar tanpa henti; pilih satu dan nyatakan invariannya. |
 | ❌ Pencarian biner mengembalikan kecocokan pertama | Ia mengembalikan *sebuah* kecocokan; untuk yang pertama pakai batas bawah (´bisect_left´). |
 | ❌ Bisection bilangan real sampai ´hi - lo < 1e-18´ | Double di dekat $1$ berjarak $2{,}2\times10^{-16}$, sehingga perulangan mungkin tidak pernah berakhir; hitung iterasi atau bandingkan ´mid´ dengan ujungnya. |
 | ❌ Bubble atau insertion sort baik untuk sejuta elemen | Sekitar $\frac{n^2}{2}=5\times10^{11}$ langkah; keduanya cocok untuk daftar beberapa puluh elemen atau yang hampir terurut. |
@@ -639,8 +639,8 @@ int main() {
             ],
             answer: [true, false, true, true, false, false],
             explain: L(
-              T`A linked list cannot jump to its middle, so reaching it costs $O(n)$. Selection sort always compares every pair of the unsorted part. A sorted list is the worst input for that quicksort: $\frac{n(n-1)}{2}$ comparisons. ´sorted´ returns a new list; ´a.sort()´ sorts in place.`,
-              T`Linked list tidak dapat melompat ke tengahnya, sehingga mencapainya memerlukan $O(n)$. Selection sort selalu membandingkan setiap pasangan pada bagian yang belum terurut. Daftar terurut adalah input terburuk bagi quicksort itu: $\frac{n(n-1)}{2}$ perbandingan. ´sorted´ mengembalikan daftar baru; ´a.sort()´ mengurutkan di tempat.`,
+              T`A linked list cannot jump to its middle, so reaching it costs $O(n)$. Selection sort always scans the whole unsorted part. A sorted list is the worst input for that quicksort: $\frac{n(n-1)}{2}$ comparisons. ´sorted´ returns a new list; ´a.sort()´ sorts in place.`,
+              T`Linked list tidak dapat melompat ke tengahnya, sehingga mencapainya memerlukan $O(n)$. Selection sort selalu memindai seluruh bagian yang belum terurut. Daftar terurut adalah input terburuk bagi quicksort itu: $\frac{n(n-1)}{2}$ perbandingan. ´sorted´ mengembalikan daftar baru; ´a.sort()´ mengurutkan di tempat.`,
             ),
             hint: L(T`Think of what each algorithm needs: random access, an order of comparisons, the pivot's position.`, T`Pikirkan apa yang dibutuhkan tiap algoritma: akses acak, urutan perbandingan, posisi pivot.`),
           },
@@ -787,25 +787,25 @@ int main() {
               L(T`a sort that uses no extra memory`, T`pengurutan yang tidak memakai memori tambahan`),
             ],
             answer: 0,
-            explain: L(T`Stability is exactly the promise that elements with equal keys (the same date) keep their earlier order (arrival time). Speed and memory are separate questions.`, T`Stabil tepat berarti janji bahwa elemen dengan kunci sama (tanggal sama) mempertahankan urutan sebelumnya (waktu kedatangan). Kecepatan dan memori adalah pertanyaan yang terpisah.`),
+            explain: L(T`Stability is exactly the promise that elements with equal keys (the same date) keep their earlier order (arrival time). Speed and memory are separate questions.`, T`Stabil berarti janji bahwa elemen dengan kunci sama (tanggal sama) mempertahankan urutan sebelumnya (waktu kedatangan). Kecepatan dan memori adalah pertanyaan yang terpisah.`),
             hint: L(T`What happens to equal keys?`, T`Apa yang terjadi pada kunci yang sama?`),
           },
         },
         {
           kind: 'activity',
-          title: L('Finding a broken commit', 'Mencari komit yang rusak'),
+          title: L('Finding a broken commit', 'Mencari commit yang rusak'),
           step: {
             kind: 'quiz',
             id: 'p12',
-            prompt: L(T`Why can ´git bisect´ find the first bad commit among $1000$ in about $10$ tests?`, T`Mengapa ´git bisect´ dapat menemukan komit rusak pertama di antara $1000$ dalam sekitar $10$ pengujian?`),
+            prompt: L(T`Why can ´git bisect´ find the first bad commit among $1000$ in about $10$ tests?`, T`Mengapa ´git bisect´ dapat menemukan commit rusak pertama di antara $1000$ dalam sekitar $10$ pengujian?`),
             options: [
               L(T`the history goes from good to bad once, so each test halves the candidates`, T`riwayat beralih dari baik ke rusak sekali, sehingga setiap pengujian membagi dua calon`),
-              L(T`it tests the commits in random order`, T`ia menguji komit dalam urutan acak`),
-              L(T`it reads the code of every commit`, T`ia membaca kode setiap komit`),
-              L(T`it tests only the last ten commits`, T`ia hanya menguji sepuluh komit terakhir`),
+              L(T`it tests the commits in random order`, T`ia menguji commit dalam urutan acak`),
+              L(T`it reads the code of every commit`, T`ia membaca kode setiap commit`),
+              L(T`it tests only the last ten commits`, T`ia hanya menguji sepuluh commit terakhir`),
             ],
             answer: 0,
-            explain: L(T`The question "is this commit bad?" is false up to a threshold and true after it, so binary search on the answer applies: $\lceil\log_21000\rceil=10$ tests.`, T`Pertanyaan "apakah komit ini rusak?" salah sampai suatu ambang dan benar sesudahnya, sehingga pencarian biner pada jawaban berlaku: $\lceil\log_21000\rceil=10$ pengujian.`),
+            explain: L(T`The question "is this commit bad?" is false up to a threshold and true after it, so binary search on the answer applies: $\lceil\log_21000\rceil=10$ tests.`, T`Pertanyaan "apakah commit ini rusak?" salah sampai suatu ambang dan benar sesudahnya, sehingga pencarian biner pada jawaban berlaku: $\lceil\log_21000\rceil=10$ pengujian.`),
             hint: L(T`What shape does the sequence good, good, ..., bad, bad have?`, T`Bagaimana bentuk barisan baik, baik, ..., rusak, rusak?`),
           },
         },
@@ -851,7 +851,7 @@ int main() {
     { term: L('Stable sort', 'Pengurutan stabil'), definition: L('A sort that keeps elements with equal keys in the order they had before sorting.', 'Pengurutan yang mempertahankan elemen berkunci sama dalam urutan yang dimilikinya sebelum diurutkan.') },
     { term: L('In-place sort', 'Pengurutan di tempat'), definition: L('A sort that rearranges the list using only a small amount of extra memory.', 'Pengurutan yang menata ulang daftar dengan hanya sedikit memori tambahan.') },
     { term: L('Pivot', 'Pivot'), definition: L('The element quicksort chooses so that smaller elements are moved before it and the others after it.', 'Elemen yang dipilih quicksort agar elemen yang lebih kecil dipindahkan ke depannya dan yang lain ke belakangnya.') },
-    { term: L('Comparison sort', 'Pengurutan perbandingan'), definition: L('A sort that learns the order only by comparing two elements at a time, and so needs about n log n comparisons.', 'Pengurutan yang mengetahui urutan hanya dengan membandingkan dua elemen sekali waktu, sehingga memerlukan sekitar n log n perbandingan.') },
+    { term: L('Comparison sort', 'Pengurutan perbandingan'), definition: L('A sort that learns the order only by comparing two elements at a time, and so needs about n log n comparisons.', 'Pengurutan yang mengetahui urutan hanya dengan membandingkan dua elemen setiap kali, sehingga memerlukan sekitar n log n perbandingan.') },
     { term: L('Timsort', 'Timsort'), definition: L('The stable hybrid of merge sort and insertion sort used by Python and by Java for objects, fast on data that is partly ordered.', 'Hibrida stabil dari merge sort dan insertion sort yang dipakai Python dan Java untuk objek, cepat pada data yang sebagian terurut.') },
   ],
 
@@ -918,7 +918,7 @@ int main() {
       q: L('What is the difference between quicksort and merge sort?', 'Apa beda quicksort dan merge sort?'),
       a: L(
         'Merge sort splits blindly in half and does its work while merging; it is stable, always n log n, and needs extra memory. Quicksort does its work while partitioning around a pivot; it sorts in place, but is not stable and can reach n squared.',
-        'Merge sort membagi buta menjadi dua dan melakukan kerjanya saat menggabungkan; ia stabil, selalu n log n, dan memerlukan memori tambahan. Quicksort melakukan kerjanya saat mempartisi di sekitar pivot; ia mengurutkan di tempat, tetapi tidak stabil dan dapat mencapai n kuadrat.',
+        'Merge sort membagi dua tanpa melihat isinya dan melakukan kerjanya saat menggabungkan; ia stabil, selalu n log n, dan memerlukan memori tambahan. Quicksort melakukan kerjanya saat mempartisi di sekitar pivot; ia mengurutkan di tempat, tetapi tidak stabil dan dapat mencapai n kuadrat.',
       ),
     },
     {

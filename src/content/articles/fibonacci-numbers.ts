@@ -28,7 +28,7 @@ export const body: ArticleBody = {
     ),
     L(
       T`Binet's formula $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ works because $\varphi$ and $\psi$ solve $x^2=x+1$. Since $|\psi^n/\sqrt5|<\frac12$, $F_n$ is the integer nearest to $\varphi^n/\sqrt5$, but in floating point this fails already at $n=71$. The ratio $\frac{F_{n+1}}{F_n}$ differs from $\varphi$ by $\frac{\psi^n}{F_n}\approx\frac{\pm1}{\sqrt5F_n^2}$.`,
-      T`Rumus Binet $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ berlaku karena $\varphi$ dan $\psi$ menyelesaikan $x^2=x+1$. Karena $|\psi^n/\sqrt5|<\frac12$, $F_n$ adalah bilangan bulat terdekat dengan $\varphi^n/\sqrt5$, tetapi dalam titik mengambang ini sudah gagal pada $n=71$. Perbandingan $\frac{F_{n+1}}{F_n}$ berbeda dari $\varphi$ sebesar $\frac{\psi^n}{F_n}\approx\frac{\pm1}{\sqrt5F_n^2}$.`,
+      T`Rumus Binet $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ berlaku karena $\varphi$ dan $\psi$ menyelesaikan $x^2=x+1$. Karena $|\psi^n/\sqrt5|<\frac12$, $F_n$ adalah bilangan bulat terdekat dengan $\varphi^n/\sqrt5$, tetapi dalam floating-point ini sudah gagal pada $n=71$. Perbandingan $\frac{F_{n+1}}{F_n}$ berbeda dari $\varphi$ sebesar $\frac{\psi^n}{F_n}\approx\frac{\pm1}{\sqrt5F_n^2}$.`,
     ),
     L(
       T`Identities with short proofs: $F_1+\cdots+F_n=F_{n+2}-1$, $F_1^2+\cdots+F_n^2=F_nF_{n+1}$, Cassini's $F_{n-1}F_{n+1}-F_n^2=(-1)^n$, the doubling formulas $F_{2n}=F_n(2F_{n+1}-F_n)$ and $F_{2n+1}=F_n^2+F_{n+1}^2$, and $\gcd(F_m,F_n)=F_{\gcd(m,n)}$.`,
@@ -163,7 +163,7 @@ Jadi $\varphi^n$ dan $\psi^n$ keduanya memenuhi rekurensi, demikian pula setiap 
 $$\frac{F_{n+1}}{F_n}-\varphi=\frac{\psi^n}{F_n}\approx\frac{(-1)^n}{\sqrt5\,F_n^2}.$$
 Perbandingan itu karenanya bergantian di sekitar $\varphi$ ($1,2,1{,}5,1{,}667,1{,}6,1{,}625,1{,}615,\ldots$) dan sampai ke sana dengan cepat: ia memperoleh sekitar $2\log_{10}\varphi\approx0{,}42$ tempat desimal per langkah, sehingga $\frac{F_{31}}{F_{30}}$ sudah sesuai dengan $\varphi$ sampai sepuluh desimal. Bandingkan dengan [bilangan irasional yang paling sulit dihampiri pecahan](article:irrational-numbers#rational-approximations): pecahan $\frac{F_{n+1}}{F_n}$ persis yang terbaik untuk $\varphi$, dan merupakan pecahan berantai yang paling lambat konvergen.
 
-**Peringatan bagi programmer.** Menghitung ´round(phi ** n / sqrt(5))´ dengan bilangan titik mengambang biasa benar untuk $n\le70$ dan salah mulai $n=71$ ($308\,061\,521\,170\,130$ bukan $308\,061\,521\,170\,129$): sebuah double hanya memiliki sekitar $16$ angka (lihat [jarak antarbilangan titik mengambang](article:floating-point-numbers#spacing)), dan $\varphi^{71}$ harus diketahui lebih baik daripada satu bagian dalam $10^{15}$. Untuk nilai eksak pakai bilangan bulat.`,
+**Peringatan bagi programmer.** Menghitung ´round(phi ** n / sqrt(5))´ dengan bilangan floating-point biasa benar untuk $n\le70$ dan salah mulai $n=71$ ($308\,061\,521\,170\,130$ bukan $308\,061\,521\,170\,129$): sebuah double hanya memiliki sekitar $16$ angka (lihat [jarak antarbilangan floating-point](article:floating-point-numbers#spacing)), dan $\varphi^{71}$ harus diketahui lebih baik daripada satu bagian dalam $10^{15}$. Untuk nilai eksak pakai bilangan bulat.`,
           ),
         },
       ],
@@ -638,7 +638,7 @@ int main() {
 | Kesalahan | Yang benar |
 |---|---|
 | ❌ Barisannya dimulai $1,2,3,5,\ldots$ | Ia dimulai $0,1,1,2,3,5$; sebagian buku mulai dari $F_1=F_2=1$, jadi nyatakan konvensinya sebelum memakai indeks. |
-| ❌ $\varphi^n/\sqrt5$ sama dengan $F_n$ | Ia berjarak kurang dari $\frac12$ dari $F_n$: bulatkan, dan dalam titik mengambang itu pun gagal mulai $n=71$. |
+| ❌ $\varphi^n/\sqrt5$ sama dengan $F_n$ | Ia berjarak kurang dari $\frac12$ dari $F_n$: bulatkan, dan dalam floating-point itu pun gagal mulai $n=71$. |
 | ❌ Rekursi baik-baik saja sampai $n=50$ | Ia membuat $2F_{51}-1\approx4\times10^{10}$ panggilan; pakai perulangan, memo, atau penggandaan cepat. |
 | ❌ Rekursi bermemo menangani $n$ mana pun | Batas bawaan Python sebesar $1000$ panggilan bersarang menghentikannya di sekitar $n=1000$; pakai perulangan. |
 | ❌ $F_n$ muat dalam bilangan bulat biasa | Bilangan bulat bertanda 32-bit berhenti di $F_{46}$, yang 64-bit di $F_{92}$, dan double hanya eksak sampai $F_{78}$. |

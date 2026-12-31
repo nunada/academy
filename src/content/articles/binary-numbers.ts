@@ -78,7 +78,7 @@ Counting in binary is counting in decimal with only two digits. When the last di
 |---|---|---|---|---|---|---|---|---|
 | Binary | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
 
-**Why computers use binary.** A transistor is either conducting or not, a magnetic spot points one way or the other, a pit on a disc is there or not. Two states are easy to tell apart even when the signal is noisy, so a machine can copy and process them without error; ten voltage levels would be far harder. Everything else, numbers, text, pictures and sound, is first turned into numbers and then into bits. The last bit also tells you something simple: a binary number is even when it ends in 0, as in the [even and odd numbers](article:integers#divisibility) of the integers article.`,
+**Why computers use binary.** A transistor is either conducting or not, a magnetic spot points one way or the other, a pit on a disc is there or not. Two states are easy to tell apart even when the signal is noisy, so a machine can copy and process them with almost no errors; ten voltage levels would be far harder. Everything else, numbers, text, pictures and sound, is first turned into numbers and then into bits. The last bit also tells you something simple: a binary number is even when it ends in 0, as in the [even and odd numbers](article:integers#divisibility) of the integers article.`,
             T`**Bilangan biner ditulis dalam basis 2: ia hanya memakai dua angka 0 dan 1, yang disebut bit (dari *binary digit*), dan tiap tempat bernilai dua kali tempat di kanannya.** Bilangan desimal biasa bekerja dengan cara yang sama dengan sepuluh angka dan tempat bernilai 1, 10, 100, 1000. Pada keduanya, nilai sebuah angka bergantung pada tempatnya, yaitu gagasan [nilai tempat](article:chinese-numbers#counting-rods) yang ada di setiap sistem posisi.
 
 Nilai tempat dalam biner adalah pangkat 2, dihitung dari kanan mulai $2^0$ (lihat [eksponen](article:exponents-and-radicals#what-is-an-exponent)):
@@ -100,7 +100,7 @@ Menghitung dalam biner sama dengan menghitung dalam desimal dengan hanya dua ang
 |---|---|---|---|---|---|---|---|---|
 | Biner | 1000 | 1001 | 1010 | 1011 | 1100 | 1101 | 1110 | 1111 |
 
-**Mengapa komputer memakai biner.** Transistor menghantar atau tidak, bintik magnetik menghadap ke satu arah atau yang lain, lubang pada cakram ada atau tidak. Dua keadaan mudah dibedakan bahkan ketika sinyalnya berderau, sehingga mesin dapat menyalin dan mengolahnya tanpa error; sepuluh tingkat tegangan jauh lebih sulit. Segala yang lain, bilangan, teks, gambar, dan suara, lebih dulu diubah menjadi bilangan lalu menjadi bit. Bit terakhir juga memberi tahu hal sederhana: bilangan biner genap bila berakhir 0, seperti pada [bilangan genap dan ganjil](article:integers#divisibility) di artikel bilangan bulat.`,
+**Mengapa komputer memakai biner.** Transistor menghantar atau tidak, bintik magnetik menghadap ke satu arah atau yang lain, lubang pada cakram ada atau tidak. Dua keadaan mudah dibedakan bahkan ketika sinyalnya berderau, sehingga mesin dapat menyalin dan mengolahnya hampir tanpa error; sepuluh tingkat tegangan jauh lebih sulit. Segala yang lain, bilangan, teks, gambar, dan suara, lebih dulu diubah menjadi bilangan lalu menjadi bit. Bit terakhir juga memberi tahu hal sederhana: bilangan biner genap bila berakhir 0, seperti pada [bilangan genap dan ganjil](article:integers#divisibility) di artikel bilangan bulat.`,
           ),
         },
         {
@@ -243,7 +243,7 @@ Column by column, from the right: $1+0=1$; $1+1=10$, write 0 and carry 1; $0+1+1
 
 **Subtraction.** When a column cannot take its digit away, borrow 1 from the column on the left, which is worth 2 in the column you are working on. For $1011_2-110_2$ the answer is $101_2$, and $11-6=5$. Computers rarely subtract this way: they add the two's complement, in the section on negative numbers.
 
-**Multiplication.** Each bit of the lower number gives either 0 or a copy of the upper number shifted left, and the copies are added. $101_2\times11_2$ is $101+1010=1111_2$, and $5\cdot3=15$. There is no multiplication table to learn, only shifting and adding, which is why hardware multipliers are simple.
+**Multiplication.** Each bit of the lower number gives either 0 or a copy of the upper number shifted left, and the copies are added. $101_2\times11_2$ is $101+1010=1111_2$, and $5\cdot3=15$. There is no multiplication table to learn, only shifting and adding, two operations that hardware does easily.
 
 **Doubling and halving.** Appending a 0 doubles a binary number ($101_2=5$, $1010_2=10$), as appending a 0 multiplies a decimal number by ten. Dropping the last bit halves it and discards the remainder. This is the idea behind the bit shifts below.
 
@@ -256,7 +256,7 @@ Kolom demi kolom, dari kanan: $1+0=1$; $1+1=10$, tulis 0 dan bawa 1; $0+1+1=10$,
 
 **Pengurangan.** Bila sebuah kolom tidak dapat dikurangi angkanya, pinjam 1 dari kolom di kiri, yang bernilai 2 pada kolom yang sedang kamu kerjakan. Untuk $1011_2-110_2$ jawabannya $101_2$, dan $11-6=5$. Komputer jarang mengurangi dengan cara ini: ia menjumlahkan komplemen dua, pada bagian bilangan negatif.
 
-**Perkalian.** Setiap bit pada bilangan bawah memberi 0 atau salinan bilangan atas yang digeser ke kiri, dan salinannya dijumlahkan. $101_2\times11_2$ adalah $101+1010=1111_2$, dan $5\cdot3=15$. Tidak ada tabel perkalian yang perlu dipelajari, hanya menggeser dan menjumlahkan, itulah sebabnya pengali hardware sederhana.
+**Perkalian.** Setiap bit pada bilangan bawah memberi 0 atau salinan bilangan atas yang digeser ke kiri, dan salinannya dijumlahkan. $101_2\times11_2$ adalah $101+1010=1111_2$, dan $5\cdot3=15$. Tidak ada tabel perkalian yang perlu dipelajari, hanya menggeser dan menjumlahkan, dua operasi yang mudah bagi hardware.
 
 **Menggandakan dan membagi dua.** Menambah angka 0 di ujung menggandakan bilangan biner ($101_2=5$, $1010_2=10$), seperti menambah 0 mengalikan bilangan desimal dengan sepuluh. Membuang bit terakhir membaginya dua dan membuang sisanya. Inilah gagasan di balik geseran bit di bawah.
 
@@ -300,9 +300,9 @@ Coba penjumlahan buatanmu sendiri; langkahnya ditampilkan sebagai susunan kolom.
 | 8 | 256 | 0 to 255 | a byte |
 | 16 | 65,536 | 0 to 65,535 | a short |
 | 32 | 4,294,967,296 | 0 to 4,294,967,295 | an int in many languages |
-| 64 | 18,446,744,073,709,551,616 | 0 to 18,446,744,073,709,551,615 | a long |
+| 64 | 18,446,744,073,709,551,616 | 0 to 18,446,744,073,709,551,615 | a long in Java |
 
-**Sizes.** A kilobyte (kB) is 1000 bytes in the SI system, but memory comes in powers of 2, so in 1998 the IEC named the binary units: a **kibibyte** (KiB) is $2^{10}=1024$ bytes, a mebibyte (MiB) is $2^{20}=1{,}048{,}576$ bytes and a gibibyte (GiB) is $2^{30}$ bytes. A disc sold as 500 GB (powers of 1000) shows up as about 465 GiB in an operating system that counts in powers of 1024, which is the usual source of "missing" space.
+**Sizes.** A kilobyte (kB) is 1000 bytes in the SI system, but memory comes in powers of 2, so in 1998 the IEC named the binary units: a **kibibyte** (KiB) is $2^{10}=1024$ bytes, a mebibyte (MiB) is $2^{20}=1{,}048{,}576$ bytes and a gibibyte (GiB) is $2^{30}$ bytes. A disk sold as 500 GB (powers of 1000) shows up as about 465 GiB in an operating system that counts in powers of 1024, which is the usual source of "missing" space.
 
 **Text.** A character is stored as a number. ASCII, from 1963, assigns the codes 0 to 127 to English letters, digits, punctuation and control codes, and fits in 7 bits. The letter A is 65, which is $01000001_2$, and a is 97, which is $01100001_2$. The two differ in exactly one bit, the one worth 32, so changing the case of an ASCII letter is flipping that bit. Unicode extends the idea to all writing systems, and UTF-8 stores each code point in 1 to 4 bytes.
 
@@ -316,9 +316,9 @@ Click the bits of a byte below and watch the number, its two readings and the ch
 | 8 | 256 | 0 sampai 255 | sebuah byte |
 | 16 | 65.536 | 0 sampai 65.535 | sebuah short |
 | 32 | 4.294.967.296 | 0 sampai 4.294.967.295 | int di banyak bahasa |
-| 64 | 18.446.744.073.709.551.616 | 0 sampai 18.446.744.073.709.551.615 | sebuah long |
+| 64 | 18.446.744.073.709.551.616 | 0 sampai 18.446.744.073.709.551.615 | long di Java |
 
-**Ukuran.** Satu kilobita (kB) adalah 1000 byte dalam sistem SI, tetapi memori berukuran pangkat 2, sehingga pada 1998 IEC menamai satuan biner: satu **kibibyte** (KiB) adalah $2^{10}=1024$ byte, satu mebibyte (MiB) adalah $2^{20}=1.048.576$ byte, dan satu gibibyte (GiB) adalah $2^{30}$ byte. Cakram yang dijual 500 GB (pangkat 1000) tampak sekitar 465 GiB pada sistem operasi yang menghitung dengan pangkat 1024, yang menjadi sumber umum ruang yang "hilang".
+**Ukuran.** Satu kilobyte (kB) adalah 1000 byte dalam sistem SI, tetapi memori berukuran pangkat 2, sehingga pada 1998 IEC menamai satuan biner: satu **kibibyte** (KiB) adalah $2^{10}=1024$ byte, satu mebibyte (MiB) adalah $2^{20}=1.048.576$ byte, dan satu gibibyte (GiB) adalah $2^{30}$ byte. Disk yang dijual 500 GB (pangkat 1000) tampak sekitar 465 GiB pada sistem operasi yang menghitung dengan pangkat 1024, yang menjadi sumber umum ruang yang "hilang".
 
 **Teks.** Sebuah karakter disimpan sebagai bilangan. ASCII, dari 1963, memberi kode 0 sampai 127 untuk huruf Inggris, angka, tanda baca, dan kode kendali, dan muat dalam 7 bit. Huruf A adalah 65, yaitu $01000001_2$, dan a adalah 97, yaitu $01100001_2$. Keduanya berbeda tepat satu bit, yang bernilai 32, sehingga mengubah huruf besar-kecil huruf ASCII berarti membalik bit itu. Unicode memperluas gagasan ini ke semua sistem tulisan, dan UTF-8 menyimpan setiap titik kode dalam 1 sampai 4 byte.
 
@@ -352,7 +352,7 @@ Klik bit-bit sebuah byte di bawah dan perhatikan bilangan, dua cara membacanya, 
           text: L(
             T`**Computers store negative integers in two's complement: the leftmost bit counts as $-2^{n-1}$ instead of $+2^{n-1}$, so the same addition circuit works for positive and negative numbers.** To negate a number, invert every bit and add 1.
 
-For 8 bits, to get $-5$: start with $5=00000101$, invert to $11111010$, and add 1 to get $11111011$. Read it with the top bit worth $-128$: $-128+64+32+16+8+2+1=-5$.
+For 8 bits, to get $-5$: start with $5=00000101$, invert to $11111010$, and add 1 to get $11111011$. Read it with the top bit worth $-128$: $-128+64+32+16+8+2+1=-5$. The one number this fails for is $-128$: its negative, $128$, does not fit in 8 signed bits, so the rule gives $-128$ back.
 
 | 8-bit pattern | Unsigned | Signed |
 |---|---|---|
@@ -365,14 +365,14 @@ For 8 bits, to get $-5$: start with $5=00000101$, invert to $11111010$, and add 
 
 With $n$ bits the signed range is $-2^{n-1}$ to $2^{n-1}-1$, so 8 bits hold −128 to 127 and 32 bits hold −2,147,483,648 to 2,147,483,647. There is one more negative number than positive because 0 uses one of the non-negative patterns.
 
-**Why this scheme.** Older ideas, such as a separate sign bit, give two zeros (+0 and −0) and need special rules for adding. In two's complement there is one zero, and subtraction is addition: $5+(-5)=00000101+11111011=100000000$, and the ninth bit is discarded, leaving 0. A hardware adder needs no sign logic.
+**Why this scheme.** Older ideas, such as a separate sign bit, give two zeros (+0 and −0) and need special rules for adding. In two's complement there is one zero, and subtraction is addition: $5+(-5)$ is $00000101+11111011=100000000$, and the ninth bit is discarded, leaving 0. A hardware adder needs no sign logic.
 
-**Overflow.** A result that does not fit wraps around. In 8 bits $127+1=01111111+00000001=10000000$, which reads as −128. Fixed-size integers in Java wrap like this, and so do unsigned integers in C, but signed overflow in C is undefined behavior (see the [integers in code](article:integers#integers-in-code) section). Python integers grow as large as memory allows, so Python only shows the wrapping when you mask the bits yourself.
+**Overflow.** A result that does not fit wraps around. In 8 bits $127+1$ is $01111111+00000001=10000000$, which reads as −128. Fixed-size integers in Java wrap like this, and so do unsigned integers in C, but signed overflow in C is undefined behavior (see the [integers in code](article:integers#integers-in-code) section). Python integers grow as large as memory allows, so Python only shows the wrapping when you mask the bits yourself.
 
 Try the ×2, +1 and NOT buttons on the bit editor above to see the wrap.`,
             T`**Komputer menyimpan bilangan bulat negatif dalam komplemen dua: bit paling kiri bernilai $-2^{n-1}$ dan bukan $+2^{n-1}$, sehingga rangkaian penjumlah yang sama bekerja untuk bilangan positif dan negatif.** Untuk menegasikan sebuah bilangan, balik setiap bit lalu tambah 1.
 
-Untuk 8 bit, mendapatkan $-5$: mulai dari $5=00000101$, balik menjadi $11111010$, lalu tambah 1 menjadi $11111011$. Bacalah dengan bit teratas bernilai $-128$: $-128+64+32+16+8+2+1=-5$.
+Untuk 8 bit, mendapatkan $-5$: mulai dari $5=00000101$, balik menjadi $11111010$, lalu tambah 1 menjadi $11111011$. Bacalah dengan bit teratas bernilai $-128$: $-128+64+32+16+8+2+1=-5$. Satu-satunya bilangan yang tidak bisa adalah $-128$: lawannya, $128$, tidak muat dalam 8 bit bertanda, sehingga aturan ini kembali memberi $-128$.
 
 | Pola 8 bit | Tanpa tanda | Bertanda |
 |---|---|---|
@@ -385,9 +385,9 @@ Untuk 8 bit, mendapatkan $-5$: mulai dari $5=00000101$, balik menjadi $11111010$
 
 Dengan $n$ bit rentang bertanda adalah $-2^{n-1}$ sampai $2^{n-1}-1$, sehingga 8 bit memuat −128 sampai 127 dan 32 bit memuat −2.147.483.648 sampai 2.147.483.647. Ada satu bilangan negatif lebih banyak daripada positif karena 0 memakai salah satu pola tidak negatif.
 
-**Mengapa skema ini.** Gagasan yang lebih tua, seperti bit tanda tersendiri, memberi dua nol (+0 dan −0) dan memerlukan aturan khusus untuk penjumlahan. Dalam komplemen dua hanya ada satu nol, dan pengurangan adalah penjumlahan: $5+(-5)=00000101+11111011=100000000$, dan bit kesembilan dibuang, menyisakan 0. Penjumlah hardware tidak memerlukan logika tanda.
+**Mengapa skema ini.** Gagasan yang lebih tua, seperti bit tanda tersendiri, memberi dua nol (+0 dan −0) dan memerlukan aturan khusus untuk penjumlahan. Dalam komplemen dua hanya ada satu nol, dan pengurangan adalah penjumlahan: $5+(-5)$ adalah $00000101+11111011=100000000$, dan bit kesembilan dibuang, menyisakan 0. Penjumlah hardware tidak memerlukan logika tanda.
 
-**Overflow.** Hasil yang tidak muat berputar kembali. Dalam 8 bit $127+1=01111111+00000001=10000000$, yang terbaca −128. Bilangan bulat berukuran tetap di Java berputar seperti ini, begitu pula bilangan bulat tak bertanda di C, tetapi overflow bertanda di C adalah perilaku tak terdefinisi (lihat bagian [bilangan bulat dalam kode](article:integers#integers-in-code)). Bilangan bulat Python membesar selama memori cukup, sehingga Python hanya memperlihatkan perputaran bila kamu menutup bitnya sendiri.
+**Overflow.** Hasil yang tidak muat berputar kembali. Dalam 8 bit $127+1$ adalah $01111111+00000001=10000000$, yang terbaca −128. Bilangan bulat berukuran tetap di Java berputar seperti ini, begitu pula bilangan bulat tak bertanda di C, tetapi overflow bertanda di C adalah perilaku tak terdefinisi (lihat bagian [bilangan bulat dalam kode](article:integers#integers-in-code)). Bilangan bulat Python membesar selama memori cukup, sehingga Python hanya memperlihatkan perputaran bila kamu sendiri memakai mask pada bitnya.
 
 Coba tombol ×2, +1, dan NOT pada penyunting bit di atas untuk melihat perputarannya.`,
           ),
@@ -446,8 +446,8 @@ For example $1100_2$ AND $1010_2$ is $1000_2$, so $12\,\&\,10=8$; OR gives $1110
 **What they are for.**
 
 - **Masks.** ´x & 0xFF´ keeps the lowest byte, and ´x & 1´ is 1 exactly when $x$ is odd.
-- **Flags.** Several yes-or-no settings fit in one number, one bit each: set a flag with OR, clear it with AND and NOT, toggle it with XOR. Unix file permissions are three such flags per group.
-- **Shifts.** Shifting left by $k$ multiplies by $2^k$ and shifting right by $k$ divides by $2^k$, dropping the remainder, which is the doubling and halving seen earlier. Bits pushed past the end are lost.
+- **Flags.** Several yes-or-no settings fit in one number, one bit each: set a flag with OR, clear it with AND and NOT, toggle it with XOR. Unix file permissions are three such flags (read, write, execute) for each of the owner, the group and everyone else.
+- **Shifts.** Shifting left by $k$ multiplies by $2^k$ and shifting right by $k$ divides by $2^k$, dropping the remainder, which is the doubling and halving seen earlier. In a fixed width, bits pushed past the end are lost. A negative number is rounded down, not toward 0: ´-5 >> 1´ is $-3$.
 - **Tricks.** $x\,\&\,(x-1)$ is 0 exactly when $x$ is a power of 2 (or 0), and $x$ XOR $x$ is always 0.
 
 Mixing operators with ordinary arithmetic needs care about the order of operations, as with negative numbers in the [integers article](article:integers#order-of-operations): put brackets round bitwise expressions. Try the operators on two bytes below.`,
@@ -464,9 +464,9 @@ Misalnya $1100_2$ AND $1010_2$ adalah $1000_2$, sehingga $12\,\&\,10=8$; OR memb
 
 **Kegunaannya.**
 
-- **Topeng (mask).** ´x & 0xFF´ mempertahankan byte terendah, dan ´x & 1´ bernilai 1 tepat bila $x$ ganjil.
-- **Bendera (flag).** Beberapa pengaturan ya-atau-tidak muat dalam satu bilangan, satu bit masing-masing: nyalakan bendera dengan OR, matikan dengan AND dan NOT, balik dengan XOR. Izin file Unix adalah tiga bendera seperti itu per kelompok.
-- **Geseran.** Menggeser ke kiri sebanyak $k$ mengalikan dengan $2^k$ dan menggeser ke kanan sebanyak $k$ membagi dengan $2^k$, membuang sisanya, yaitu penggandaan dan pembagian dua yang terlihat tadi. Bit yang melewati ujung hilang.
+- **Mask.** ´x & 0xFF´ mempertahankan byte terendah, dan ´x & 1´ bernilai 1 tepat bila $x$ ganjil.
+- **Flag.** Beberapa pengaturan ya-atau-tidak muat dalam satu bilangan, satu bit masing-masing: nyalakan flag dengan OR, matikan dengan AND dan NOT, balik dengan XOR. Izin file Unix adalah tiga flag seperti itu (baca, tulis, eksekusi) masing-masing untuk pemilik, grup, dan semua yang lain.
+- **Geseran.** Menggeser ke kiri sebanyak $k$ mengalikan dengan $2^k$ dan menggeser ke kanan sebanyak $k$ membagi dengan $2^k$, membuang sisanya, yaitu penggandaan dan pembagian dua yang terlihat tadi. Pada lebar tetap, bit yang melewati ujung hilang. Bilangan negatif dibulatkan ke bawah, bukan ke arah 0: ´-5 >> 1´ adalah $-3$.
 - **Trik.** $x\,\&\,(x-1)$ bernilai 0 tepat bila $x$ pangkat 2 (atau 0), dan $x$ XOR $x$ selalu 0.
 
 Mencampur operator dengan aritmetika biasa memerlukan kehati-hatian soal urutan operasi, seperti pada bilangan negatif di [artikel bilangan bulat](article:integers#order-of-operations): beri kurung pada ekspresi bitwise. Coba operatornya pada dua byte di bawah.`,
@@ -512,7 +512,7 @@ The reason is the rule for decimals applied to base 2. A fraction in lowest term
 
 To find the digits, multiply the fractional part by 2: the whole part is the next bit, and the rest is carried on. $0.1\to0.2\to0.4\to0.8\to1.6$ gives bit 0, 0, 0, 1 and continues with 0.6, 1.2, 0.4, so the block 0011 repeats periodically.
 
-**Why this matters for programs.** A floating-point number stores a fixed number of significant bits, 53 in the common 64-bit format (IEEE 754 binary64), as a sign, an exponent and a fraction. So only fractions with a power of 2 as denominator, such as 0.5, 0.25, 0.75 and 0.125, are held exactly. Numbers such as 0.1, 0.2 and 0.3 are cut off in the middle of their repeating block, and the nearest stored value is used instead. That is why ´0.1 + 0.2´ is ´0.30000000000000004´, described in the [real numbers article](article:real-numbers#real-numbers-in-code). The cure is to compare with a tolerance, or to count in whole units such as cents.
+**Why this matters for programs.** A floating-point number stores a fixed number of significant bits, 53 in the common 64-bit format (IEEE 754 binary64), as a sign, an exponent and a fraction. So only fractions with a power of 2 as denominator, such as 0.5, 0.25, 0.75 and 0.125, are held exactly (as long as they need no more than 53 significant bits). Numbers such as 0.1, 0.2 and 0.3 are cut off in the middle of their repeating block, and the nearest stored value is used instead. That is why ´0.1 + 0.2´ is ´0.30000000000000004´, described in the [real numbers article](article:real-numbers#real-numbers-in-code). The cure is to compare with a tolerance, or to count in whole units such as cents.
 
 Type any number below and see its expansion in binary, octal or hexadecimal.`,
             T`**Setelah koma biner, tempatnya bernilai $\frac12,\frac14,\frac18,\ldots$, sehingga pecahan berakhir dalam biner hanya bila penyebutnya, dalam bentuk paling sederhana, adalah pangkat 2.** Misalnya $0{,}101_2=\frac12+\frac18=\frac58=0{,}625$.
@@ -528,9 +528,9 @@ Alasannya adalah aturan desimal yang diterapkan pada basis 2. Pecahan paling sed
 | $\frac1{10}$ | $0{,}0\overline{0011}$ | tidak: berulang |
 | $\frac15$ | $0{,}\overline{0011}$ | tidak: berulang |
 
-Untuk mencari angkanya, kalikan bagian pecahan dengan 2: bagian bulatnya adalah bit berikutnya, dan sisanya dilanjutkan. $0{,}1\to0{,}2\to0{,}4\to0{,}8\to1{,}6$ memberi bit 0, 0, 0, 1 dan berlanjut dengan 0,6, 1,2, 0,4, sehingga blok 0011 berulang selamanya.
+Untuk mencari angkanya, kalikan bagian pecahan dengan 2: bagian bulatnya adalah bit berikutnya, dan sisanya dilanjutkan. $0{,}1\to0{,}2\to0{,}4\to0{,}8\to1{,}6$ memberi bit 0, 0, 0, 1 dan berlanjut dengan 0,6; 1,2; 0,4, sehingga blok 0011 berulang secara periodik.
 
-**Mengapa ini penting bagi program.** Bilangan floating point menyimpan sejumlah tetap bit signifikan, 53 pada format 64 bit yang umum (IEEE 754 binary64), sebagai tanda, eksponen, dan bagian pecahan. Jadi hanya pecahan berpenyebut pangkat 2, seperti 0,5, 0,25, 0,75, dan 0,125, yang disimpan dengan tepat. Bilangan seperti 0,1, 0,2, dan 0,3 terpotong di tengah blok yang berulang, dan nilai tersimpan terdekat dipakai sebagai gantinya. Itulah sebabnya ´0.1 + 0.2´ adalah ´0.30000000000000004´, seperti dijelaskan di [artikel bilangan real](article:real-numbers#real-numbers-in-code). Obatnya adalah membandingkan dengan toleransi, atau menghitung dalam satuan utuh seperti sen.
+**Mengapa ini penting bagi program.** Bilangan floating-point menyimpan bit signifikan yang banyaknya tetap, 53 pada format 64 bit yang umum (IEEE 754 binary64), sebagai tanda, eksponen, dan bagian pecahan. Jadi hanya pecahan berpenyebut pangkat 2, seperti 0,5; 0,25; 0,75; dan 0,125, yang disimpan dengan tepat (selama tidak memerlukan lebih dari 53 bit signifikan). Bilangan seperti 0,1; 0,2; dan 0,3 terpotong di tengah blok yang berulang, dan nilai tersimpan terdekat dipakai sebagai gantinya. Itulah sebabnya ´0.1 + 0.2´ adalah ´0.30000000000000004´, seperti dijelaskan di [artikel bilangan real](article:real-numbers#real-numbers-in-code). Obatnya adalah membandingkan dengan toleransi, atau menghitung dalam satuan utuh seperti sen.
 
 Ketik bilangan apa pun di bawah dan lihat ekspansinya dalam biner, oktal, atau heksadesimal.`,
           ),
@@ -658,7 +658,7 @@ ff 100
         {
           kind: 'text',
           text: L(
-            T`The pitfalls, in order of how often they bite:
+            T`These are the common pitfalls:
 
 | Pitfall | What happens | What to do |
 |---|---|---|
@@ -671,12 +671,12 @@ ff 100
 | Binary fractions | ´0.1 + 0.2 != 0.3´ | compare with a tolerance |
 
 Use ´int(text, 2)´ or ´parseInt(text, 2)´ to read binary typed by a person, and format with ´f'{n:08b}'´ or ´n.toString(2).padStart(8, '0')´ to line the bits up.`,
-            T`Jebakannya, berurutan dari yang paling sering menggigit:
+            T`Berikut jebakan yang umum:
 
 | Jebakan | Yang terjadi | Yang sebaiknya dilakukan |
 |---|---|---|
 | ´~5´ | memberi −6, bukan −5 | NOT adalah −x − 1; negasikan dengan ´-x´ |
-| ´bin(-5)´ atau ´(-5).toString(2)´ | tanda minus dan bit-bit 5 | tutup dengan ´& 0xFF´ (Python) atau pakai ´>>> 0´ (JavaScript) untuk melihat komplemen dua |
+| ´bin(-5)´ atau ´(-5).toString(2)´ | tanda minus dan bit-bit 5 | pakai mask ´& 0xFF´ (Python) atau pakai ´>>> 0´ (JavaScript) untuk melihat komplemen dua |
 | Operator bitwise di JavaScript | bekerja pada 32 bit: ´2 ** 32 >> 0´ adalah 0 | pakai ´BigInt´ untuk nilai lebih besar |
 | ´1 << 31´ di JavaScript | negatif | tambah ´>>> 0´ bila ingin tanpa tanda |
 | Banyak geseran terlalu besar | JavaScript memakai banyaknya modulo 32: ´1 << 32´ adalah 1 | jaga banyaknya di bawah lebar bit |
@@ -899,7 +899,7 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
 - **Aritmetika:** $1+1=10$ dengan bawaan; kalikan dengan menggeser dan menjumlahkan; menambah 0 menggandakan.
 - **Ukuran:** $n$ bit memuat $2^n$ nilai, satu byte 8 bit (256 nilai); KiB adalah 1024 byte, kB adalah 1000.
 - **Negatif:** komplemen dua, bit teratas bernilai $-2^{n-1}$; negasikan dengan membalik dan menambah 1; overflow berputar.
-- **Bitwise:** AND menutup, OR menyalakan, XOR membalik; $x\ll k$ adalah $x\cdot2^k$; $x\,\&\,1$ menguji ganjil.
+- **Bitwise:** AND memilih bit (mask), OR menyalakan, XOR membalik; $x\ll k$ adalah $x\cdot2^k$; $x\,\&\,1$ menguji ganjil.
 - **Pecahan:** tempat $\frac12,\frac14,\ldots$; berakhir hanya untuk penyebut pangkat 2, sehingga 0,1 berulang dan float menghampirinya.
 - **Kode:** ´bin´, ´int(s, 2)´, ´toString(2)´; operator bitwise JavaScript 32 bit; ´~x´ adalah ´-x - 1´.`,
           ),
@@ -921,10 +921,10 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
     { term: L('Overflow', 'Overflow'), definition: L('The wrapping around that happens when a result does not fit in the fixed number of bits, as 127 plus 1 becomes minus 128 in 8 bits.', 'Perputaran yang terjadi ketika hasil tidak muat dalam banyak bit yang tetap, seperti 127 ditambah 1 menjadi minus 128 dalam 8 bit.') },
     { term: L('Bitwise operator', 'Operator bitwise'), definition: L('An operator such as AND, OR, XOR or NOT that works on each bit of its operands separately.', 'Operator seperti AND, OR, XOR, atau NOT yang bekerja pada setiap bit operannya secara terpisah.') },
     { term: L('Bit shift', 'Geseran bit'), definition: L('An operation that slides all the bits left or right; shifting left by k multiplies by 2 to the power k.', 'Operasi yang menggeser semua bit ke kiri atau kanan; menggeser ke kiri sebanyak k mengalikan dengan 2 pangkat k.') },
-    { term: L('Bit mask', 'Topeng bit'), definition: L('A number whose 1 bits select which bits of another number to keep, change or test, used with AND, OR and XOR.', 'Bilangan yang bit 1-nya memilih bit mana dari bilangan lain yang dipertahankan, diubah, atau diuji, dipakai dengan AND, OR, dan XOR.') },
-    { term: L('Kibibyte', 'Kibibyte'), definition: L('The binary unit equal to 1024 bytes, written KiB, to tell it from the kilobyte of 1000 bytes.', 'Satuan biner yang sama dengan 1024 byte, ditulis KiB, untuk membedakannya dari kilobita sebesar 1000 byte.') },
+    { term: L('Bit mask', 'Bit mask'), definition: L('A number whose 1 bits select which bits of another number to keep, change or test, used with AND, OR and XOR.', 'Bilangan yang bit 1-nya memilih bit mana dari bilangan lain yang dipertahankan, diubah, atau diuji, dipakai dengan AND, OR, dan XOR.') },
+    { term: L('Kibibyte', 'Kibibyte'), definition: L('The binary unit equal to 1024 bytes, written KiB, to tell it from the kilobyte of 1000 bytes.', 'Satuan biner yang sama dengan 1024 byte, ditulis KiB, untuk membedakannya dari kilobyte sebesar 1000 byte.') },
     { term: L('ASCII', 'ASCII'), definition: L('A 1963 standard that gives English letters, digits, punctuation and control characters the codes 0 to 127.', 'Standar 1963 yang memberi huruf Inggris, angka, tanda baca, dan karakter kendali kode 0 sampai 127.') },
-    { term: L('Floating-point number', 'Bilangan floating point'), definition: L('A number stored as a sign, an exponent and a fixed number of significant bits, so most fractions are held only approximately.', 'Bilangan yang disimpan sebagai tanda, eksponen, dan sejumlah tetap bit signifikan, sehingga sebagian besar pecahan hanya disimpan secara hampiran.') },
+    { term: L('Floating-point number', 'Bilangan floating-point'), definition: L('A number stored as a sign, an exponent and a fixed number of significant bits, so most fractions are held only approximately.', 'Bilangan yang disimpan sebagai tanda, eksponen, dan bit signifikan yang banyaknya tetap, sehingga sebagian besar pecahan hanya disimpan secara hampiran.') },
   ],
 
   howTo: [
@@ -971,8 +971,8 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
     {
       q: L('Why do computers use binary?', 'Mengapa komputer memakai biner?'),
       a: L(
-        'Electronic parts such as transistors have two reliable states, on and off, and two states are easy to tell apart even with noise. Machines can therefore copy and process binary signals without errors. Every number, letter and image is first turned into bits.',
-        'Komponen elektronik seperti transistor punya dua keadaan yang andal, menyala dan mati, dan dua keadaan mudah dibedakan bahkan dengan derau. Mesin karena itu dapat menyalin dan mengolah sinyal biner tanpa error. Setiap bilangan, huruf, dan gambar lebih dulu diubah menjadi bit.',
+        'Electronic parts such as transistors have two reliable states, on and off, and two states are easy to tell apart even with noise. Machines can therefore copy and process binary signals with almost no errors. Every number, letter and image is first turned into bits.',
+        'Komponen elektronik seperti transistor punya dua keadaan yang andal, menyala dan mati, dan dua keadaan mudah dibedakan bahkan dengan derau. Karena itu mesin dapat menyalin dan mengolah sinyal biner hampir tanpa error. Setiap bilangan, huruf, dan gambar lebih dulu diubah menjadi bit.',
       ),
     },
     {
@@ -1020,8 +1020,8 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
     {
       q: L('What is integer overflow?', 'Apa itu overflow bilangan bulat?'),
       a: L(
-        'It is what happens when a result does not fit in the fixed number of bits. The value wraps around: in 8-bit signed arithmetic 127 plus 1 gives minus 128. In C and Java this is a real hazard, while Python integers grow as large as memory allows.',
-        'Itu yang terjadi ketika hasil tidak muat dalam banyak bit yang tetap. Nilainya berputar: dalam aritmetika bertanda 8 bit 127 ditambah 1 menghasilkan minus 128. Di C dan Java ini bahaya nyata, sedangkan bilangan bulat Python membesar selama memori cukup.',
+        'It is what happens when a result does not fit in the fixed number of bits. The value wraps around: in 8-bit signed arithmetic 127 plus 1 gives minus 128. Java wraps like this without warning and signed overflow in C is undefined behavior, while Python integers grow as large as memory allows.',
+        'Itu yang terjadi ketika hasil tidak muat dalam banyak bit yang tetap. Nilainya berputar: dalam aritmetika bertanda 8 bit 127 ditambah 1 menghasilkan minus 128. Java berputar seperti ini tanpa peringatan dan overflow bertanda di C adalah perilaku tak terdefinisi, sedangkan bilangan bulat Python membesar selama memori cukup.',
       ),
     },
     {
@@ -1035,7 +1035,7 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
       q: L('What do AND, OR and XOR do to bits?', 'Apa yang dilakukan AND, OR, dan XOR pada bit?'),
       a: L(
         'They combine two numbers bit by bit. AND gives 1 only where both bits are 1, OR gives 1 where at least one is 1, and XOR gives 1 where the bits differ. NOT flips every bit. They are used for masks, flags and quick tests such as whether a number is odd.',
-        'Ketiganya menggabungkan dua bilangan bit demi bit. AND memberi 1 hanya di tempat kedua bit 1, OR memberi 1 di tempat sekurangnya satu bit 1, dan XOR memberi 1 di tempat bitnya berbeda. NOT membalik setiap bit. Dipakai untuk topeng, bendera, dan uji cepat seperti apakah bilangan ganjil.',
+        'Ketiganya menggabungkan dua bilangan bit demi bit. AND memberi 1 hanya di tempat kedua bit 1, OR memberi 1 di tempat sekurangnya satu bit 1, dan XOR memberi 1 di tempat bitnya berbeda. NOT membalik setiap bit. Dipakai untuk mask, flag, dan uji cepat seperti apakah bilangan ganjil.',
       ),
     },
     {
@@ -1049,7 +1049,7 @@ Satu benang merah mengalir melalui semuanya: dua simbol cukup untuk menulis bila
       q: L('Why is 0.1 not stored exactly in binary?', 'Mengapa 0,1 tidak disimpan dengan tepat dalam biner?'),
       a: L(
         'A fraction terminates in binary only if its denominator is a power of 2. One tenth has the factor 5, so its binary expansion 0.000110011 and so on repeats periodically. A float keeps only 53 significant bits, so it stores the nearest value, and 0.1 plus 0.2 is slightly more than 0.3.',
-        'Pecahan berakhir dalam biner hanya bila penyebutnya pangkat 2. Sepersepuluh punya faktor 5, sehingga ekspansi binernya 0,000110011 dan seterusnya berulang selamanya. Float hanya menyimpan 53 bit signifikan, sehingga menyimpan nilai terdekat, dan 0,1 ditambah 0,2 sedikit lebih dari 0,3.',
+        'Pecahan berakhir dalam biner hanya bila penyebutnya pangkat 2. Sepersepuluh punya faktor 5, sehingga ekspansi binernya 0,000110011 dan seterusnya berulang secara periodik. Float hanya menyimpan 53 bit signifikan, sehingga menyimpan nilai terdekat, dan 0,1 ditambah 0,2 sedikit lebih dari 0,3.',
       ),
     },
     {

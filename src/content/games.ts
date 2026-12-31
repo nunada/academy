@@ -379,7 +379,7 @@ Aturan ini berhasil di labirin mana pun yang seluruh temboknya tersambung, yaitu
         q: L('Do I need to know how to code?', 'Apakah saya harus bisa coding?'),
         a: L(
           'No. The first tier needs only two blocks, and each tier adds one idea at a time. The hints go from a small nudge to nearly the answer, and the game never types code: you only press blocks.',
-          'Tidak. Tingkat pertama hanya memerlukan dua blok, dan setiap tingkat menambah satu gagasan sekali waktu. Petunjuknya bergerak dari dorongan kecil sampai hampir jawaban, dan game ini tidak pernah meminta mengetik kode: kamu hanya menekan blok.',
+          'Tidak. Tingkat pertama hanya memerlukan dua blok, dan setiap tingkat hanya menambah satu gagasan baru. Petunjuknya bergerak dari dorongan kecil sampai hampir jawaban, dan game ini tidak pernah meminta mengetik kode: kamu hanya menekan blok.',
         ),
       },
       {

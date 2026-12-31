@@ -960,12 +960,12 @@ int main() {
   howTo: [
     {
       name: L('How to write your first LaTeX document', 'Cara menulis dokumen LaTeX pertamamu'),
-      description: L('Start from a minimal file with a class and a body, compile it, and add one thing at a time.', 'Mulai dari file minimal dengan kelas dan isi, kompilasi, dan tambahkan satu hal sekali waktu.'),
+      description: L('Start from a minimal file with a class and a body, compile it, and add one thing at a time.', 'Mulai dari file minimal dengan kelas dan isi, kompilasi, dan tambahkan satu hal setiap kali.'),
       steps: [
         { name: L('Choose where to compile', 'Pilih tempat mengompilasi'), text: L('Create a free Overleaf project, or install TeX Live or MiKTeX and an editor.', 'Buat proyek Overleaf gratis, atau pasang TeX Live atau MiKTeX dan sebuah editor.') },
         { name: L('Write the skeleton', 'Tulis kerangkanya'), text: L('Create main.tex with the document class, the begin document and end document lines, and a sentence between them.', 'Buat main.tex dengan kelas dokumen, baris begin document dan end document, dan sebuah kalimat di antaranya.') },
         { name: L('Compile and look', 'Kompilasi dan lihat'), text: L('Run pdflatex main, or press Compile, and open the PDF.', 'Jalankan pdflatex main, atau tekan Compile, dan buka PDF-nya.') },
-        { name: L('Add one thing at a time', 'Tambahkan satu hal sekali waktu'), text: L('Add a section, a formula or a list, compile again after each, and read the first error message if one appears.', 'Tambahkan bagian, rumus, atau daftar, kompilasi lagi setelah masing-masing, dan baca pesan error pertama bila ada.') },
+        { name: L('Add one thing at a time', 'Tambahkan satu hal setiap kali'), text: L('Add a section, a formula or a list, compile again after each, and read the first error message if one appears.', 'Tambahkan bagian, rumus, atau daftar, kompilasi lagi setelah masing-masing, dan baca pesan error pertama bila ada.') },
       ],
     },
     {

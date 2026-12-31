@@ -1017,7 +1017,7 @@ export const WIDGETS: Record<WidgetName, { title: Loc; description: Loc }> = {
     title: { en: 'Interactive: Fibonacci numbers and their ratios', id: 'Interaktif: bilangan Fibonacci dan perbandingannya' },
     description: {
       en: 'Slide n up to 120 and read the exact Fibonacci number, the ratio of neighbors with the decimals of the golden ratio it gets right, and the point where the Binet formula in floating point first goes wrong.',
-      id: 'Geser n sampai 120 dan baca bilangan Fibonacci yang eksak, perbandingan tetangga dengan desimal rasio emas yang sudah benar, dan titik ketika rumus Binet dalam titik mengambang mulai salah.',
+      id: 'Geser n sampai 120 dan baca bilangan Fibonacci yang eksak, perbandingan tetangga dengan desimal rasio emas yang sudah benar, dan titik ketika rumus Binet dalam floating-point mulai salah.',
     },
   },
   fibcompute: {

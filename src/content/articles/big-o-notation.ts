@@ -76,7 +76,7 @@ Pasangan $(c,n_0)$ adalah *saksi*. Misalnya, $f(n)=3n^2+5n+7$ adalah $O(n^2)$ de
 
 **Apa yang dibuang.** Faktor konstan ($3n^2$ dan $50n^2$ keduanya $O(n^2)$) dan suku berorde rendah ($n^2+1000n$ adalah $O(n^2)$), karena mesin menentukan yang pertama dan suku terbesar menentukan yang kedua ketika $n$ besar. Dua aturan mengikutinya: jumlah beberapa fungsi didominasi yang tercepat, dan hasil kali mengalikan: $O(n)+O(n^2)=O(n^2)$ dan $O(n)\cdot O(\log n)=O(n\log n)$.
 
-**Tiga lambang.** $O$ adalah batas atas ("pertumbuhan paling cepat sebesar ini"), $\Omega$ adalah batas bawah ($f(n)\ge c\,g(n)$ untuk $n$ besar), dan $\Theta$ keduanya: $f=\Theta(g)$ berarti $f=O(g)$ dan $g=O(f)$. Pencarian linear adalah $O(n)$, tetapi juga $O(n^2)$ dan $O(2^n)$, yang benar dan tidak berguna; pernyataan yang berguna adalah yang ketat, $\Theta(n)$ pada kasus terburuk. Bila limit $\frac{f(n)}{g(n)}$ ada, ia menentukan: limit terhingga memberi $f=O(g)$, limit terhingga tak nol memberi $f=\Theta(g)$, dan limit $0$ berarti $f$ tumbuh jauh lebih lambat (di sinilah [Aturan L'Hôpital](article:indeterminate-forms-and-lhopitals-rule#infinity-forms) dipakai).
+**Tiga lambang.** $O$ adalah batas atas ("pertumbuhan paling cepat sebesar ini"), $\Omega$ adalah batas bawah ($f(n)\ge c\,g(n)$ untuk $n$ besar), dan $\Theta$ keduanya: $f=\Theta(g)$ berarti $f=O(g)$ dan $g=O(f)$. Pencarian linear adalah $O(n)$, tetapi juga $O(n^2)$ dan $O(2^n)$, yang benar dan tidak berguna; pernyataan yang berguna adalah yang ketat, $\Theta(n)$ pada kasus terburuk. Bila limit $\frac{f(n)}{g(n)}$ ada, ia menentukan: limit terhingga memberi $f=O(g)$, limit terhingga tak nol memberi $f=\Theta(g)$, dan limit $0$ berarti $f$ benar-benar tumbuh lebih lambat (di sinilah [Aturan L'Hôpital](article:indeterminate-forms-and-lhopitals-rule#infinity-forms) dipakai).
 
 Cobalah definisinya di bawah. Ketik dua fungsi dengan $n$ ditulis ´x´, pilih $c$, dan widget mencari ambang $n_0$.`,
           ),
@@ -93,7 +93,7 @@ Cobalah definisinya di bawah. Ketik dua fungsi dengan $n$ ditulis ´x´, pilih $
         {
           kind: 'text',
           text: L(
-            T`**A handful of classes cover almost every algorithm you meet, and each is a different world of what is feasible.** From slowest to fastest growth:
+            T`**A handful of classes cover almost every algorithm you meet, and the size of problem you can still solve is very different in each.** From slowest to fastest growth:
 
 | Class | Name | Example |
 |---|---|---|
@@ -107,12 +107,12 @@ Cobalah definisinya di bawah. Ketik dua fungsi dengan $n$ ditulis ´x´, pilih $
 | $O(2^n)$ | exponential | trying every subset |
 | $O(n!)$ | factorial | trying every ordering (a brute-force salesman) |
 
-The order is $1\ll\log n\ll\sqrt n\ll n\ll n\log n$ $\ll n^2\ll n^3\ll2^n\ll n!$, where $f\ll g$ means $\frac fg\to0$; the same comparison of growth, a logarithm below any power below an exponential, is proved with limits in the article on [growth rates and L'Hôpital's Rule](article:indeterminate-forms-and-lhopitals-rule#infinity-forms).
+The order is $1\ll\log n\ll\sqrt n\ll n\ll n\log n$ $\ll n^2\ll n^3\ll2^n\ll n!$, where $f\ll g$ means $\frac fg\to0$; the same comparison of growth, a logarithm below any positive power, and any power below an exponential, is proved with limits in the article on [growth rates and L'Hôpital's Rule](article:indeterminate-forms-and-lhopitals-rule#infinity-forms).
 
 **What the classes mean in time.** Take a computer that does $10^9$ steps a second. For $n=100$ a quadratic algorithm needs $10^4$ steps, ten microseconds. An exponential one needs $2^{100}\approx1.3\times10^{30}$ steps, which is about $4\times10^{13}$ years, thousands of times the age of the universe. And the largest input that finishes in one second is about $10^9$ for $n$, $4\times10^7$ for $n\log n$, $31\,622$ for $n^2$, $1000$ for $n^3$, only $29$ for $2^n$ and $12$ for $n!$. A computer a thousand times faster adds only $10$ to the $n$ of an exponential algorithm ($2^{10}\approx1000$), while it multiplies the $n$ of a linear one by a thousand. That is why the class matters more than the machine.
 
 Slide $n$ and the speed below. The table gives the steps, the time and the largest $n$ for a time budget.`,
-            T`**Segelintir kelas mencakup hampir setiap algoritma yang kamu temui, dan masing-masing adalah dunia yang berbeda tentang apa yang layak.** Dari pertumbuhan paling lambat ke paling cepat:
+            T`**Segelintir kelas mencakup hampir setiap algoritma yang kamu temui, dan ukuran masalah yang masih dapat diselesaikan sangat berbeda di setiap kelas.** Dari pertumbuhan paling lambat ke paling cepat:
 
 | Kelas | Nama | Contoh |
 |---|---|---|
@@ -124,9 +124,9 @@ Slide $n$ and the speed below. The table gives the steps, the time and the large
 | $O(n^2)$ | kuadratik | membandingkan semua pasangan; bubble sort |
 | $O(n^3)$ | kubik | mengalikan dua matriks $n\times n$ dengan cara sekolah |
 | $O(2^n)$ | eksponensial | mencoba setiap himpunan bagian |
-| $O(n!)$ | faktorial | mencoba setiap urutan (pedagang keliling dengan kekerasan) |
+| $O(n!)$ | faktorial | mencoba setiap urutan (pedagang keliling dengan brute force) |
 
-Urutannya $1\ll\log n\ll\sqrt n\ll n\ll n\log n$ $\ll n^2\ll n^3\ll2^n\ll n!$, dengan $f\ll g$ berarti $\frac fg\to0$; perbandingan pertumbuhan yang sama, logaritma di bawah pangkat mana pun di bawah eksponensial, dibuktikan dengan limit dalam artikel [laju pertumbuhan dan Aturan L'Hôpital](article:indeterminate-forms-and-lhopitals-rule#infinity-forms).
+Urutannya $1\ll\log n\ll\sqrt n\ll n\ll n\log n$ $\ll n^2\ll n^3\ll2^n\ll n!$, dengan $f\ll g$ berarti $\frac fg\to0$; perbandingan pertumbuhan yang sama, logaritma di bawah pangkat positif mana pun, dan pangkat mana pun di bawah eksponensial, dibuktikan dengan limit dalam artikel [laju pertumbuhan dan Aturan L'Hôpital](article:indeterminate-forms-and-lhopitals-rule#infinity-forms).
 
 **Arti kelas itu dalam waktu.** Ambil komputer yang melakukan $10^9$ langkah per detik. Untuk $n=100$ algoritma kuadratik memerlukan $10^4$ langkah, sepuluh mikrodetik. Yang eksponensial memerlukan $2^{100}\approx1{,}3\times10^{30}$ langkah, sekitar $4\times10^{13}$ tahun, ribuan kali usia alam semesta. Dan input terbesar yang selesai dalam satu detik sekitar $10^9$ untuk $n$, $4\times10^7$ untuk $n\log n$, $31\,622$ untuk $n^2$, $1000$ untuk $n^3$, hanya $29$ untuk $2^n$ dan $12$ untuk $n!$. Komputer seribu kali lebih cepat hanya menambah $10$ pada $n$ algoritma eksponensial ($2^{10}\approx1000$), sedangkan ia mengalikan $n$ algoritma linear dengan seribu. Itulah sebabnya kelas lebih penting daripada mesin.
 
@@ -151,7 +151,7 @@ Geser $n$ dan kecepatan di bawah. Tabel memberi langkah, waktu, dan $n$ terbesar
 2. **Statements in sequence add, and the biggest wins:** a loop of $n$ steps followed by a loop of $n^2$ steps is $O(n+n^2)=O(n^2)$.
 3. **A loop multiplies:** the number of iterations times the cost of the body. Two nested loops over $n$ cost $n\cdot n=n^2$.
 4. **A triangular double loop** ($j$ from $i+1$ to $n$) runs $\frac{n(n-1)}2$ times, which is still $O(n^2)$.
-5. **A loop that halves or doubles its counter** runs $\log_2n$ times: ´while n > 1: n //= 2´ takes $\lfloor\log_2n\rfloor$ steps, and so does ´i *= 2´ while ´i < n´.
+5. **A loop that halves or doubles its counter** runs about $\log_2n$ times: ´while n > 1: n //= 2´ takes $\lfloor\log_2n\rfloor$ steps, and ´i *= 2´ while ´i < n´ takes $\lceil\log_2n\rceil$, starting from $1$.
 6. **A loop to $\sqrt n$** (´while i * i <= n´) runs $\lfloor\sqrt n\rfloor$ times.
 7. **A recursive function** gives a recurrence, solved in the next sections; two recursive calls of size $n-1$ give $2^n$.
 8. **A condition costs the more expensive branch**, when you want the worst case.
@@ -163,7 +163,7 @@ Geser $n$ dan kecepatan di bawah. Tabel memberi langkah, waktu, dan $n$ terbesar
 2. **Pernyataan berurutan menjumlahkan, dan yang terbesar menang:** perulangan $n$ langkah diikuti perulangan $n^2$ langkah adalah $O(n+n^2)=O(n^2)$.
 3. **Perulangan mengalikan:** banyak iterasi kali biaya badannya. Dua perulangan bersarang atas $n$ berbiaya $n\cdot n=n^2$.
 4. **Perulangan ganda segitiga** ($j$ dari $i+1$ sampai $n$) berjalan $\frac{n(n-1)}2$ kali, yang tetap $O(n^2)$.
-5. **Perulangan yang membagi dua atau menggandakan penghitungnya** berjalan $\log_2n$ kali: ´while n > 1: n //= 2´ memerlukan $\lfloor\log_2n\rfloor$ langkah, demikian pula ´i *= 2´ selama ´i < n´.
+5. **Perulangan yang membagi dua atau menggandakan penghitungnya** berjalan sekitar $\log_2n$ kali: ´while n > 1: n //= 2´ memerlukan $\lfloor\log_2n\rfloor$ langkah, dan ´i *= 2´ selama ´i < n´ memerlukan $\lceil\log_2n\rceil$, dimulai dari $1$.
 6. **Perulangan sampai $\sqrt n$** (´while i * i <= n´) berjalan $\lfloor\sqrt n\rfloor$ kali.
 7. **Fungsi rekursif** menghasilkan rekurensi, diselesaikan pada bagian berikutnya; dua panggilan rekursif berukuran $n-1$ memberi $2^n$.
 8. **Kondisi berbiaya cabang yang lebih mahal**, bila kamu menginginkan kasus terburuk.
@@ -228,11 +228,11 @@ def is_prime(n):              # O(sqrt n) divisions, but exponential in the numb
 - **Quicksort:** average $O(n\log n)$, but $O(n^2)$ in the worst case, when the pivots are always the smallest or largest element.
 - **A hash table lookup:** $O(1)$ on average and $O(n)$ if every key collides.
 
-**Amortized cost.** Some operations are usually cheap and occasionally expensive, and what matters is the total over a long sequence. A dynamic array (a Python ´list´, a C++ ´vector´) doubles its capacity when it is full: the copies cost $1+2+4+\cdots+2^k<2\cdot2^k$, so $n$ appends cost fewer than $3n$ steps in all, and each append is $O(1)$ *amortized* although one of them costs $O(n)$.
+**Amortized cost.** Some operations are usually cheap and occasionally expensive, and what matters is the total over a long sequence. A dynamic array (a Python ´list´, a C++ ´vector´) moves to a larger block of memory when it is full. If the capacity doubles each time, the copies cost $1+2+4+\cdots+2^k<2\cdot2^k$, so $n$ appends cost fewer than $3n$ steps in all, and each append is $O(1)$ *amortized* although one of them costs $O(n)$. Any fixed growth factor gives the same class with another constant: Python's list grows by only about an eighth.
 
 **Space complexity** is the same idea for memory: merge sort needs $O(n)$ extra space, an in-place sort like heapsort $O(1)$, and a recursion of depth $d$ uses $O(d)$ stack. Big-O describes memory just as it describes time.
 
-**Lower bounds.** $\Omega$ can show that no algorithm does better. Sorting by comparisons needs at least $\log_2(n!)\approx n\log_2n-1.44n$ comparisons, because the $n!$ possible orders must be told apart by yes-or-no answers, so $\Omega(n\log n)$; merge sort reaches it, and is therefore $\Theta(n\log n)$ and optimal among comparison sorts.`,
+**Lower bounds.** $\Omega$ can show that no algorithm does better. In the worst case, sorting by comparisons needs at least $\log_2(n!)\approx n\log_2n-1.44n$ comparisons, because the $n!$ possible orders must be told apart by yes-or-no answers, so $\Omega(n\log n)$; merge sort reaches it, and is therefore $\Theta(n\log n)$ and optimal among comparison sorts.`,
             T`**Algoritma yang sama dapat berbiaya berbeda pada input berbeda dengan ukuran yang sama, sehingga kompleksitas selalu dinyatakan untuk suatu kasus: terbaik, terburuk, atau rata-rata.** Secara bawaan "kompleksitas" berarti kasus terburuk, karena ia adalah jaminan.
 
 - **Pencarian linear** sebuah nilai dalam daftar $n$: terbaik $1$ perbandingan (elemen pertama), terburuk $n$ (ia terakhir atau tidak ada), rata-rata sekitar $\frac{n+1}{2}$ jika ia ada dan setiap posisi sama mungkin. Terbaik $\Theta(1)$, terburuk dan rata-rata $\Theta(n)$.
@@ -240,11 +240,11 @@ def is_prime(n):              # O(sqrt n) divisions, but exponential in the numb
 - **Quicksort:** rata-rata $O(n\log n)$, tetapi $O(n^2)$ pada kasus terburuk, ketika pivotnya selalu elemen terkecil atau terbesar.
 - **Pencarian tabel hash:** $O(1)$ rata-rata dan $O(n)$ jika setiap kunci bertabrakan.
 
-**Biaya teramortisasi.** Beberapa operasi biasanya murah dan sesekali mahal, dan yang penting adalah totalnya pada barisan panjang. Array dinamis (´list´ Python, ´vector´ C++) menggandakan kapasitasnya ketika penuh: penyalinan berbiaya $1+2+4+\cdots+2^k<2\cdot2^k$, sehingga $n$ penambahan berbiaya kurang dari $3n$ langkah seluruhnya, dan setiap penambahan $O(1)$ *teramortisasi* walaupun salah satunya berbiaya $O(n)$.
+**Biaya teramortisasi.** Beberapa operasi biasanya murah dan sesekali mahal, dan yang penting adalah totalnya pada barisan panjang. Array dinamis (´list´ Python, ´vector´ C++) pindah ke blok memori yang lebih besar ketika penuh. Jika kapasitasnya digandakan setiap kali, penyalinan berbiaya $1+2+4+\cdots+2^k<2\cdot2^k$, sehingga $n$ penambahan berbiaya kurang dari $3n$ langkah seluruhnya, dan setiap penambahan $O(1)$ *teramortisasi* walaupun salah satunya berbiaya $O(n)$. Faktor pertumbuhan tetap mana pun memberi kelas yang sama dengan konstanta lain: list Python hanya bertambah sekitar seperdelapan.
 
 **Kompleksitas ruang** adalah gagasan yang sama untuk memori: merge sort memerlukan ruang tambahan $O(n)$, pengurutan di tempat seperti heapsort $O(1)$, dan rekursi berkedalaman $d$ memakai call stack $O(d)$. Big-O menggambarkan memori seperti menggambarkan waktu.
 
-**Batas bawah.** $\Omega$ dapat menunjukkan bahwa tidak ada algoritma yang lebih baik. Pengurutan dengan perbandingan memerlukan sedikitnya $\log_2(n!)\approx n\log_2n-1{,}44n$ perbandingan, karena $n!$ urutan yang mungkin harus dibedakan dengan jawaban ya atau tidak, sehingga $\Omega(n\log n)$; merge sort mencapainya, sehingga ia $\Theta(n\log n)$ dan optimal di antara pengurutan perbandingan.`,
+**Batas bawah.** $\Omega$ dapat menunjukkan bahwa tidak ada algoritma yang lebih baik. Pada kasus terburuk, pengurutan dengan perbandingan memerlukan sedikitnya $\log_2(n!)\approx n\log_2n-1{,}44n$ perbandingan, karena $n!$ urutan yang mungkin harus dibedakan dengan jawaban ya atau tidak, sehingga $\Omega(n\log n)$; merge sort mencapainya, sehingga ia $\Theta(n\log n)$ dan optimal di antara pengurutan perbandingan.`,
           ),
         },
       ],
@@ -273,7 +273,7 @@ For $n=b^k$ the sum is exact: $T(b^k)=n^d\left(1+\rho+\rho^2+\cdots+\rho^k\right
 - Binary search: $T(n)=T(n/2)+1$, so $a=1$, $b=2$, $d=0=\log_21$: $\Theta(\log n)$.
 - Merge sort: $a=b=2$, $d=1=\log_22$: $\Theta(n\log n)$.
 - Multiplying numbers by Karatsuba: $T(n)=3T(n/2)+n$, $d=1<\log_23\approx1.585$: $\Theta\left(n^{1.585}\right)$, better than the school method's $n^2$.
-- Multiplying matrices by splitting into $8$ blocks: $T(n)=8T(n/2)+n^2$, $\log_28=3>2$: $\Theta(n^3)$; Strassen's trick with $7$ products, $\log_27\approx2.807$, gives $\Theta\left(n^{2.807}\right)$.
+- Multiplying matrices by splitting each into $4$ blocks, which takes $8$ block products: $T(n)=8T(n/2)+n^2$, $\log_28=3>2$: $\Theta(n^3)$; Strassen's trick with $7$ products, $\log_27\approx2.807$, gives $\Theta\left(n^{2.807}\right)$.
 - Halving and then working $n$: $T(n)=T(n/2)+n$, $d=1>\log_21=0$: $\Theta(n)$.
 
 Recurrences that do not have this shape need other methods. $T(n)=T(n-1)+n$ unrolls to $\frac{n(n+1)}{2}=\Theta(n^2)$, and $T(n)=T(n-1)+T(n-2)+1$, the calls of the naive Fibonacci function, grows like $\varphi^n$ with $\varphi=\frac{1+\sqrt5}2\approx1.618$.
@@ -294,7 +294,7 @@ Untuk $n=b^k$ jumlahnya eksak: $T(b^k)=n^d\left(1+\rho+\rho^2+\cdots+\rho^k\righ
 - Pencarian biner: $T(n)=T(n/2)+1$, sehingga $a=1$, $b=2$, $d=0=\log_21$: $\Theta(\log n)$.
 - Merge sort: $a=b=2$, $d=1=\log_22$: $\Theta(n\log n)$.
 - Perkalian bilangan dengan Karatsuba: $T(n)=3T(n/2)+n$, $d=1<\log_23\approx1{,}585$: $\Theta\left(n^{1{,}585}\right)$, lebih baik daripada $n^2$ cara sekolah.
-- Perkalian matriks dengan membagi menjadi $8$ blok: $T(n)=8T(n/2)+n^2$, $\log_28=3>2$: $\Theta(n^3)$; trik Strassen dengan $7$ perkalian, $\log_27\approx2{,}807$, memberi $\Theta\left(n^{2{,}807}\right)$.
+- Perkalian matriks dengan membagi masing-masing menjadi $4$ blok, yang memerlukan $8$ perkalian blok: $T(n)=8T(n/2)+n^2$, $\log_28=3>2$: $\Theta(n^3)$; trik Strassen dengan $7$ perkalian, $\log_27\approx2{,}807$, memberi $\Theta\left(n^{2{,}807}\right)$.
 - Membagi dua lalu bekerja $n$: $T(n)=T(n/2)+n$, $d=1>\log_21=0$: $\Theta(n)$.
 
 Rekurensi yang tidak berbentuk ini memerlukan metode lain. $T(n)=T(n-1)+n$ terurai menjadi $\frac{n(n+1)}{2}=\Theta(n^2)$, dan $T(n)=T(n-1)+T(n-2)+1$, banyaknya panggilan fungsi Fibonacci naif, tumbuh seperti $\varphi^n$ dengan $\varphi=\frac{1+\sqrt5}2\approx1{,}618$.
@@ -316,16 +316,16 @@ Pilih $a$, $b$, dan $d$ di bawah. Tabel menghitung $T(n)$ secara eksak untuk $n=
           text: L(
             T`**Big-O compares growth for large $n$, so it says nothing about small inputs, constant factors, memory or the machine.**
 
-- **Constants matter for small $n$.** $100n$ is $O(n)$ and $n^2$ is $O(n^2)$, yet $n^2<100n$ for every $n<100$. Real sorting libraries are hybrids: Python's and Java's sort (Timsort) use insertion sort, quadratic in the worst case, for short runs, because with a tiny constant it beats $n\log n$ methods below a few dozen elements.
+- **Constants matter for small $n$.** $100n$ is $O(n)$ and $n^2$ is $O(n^2)$, yet $n^2<100n$ for every $n<100$. Real sorting libraries are hybrids: Timsort, which sorts Python lists and Java objects, uses insertion sort, quadratic in the worst case, for short runs, because with a tiny constant it beats $n\log n$ methods below a few dozen elements.
 - **Not all steps cost the same.** A step that misses the processor's cache can cost a hundred times a step that hits it. Two $O(n)$ loops, one reading memory in order and one jumping around, can differ by an order of magnitude.
 - **What $n$ is.** $n$ is the size of the *input*, the number of bits or digits needed to write it, not its value. Trial division, ´while i * i <= n´, takes $O(\sqrt N)$ divisions to test the number $N$, but $N$ has $n=\log_2N$ bits (see [how many values bits can hold](article:binary-numbers#bits-and-bytes)), so the cost is $O\left(2^{n/2}\right)$: exponential in the size of the input, which is why testing a 600-digit number by trial division is hopeless.
 - **Hidden costs of operations.** ´x in a_list´ is $O(n)$ but ´x in a_set´ is $O(1)$ on average; ´s += "a"´ on a string may copy the whole string; ´list.insert(0, x)´ shifts every element, $O(n)$, while ´list.append(x)´ is $O(1)$ amortized; ´sorted(a)´ is $O(n\log n)$.
 - **Worst case may not be typical.** Quicksort's worst case is $n^2$ and nobody minds, because it almost never happens with a random pivot.
 
-Use Big-O to choose between a $n^2$ and an $n\log n$ idea before writing code, and measurement to choose between two ideas of the same class.`,
+Use Big-O to choose between an $n^2$ and an $n\log n$ idea before writing code, and measurement to choose between two ideas of the same class.`,
             T`**Big-O membandingkan pertumbuhan untuk $n$ besar, sehingga ia tidak mengatakan apa pun tentang input kecil, faktor konstan, memori, atau mesin.**
 
-- **Konstanta penting untuk $n$ kecil.** $100n$ adalah $O(n)$ dan $n^2$ adalah $O(n^2)$, namun $n^2<100n$ untuk setiap $n<100$. Library pengurutan nyata berupa hibrida: pengurutan Python dan Java (Timsort) memakai insertion sort, kuadratik pada kasus terburuk, untuk bagian pendek, karena dengan konstanta yang sangat kecil ia mengalahkan metode $n\log n$ di bawah beberapa puluh elemen.
+- **Konstanta penting untuk $n$ kecil.** $100n$ adalah $O(n)$ dan $n^2$ adalah $O(n^2)$, namun $n^2<100n$ untuk setiap $n<100$. Library pengurutan nyata berupa hibrida: Timsort, yang mengurutkan list Python dan objek Java, memakai insertion sort, kuadratik pada kasus terburuk, untuk bagian pendek, karena dengan konstanta yang sangat kecil ia mengalahkan metode $n\log n$ di bawah beberapa puluh elemen.
 - **Tidak semua langkah berbiaya sama.** Langkah yang meleset dari cache prosesor dapat berbiaya seratus kali langkah yang mengenainya. Dua perulangan $O(n)$, satu membaca memori berurutan dan satu melompat-lompat, dapat berbeda satu orde besaran.
 - **Apa itu $n$.** $n$ adalah ukuran *input*, banyaknya bit atau angka yang diperlukan untuk menuliskannya, bukan nilainya. Pembagian coba-coba, ´while i * i <= n´, memerlukan $O(\sqrt N)$ pembagian untuk menguji bilangan $N$, tetapi $N$ memiliki $n=\log_2N$ bit (lihat [berapa nilai yang dapat dimuat bit](article:binary-numbers#bits-and-bytes)), sehingga biayanya $O\left(2^{n/2}\right)$: eksponensial terhadap ukuran input, itulah sebabnya menguji bilangan 600 angka dengan pembagian coba-coba tidak ada harapan.
 - **Biaya tersembunyi operasi.** ´x in a_list´ adalah $O(n)$ tetapi ´x in a_set´ adalah $O(1)$ rata-rata; ´s += "a"´ pada string dapat menyalin seluruh string; ´list.insert(0, x)´ menggeser setiap elemen, $O(n)$, sedangkan ´list.append(x)´ adalah $O(1)$ teramortisasi; ´sorted(a)´ adalah $O(n\log n)$.
@@ -479,18 +479,18 @@ int main() {
 
 - **1894.** The German mathematician Paul Bachmann introduced the letter $O$ in his book on analytic number theory, for the *Ordnung*, the order, of a term.
 - **1909.** Edmund Landau used it and added the small $o$ ("grows strictly slower"), and the notation is still often called Landau's.
-- **1914.** G. H. Hardy and J. E. Littlewood introduced $\Omega$ for a lower bound on growth.
+- **1914.** G. H. Hardy and J. E. Littlewood introduced $\Omega$ for a function that is not $o(g)$: it reaches a fixed multiple of $g$ again and again, though not necessarily for every large $n$.
 - **1965.** Juris Hartmanis and Richard Stearns published *On the computational complexity of algorithms*, which measured the time of a computation and founded computational complexity theory.
 - **1968 and 1976.** Donald Knuth used $O$ for the analysis of algorithms in *The Art of Computer Programming*, and in 1976 redefined $\Omega$ and introduced $\Theta$ as the tight bound, giving the three symbols the meaning they have in computer science today.
-- **1971–1972.** Stephen Cook and Richard Karp defined NP-completeness, the question of which problems can be solved in polynomial time at all: the line between $O(n^k)$ and exponential that this article drew in the table of growth rates.`,
+- **1971–1972.** Stephen Cook and Richard Karp showed that many well-known problems are NP-complete: if one of them could be solved in polynomial time, $O(n^k)$, then all of them could. Nobody has found such an algorithm or proved that there is none.`,
             T`**Big-O bermula dalam teori bilangan, jauh sebelum komputer, sebagai cara menyatakan seberapa besar suku galat.**
 
 - **1894.** Matematikawan Jerman Paul Bachmann memperkenalkan huruf $O$ dalam bukunya tentang teori bilangan analitik, untuk *Ordnung*, orde, sebuah suku.
-- **1909.** Edmund Landau memakainya dan menambahkan $o$ kecil ("tumbuh jauh lebih lambat"), dan notasi itu masih sering disebut notasi Landau.
-- **1914.** G. H. Hardy dan J. E. Littlewood memperkenalkan $\Omega$ untuk batas bawah pertumbuhan.
+- **1909.** Edmund Landau memakainya dan menambahkan $o$ kecil ("benar-benar tumbuh lebih lambat"), dan notasi itu masih sering disebut notasi Landau.
+- **1914.** G. H. Hardy dan J. E. Littlewood memperkenalkan $\Omega$ untuk fungsi yang bukan $o(g)$: ia mencapai kelipatan tetap dari $g$ berulang kali, walaupun belum tentu untuk setiap $n$ yang besar.
 - **1965.** Juris Hartmanis dan Richard Stearns menerbitkan *On the computational complexity of algorithms*, yang mengukur waktu suatu komputasi dan mendirikan teori kompleksitas komputasi.
 - **1968 dan 1976.** Donald Knuth memakai $O$ untuk analisis algoritma dalam *The Art of Computer Programming*, dan pada 1976 mendefinisikan ulang $\Omega$ dan memperkenalkan $\Theta$ sebagai batas ketat, memberi ketiga lambang itu arti yang mereka miliki dalam ilmu komputer sekarang.
-- **1971–1972.** Stephen Cook dan Richard Karp mendefinisikan NP-lengkap, pertanyaan masalah mana yang dapat diselesaikan dalam waktu polinomial sama sekali: garis antara $O(n^k)$ dan eksponensial yang digambar artikel ini dalam tabel laju pertumbuhan.`,
+- **1971–1972.** Stephen Cook dan Richard Karp menunjukkan bahwa banyak masalah terkenal bersifat NP-lengkap: jika salah satunya dapat diselesaikan dalam waktu polinomial, $O(n^k)$, maka semuanya dapat. Belum ada yang menemukan algoritma seperti itu atau membuktikan bahwa ia tidak ada.`,
           ),
         },
       ],
@@ -732,7 +732,7 @@ int main() {
           step: {
             kind: 'quiz',
             id: 'p12',
-            prompt: L(T`Why is appending to a dynamic array $O(1)$ amortized although a single append may copy the whole array?`, T`Mengapa menambah ke array dinamis adalah $O(1)$ teramortisasi walaupun satu penambahan dapat menyalin seluruh array?`),
+            prompt: L(T`A dynamic array doubles its capacity when it is full. Why is appending to it $O(1)$ amortized although a single append may copy the whole array?`, T`Sebuah array dinamis menggandakan kapasitasnya ketika penuh. Mengapa menambah elemen ke sana $O(1)$ teramortisasi walaupun satu penambahan dapat menyalin seluruh array?`),
             options: [
               L(T`the capacity doubles, so the copies total less than $2n$ over $n$ appends`, T`kapasitas berlipat dua, sehingga salinan totalnya kurang dari $2n$ pada $n$ penambahan`),
               L(T`copying is free`, T`penyalinan gratis`),
@@ -852,8 +852,8 @@ int main() {
     {
       q: L('What is amortized time complexity?', 'Apa itu kompleksitas waktu teramortisasi?'),
       a: L(
-        'It is the average cost per operation over a worst-case sequence. Appending to a dynamic array is usually constant but sometimes copies everything; since the copies add up to less than twice the number of appends, the amortized cost is constant.',
-        'Itu adalah biaya rata-rata per operasi pada barisan kasus terburuk. Menambah ke array dinamis biasanya konstan tetapi kadang menyalin semuanya; karena salinan itu berjumlah kurang dari dua kali banyaknya penambahan, biaya teramortisasinya konstan.',
+        'It is the average cost per operation over a worst-case sequence. Appending to a dynamic array is usually constant but sometimes copies everything; if the capacity doubles each time, the copies add up to less than twice the number of appends, so the amortized cost is constant.',
+        'Itu adalah biaya rata-rata per operasi pada barisan kasus terburuk. Menambah ke array dinamis biasanya konstan tetapi kadang menyalin semuanya; jika kapasitasnya berlipat dua setiap kali, salinan itu berjumlah kurang dari dua kali banyaknya penambahan, sehingga biaya teramortisasinya konstan.',
       ),
     },
     {
