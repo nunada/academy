@@ -304,8 +304,8 @@ export const m9s1: Submodule = {
           options: [L('60', '60'), L('30', '30'), L('50', '50'), L('6', '6')],
           answer: 0,
           explain: L(
-            '$30\\%$ of $200=0.3\\times200=60$. The number 30 is the percentage, not the number of people.',
-            '$30\\%$ dari $200=0{,}3\\times200=60$. Bilangan 30 adalah persentasenya, bukan banyak orang.',
+            '$30\\%$ of 200 people is $0.3\\times200=60$ people. The number 30 is the percentage, not the number of people.',
+            '$30\\%$ dari 200 orang adalah $0{,}3\\times200=60$ orang. Bilangan 30 adalah persentasenya, bukan banyak orang.',
           ),
           hint: L(
             'Find 30% of the total of 200 people.',
@@ -378,7 +378,7 @@ export const m9s1: Submodule = {
             'Twenty people waited: 4 for 0–10 minutes, 10 for 10–20 minutes and 6 for 20–30 minutes. Use the class midpoints to estimate the mean waiting time, in minutes.',
             'Dua puluh orang menunggu: 4 orang selama 0–10 menit, 10 orang selama 10–20 menit, dan 6 orang selama 20–30 menit. Pakai titik tengah kelas untuk menaksir rata-rata waktu tunggu, dalam menit.',
           ),
-          blanks: [{ answer: 16, after: '\\text{min}' }],
+          blanks: [{ answer: 16, after: L('\\text{min}', '\\text{menit}') }],
           hints: [
             L('The class midpoints are 5, 15 and 25.', 'Titik tengah kelasnya 5, 15, dan 25.'),
             L('Multiply each midpoint by its frequency and add: $4\\times5+10\\times15+6\\times25$.', 'Kalikan tiap titik tengah dengan frekuensinya lalu jumlahkan: $4\\times5+10\\times15+6\\times25$.'),
@@ -457,8 +457,8 @@ export const m9s1: Submodule = {
       },
       {
         prompt: L(
-          'The line chart shows visitors (in hundreds) over five months. What is the biggest rise between two consecutive months?',
-          'Diagram garis menunjukkan pengunjung (dalam ratusan) selama lima bulan. Berapa kenaikan terbesar antara dua bulan berurutan?',
+          'The line chart shows visitors (in hundreds) over five months. What is the biggest rise between two consecutive months, in hundreds?',
+          'Diagram garis menunjukkan pengunjung (dalam ratusan) selama lima bulan. Berapa kenaikan terbesar antara dua bulan berurutan, dalam ratusan?',
         ),
         figure: {
           ...lineChart({

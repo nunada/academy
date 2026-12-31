@@ -234,7 +234,7 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: L(
-                'Two buses leave the terminal together at 06.00. Bus A leaves every 12 minutes and bus B leaves every 18 minutes. The line shows the minutes after 06.00: green dots are departures of bus A, orange dots are departures of bus B, and red dots are departures of both. When do the two buses next leave together?',
+                'Two buses leave the terminal together at 06:00. Bus A leaves every 12 minutes and bus B leaves every 18 minutes. The line shows the minutes after 06:00: green dots are departures of bus A, orange dots are departures of bus B, and red dots are departures of both. When do the two buses next leave together?',
                 'Dua bus berangkat bersama dari terminal pukul 06.00. Bus A berangkat setiap 12 menit dan bus B setiap 18 menit. Garis menunjukkan menit setelah pukul 06.00: titik hijau adalah keberangkatan bus A, titik oranye keberangkatan bus B, dan titik merah keberangkatan keduanya. Pukul berapa kedua bus berangkat bersama lagi?',
               ),
               figure: {
@@ -255,19 +255,19 @@ export const module2: Module = {
                   ],
                 }),
                 caption: L(
-                  'Minutes after 06.00. Green: bus A. Orange: bus B. Red: both buses.',
+                  'Minutes after 06:00. Green: bus A. Orange: bus B. Red: both buses.',
                   'Menit setelah pukul 06.00. Hijau: bus A. Oranye: bus B. Merah: kedua bus.',
                 ),
               },
               options: [
-                L('06.36', '06.36'),
-                L('06.06', '06.06'),
-                L('09.36', '09.36'),
-                L('06.30', '06.30'),
+                L('06:36', '06.36'),
+                L('06:06', '06.06'),
+                L('09:36', '09.36'),
+                L('06:30', '06.30'),
               ],
               answer: 0,
               explain: L(
-                'The buses meet again after the LCM of 12 and 18: $12 = 2^2 \\times 3$ and $18 = 2 \\times 3^2$, so the LCM is $2^2 \\times 3^2 = 36$ minutes, which is 06.36. The GCF (6) gives 06.06, the product $12 \\times 18 = 216$ gives 09.36 (a common multiple, but not the first), and $12 + 18 = 30$ has no meaning here.',
+                'The buses meet again after the LCM of 12 and 18: $12 = 2^2 \\times 3$ and $18 = 2 \\times 3^2$, so the LCM is $2^2 \\times 3^2 = 36$ minutes, which is 06:36. The GCF (6) gives 06:06, the product $12 \\times 18 = 216$ gives 09:36 (a common multiple, but not the first), and $12 + 18 = 30$ has no meaning here.',
                 'Kedua bus bertemu lagi setelah KPK dari 12 dan 18: $12 = 2^2 \\times 3$ dan $18 = 2 \\times 3^2$, jadi KPK-nya $2^2 \\times 3^2 = 36$ menit, yaitu pukul 06.36. FPB (6) memberi 06.06, hasil kali $12 \\times 18 = 216$ memberi 09.36 (kelipatan persekutuan, tetapi bukan yang pertama), dan $12 + 18 = 30$ tidak bermakna di sini.',
               ),
               hint: L(

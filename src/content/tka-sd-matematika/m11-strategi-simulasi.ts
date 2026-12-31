@@ -1040,8 +1040,8 @@ export const module11: Module = {
                 ),
               ],
               explain: L(
-                '6 cakes need $6 \\times 250 = 1\\,500$ g. Since 1 kg = 1,000 g, that is 1.5 kg. A quick check: 6 cakes is about 6 × 250 g, a bit more than a kilogram.',
-                '6 kue memerlukan $6 \\times 250 = 1\\,500$ g. Karena 1 kg = 1.000 g, itu 1,5 kg. Pemeriksaan cepat: 6 kue sekitar 6 × 250 g, sedikit lebih dari satu kilogram.',
+                '6 cakes need $6 \\times 250 = 1\\,500$ g. Since 1 kg = 1,000 g, that is 1.5 kg. A quick check: 4 cakes need 1 kg, and 2 more cakes need half a kilogram.',
+                '6 kue memerlukan $6 \\times 250 = 1\\,500$ g. Karena 1 kg = 1.000 g, itu 1,5 kg. Pemeriksaan cepat: 4 kue memerlukan 1 kg, dan 2 kue lagi memerlukan setengah kilogram.',
               ),
               solution: {
                 en: ['6 \\times 250 = 1\\,500 \\text{ g}', '1\\,500 \\text{ g} = 1.5 \\text{ kg}'],
@@ -1114,8 +1114,8 @@ export const module11: Module = {
               id: 'c4',
               title: L('Watch Out!: Time and Nerves', 'Awas, Jebakan!: Waktu dan Rasa Gugup'),
               body: L(
-                `| Wrong | Right |\n| --- | --- |\n| ❌ Stay 10 minutes on one hard item. | Mark it, skip it and come back. Every item is worth the same. |\n| ❌ Leave an item empty because you are not sure. | Always choose your best answer before time is up. |\n| ❌ "The last two statements were True, so this one must be False." | Every statement is separate. There is no pattern to follow. |\n\nCalm-test habits:\n\n- Breathe slowly before you start, and again when you feel stuck.\n- Read each question twice and circle words like NOT and only.\n- Do not watch how fast other children finish.`,
-                `| Salah | Benar |\n| --- | --- |\n| ❌ Bertahan 10 menit pada satu soal sulit. | Tandai, lewati, dan kembali lagi. Setiap soal nilainya sama. |\n| ❌ Mengosongkan soal karena tidak yakin. | Selalu pilih jawaban terbaikmu sebelum waktu habis. |\n| ❌ "Dua pernyataan terakhir Benar, jadi yang ini pasti Salah." | Setiap pernyataan terpisah. Tidak ada pola yang bisa diikuti. |\n\nKebiasaan tenang saat tes:\n\n- Tarik napas pelan-pelan sebelum mulai, dan lagi saat kamu merasa buntu.\n- Baca setiap soal dua kali dan lingkari kata seperti BUKAN dan hanya.\n- Jangan memperhatikan seberapa cepat anak lain selesai.`,
+                `| Wrong | Right |\n| --- | --- |\n| ❌ Stay 10 minutes on one hard item. | Mark it, skip it and come back. Easier items may still be waiting. |\n| ❌ Leave an item empty because you are not sure. | Always choose your best answer before time is up. |\n| ❌ "The last two statements were True, so this one must be False." | Every statement is separate. There is no pattern to follow. |\n\nCalm-test habits:\n\n- Breathe slowly before you start, and again when you feel stuck.\n- Read each question twice and circle words like NOT and only.\n- Do not watch how fast other children finish.`,
+                `| Salah | Benar |\n| --- | --- |\n| ❌ Bertahan 10 menit pada satu soal sulit. | Tandai, lewati, dan kembali lagi. Soal lain yang lebih mudah mungkin masih menunggu. |\n| ❌ Mengosongkan soal karena tidak yakin. | Selalu pilih jawaban terbaikmu sebelum waktu habis. |\n| ❌ "Dua pernyataan terakhir Benar, jadi yang ini pasti Salah." | Setiap pernyataan terpisah. Tidak ada pola yang bisa diikuti. |\n\nKebiasaan tenang saat tes:\n\n- Tarik napas pelan-pelan sebelum mulai, dan lagi saat kamu merasa buntu.\n- Baca setiap soal dua kali dan lingkari kata seperti BUKAN dan hanya.\n- Jangan memperhatikan seberapa cepat anak lain selesai.`,
               ),
             },
             {
@@ -1179,8 +1179,8 @@ export const module11: Module = {
               ],
               answer: [true, false, true, false],
               explain: L(
-                '$\\frac{5}{8} = 0.625$, which is more than 0.6. 25% of 80 is $80 \\div 4 = 20$. The smallest number in both lists of multiples of 6 and 10 is 30. 36 is the product, but the GCF of 12 and 18 is 6.',
-                '$\\frac{5}{8} = 0{,}625$, yang lebih dari 0,6. 25% dari 80 adalah $80 \\div 4 = 20$. Bilangan terkecil yang ada di kedua daftar kelipatan 6 dan 10 adalah 30. 36 adalah hasil kalinya, tetapi FPB dari 12 dan 18 adalah 6.',
+                '$\\frac{5}{8} = 0.625$, which is more than 0.6. 25% of 80 is $80 \\div 4 = 20$. The smallest number in both lists of multiples of 6 and 10 is 30. 36 is the LCM of 12 and 18; their GCF is 6.',
+                '$\\frac{5}{8} = 0{,}625$, yang lebih dari 0,6. 25% dari 80 adalah $80 \\div 4 = 20$. Bilangan terkecil yang ada di kedua daftar kelipatan 6 dan 10 adalah 30. 36 adalah KPK dari 12 dan 18; FPB-nya adalah 6.',
               ),
               hint: L(
                 'Judge each statement alone. Change fractions to decimals, and for the LCM and GCF write lists.',
@@ -1729,7 +1729,7 @@ export const module11: Module = {
               answer: [0, 1, 2],
               explain: L(
                 'In twentieths, $\\frac{2}{5} = \\frac{8}{20}$ and $\\frac{1}{4} = \\frac{5}{20}$. Together $\\frac{13}{20}$, so $\\frac{20}{20} - \\frac{13}{20} = \\frac{7}{20}$ is unread, and 8 twentieths is more than 5. But $\\frac{13}{20}$ is less than $\\frac{15}{20} = \\frac{3}{4}$, and $\\frac{3}{9}$ comes from adding the tops and the bottoms, which is not how to add fractions.',
-                'Dalam duapuluhan, $\\frac{2}{5} = \\frac{8}{20}$ dan $\\frac{1}{4} = \\frac{5}{20}$. Jumlahnya $\\frac{13}{20}$, jadi yang belum dibaca $\\frac{20}{20} - \\frac{13}{20} = \\frac{7}{20}$, dan 8 duapuluhan lebih banyak dari 5. Tetapi $\\frac{13}{20}$ kurang dari $\\frac{15}{20} = \\frac{3}{4}$, dan $\\frac{3}{9}$ berasal dari menjumlahkan pembilang dan penyebutnya, yang bukan cara menjumlah pecahan.',
+                'Dengan penyebut 20, $\\frac{2}{5} = \\frac{8}{20}$ dan $\\frac{1}{4} = \\frac{5}{20}$. Jumlahnya $\\frac{13}{20}$, jadi yang belum dibaca $\\frac{20}{20} - \\frac{13}{20} = \\frac{7}{20}$, dan 8 per 20 lebih banyak daripada 5 per 20. Tetapi $\\frac{13}{20}$ kurang dari $\\frac{15}{20} = \\frac{3}{4}$, dan $\\frac{3}{9}$ berasal dari menjumlahkan pembilang dan penyebutnya, yang bukan cara menjumlah pecahan.',
               ),
               hint: L(
                 'Write both fractions with the same denominator, 20. Then check every statement against them.',
@@ -2357,8 +2357,8 @@ export const module11: Module = {
               ],
               answer: 0,
               explain: L(
-                'Write everything as a decimal: $130\\% = 1.3$ and $\\frac{1}{4} = 0.25$. Multiply first, $3 \\times 0.5 = 1.5$. Then add first and subtract 2 last: $1.3 + 1.5 + 0.25 - 2 = 3.05 - 2 = 1.05 = \\frac{21}{20}$. The answer $\\frac{7}{5}$ goes from left to right and multiplies last, $\\frac{3}{20}$ uses $\\frac{1}{5}$ for 0.5, and $\\frac{1}{20}$ uses 30% instead of 130%.',
-                'Tulis semuanya sebagai desimal: $130\\% = 1{,}3$ dan $\\frac{1}{4} = 0{,}25$. Kalikan dulu, $3 \\times 0{,}5 = 1{,}5$. Lalu jumlahkan dulu dan kurangi 2 paling akhir: $1{,}3 + 1{,}5 + 0{,}25 - 2 = 3{,}05 - 2 = 1{,}05 = \\frac{21}{20}$. Jawaban $\\frac{7}{5}$ menghitung dari kiri ke kanan dan mengalikan paling akhir, $\\frac{3}{20}$ memakai $\\frac{1}{5}$ untuk 0,5, dan $\\frac{1}{20}$ memakai 30% bukan 130%.',
+                'Write everything as a decimal: $130\\% = 1.3$ and $\\frac{1}{4} = 0.25$. Multiply first, $3 \\times 0.5 = 1.5$. Then add first and subtract 2 last: $1.3 + 1.5 + 0.25 - 2 = 3.05 - 2 = 1.05 = \\frac{21}{20}$. The answer $\\frac{7}{5}$ goes strictly from left to right instead of multiplying first, $\\frac{3}{20}$ uses $\\frac{1}{5}$ for 0.5, and $\\frac{1}{20}$ uses 30% instead of 130%.',
+                'Tulis semuanya sebagai desimal: $130\\% = 1{,}3$ dan $\\frac{1}{4} = 0{,}25$. Kalikan dulu, $3 \\times 0{,}5 = 1{,}5$. Lalu jumlahkan dulu dan kurangi 2 paling akhir: $1{,}3 + 1{,}5 + 0{,}25 - 2 = 3{,}05 - 2 = 1{,}05 = \\frac{21}{20}$. Jawaban $\\frac{7}{5}$ menghitung dari kiri ke kanan tanpa mendahulukan perkalian, $\\frac{3}{20}$ memakai $\\frac{1}{5}$ untuk 0,5, dan $\\frac{1}{20}$ memakai 30% bukan 130%.',
               ),
               hint: L(
                 'Change the percent and the fraction into decimals first. Remember which operation is done before adding and subtracting.',

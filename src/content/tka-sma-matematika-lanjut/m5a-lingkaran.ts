@@ -56,8 +56,8 @@ export const m5s1: Submodule = {
           id: 'c1',
           title: L('Look Closely: Distance From the Center', 'Ayo Amati: Jarak dari Pusat'),
           body: L(
-            'A circle is all points at the distance $r$ from the center $(a,b)$. By Pythagoras, the point $(x,y)$ is on it when\n\n$$(x-a)^2+(y-b)^2=r^2$$\n\nThe picture shows $(x-2)^2+(y+1)^2=25$: center $(2,-1)$ and radius $5$. Notice the signs: $y+1=y-(-1)$, so the center has $b=-1$.\n\nThe red point $(6,2)$ is on the circle: $(6-2)^2+(2+1)^2=16+9=25$ ✓. It is at the end of a radius.',
-            'Lingkaran adalah semua titik yang berjarak $r$ dari pusat $(a,b)$. Dengan Pythagoras, titik $(x,y)$ ada padanya bila\n\n$$(x-a)^2+(y-b)^2=r^2$$\n\nGambar menunjukkan $(x-2)^2+(y+1)^2=25$: pusat $(2,-1)$ dan jari-jari $5$. Perhatikan tandanya: $y+1=y-(-1)$, jadi pusatnya berkoordinat $b=-1$.\n\nTitik merah $(6,2)$ ada pada lingkaran: $(6-2)^2+(2+1)^2=16+9=25$ ✓. Ia berada di ujung sebuah jari-jari.',
+            'A circle is all points at the distance $r$ from the center $(a,b)$. By Pythagoras, the point $(x,y)$ is on it when\n\n$$(x-a)^2+(y-b)^2=r^2$$\n\nThe picture shows $(x-2)^2+(y+1)^2=25$: center $(2,-1)$ and radius $5$. Notice the signs: $y+1=y-(-1)$, so the center has $b=-1$.\n\nThe orange point $(6,2)$ is on the circle: $(6-2)^2+(2+1)^2=16+9=25$ ✓. It is at the end of a radius.',
+            'Lingkaran adalah semua titik yang berjarak $r$ dari pusat $(a,b)$. Dengan Pythagoras, titik $(x,y)$ ada padanya bila\n\n$$(x-a)^2+(y-b)^2=r^2$$\n\nGambar menunjukkan $(x-2)^2+(y+1)^2=25$: pusat $(2,-1)$ dan jari-jari $5$. Perhatikan tandanya: $y+1=y-(-1)$, jadi pusatnya berkoordinat $b=-1$.\n\nTitik oranye $(6,2)$ ada pada lingkaran: $(6-2)^2+(2+1)^2=16+9=25$ ✓. Ia berada di ujung sebuah jari-jari.',
           ),
           figure: {
             ...center2(),

@@ -1336,7 +1336,7 @@ export const module5: Module = {
               title: L('Watch Out!: Mixing Units', 'Awas, Jebakan!: Satuan yang Dicampur'),
               body: L(
                 '| Wrong | Right |\n| --- | --- |\n| ❌ 2 l = 200 ml | From l to ml is three steps down, so 2 l = 2,000 ml. |\n| ❌ 3 l ÷ 250 ml = 3 ÷ 250 | The units must match first: 3,000 ml ÷ 250 ml = 12. |\n| ❌ 4 l + 300 ml = 4 + 300 = 304 | Change the liters first: 4,000 ml + 300 ml = 4,300 ml. |',
-                '| Salah | Benar |\n| --- | --- |\n| ❌ 2 l = 200 ml | Dari l ke ml ada tiga anak tangga turun, jadi 2 l = 2.000 ml. |\n| ❌ 3 l ÷ 250 ml = 3 ÷ 250 | Satuannya harus sama dulu: 3.000 ml ÷ 250 ml = 12. |\n| ❌ 4 l + 300 ml = 4 + 300 = 304 | Ubah dulu literannya: 4.000 ml + 300 ml = 4.300 ml. |',
+                '| Salah | Benar |\n| --- | --- |\n| ❌ 2 l = 200 ml | Dari l ke ml ada tiga anak tangga turun, jadi 2 l = 2.000 ml. |\n| ❌ 3 l ÷ 250 ml = 3 ÷ 250 | Satuannya harus sama dulu: 3.000 ml ÷ 250 ml = 12. |\n| ❌ 4 l + 300 ml = 4 + 300 = 304 | Ubah dulu liternya: 4.000 ml + 300 ml = 4.300 ml. |',
               ),
             },
             {
@@ -1524,7 +1524,7 @@ export const module5: Module = {
           ),
           L(
             'For the last task, divide 2,000 by what the jug holds. The pitcher must not overflow, so a part of a jug does not count.',
-            'Untuk soal terakhir, bagi 2.000 dengan isi gelas ukur. Teko tidak boleh meluap, jadi sebagian gelas tidak dihitung.',
+            'Untuk soal terakhir, bagi 2.000 dengan isi gelas ukur. Teko tidak boleh meluap, jadi tuangan yang tidak muat penuh tidak dihitung.',
           ),
         ],
         xp: 50,

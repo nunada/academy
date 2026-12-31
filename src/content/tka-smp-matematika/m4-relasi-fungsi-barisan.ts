@@ -161,7 +161,7 @@ export const module4: Module = {
               id: 'q1',
               prompt: L(
                 'The arrow diagram shows the relation "is one less than" from $A$ to $B$. What is the range?',
-                'Diagram panah menunjukkan relasi "satu kurangnya dari" dari $A$ ke $B$. Berapa daerah hasilnya?',
+                'Diagram panah menunjukkan relasi "satu kurangnya dari" dari $A$ ke $B$. Manakah daerah hasilnya?',
               ),
               figure: {
                 ...arrowDiagram({
@@ -274,8 +274,8 @@ export const module4: Module = {
               ],
               answer: [0, 1],
               explain: L(
-                'The first two sets never use the same first number twice, so each input has one output. The other two sets use a first number twice with different second numbers (2 with 1 and 2, and 1 with 4 and 6).',
-                'Dua himpunan pertama tidak pernah memakai bilangan pertama yang sama dua kali, jadi setiap input punya satu output. Dua himpunan lainnya memakai satu bilangan pertama dua kali dengan bilangan kedua berbeda (2 dengan 1 dan 2, serta 1 dengan 4 dan 6).',
+                'In a function each first number has only one second number. Two of the sets break this: one uses 2 with both 1 and 2, and one uses 1 with both 4 and 6. The other two sets never use the same first number twice.',
+                'Pada fungsi, setiap bilangan pertama hanya punya satu bilangan kedua. Dua himpunan melanggarnya: yang satu memakai 2 dengan 1 dan 2, dan yang satu lagi memakai 1 dengan 4 dan 6. Dua himpunan lainnya tidak pernah memakai bilangan pertama yang sama dua kali.',
               ),
               hint: L(
                 'List the first number of every pair. A set is a function only if no first number repeats with a different second number.',
@@ -378,7 +378,7 @@ export const module4: Module = {
               title: L('Watch Out!: f(x) Is Not f Times x', 'Awas, Jebakan!: f(x) Bukan f Dikali x'),
               body: L(
                 'Be careful with these common mistakes.\n\n| Wrong | Right |\n|---|---|\n| ❌ $f(x)$ means $f\\times x$, so $f(4)=f\\times4$ | $f(x)$ is the name of the output. $f(4)=2\\times4+3=11$ |\n| ❌ $f(-2)=2-2+3=3$ (the multiplication was lost) | $f(-2)=2\\times(-2)+3=-1$ (use brackets for a negative input) |\n| ❌ $f(x)=13$, so $x=13$ | $f(x)=13$ means the OUTPUT is 13. Solve $2x+3=13$: $x=5$ |',
-                'Hati-hati dengan kesalahan yang sering terjadi ini.\n\n| Salah | Benar |\n|---|---|\n| ❌ $f(x)$ berarti $f\\times x$, jadi $f(4)=f\\times4$ | $f(x)$ adalah nama output. $f(4)=2\\times4+3=11$ |\n| ❌ $f(-2)=2-2+3=3$ (perkaliannya hilang) | $f(-2)=2\\times(-2)+3=-1$ (pakai tanda kurung untuk input negatif) |\n| ❌ $f(x)=13$, jadi $x=13$ | $f(x)=13$ berarti KELUARANNYA 13. Selesaikan $2x+3=13$: $x=5$ |',
+                'Hati-hati dengan kesalahan yang sering terjadi ini.\n\n| Salah | Benar |\n|---|---|\n| ❌ $f(x)$ berarti $f\\times x$, jadi $f(4)=f\\times4$ | $f(x)$ adalah nama output. $f(4)=2\\times4+3=11$ |\n| ❌ $f(-2)=2-2+3=3$ (perkaliannya hilang) | $f(-2)=2\\times(-2)+3=-1$ (pakai tanda kurung untuk input negatif) |\n| ❌ $f(x)=13$, jadi $x=13$ | $f(x)=13$ berarti OUTPUT-nya 13. Selesaikan $2x+3=13$: $x=5$ |',
               ),
             },
             {

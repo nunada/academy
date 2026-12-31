@@ -393,8 +393,8 @@ export const module1: Module = {
               kind: 'math',
               id: 'm1',
               prompt: {
-                en: 'A school library cost two million, ninety thousand, five hundred rupiah to build. Written with digits, how many rupiah is that? Type it without dots or commas.',
-                id: 'Perpustakaan sekolah dibangun dengan biaya dua juta sembilan puluh ribu lima ratus rupiah. Jika ditulis dengan angka, berapa rupiah biayanya? Ketik tanpa titik atau koma.',
+                en: 'A bookshelf for the school library cost two million, ninety thousand, five hundred rupiah. Written with digits, how many rupiah is that? Type it without dots or commas.',
+                id: 'Sebuah rak buku untuk perpustakaan sekolah berharga dua juta sembilan puluh ribu lima ratus rupiah. Jika ditulis dengan angka, berapa rupiah harganya? Ketik tanpa titik atau koma.',
               },
               blanks: [{ answer: 2090500, label: '\\text{Rp}' }],
               hints: [
@@ -517,8 +517,8 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: {
-                en: 'The orange dot is further to the right, so 6,507 is bigger and $6\\,057 < 6\\,507$. The hundreds digits decide: 0 is less than 5. The last line is wrong because 48,900 has more digits.',
-                id: 'Titik oranye lebih ke kanan, jadi 6.507 lebih besar dan $6\\,057 < 6\\,507$. Angka ratusannya yang menentukan: 0 lebih kecil dari 5. Baris terakhir salah karena 48.900 punya lebih banyak angka.',
+                en: 'The orange dot is further to the right, so 6,507 is bigger and $6\\,057 < 6\\,507$. The hundreds digits decide: 0 is less than 5. $48\\,900 < 9\\,999$ is wrong because 48,900 has more digits.',
+                id: 'Titik oranye lebih ke kanan, jadi 6.507 lebih besar dan $6\\,057 < 6\\,507$. Angka ratusannya yang menentukan: 0 lebih kecil dari 5. $48\\,900 < 9\\,999$ salah karena 48.900 punya lebih banyak angka.',
               },
               hint: {
                 en: 'Which dot is more to the right? Or compare digit by digit from the left and stop at the first difference.',
@@ -794,7 +794,7 @@ export const module1: Module = {
               title: { en: 'Look Closely: Quick Tricks in Your Head', id: 'Ayo Amati: Cara Cepat di Kepala' },
               body: {
                 en: 'You do not always need columns. When a number is close to a round number, change the numbers first.\n\n| Trick | Example | Why it works |\n| --- | --- | --- |\n| Round, then adjust | 498 + 367 = 500 + 367 − 2 = 865 | 498 is 2 less than 500, so take 2 away at the end. |\n| Make a round number | 396 + 278 = 400 + 274 = 674 | Move 4 from one number to the other. The total stays the same. |\n| Count up | 5,000 − 3,860: 3,860 + 140 = 4,000, then 4,000 + 1,000 = 5,000, so the answer is 140 + 1,000 = 1,140 | A subtraction is the gap between two numbers. |\n\nThe number line shows the third trick: two jumps from 3,860 up to 5,000.',
-                id: 'Kamu tidak selalu perlu bersusun. Jika sebuah bilangan dekat dengan bilangan bulat, ubah dulu bilangannya.\n\n| Cara | Contoh | Mengapa berhasil |\n| --- | --- | --- |\n| Bulatkan, lalu sesuaikan | 498 + 367 = 500 + 367 − 2 = 865 | 498 kurang 2 dari 500, jadi kurangi 2 di akhir. |\n| Buat bilangan bulat | 396 + 278 = 400 + 274 = 674 | Pindahkan 4 dari satu bilangan ke bilangan lain. Jumlahnya tetap sama. |\n| Hitung maju | 5.000 − 3.860: 3.860 + 140 = 4.000, lalu 4.000 + 1.000 = 5.000, jadi jawabannya 140 + 1.000 = 1.140 | Pengurangan adalah jarak antara dua bilangan. |\n\nGaris bilangan menunjukkan cara ketiga: dua lompatan dari 3.860 naik ke 5.000.',
+                id: 'Kamu tidak selalu perlu bersusun. Jika sebuah bilangan dekat dengan bilangan ratusan, ubah dulu bilangannya.\n\n| Cara | Contoh | Mengapa berhasil |\n| --- | --- | --- |\n| Bulatkan, lalu sesuaikan | 498 + 367 = 500 + 367 − 2 = 865 | 498 kurang 2 dari 500, jadi kurangi 2 di akhir. |\n| Buat ratusan utuh | 396 + 278 = 400 + 274 = 674 | Pindahkan 4 dari satu bilangan ke bilangan lain. Jumlahnya tetap sama. |\n| Hitung maju | 5.000 − 3.860: 3.860 + 140 = 4.000, lalu 4.000 + 1.000 = 5.000, jadi jawabannya 140 + 1.000 = 1.140 | Pengurangan adalah jarak antara dua bilangan. |\n\nGaris bilangan menunjukkan cara ketiga: dua lompatan dari 3.860 naik ke 5.000.',
               },
               figure: {
                 ...numberLine({

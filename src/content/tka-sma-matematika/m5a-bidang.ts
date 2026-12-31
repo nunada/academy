@@ -350,8 +350,8 @@ export const m5s1: Submodule = {
           ],
           answer: [0, 1],
           explain: L(
-            'The first two are circle theorems. A tangent is perpendicular, not parallel, to the radius. And opposite angles of a cyclic quadrilateral add up to $180^{\\circ}$; they are equal only in a rectangle or square.',
-            'Dua yang pertama adalah teorema lingkaran. Garis singgung tegak lurus, bukan sejajar, dengan jari-jari. Dan sudut berhadapan segi empat tali busur berjumlah $180^{\\circ}$; keduanya sama besar hanya pada persegi panjang atau persegi.',
+            'The angle in a semicircle and the central angle rule are circle theorems. A tangent is perpendicular, not parallel, to the radius. And opposite angles of a cyclic quadrilateral add up to $180^{\\circ}$; they are equal only when each of them is $90^{\\circ}$.',
+            'Aturan sudut pada setengah lingkaran dan aturan sudut pusat adalah teorema lingkaran. Garis singgung tegak lurus, bukan sejajar, dengan jari-jari. Dan sudut berhadapan segi empat tali busur berjumlah $180^{\\circ}$; keduanya sama besar hanya bila masing-masing $90^{\\circ}$.',
           ),
           hint: L(
             'Recall the rules for the semicircle, the central angle, the tangent and the cyclic quadrilateral.',
@@ -430,8 +430,8 @@ export const m5s1: Submodule = {
       },
       {
         prompt: L(
-          'A rectangle is 12 cm long and 16 cm wide. How long is its diagonal, in centimeters?',
-          'Sebuah persegi panjang panjangnya 12 cm dan lebarnya 16 cm. Berapa panjang diagonalnya, dalam sentimeter?',
+          'A rectangle is 16 cm long and 12 cm wide. How long is its diagonal, in centimeters?',
+          'Sebuah persegi panjang panjangnya 16 cm dan lebarnya 12 cm. Berapa panjang diagonalnya, dalam sentimeter?',
         ),
         figure: {
           ...shape({

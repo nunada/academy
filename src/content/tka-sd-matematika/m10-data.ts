@@ -744,7 +744,7 @@ export const module10: Module = {
               answer: 0,
               explain: L(
                 'The most was 50 kg, and $50 \\times 5\\,000 = 250\\,000$. Rp50,000 treats every kilogram as Rp1,000, Rp100,000 is for the day with the least (20 kg), and Rp700,000 is for all four days (140 kg).',
-                'Paling banyak adalah 50 kg, dan $50 \\times 5\\,000 = 250\\,000$. Rp50.000 menganggap setiap kilogram Rp1.000, Rp100.000 untuk hari dengan jual paling sedikit (20 kg), dan Rp700.000 untuk keempat hari (140 kg).',
+                'Paling banyak adalah 50 kg, dan $50 \\times 5\\,000 = 250\\,000$. Rp50.000 menganggap setiap kilogram Rp1.000, Rp100.000 untuk hari dengan penjualan paling sedikit (20 kg), dan Rp700.000 untuk keempat hari (140 kg).',
               ),
               hint: L(
                 'First find the day with the tallest bar. Then use the price per kilogram.',

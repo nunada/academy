@@ -366,8 +366,8 @@ export const module1: Module = {
               ],
               answer: 0,
               explain: L(
-                'Each step is $\\frac{1}{4}$, and the dot is 5 steps from 0, so it shows $\\frac{5}{4}=1.25$. The fraction $\\frac{4}{5}$ is turned upside down, and 1.5 or 1.2 are guesses that are not on the quarter marks.',
-                'Setiap langkah adalah $\\frac{1}{4}$, dan titik berjarak 5 langkah dari 0, jadi menunjukkan $\\frac{5}{4}=1{,}25$. Pecahan $\\frac{4}{5}$ terbalik, sedangkan 1,5 atau 1,2 hanyalah tebakan yang tidak ada pada tanda seperempat.',
+                'Each step is $\\frac{1}{4}$, and the dot is 5 steps from 0, so it shows $\\frac{5}{4}=1.25$. The fraction $\\frac{4}{5}$ is turned upside down, 1.5 is one step too far ($\\frac{6}{4}$), and 1.2 is not on a mark.',
+                'Setiap langkah adalah $\\frac{1}{4}$, dan titik berjarak 5 langkah dari 0, jadi menunjukkan $\\frac{5}{4}=1{,}25$. Pecahan $\\frac{4}{5}$ terbalik, 1,5 kelebihan satu langkah ($\\frac{6}{4}$), dan 1,2 tidak berada pada tanda mana pun.',
               ),
               hint: L(
                 'Count the small steps from 0 to the dot. What fraction of 1 is one small step?',

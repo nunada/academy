@@ -354,7 +354,7 @@ export const module3: Module = {
                 ]),
                 caption: L(
                   'Cut into twelfths, the two fractions can be compared piece by piece.',
-                  'Setelah dipotong menjadi seperduabelas, kedua pecahan bisa dibandingkan potong demi potong.',
+                  'Setelah dipotong menjadi seperdua belas, kedua pecahan bisa dibandingkan potong demi potong.',
                 ),
               },
             },
@@ -386,7 +386,7 @@ export const module3: Module = {
                     { at: 3 / 4, label: '3/4', color: 'result' },
                   ],
                 }),
-                caption: L('A number line from 0 to 1 cut into twelfths.', 'Garis bilangan dari 0 sampai 1 yang dibagi menjadi seperduabelas.'),
+                caption: L('A number line from 0 to 1 cut into twelfths.', 'Garis bilangan dari 0 sampai 1 yang dibagi menjadi seperdua belas.'),
               },
               options: [
                 L('$\\frac{2}{3}<\\frac{3}{4}$, because the green dot is to the left of the red dot', '$\\frac{2}{3}<\\frac{3}{4}$, karena titik hijau ada di kiri titik merah'),
@@ -949,7 +949,7 @@ export const module3: Module = {
               title: L('Step by Step: Adding with Different Denominators', 'Contoh Bertahap: Menjumlah dengan Penyebut Berbeda'),
               body: L(
                 'Let us add $\\frac{2}{3}+\\frac{3}{4}$.\n\n1. Step 1: Find the LCM of 3 and 4. It is 12.\n2. Step 2: Change $\\frac{2}{3}$ into twelfths. Since $12\\div3=4$: $\\frac{2\\times4}{3\\times4}=\\frac{8}{12}$.\n3. Step 3: Change $\\frac{3}{4}$ into twelfths. Since $12\\div4=3$: $\\frac{3\\times3}{4\\times3}=\\frac{9}{12}$.\n4. Step 4: Add the numerators: $\\frac{8}{12}+\\frac{9}{12}=\\frac{17}{12}$.\n5. Step 5: Change to a mixed number: $17\\div12=1$ remainder 5, so the answer is $1\\frac{5}{12}$.\n\n**Remember:**\n\n- Same size pieces first (LCM), then add or subtract the numerators.\n- Finish by simplifying, or changing to a mixed number.',
-                'Mari kita jumlahkan $\\frac{2}{3}+\\frac{3}{4}$.\n\n1. Langkah 1: Cari KPK dari 3 dan 4. Hasilnya 12.\n2. Langkah 2: Ubah $\\frac{2}{3}$ menjadi seperduabelas. Karena $12\\div3=4$: $\\frac{2\\times4}{3\\times4}=\\frac{8}{12}$.\n3. Langkah 3: Ubah $\\frac{3}{4}$ menjadi seperduabelas. Karena $12\\div4=3$: $\\frac{3\\times3}{4\\times3}=\\frac{9}{12}$.\n4. Langkah 4: Jumlahkan pembilangnya: $\\frac{8}{12}+\\frac{9}{12}=\\frac{17}{12}$.\n5. Langkah 5: Ubah ke pecahan campuran: $17\\div12=1$ sisa 5, jadi jawabannya $1\\frac{5}{12}$.\n\n**Ingat:**\n\n- Samakan ukuran potongan dulu (KPK), baru jumlahkan atau kurangkan pembilangnya.\n- Akhiri dengan menyederhanakan, atau mengubah ke pecahan campuran.',
+                'Mari kita jumlahkan $\\frac{2}{3}+\\frac{3}{4}$.\n\n1. Langkah 1: Cari KPK dari 3 dan 4. Hasilnya 12.\n2. Langkah 2: Ubah $\\frac{2}{3}$ menjadi seperdua belas. Karena $12\\div3=4$: $\\frac{2\\times4}{3\\times4}=\\frac{8}{12}$.\n3. Langkah 3: Ubah $\\frac{3}{4}$ menjadi seperdua belas. Karena $12\\div4=3$: $\\frac{3\\times3}{4\\times3}=\\frac{9}{12}$.\n4. Langkah 4: Jumlahkan pembilangnya: $\\frac{8}{12}+\\frac{9}{12}=\\frac{17}{12}$.\n5. Langkah 5: Ubah ke pecahan campuran: $17\\div12=1$ sisa 5, jadi jawabannya $1\\frac{5}{12}$.\n\n**Ingat:**\n\n- Samakan ukuran potongan dulu (KPK), baru jumlahkan atau kurangkan pembilangnya.\n- Akhiri dengan menyederhanakan, atau mengubah ke pecahan campuran.',
               ),
               figure: {
                 ...fractionBars([
@@ -958,7 +958,7 @@ export const module3: Module = {
                   { parts: 12, shaded: 8, label: '8/12' },
                   { parts: 12, shaded: 9, label: '9/12' },
                 ]),
-                caption: L('In twelfths, the pieces of both fractions are the same size.', 'Dalam seperduabelas, potongan kedua pecahan sama besar.'),
+                caption: L('In twelfths, the pieces of both fractions are the same size.', 'Dalam seperdua belas, potongan kedua pecahan sama besar.'),
               },
             },
             {
@@ -1049,7 +1049,7 @@ export const module3: Module = {
                   { parts: 12, shaded: 9, label: '3/4' },
                   { parts: 12, shaded: 4, label: '1/3' },
                 ]),
-                caption: L('Both amounts drawn in twelfths.', 'Kedua jumlah digambar dalam seperduabelas.'),
+                caption: L('Both amounts drawn in twelfths.', 'Kedua jumlah digambar dalam seperdua belas.'),
               },
               options: [
                 L('$\\frac{5}{12}$', '$\\frac{5}{12}$'),
@@ -1557,7 +1557,7 @@ export const module3: Module = {
                 ...cutBar(4, 3, 3, ['3/4', '3/12']),
                 caption: L(
                   'The gray $\\frac{3}{4}$ is cut into 3 equal shares of 3 twelfths each, and 3 twelfths is the same as $\\frac{1}{4}$.',
-                  '$\\frac{3}{4}$ yang abu-abu dipotong menjadi 3 bagian sama besar, masing-masing 3 seperduabelas, dan 3 seperduabelas sama dengan $\\frac{1}{4}$.',
+                  '$\\frac{3}{4}$ yang abu-abu dipotong menjadi 3 bagian sama besar, masing-masing 3 seperdua belas, dan 3 seperdua belas sama dengan $\\frac{1}{4}$.',
                 ),
               },
             },

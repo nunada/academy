@@ -216,8 +216,8 @@ export const m7s1: Submodule = {
           id: 'c3',
           title: L('Step by Step: Limits at Infinity', 'Contoh Bertahap: Limit di Tak Hingga'),
           body: L(
-            'For $x\\to\\infty$ in a fraction of polynomials, **divide top and bottom by the highest power** of $x$:\n\n$$\\lim_{x\\to\\infty}\\frac{3x^2+x}{2x^2-5}=\\lim_{x\\to\\infty}\\frac{3+\\frac1x}{2-\\frac{5}{x^2}}=\\frac32$$\n\nThe rule: equal degrees give the ratio of leading coefficients; a smaller degree on top gives $0$; a larger degree on top gives no limit.\n\nFor a **difference of roots**, use the conjugate:\n\n$$\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+4x}-x\\right)=\\lim\\frac{4x}{\\sqrt{x^2+4x}+x}=\\lim\\frac{4}{\\sqrt{1+\\frac4x}+1}=\\frac{4}{2}=2$$',
-            'Untuk $x\\to\\infty$ pada pecahan polinomial, **bagi pembilang dan penyebut dengan pangkat tertinggi** $x$:\n\n$$\\lim_{x\\to\\infty}\\frac{3x^2+x}{2x^2-5}=\\lim_{x\\to\\infty}\\frac{3+\\frac1x}{2-\\frac{5}{x^2}}=\\frac32$$\n\nAturannya: derajat sama memberi perbandingan koefisien utama; derajat pembilang lebih kecil memberi $0$; derajat pembilang lebih besar tidak punya limit.\n\nUntuk **selisih akar**, pakai sekawan:\n\n$$\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+4x}-x\\right)=\\lim\\frac{4x}{\\sqrt{x^2+4x}+x}=\\lim\\frac{4}{\\sqrt{1+\\frac4x}+1}=\\frac{4}{2}=2$$',
+            'For $x\\to\\infty$ in a fraction of polynomials, **divide top and bottom by the highest power** of $x$:\n\n$$\\lim_{x\\to\\infty}\\frac{3x^2+x}{2x^2-5}=\\lim_{x\\to\\infty}\\frac{3+\\frac1x}{2-\\frac{5}{x^2}}=\\frac32$$\n\nThe rule: equal degrees give the ratio of leading coefficients; a smaller degree on top gives $0$; with a larger degree on top the values grow without bound, so there is no finite limit.\n\nFor a **difference of roots**, use the conjugate:\n\n$$\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+4x}-x\\right)=\\lim\\frac{4x}{\\sqrt{x^2+4x}+x}=\\lim\\frac{4}{\\sqrt{1+\\frac4x}+1}=\\frac{4}{2}=2$$',
+            'Untuk $x\\to\\infty$ pada pecahan polinomial, **bagi pembilang dan penyebut dengan pangkat tertinggi** $x$:\n\n$$\\lim_{x\\to\\infty}\\frac{3x^2+x}{2x^2-5}=\\lim_{x\\to\\infty}\\frac{3+\\frac1x}{2-\\frac{5}{x^2}}=\\frac32$$\n\nAturannya: derajat sama memberi perbandingan koefisien utama; derajat pembilang lebih kecil memberi $0$; derajat pembilang lebih besar membuat nilainya membesar tanpa batas, jadi tidak ada limit yang berhingga.\n\nUntuk **selisih akar**, pakai sekawan:\n\n$$\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+4x}-x\\right)=\\lim\\frac{4x}{\\sqrt{x^2+4x}+x}=\\lim\\frac{4}{\\sqrt{1+\\frac4x}+1}=\\frac{4}{2}=2$$',
           ),
         },
         {
@@ -234,8 +234,8 @@ export const m7s1: Submodule = {
           options: ['6', '0', '3', '9', '\\infty'].map((s) => L(`$${s}$`, `$${s}$`)),
           answer: 0,
           explain: L(
-            'Factor: $\\frac{(x-3)(x+3)}{x-3}=x+3\\to6$. The substitution $\\frac00$ is not the answer ($0$), and the hole sits at height $6$, as the picture shows.',
-            'Faktorkan: $\\frac{(x-3)(x+3)}{x-3}=x+3\\to6$. Substitusi $\\frac00$ bukan jawabannya ($0$), dan lubang berada di tinggi $6$, seperti pada gambar.',
+            'Factor: $\\frac{(x-3)(x+3)}{x-3}=x+3\\to6$. Substituting gives $\\frac00$, which does not mean $0$. The hole sits at height $6$, as the picture shows.',
+            'Faktorkan: $\\frac{(x-3)(x+3)}{x-3}=x+3\\to6$. Substitusi memberi $\\frac00$, yang tidak berarti $0$. Lubangnya berada di tinggi $6$, seperti pada gambar.',
           ),
           hint: L('Factor the top and cancel $x-3$, or read the height of the hole.', 'Faktorkan pembilang dan coret $x-3$, atau baca tinggi lubang.'),
         },
@@ -261,8 +261,8 @@ export const m7s1: Submodule = {
           ],
           answer: [0, 1],
           explain: L(
-            '$\\frac{(x-2)(x+2)}{x-2}\\to4$ and the ratio of the leading coefficients is $\\frac32$. The third limit is $\\frac16$ by the conjugate. In the fourth, the larger degree is in the denominator, so the limit is $0$.',
-            '$\\frac{(x-2)(x+2)}{x-2}\\to4$ dan perbandingan koefisien utama adalah $\\frac32$. Limit ketiga adalah $\\frac16$ dengan sekawan. Pada yang keempat, derajat yang lebih besar ada di penyebut, jadi limitnya $0$.',
+            '$\\frac{(x-2)(x+2)}{x-2}\\to4$ and the ratio of the leading coefficients is $\\frac32$. The limit with $\\sqrt{x+9}$ is $\\frac16$ by the conjugate. In $\\frac{5x+1}{x^2+1}$ the larger degree is in the denominator, so the limit is $0$.',
+            '$\\frac{(x-2)(x+2)}{x-2}\\to4$ dan perbandingan koefisien utama adalah $\\frac32$. Limit dengan $\\sqrt{x+9}$ adalah $\\frac16$ dengan sekawan. Pada $\\frac{5x+1}{x^2+1}$, derajat yang lebih besar ada di penyebut, jadi limitnya $0$.',
           ),
           hint: L('For infinity, compare the degrees of top and bottom.', 'Untuk tak hingga, bandingkan derajat pembilang dan penyebut.'),
         },
@@ -332,8 +332,8 @@ export const m7s1: Submodule = {
           id: 'c2',
           title: L('Step by Step: More Forms', 'Contoh Bertahap: Bentuk Lain'),
           body: L(
-            'Rewrite each limit so that the key limit appears:\n\n- $\\lim_{x\\to0}\\frac{\\sin ax}{bx}=\\frac ab$ and $\\lim_{x\\to0}\\frac{\\tan ax}{bx}=\\frac ab$.\n- $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12$, because $1-\\cos x=2\\sin^2\\frac x2$.\n\nExamples:\n\n1. Step 1: $\\lim_{x\\to0}\\frac{\\tan2x}{x}=2$.\n2. Step 2: $\\lim_{x\\to0}\\frac{1-\\cos2x}{x^2}$: use $1-\\cos2x=2\\sin^2x$, so the limit is $2\\left(\\frac{\\sin x}{x}\\right)^2\\to2$.\n3. Step 3: $\\lim_{x\\to0}\\frac{\\sin5x}{\\sin2x}=\\frac{5x}{2x}=\\frac52$.',
-            'Tulis ulang tiap limit agar limit kunci muncul:\n\n- $\\lim_{x\\to0}\\frac{\\sin ax}{bx}=\\frac ab$ dan $\\lim_{x\\to0}\\frac{\\tan ax}{bx}=\\frac ab$.\n- $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12$, karena $1-\\cos x=2\\sin^2\\frac x2$.\n\nContoh:\n\n1. Langkah 1: $\\lim_{x\\to0}\\frac{\\tan2x}{x}=2$.\n2. Langkah 2: $\\lim_{x\\to0}\\frac{1-\\cos2x}{x^2}$: pakai $1-\\cos2x=2\\sin^2x$, jadi limitnya $2\\left(\\frac{\\sin x}{x}\\right)^2\\to2$.\n3. Langkah 3: $\\lim_{x\\to0}\\frac{\\sin5x}{\\sin2x}=\\frac{5x}{2x}=\\frac52$.',
+            'Rewrite each limit so that the key limit appears:\n\n- $\\lim_{x\\to0}\\frac{\\sin ax}{bx}=\\frac ab$ and $\\lim_{x\\to0}\\frac{\\tan ax}{bx}=\\frac ab$.\n- $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12$, because $1-\\cos x=2\\sin^2\\frac x2$.\n\nExamples:\n\n1. Step 1: $\\lim_{x\\to0}\\frac{\\tan2x}{x}=2$.\n2. Step 2: $\\lim_{x\\to0}\\frac{1-\\cos2x}{x^2}$: use $1-\\cos2x=2\\sin^2x$, so the limit is $2\\left(\\frac{\\sin x}{x}\\right)^2\\to2$.\n3. Step 3: $\\lim_{x\\to0}\\frac{\\sin5x}{\\sin2x}=\\lim_{x\\to0}\\frac52\\cdot\\frac{\\sin5x}{5x}\\cdot\\frac{2x}{\\sin2x}=\\frac52$.',
+            'Tulis ulang tiap limit agar limit kunci muncul:\n\n- $\\lim_{x\\to0}\\frac{\\sin ax}{bx}=\\frac ab$ dan $\\lim_{x\\to0}\\frac{\\tan ax}{bx}=\\frac ab$.\n- $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12$, karena $1-\\cos x=2\\sin^2\\frac x2$.\n\nContoh:\n\n1. Langkah 1: $\\lim_{x\\to0}\\frac{\\tan2x}{x}=2$.\n2. Langkah 2: $\\lim_{x\\to0}\\frac{1-\\cos2x}{x^2}$: pakai $1-\\cos2x=2\\sin^2x$, jadi limitnya $2\\left(\\frac{\\sin x}{x}\\right)^2\\to2$.\n3. Langkah 3: $\\lim_{x\\to0}\\frac{\\sin5x}{\\sin2x}=\\lim_{x\\to0}\\frac52\\cdot\\frac{\\sin5x}{5x}\\cdot\\frac{2x}{\\sin2x}=\\frac52$.',
           ),
         },
         {
@@ -386,8 +386,8 @@ export const m7s1: Submodule = {
           ],
           answer: [0, 1],
           explain: L(
-            '$\\frac{\\sin2x}{x}=2\\cdot\\frac{\\sin2x}{2x}\\to2$ and $\\frac{\\tan x}{x}=\\frac{\\sin x}{x}\\cdot\\frac{1}{\\cos x}\\to1$. The third limit is $1$, not $0$. In the fourth, $\\frac{1-\\cos x}{x}=\\frac{1-\\cos x}{x^2}\\cdot x\\to\\frac12\\cdot0=0$.',
-            '$\\frac{\\sin2x}{x}=2\\cdot\\frac{\\sin2x}{2x}\\to2$ dan $\\frac{\\tan x}{x}=\\frac{\\sin x}{x}\\cdot\\frac{1}{\\cos x}\\to1$. Limit ketiga adalah $1$, bukan $0$. Pada yang keempat, $\\frac{1-\\cos x}{x}=\\frac{1-\\cos x}{x^2}\\cdot x\\to\\frac12\\cdot0=0$.',
+            '$\\frac{\\sin2x}{x}=2\\cdot\\frac{\\sin2x}{2x}\\to2$ and $\\frac{\\tan x}{x}=\\frac{\\sin x}{x}\\cdot\\frac{1}{\\cos x}\\to1$. The limit of $\\frac{\\sin x}{x}$ is $1$, not $0$. And $\\frac{1-\\cos x}{x}=\\frac{1-\\cos x}{x^2}\\cdot x\\to\\frac12\\cdot0=0$.',
+            '$\\frac{\\sin2x}{x}=2\\cdot\\frac{\\sin2x}{2x}\\to2$ dan $\\frac{\\tan x}{x}=\\frac{\\sin x}{x}\\cdot\\frac{1}{\\cos x}\\to1$. Limit $\\frac{\\sin x}{x}$ adalah $1$, bukan $0$. Dan $\\frac{1-\\cos x}{x}=\\frac{1-\\cos x}{x^2}\\cdot x\\to\\frac12\\cdot0=0$.',
           ),
           hint: L('Rewrite each so that $\\frac{\\sin u}{u}$ appears.', 'Tulis ulang tiap limit agar $\\frac{\\sin u}{u}$ muncul.'),
         },

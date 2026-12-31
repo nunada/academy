@@ -150,7 +150,7 @@ export const m7s2: Submodule = {
           hints: [
             L('First find the volume in cubic centimeters: $\\pi r^2h$.', 'Cari dulu volume dalam sentimeter kubik: $\\pi r^2t$.'),
             L('$V=\\frac{22}{7}\\times50^2\\times140=22\\times2\\,500\\times20=1\\,100\\,000\\ \\text{cm}^3$.', '$V=\\frac{22}{7}\\times50^2\\times140=22\\times2\\,500\\times20=1\\,100\\,000\\ \\text{cm}^3$.'),
-            L('Divide by 1 000 to change to liters.', 'Bagi dengan 1.000 untuk mengubah ke liter.'),
+            L('Divide by 1,000 to change to liters.', 'Bagi dengan 1.000 untuk mengubah ke liter.'),
           ],
           explain: L(
             '$140\\div7=20$, so $V=22\\times2\\,500\\times20=1\\,100\\,000\\ \\text{cm}^3$, which is $1\\,100$ liters.',
@@ -188,8 +188,8 @@ export const m7s2: Submodule = {
           id: 'c2',
           title: L('Step by Step: The Cone', 'Contoh Bertahap: Kerucut'),
           body: L(
-            'A cone is a pyramid with a circular base:\n\n$$V=\\frac{1}{3}\\pi r^2h\\qquad\\text{curved surface}=\\pi rs\\qquad\\text{total}=\\pi r^2+\\pi rs$$\n\nwhere $s$ is the **slant height**, along the side: $s^2=r^2+h^2$.\n\nA cone has $r=3$ and $h=4$ (see the picture).\n\n1. Step 1: Slant height: $s=\\sqrt{3^2+4^2}=5$.\n2. Step 2: Volume: $\\frac{1}{3}\\pi\\times9\\times4=12\\pi$.\n3. Step 3: Curved surface: $\\pi\\times3\\times5=15\\pi$.\n4. Step 4: Total surface: $\\pi\\times9+15\\pi=24\\pi$.\n\n**Watch out:** the volume uses the **height** $h$; the surface uses the **slant height** $s$. They are different.',
-            'Kerucut adalah limas beralas lingkaran:\n\n$$V=\\frac{1}{3}\\pi r^2t\\qquad\\text{selimut}=\\pi rs\\qquad\\text{total}=\\pi r^2+\\pi rs$$\n\ndengan $s$ **garis pelukis** (sisi miring), sepanjang sisi: $s^2=r^2+t^2$.\n\nSebuah kerucut punya $r=3$ dan $t=4$ (lihat gambar).\n\n1. Langkah 1: Garis pelukis: $s=\\sqrt{3^2+4^2}=5$.\n2. Langkah 2: Volume: $\\frac{1}{3}\\pi\\times9\\times4=12\\pi$.\n3. Langkah 3: Selimut: $\\pi\\times3\\times5=15\\pi$.\n4. Langkah 4: Luas permukaan total: $\\pi\\times9+15\\pi=24\\pi$.\n\n**Awas:** volume memakai **tinggi** $t$; luas permukaan memakai **garis pelukis** $s$. Keduanya berbeda.',
+            'A cone is a pyramid with a circular base:\n\n$$V=\\frac{1}{3}\\pi r^2h\\qquad\\text{curved surface}=\\pi rs\\qquad\\text{total}=\\pi r^2+\\pi rs$$\n\nwhere $s$ is the **slant height**, measured along the side from the tip to the edge of the base: $s^2=r^2+h^2$.\n\nA cone has $r=3$ and $h=4$ (see the picture).\n\n1. Step 1: Slant height: $s=\\sqrt{3^2+4^2}=5$.\n2. Step 2: Volume: $\\frac{1}{3}\\pi\\times9\\times4=12\\pi$.\n3. Step 3: Curved surface: $\\pi\\times3\\times5=15\\pi$.\n4. Step 4: Total surface: $\\pi\\times9+15\\pi=24\\pi$.\n\n**Watch out:** the volume uses the **height** $h$; the surface uses the **slant height** $s$. They are different.',
+            'Kerucut adalah limas beralas lingkaran:\n\n$$V=\\frac{1}{3}\\pi r^2t\\qquad\\text{selimut}=\\pi rs\\qquad\\text{total}=\\pi r^2+\\pi rs$$\n\ndengan $s$ **garis pelukis**, yaitu ruas dari puncak ke tepi alas: $s^2=r^2+t^2$.\n\nSebuah kerucut punya $r=3$ dan $t=4$ (lihat gambar).\n\n1. Langkah 1: Garis pelukis: $s=\\sqrt{3^2+4^2}=5$.\n2. Langkah 2: Volume: $\\frac{1}{3}\\pi\\times9\\times4=12\\pi$.\n3. Langkah 3: Selimut: $\\pi\\times3\\times5=15\\pi$.\n4. Langkah 4: Luas permukaan total: $\\pi\\times9+15\\pi=24\\pi$.\n\n**Awas:** volume memakai **tinggi** $t$; luas permukaan memakai **garis pelukis** $s$. Keduanya berbeda.',
           ),
           figure: {
             ...cone2d({ r: 3, h: 4, labels: { r: '3', h: '4', s: '5' } }),

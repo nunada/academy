@@ -312,8 +312,8 @@ export const module3: Module = {
                   'Tanyakan bagian biaya mana yang berubah menurut banyak siswa, dan bagian mana yang hanya dibayar sekali.',
                 ),
                 L(
-                  'Each of the $n$ students pays 15 000, so that part is $15\\,000 \\times n$. The guide fee 30 000 is just added.',
-                  'Setiap dari $n$ siswa membayar 15 000, jadi bagian itu $15\\,000 \\times n$. Biaya pemandu 30 000 tinggal ditambahkan.',
+                  'Each of the $n$ students pays 15,000, so that part is $15\\,000 \\times n$. The guide fee 30,000 is just added.',
+                  'Setiap dari $n$ siswa membayar 15.000, jadi bagian itu $15\\,000 \\times n$. Biaya pemandu 30.000 tinggal ditambahkan.',
                 ),
                 L(
                   'Add the guide fee once to the part that depends on $n$. For 20 students, replace $n$ by 20, multiply first, then add the fee.',
@@ -343,8 +343,8 @@ export const module3: Module = {
               id: 'c1',
               title: L('Look Closely: Three Properties That Make Calculating Easier', 'Ayo Amati: Tiga Sifat yang Memudahkan Hitungan'),
               body: L(
-                'Siti wants $47 \\times 12$ without a calculator. She splits 12 into $10 + 2$: $47 \\times 12 = 47 \\times 10 + 47 \\times 2 = 470 + 94 = 564$. The picture shows the same split as two rectangles.\n\nThree properties of operations make this kind of thinking safe.\n\n| Property | Meaning | With numbers | With letters |\n|---|---|---|---|\n| **Commutative** | the order does not matter | $3 \\times 7 = 7 \\times 3$ | $a + b = b + a$ and $ab = ba$ |\n| **Associative** | the grouping does not matter | $(2 \\times 5) \\times 4 = 2 \\times (5 \\times 4)$ | $(a + b) + c = a + (b + c)$ |\n| **Distributive** | multiply a sum by multiplying each part | $6 \\times 12 = 6 \\times 10 + 6 \\times 2$ | $a(b + c) = ab + ac$ |\n\nThese hold for addition and multiplication. They do **not** hold for subtraction and division: $5 - 3 \\neq 3 - 5$.',
-                'Siti ingin menghitung $47 \\times 12$ tanpa kalkulator. Ia memecah 12 menjadi $10 + 2$: $47 \\times 12 = 47 \\times 10 + 47 \\times 2 = 470 + 94 = 564$. Gambar menunjukkan pemecahan yang sama sebagai dua persegi panjang.\n\nTiga sifat operasi membuat cara berpikir seperti ini aman dipakai.\n\n| Sifat | Artinya | Dengan bilangan | Dengan huruf |\n|---|---|---|---|\n| **Komutatif** | urutan tidak berpengaruh | $3 \\times 7 = 7 \\times 3$ | $a + b = b + a$ dan $ab = ba$ |\n| **Asosiatif** | pengelompokan tidak berpengaruh | $(2 \\times 5) \\times 4 = 2 \\times (5 \\times 4)$ | $(a + b) + c = a + (b + c)$ |\n| **Distributif** | mengalikan jumlah dengan mengalikan tiap bagian | $6 \\times 12 = 6 \\times 10 + 6 \\times 2$ | $a(b + c) = ab + ac$ |\n\nSifat ini berlaku untuk penjumlahan dan perkalian. Sifat ini **tidak** berlaku untuk pengurangan dan pembagian: $5 - 3 \\neq 3 - 5$.',
+                'Siti wants $47 \\times 12$ without a calculator. She splits 12 into $10 + 2$: $47 \\times 12 = 47 \\times 10 + 47 \\times 2 = 470 + 94 = 564$. The picture shows the same split as two rectangles.\n\nThree properties of operations make this kind of thinking safe.\n\n| Property | Meaning | With numbers | With letters |\n|---|---|---|---|\n| **Commutative** | the order does not matter | $3 \\times 7 = 7 \\times 3$ | $a + b = b + a$ and $ab = ba$ |\n| **Associative** | the grouping does not matter | $(2 \\times 5) \\times 4 = 2 \\times (5 \\times 4)$ | $(a + b) + c = a + (b + c)$ |\n| **Distributive** | multiply a sum by multiplying each part | $6 \\times 12 = 6 \\times 10 + 6 \\times 2$ | $a(b + c) = ab + ac$ |\n\nThe commutative and associative properties hold for addition and for multiplication. They do **not** hold for subtraction and division: $5 - 3 \\neq 3 - 5$.',
+                'Siti ingin menghitung $47 \\times 12$ tanpa kalkulator. Ia memecah 12 menjadi $10 + 2$: $47 \\times 12 = 47 \\times 10 + 47 \\times 2 = 470 + 94 = 564$. Gambar menunjukkan pemecahan yang sama sebagai dua persegi panjang.\n\nTiga sifat operasi membuat cara berpikir seperti ini aman dipakai.\n\n| Sifat | Artinya | Dengan bilangan | Dengan huruf |\n|---|---|---|---|\n| **Komutatif** | urutan tidak berpengaruh | $3 \\times 7 = 7 \\times 3$ | $a + b = b + a$ dan $ab = ba$ |\n| **Asosiatif** | pengelompokan tidak berpengaruh | $(2 \\times 5) \\times 4 = 2 \\times (5 \\times 4)$ | $(a + b) + c = a + (b + c)$ |\n| **Distributif** | mengalikan jumlah dengan mengalikan tiap bagian | $6 \\times 12 = 6 \\times 10 + 6 \\times 2$ | $a(b + c) = ab + ac$ |\n\nSifat komutatif dan asosiatif berlaku untuk penjumlahan dan untuk perkalian. Keduanya **tidak** berlaku untuk pengurangan dan pembagian: $5 - 3 \\neq 3 - 5$.',
               ),
               figure: {
                 ...areaModel({
@@ -635,8 +635,8 @@ export const module3: Module = {
               id: 'c3',
               title: L('Step by Step: A Word Problem in 4 Steps', 'Contoh Bertahap: Soal Cerita dalam 4 Langkah'),
               body: L(
-                'A taxi charges a starting fee of Rp8,000 plus Rp3,000 for every kilometer. Siti paid Rp26,000. How far did she ride?\n\n1. Step 1: Understand. The unknown is the distance, so let $k$ be the number of kilometers.\n2. Step 2: Model. Fee plus distance charge equals the total: $8\\,000 + 3\\,000k = 26\\,000$.\n3. Step 3: Solve. Subtract 8 000 from both sides: $3\\,000k = 18\\,000$. Divide both sides by 3 000: $k = 6$.\n4. Step 4: Check in the story: $8\\,000 + 3\\,000 \\times 6 = 26\\,000$. Siti rode 6 km.\n\nThe solution is one point on the number line: the single number that makes the equation true.',
-                'Sebuah taksi menarik biaya awal Rp8.000 ditambah Rp3.000 untuk setiap kilometer. Siti membayar Rp26.000. Berapa jauh ia naik taksi?\n\n1. Langkah 1: Pahami. Yang tidak diketahui adalah jaraknya, jadi misalkan $k$ adalah banyak kilometer.\n2. Langkah 2: Modelkan. Biaya awal ditambah biaya jarak sama dengan totalnya: $8\\,000 + 3\\,000k = 26\\,000$.\n3. Langkah 3: Selesaikan. Kurangi kedua ruas dengan 8 000: $3\\,000k = 18\\,000$. Bagi kedua ruas dengan 3 000: $k = 6$.\n4. Langkah 4: Periksa pada cerita: $8\\,000 + 3\\,000 \\times 6 = 26\\,000$. Siti naik taksi sejauh 6 km.\n\nPenyelesaiannya adalah satu titik pada garis bilangan: satu-satunya bilangan yang membuat persamaan itu benar.',
+                'A taxi charges a starting fee of Rp8,000 plus Rp3,000 for every kilometer. Siti paid Rp26,000. How far did she ride?\n\n1. Step 1: Understand. The unknown is the distance, so let $k$ be the number of kilometers.\n2. Step 2: Model. Fee plus distance charge equals the total: $8\\,000 + 3\\,000k = 26\\,000$.\n3. Step 3: Solve. Subtract 8,000 from both sides: $3\\,000k = 18\\,000$. Divide both sides by 3,000: $k = 6$.\n4. Step 4: Check in the story: $8\\,000 + 3\\,000 \\times 6 = 26\\,000$. Siti rode 6 km.\n\nThe solution is one point on the number line: the single number that makes the equation true.',
+                'Sebuah taksi menarik biaya awal Rp8.000 ditambah Rp3.000 untuk setiap kilometer. Siti membayar Rp26.000. Berapa jauh ia naik taksi?\n\n1. Langkah 1: Pahami. Yang tidak diketahui adalah jaraknya, jadi misalkan $k$ adalah banyak kilometer.\n2. Langkah 2: Modelkan. Biaya awal ditambah biaya jarak sama dengan totalnya: $8\\,000 + 3\\,000k = 26\\,000$.\n3. Langkah 3: Selesaikan. Kurangi kedua ruas dengan 8.000: $3\\,000k = 18\\,000$. Bagi kedua ruas dengan 3.000: $k = 6$.\n4. Langkah 4: Periksa pada cerita: $8\\,000 + 3\\,000 \\times 6 = 26\\,000$. Siti naik taksi sejauh 6 km.\n\nPenyelesaiannya adalah satu titik pada garis bilangan: satu-satunya bilangan yang membuat persamaan itu benar.',
               ),
               figure: {
                 ...numberLine({ from: 0, to: 10, step: 1, marks: [{ at: 6 }] }),
@@ -674,8 +674,8 @@ export const module3: Module = {
               ],
               answer: 0,
               explain: L(
-                'The left side is one box ($x$) plus 5, and the right side is 12. $5x$ would mean five boxes, and the other two options mix up the sides.',
-                'Sisi kiri adalah satu kotak ($x$) ditambah 5, dan sisi kanan adalah 12. $5x$ berarti lima kotak, dan dua pilihan lain menukar isi kedua sisi.',
+                'The left side is one box ($x$) plus 5, and the right side is 12. $5x$ would mean five boxes, $x+12=5$ swaps 5 and 12, and $x=12+5$ puts the 5 on the wrong side.',
+                'Sisi kiri adalah satu kotak ($x$) ditambah 5, dan sisi kanan adalah 12. $5x$ berarti lima kotak, $x+12=5$ menukar 5 dan 12, dan $x=12+5$ menaruh 5 di sisi yang salah.',
               ),
               hint: L(
                 'Write what is on the left pan, then what is on the right pan, with an equals sign between them.',
@@ -764,8 +764,8 @@ export const module3: Module = {
                   'Ani: $20\\,000 + 6\\,000w$. Budi: $50\\,000 - 4\\,000w$. Uang mereka sama, jadi beri tanda sama dengan di antaranya.',
                 ),
                 L(
-                  'Gather $w$ on the left: $10\\,000w = 30\\,000$. Divide by 10 000 for the weeks, then put $w$ back into one side for the money.',
-                  'Kumpulkan $w$ di kiri: $10\\,000w = 30\\,000$. Bagi dengan 10 000 untuk mendapat minggunya, lalu masukkan $w$ ke salah satu ruas untuk mendapat uangnya.',
+                  'Gather $w$ on the left: $10\\,000w = 30\\,000$. Divide by 10,000 for the weeks, then put $w$ back into one side for the money.',
+                  'Kumpulkan $w$ di kiri: $10\\,000w = 30\\,000$. Bagi dengan 10.000 untuk mendapat minggunya, lalu masukkan $w$ ke salah satu ruas untuk mendapat uangnya.',
                 ),
               ],
               explain: L(
@@ -933,12 +933,12 @@ export const module3: Module = {
                   'Total yang ia belanjakan harus paling banyak Rp100.000. Tulis berapa yang ia belanjakan untuk $n$ buku tulis.',
                 ),
                 L(
-                  'The inequality is $35\\,000 + 6\\,000n \\leq 100\\,000$. Subtract 35 000 from both sides.',
-                  'Pertidaksamaannya $35\\,000 + 6\\,000n \\leq 100\\,000$. Kurangi kedua ruas dengan 35 000.',
+                  'The inequality is $35\\,000 + 6\\,000n \\leq 100\\,000$. Subtract 35,000 from both sides.',
+                  'Pertidaksamaannya $35\\,000 + 6\\,000n \\leq 100\\,000$. Kurangi kedua ruas dengan 35.000.',
                 ),
                 L(
-                  '$6\\,000n \\leq 65\\,000$. Divide both sides by 6 000. She cannot buy a part of a notebook, so take the greatest whole number that fits. The money left is 100 000 minus the total spent.',
-                  '$6\\,000n \\leq 65\\,000$. Bagi kedua ruas dengan 6 000. Ia tidak bisa membeli sebagian buku, jadi ambil bilangan bulat terbesar yang memenuhi. Sisa uang adalah 100 000 dikurangi total belanja.',
+                  '$6\\,000n \\leq 65\\,000$. Divide both sides by 6,000. She cannot buy a part of a notebook, so take the greatest whole number that fits. The money left is 100,000 minus the total spent.',
+                  '$6\\,000n \\leq 65\\,000$. Bagi kedua ruas dengan 6.000. Ia tidak bisa membeli sebagian buku, jadi ambil bilangan bulat terbesar yang memenuhi. Sisa uang adalah 100.000 dikurangi total belanja.',
                 ),
               ],
               explain: L(

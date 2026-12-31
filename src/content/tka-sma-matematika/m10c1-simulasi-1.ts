@@ -29,8 +29,8 @@ export const test1: Lesson = {
       options: [L('$\\sqrt{12}$', '$\\sqrt{12}$'), L('$\\frac{22}{7}$', '$\\frac{22}{7}$'), L('$3.14$', '$3{,}14$'), L('$\\sqrt{49}$', '$\\sqrt{49}$'), L('$\\sqrt{0.25}$', '$\\sqrt{0{,}25}$')],
       answer: 0,
       explain: L(
-        '12 is not a perfect square, so $\\sqrt{12}=2\\sqrt{3}$ is irrational. $\\frac{22}{7}$ and $3.14$ are fractions (approximations of $\\pi$, but rational themselves), and $\\sqrt{49}=7$.',
-        '12 bukan kuadrat sempurna, jadi $\\sqrt{12}=2\\sqrt{3}$ irasional. $\\frac{22}{7}$ dan $3{,}14$ adalah pecahan (hampiran $\\pi$, tetapi sendirinya rasional), dan $\\sqrt{49}=7$.',
+        '12 is not a perfect square, so $\\sqrt{12}=2\\sqrt{3}$ is irrational. $\\frac{22}{7}$ and $3.14$ are fractions (approximations of $\\pi$, but rational themselves), $\\sqrt{49}=7$ and $\\sqrt{0.25}=0.5$.',
+        '12 bukan kuadrat sempurna, jadi $\\sqrt{12}=2\\sqrt{3}$ irasional. $\\frac{22}{7}$ dan $3{,}14$ adalah pecahan (hampiran $\\pi$, tetapi keduanya rasional), $\\sqrt{49}=7$, dan $\\sqrt{0{,}25}=0{,}5$.',
       ),
       hint: L(
         'Simplify each root. A number that can be written as a fraction of integers is rational.',
@@ -236,8 +236,8 @@ export const test1: Lesson = {
         L('$14^2=100+2ab$.', '$14^2=100+2ab$.'),
       ],
       explain: L(
-        '$(a+b)^2=196$, so $100+2ab=196$ and $2ab=96$, giving $ab=48$. (The numbers are 6 and 8... check: $6+8=14$ and $36+64=100$ ✓.)',
-        '$(a+b)^2=196$, jadi $100+2ab=196$ dan $2ab=96$, sehingga $ab=48$. (Bilangannya 6 dan 8... periksa: $6+8=14$ dan $36+64=100$ ✓.)',
+        '$(a+b)^2=196$, so $100+2ab=196$ and $2ab=96$, giving $ab=48$. (The numbers are 6 and 8: $6+8=14$ and $36+64=100$ ✓.)',
+        '$(a+b)^2=196$, jadi $100+2ab=196$ dan $2ab=96$, sehingga $ab=48$. (Bilangannya 6 dan 8: $6+8=14$ dan $36+64=100$ ✓.)',
       ),
       solution: ['(a+b)^2=a^2+2ab+b^2', '196=100+2ab \\Rightarrow ab=48'],
     },
@@ -273,7 +273,7 @@ export const test1: Lesson = {
         'A ball is thrown upward from a balcony. Its height in meters after $t$ seconds is $h=-5t^2+20t+25$. After how many seconds does it hit the ground?',
         'Sebuah bola dilempar ke atas dari balkon. Tingginya dalam meter setelah $t$ detik adalah $h=-5t^2+20t+25$. Setelah berapa detik bola menyentuh tanah?',
       ),
-      blanks: [{ label: 't =', answer: 5, after: '\\text{s}' }],
+      blanks: [{ label: 't =', answer: 5, after: L('\\text{s}', '\\text{detik}') }],
       hints: [
         L('The ball is on the ground when $h=0$.', 'Bola berada di tanah saat $h=0$.'),
         L('Divide $-5t^2+20t+25=0$ by $-5$: $t^2-4t-5=0$.', 'Bagi $-5t^2+20t+25=0$ dengan $-5$: $t^2-4t-5=0$.'),

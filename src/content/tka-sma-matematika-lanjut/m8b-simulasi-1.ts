@@ -73,8 +73,8 @@ export const test1: Lesson = {
       options: ['-3', '3', '5', '-5', '1'].map(plain),
       answer: 0,
       explain: L(
-        '$p(2)=8-8+2-5=-3$. The values $3$ and $-5$ come from a slip in a sign, and $-5$ is only the constant term.',
-        '$p(2)=8-8+2-5=-3$. Nilai $3$ dan $-5$ berasal dari salah tanda, dan $-5$ hanya suku konstan.',
+        '$p(2)=8-8+2-5=-3$. The value $3$ has the wrong sign, and $-5$ is only the constant term.',
+        '$p(2)=8-8+2-5=-3$. Nilai $3$ salah tanda, dan $-5$ hanya suku konstan.',
       ),
       hint: L('The remainder on division by $x-2$ is $p(2)$.', 'Sisa pembagian oleh $x-2$ adalah $p(2)$.'),
     },

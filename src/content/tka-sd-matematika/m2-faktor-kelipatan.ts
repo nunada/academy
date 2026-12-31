@@ -975,8 +975,8 @@ export const module2: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: {
-                en: 'The picture shows 12 chocolates and 18 strawberry sweets packed into 3 bags. Ani wants more bags that still hold the same. What is the most bags she can make?',
-                id: 'Gambar menunjukkan 12 cokelat dan 18 permen stroberi dikemas ke dalam 3 kantong. Ani ingin kantong yang lebih banyak dengan isi tetap sama. Paling banyak berapa kantong?',
+                en: 'The picture shows 12 chocolates and 18 strawberry sweets packed into 3 bags. Ani wants to make more bags, and all the bags must still have exactly the same contents. What is the most bags she can make?',
+                id: 'Gambar menunjukkan 12 cokelat dan 18 permen stroberi dikemas ke dalam 3 kantong. Ani ingin membuat lebih banyak kantong, dan isi semua kantong harus tetap sama persis. Paling banyak berapa kantong?',
               },
               figure: {
                 ...bags(3, 4, 6),
@@ -1146,7 +1146,7 @@ export const module2: Module = {
           },
           {
             prompt: {
-              en: 'Bus A leaves the terminal every 15 minutes and bus B every 18 minutes. They leave together at 06.00. After how many minutes do they leave together again?',
+              en: 'Bus A leaves the terminal every 15 minutes and bus B every 18 minutes. They leave together at 06:00. After how many minutes do they leave together again?',
               id: 'Bus A berangkat dari terminal tiap 15 menit dan bus B tiap 18 menit. Keduanya berangkat bersama pukul 06.00. Berapa menit kemudian keduanya berangkat bersama lagi?',
             },
             blanks: [{ answer: 90, after: { en: '\\text{ minutes}', id: '\\text{ menit}' } }],

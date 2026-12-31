@@ -108,8 +108,8 @@ export const m4s1: Submodule = {
           options: [L('$2,5,8,11$', '$2,5,8,11$'), L('$10,7,4,1$', '$10,7,4,1$'), L('$1,2,4,8$', '$1,2,4,8$'), L('$3,6,12,24$', '$3,6,12,24$')],
           answer: [0, 1],
           explain: L(
-            'The differences are all $+3$ and all $-3$. The last two double each time (multiplying, not adding), so they are not arithmetic.',
-            'Bedanya semua $+3$ dan semua $-3$. Dua yang terakhir berlipat dua setiap kali (mengalikan, bukan menambah), jadi bukan aritmetika.',
+            'In $2,5,8,11$ every difference is $+3$, and in $10,7,4,1$ it is $-3$. The other two double each time (multiplying, not adding), so they are not arithmetic.',
+            'Pada $2,5,8,11$ bedanya selalu $+3$, dan pada $10,7,4,1$ selalu $-3$. Dua barisan lainnya berlipat dua setiap kali (mengalikan, bukan menambah), jadi bukan aritmetika.',
           ),
           hint: L(
             'Subtract each term from the next and see whether the answer stays the same.',

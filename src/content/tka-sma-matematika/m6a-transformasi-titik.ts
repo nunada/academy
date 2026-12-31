@@ -118,7 +118,7 @@ export const m6s1: Submodule = {
           answer: 0,
           explain: L(
             'Each point $(x,y)$ goes to $(-x,y)$: $(1,1)\\to(-1,1)$, $(3,1)\\to(-3,1)$, $(1,3)\\to(-1,3)$. A translation by $(-2,0)$ would send $(3,1)$ to $(1,1)$, not $(-3,1)$. The $x$-axis reflection and the half-turn would put the image below the axis.',
-            'Setiap titik $(x,y)$ menjadi $(-x,y)$: $(1,1)\\to(-1,1)$, $(3,1)\\to(-3,1)$, $(1,3)\\to(-1,3)$. Translasi $(-2,0)$ akan memindahkan $(3,1)$ ke $(1,1)$, bukan $(-3,1)$. Refleksi sumbu $x$ dan putaran setengah putaran akan menaruh bayangan di bawah sumbu.',
+            'Setiap titik $(x,y)$ menjadi $(-x,y)$: $(1,1)\\to(-1,1)$, $(3,1)\\to(-3,1)$, $(1,3)\\to(-1,3)$. Translasi $(-2,0)$ akan memindahkan $(3,1)$ ke $(1,1)$, bukan $(-3,1)$. Refleksi sumbu $x$ dan rotasi setengah putaran akan menaruh bayangan di bawah sumbu.',
           ),
           hint: L(
             'Check all the corners, not just one. Compare the signs of the coordinates.',

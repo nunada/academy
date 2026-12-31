@@ -130,8 +130,8 @@ export const m1s1: Submodule = {
           ],
           answer: [0, 2],
           explain: L(
-            'The inner sizes must match: $3=3$ works for the first. The product of square matrices usually depends on the order. For $2\\times3$ times $2\\times3$ the inner sizes are $3$ and $2$, so it does not exist.',
-            'Ukuran dalam harus sama: $3=3$ berlaku untuk yang pertama. Hasil kali matriks persegi biasanya bergantung pada urutan. Untuk $2\\times3$ kali $2\\times3$ ukuran dalamnya $3$ dan $2$, jadi tidak ada.',
+            'The inner sizes must match: for $2\\times3$ times $3\\times4$ we have $3=3$, so $AB$ exists and is $2\\times4$. The product of square matrices usually depends on the order. For $2\\times3$ times $2\\times3$ the inner sizes are $3$ and $2$, so it does not exist.',
+            'Ukuran dalam harus sama: untuk $2\\times3$ kali $3\\times4$ berlaku $3=3$, jadi $AB$ ada dan berukuran $2\\times4$. Hasil kali matriks persegi biasanya bergantung pada urutan. Untuk $2\\times3$ kali $2\\times3$ ukuran dalamnya $3$ dan $2$, jadi tidak ada.',
           ),
           hint: L(
             'Write the two sizes next to each other. The two numbers in the middle must be equal.',

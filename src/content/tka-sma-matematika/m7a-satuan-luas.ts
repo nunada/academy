@@ -34,9 +34,10 @@ export const m7s1: Submodule = {
             ...shape({
               pts: [[0, 0], [5, 0], [5, 5], [0, 5]],
               rights: [0, 1, 2, 3],
-              extra: [txt(2.5, -0.9, '1 m = 100 cm', 'md', 'muted'), txt(2.5, 2.5, '10 000 cm²', 'lg', 'muted')],
+              extra: [txt(2.5, -0.9, '1 m = 100 cm', 'md', 'muted'), txt(2.5, 2.5, '10,000 cm²', 'lg', 'muted')],
             }),
-            caption: L('A square of side 1 m has area 10 000 cm².', 'Persegi bersisi 1 m berluas 10 000 cm².'),
+            labelsId: { '10,000 cm²': '10.000 cm²' },
+            caption: L('A square of side 1 m has area 10,000 cm².', 'Persegi bersisi 1 m berluas 10.000 cm².'),
           },
         },
         {
@@ -157,7 +158,7 @@ export const m7s1: Submodule = {
             'A tap delivers 8 liters of water per minute. How many minutes does it take to fill a tank of volume 2 m$^3$?',
             'Sebuah keran mengalirkan 8 liter air per menit. Berapa menit untuk mengisi tangki bervolume 2 m$^3$?',
           ),
-          blanks: [{ answer: 250, after: '\\text{min}' }],
+          blanks: [{ answer: 250, after: L('\\text{min}', '\\text{menit}') }],
           hints: [
             L('Change the volume to liters first.', 'Ubah volume ke liter dulu.'),
             L('$1\\ \\text{m}^3=1\\,000\\ \\text{L}$, so the tank holds $2\\,000$ liters.', '$1\\ \\text{m}^3=1\\,000\\ \\text{L}$, jadi tangki memuat $2\\,000$ liter.'),
@@ -343,8 +344,8 @@ export const m7s1: Submodule = {
             L('Add the two straight sections: $200+44$.', 'Tambahkan dua bagian lurus: $200+44$.'),
           ],
           explain: L(
-            'Straights: $2\\times100=200$ m. Curves: $2\\pi\\times7=44$ m. One lap is $200+44=244$ m.',
-            'Bagian lurus: $2\\times100=200$ m. Lengkungan: $2\\pi\\times7=44$ m. Satu putaran $200+44=244$ m.',
+            'Straights: $2\\times100=200$ m. Curves: $2\\times\\frac{22}{7}\\times7=44$ m. One lap is $200+44=244$ m.',
+            'Bagian lurus: $2\\times100=200$ m. Lengkungan: $2\\times\\frac{22}{7}\\times7=44$ m. Satu putaran $200+44=244$ m.',
           ),
           solution: ['2\\pi r=2\\times\\frac{22}{7}\\times7=44', '200+44=244'],
         },
@@ -372,7 +373,7 @@ export const m7s1: Submodule = {
     tasks: [
       {
         prompt: L('Change 90 km/h to meters per second.', 'Ubah 90 km/jam menjadi meter per detik.'),
-        blanks: [{ answer: 25, after: '\\text{m/s}' }],
+        blanks: [{ answer: 25, after: L('\\text{m/s}', '\\text{m/detik}') }],
         solution: ['\\frac{90\\times1000}{3600}=25'],
       },
       {
@@ -404,7 +405,7 @@ export const m7s1: Submodule = {
           'A car travels 120 km at 60 km/h, then another 120 km at 40 km/h. What is its average speed over the whole trip, in km/h?',
           'Sebuah mobil menempuh 120 km dengan 60 km/jam, lalu 120 km lagi dengan 40 km/jam. Berapa kecepatan rata-ratanya sepanjang perjalanan, dalam km/jam?',
         ),
-        blanks: [{ answer: 48, after: '\\text{km/h}' }],
+        blanks: [{ answer: 48, after: L('\\text{km/h}', '\\text{km/jam}') }],
         solution: ['t=\\frac{120}{60}+\\frac{120}{40}=2+3=5', '\\frac{240}{5}=48'],
       },
       {
@@ -412,7 +413,7 @@ export const m7s1: Submodule = {
           'A tap delivers 20 liters per minute. How many minutes are needed to fill a tank of 3 m$^3$?',
           'Sebuah keran mengalirkan 20 liter per menit. Berapa menit diperlukan untuk mengisi tangki 3 m$^3$?',
         ),
-        blanks: [{ answer: 150, after: '\\text{min}' }],
+        blanks: [{ answer: 150, after: L('\\text{min}', '\\text{menit}') }],
         solution: ['3\\ \\text{m}^3=3\\,000\\ \\text{L}', '3\\,000\\div20=150'],
       },
     ],

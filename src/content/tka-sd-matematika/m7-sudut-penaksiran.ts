@@ -164,8 +164,8 @@ export const module7: Module = {
               id: 'c1',
               title: L('Look Closely: An Angle Is a Turn', 'Ayo Amati: Sudut Adalah Putaran'),
               body: L(
-                'When you open a door, the door **turns** around its hinge. The wider you open it, the bigger the turn.\n\nThe turn between two lines that meet at one point is called an **angle**. The two lines are the **arms** and the point where they meet is the **corner point**.\n\nWe measure an angle in **degrees**, written like $40^\\circ$. One full turn all the way round is $360^\\circ$.\n\nHere are five kinds of angles. Look at the pictures and then read the table.\n\n| Name | Size | Where you see it |\n|---|---|---|\n| Acute angle | less than $90^\\circ$ | the tip of a sharp pencil |\n| Right angle | exactly $90^\\circ$ | the corner of a book |\n| Obtuse angle | between $90^\\circ$ and $180^\\circ$ | a laptop opened wide |\n| Straight angle | exactly $180^\\circ$ | a straight ruler |\n| Reflex angle | more than $180^\\circ$, up to $360^\\circ$ | the turn of the long clock hand from 12 to 8 (40 minutes) |',
-                'Ketika kamu membuka pintu, daun pintu **berputar** pada engselnya. Makin lebar kamu membukanya, makin besar putarannya.\n\nPutaran di antara dua garis yang bertemu di satu titik disebut **sudut**. Kedua garis itu adalah **kaki sudut**, dan titik tempat keduanya bertemu adalah **titik sudut**.\n\nBesar sudut diukur dalam **derajat**, ditulis seperti $40^\\circ$. Satu putaran penuh sampai kembali ke awal adalah $360^\\circ$.\n\nBerikut lima jenis sudut. Lihat gambarnya, lalu baca tabelnya.\n\n| Nama | Besar | Contohnya |\n|---|---|---|\n| Sudut lancip | kurang dari $90^\\circ$ | ujung pensil yang runcing |\n| Sudut siku-siku | tepat $90^\\circ$ | sudut pojok buku |\n| Sudut tumpul | antara $90^\\circ$ dan $180^\\circ$ | laptop yang dibuka lebar |\n| Sudut lurus | tepat $180^\\circ$ | penggaris yang lurus |\n| Sudut refleks | lebih dari $180^\\circ$ sampai $360^\\circ$ | putaran jarum panjang jam dari angka 12 ke angka 8 (40 menit) |',
+                'When you open a door, the door **turns** around its hinge. The wider you open it, the bigger the turn.\n\nThe turn between two lines that meet at one point is called an **angle**. The two lines are the **arms** and the point where they meet is the **corner point**.\n\nWe measure an angle in **degrees**, written like $40^\\circ$. One full turn all the way round is $360^\\circ$.\n\nHere are five kinds of angles. Look at the pictures and then read the table.\n\n| Name | Size | Where you see it |\n|---|---|---|\n| Acute angle | less than $90^\\circ$ | the tip of a sharp pencil |\n| Right angle | exactly $90^\\circ$ | the corner of a book |\n| Obtuse angle | between $90^\\circ$ and $180^\\circ$ | a laptop opened wide |\n| Straight angle | exactly $180^\\circ$ | a straight ruler |\n| Reflex angle | between $180^\\circ$ and $360^\\circ$ | the turn of the long clock hand from 12 to 8 (40 minutes) |',
+                'Ketika kamu membuka pintu, daun pintu **berputar** pada engselnya. Makin lebar kamu membukanya, makin besar putarannya.\n\nPutaran di antara dua garis yang bertemu di satu titik disebut **sudut**. Kedua garis itu adalah **kaki sudut**, dan titik tempat keduanya bertemu adalah **titik sudut**.\n\nBesar sudut diukur dalam **derajat**, ditulis seperti $40^\\circ$. Satu putaran penuh sampai kembali ke awal adalah $360^\\circ$.\n\nBerikut lima jenis sudut. Lihat gambarnya, lalu baca tabelnya.\n\n| Nama | Besar | Contohnya |\n|---|---|---|\n| Sudut lancip | kurang dari $90^\\circ$ | ujung pensil yang runcing |\n| Sudut siku-siku | tepat $90^\\circ$ | sudut pojok buku |\n| Sudut tumpul | antara $90^\\circ$ dan $180^\\circ$ | laptop yang dibuka lebar |\n| Sudut lurus | tepat $180^\\circ$ | penggaris yang lurus |\n| Sudut refleks | antara $180^\\circ$ dan $360^\\circ$ | putaran jarum panjang jam dari angka 12 ke angka 8 (40 menit) |',
               ),
               figure: {
                 ...kindsFigure(),
@@ -1031,13 +1031,13 @@ export const module7: Module = {
               statements: [
                 L('$398+502$ is about $900$.', '$398+502$ kira-kira $900$.'),
                 L('$612-389$ is about $400$.', '$612-389$ kira-kira $400$.'),
-                L('$21\\times49$ is about $1\\,000$.', '$21\\times49$ kira-kira $1.000$.'),
-                L('$5\\,020+4\\,980$ is about $9\\,000$.', '$5.020+4.980$ kira-kira $9.000$.'),
+                L('$21\\times49$ is about $1\\,000$.', '$21\\times49$ kira-kira $1\\,000$.'),
+                L('$5\\,020+4\\,980$ is about $9\\,000$.', '$5\\,020+4\\,980$ kira-kira $9\\,000$.'),
               ],
               answer: [true, false, true, false],
               explain: L(
                 '$400+500=900$ and $20\\times50=1\\,000$ are right. $612-389$ is about $600-400=200$, not 400. And $5\\,020+4\\,980$ is about $5\\,000+5\\,000=10\\,000$, not 9,000.',
-                '$400+500=900$ dan $20\\times50=1.000$ sudah benar. $612-389$ kira-kira $600-400=200$, bukan 400. Dan $5.020+4.980$ kira-kira $5.000+5.000=10.000$, bukan 9.000.',
+                '$400+500=900$ dan $20\\times50=1\\,000$ sudah benar. $612-389$ kira-kira $600-400=200$, bukan 400. Dan $5\\,020+4\\,980$ kira-kira $5\\,000+5\\,000=10\\,000$, bukan 9.000.',
               ),
               hint: L(
                 'Round the numbers in each statement and do the quick calculation yourself.',
@@ -1052,9 +1052,9 @@ export const module7: Module = {
                 'Ibu punya Rp30.000. Ia membeli baju seharga Rp11.800, topi seharga Rp9.700, dan ikat pinggang seharga Rp7.600. Ia ingin YAKIN uangnya cukup. Pilih DUA pernyataan yang benar.',
               ),
               options: [
-                L('Rounding each price up to the next thousand gives $12\\,000+10\\,000+8\\,000=30\\,000$.', 'Membulatkan tiap harga ke atas ke ribuan berikutnya memberi $12.000+10.000+8.000=30.000$.'),
+                L('Rounding each price up to the next thousand gives $12\\,000+10\\,000+8\\,000=30\\,000$.', 'Membulatkan tiap harga ke atas ke ribuan berikutnya memberi $12\\,000+10\\,000+8\\,000=30\\,000$.'),
                 L('The rounded-up total is not more than Rp30,000, so the money is certainly enough.', 'Jumlah hasil pembulatan ke atas tidak lebih dari Rp30.000, jadi uangnya pasti cukup.'),
-                L('Rounding each price down gives $27\\,000$, so the money is certainly enough.', 'Membulatkan tiap harga ke bawah memberi $27.000$, jadi uangnya pasti cukup.'),
+                L('Rounding each price down gives $27\\,000$, so the money is certainly enough.', 'Membulatkan tiap harga ke bawah memberi $27\\,000$, jadi uangnya pasti cukup.'),
                 L('The estimate of the total is Rp33,000.', 'Taksiran jumlahnya adalah Rp33.000.'),
               ],
               answer: [0, 1],
@@ -1082,7 +1082,7 @@ export const module7: Module = {
               ),
               hint: L(
                 'You cannot add the rounded numbers before you have rounded them.',
-                'Kamu tidak bisa menjumlahkan bilangan bulat sebelum membulatkannya.',
+                'Kamu tidak bisa menjumlahkan bilangan hasil pembulatan sebelum membulatkannya.',
               ),
             },
             {

@@ -174,7 +174,7 @@ export const m6s2: Submodule = {
           statements: [
             L('A translation followed by a reflection can give a different result from the reflection followed by the translation.', 'Translasi dilanjutkan refleksi dapat memberi hasil yang berbeda dari refleksi dilanjutkan translasi.'),
             L('Two translations in a row make a translation.', 'Dua translasi berurutan menghasilkan translasi.'),
-            L('Two reflections in the same mirror, one after the other, give a rotation.', 'Dua refleksi pada cermin yang sama, satu demi satu, menghasilkan rotasi.'),
+            L('Two reflections in the same mirror, one after the other, equal one reflection in that mirror.', 'Dua refleksi pada cermin yang sama, satu demi satu, sama dengan satu refleksi pada cermin itu.'),
             L('In $R\\circ T$, the transformation $R$ is done first.', 'Pada $R\\circ T$, transformasi $R$ dilakukan lebih dulu.'),
           ],
           answer: [true, true, false, false],

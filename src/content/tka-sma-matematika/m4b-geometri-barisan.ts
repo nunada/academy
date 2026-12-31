@@ -35,8 +35,8 @@ export const m4s2: Submodule = {
           id: 'c1',
           title: L('Look Closely: Always Multiplying by the Same Number', 'Ayo Amati: Selalu Mengalikan dengan Bilangan yang Sama'),
           body: L(
-            'A rumor is told to 2 people. Each of them tells it to 3 new people each hour: the numbers of new listeners are 2, 6, 18, 54, $\\ldots$ Each term is the one before **times the same number**, the **common ratio** $r$. This is a **geometric sequence**.\n\n- $r=\\frac{U_{n+1}}{U_n}=\\frac{6}{2}=3$, and the first term is $a=2$.\n- $U_2=ar$, $U_3=ar^2$: the $n$th term multiplies by $r$ a total of $n-1$ times.\n\n$$U_n=a\\,r^{\\,n-1}$$\n\nSo $U_6=2\\times3^5=486$. The bars grow faster and faster, because each bar is a multiple of the last, not an addition.',
-            'Sebuah kabar disampaikan kepada 2 orang. Setiap orang menyampaikannya kepada 3 orang baru setiap jam: banyak pendengar baru adalah 2, 6, 18, 54, $\\ldots$ Tiap suku adalah suku sebelumnya **dikali bilangan yang sama**, yaitu **rasio** $r$. Ini **barisan geometri**.\n\n- $r=\\frac{U_{n+1}}{U_n}=\\frac{6}{2}=3$, dan suku pertamanya $a=2$.\n- $U_2=ar$, $U_3=ar^2$: suku ke-$n$ dikalikan $r$ sebanyak $n-1$ kali.\n\n$$U_n=a\\,r^{\\,n-1}$$\n\nJadi $U_6=2\\times3^5=486$. Batang-batangnya tumbuh makin cepat, karena tiap batang adalah kelipatan batang sebelumnya, bukan penambahan.',
+            'A rumor is told to 2 people. Everyone who has just heard it tells 3 new people in the next hour, and then stops: the numbers of new listeners are 2, 6, 18, 54, $\\ldots$ Each term is the one before **times the same number**, the **common ratio** $r$. This is a **geometric sequence**.\n\n- $r=\\frac{U_{n+1}}{U_n}=\\frac{6}{2}=3$, and the first term is $a=2$.\n- $U_2=ar$, $U_3=ar^2$: the $n$th term multiplies by $r$ a total of $n-1$ times.\n\n$$U_n=a\\,r^{\\,n-1}$$\n\nSo $U_6=2\\times3^5=486$. The bars grow faster and faster, because each bar is a multiple of the last, not an addition.',
+            'Sebuah kabar disampaikan kepada 2 orang. Setiap orang yang baru mendengarnya menyampaikannya kepada 3 orang baru pada jam berikutnya, lalu berhenti: banyak pendengar baru adalah 2, 6, 18, 54, $\\ldots$ Tiap suku adalah suku sebelumnya **dikali bilangan yang sama**, yaitu **rasio** $r$. Ini **barisan geometri**.\n\n- $r=\\frac{U_{n+1}}{U_n}=\\frac{6}{2}=3$, dan suku pertamanya $a=2$.\n- $U_2=ar$, $U_3=ar^2$: suku ke-$n$ dikalikan $r$ sebanyak $n-1$ kali.\n\n$$U_n=a\\,r^{\\,n-1}$$\n\nJadi $U_6=2\\times3^5=486$. Batang-batangnya tumbuh makin cepat, karena tiap batang adalah kelipatan batang sebelumnya, bukan penambahan.',
           ),
           figure: {
             ...bars([2, 6, 18, 54], 54, 18),
@@ -256,8 +256,8 @@ export const m4s2: Submodule = {
           ],
           answer: [0, 1],
           explain: L(
-            'The first has $r=\\frac{1}{2}$ and the second $r=-\\frac{1}{3}$, both with $|r|<1$. The third has $r=2$ and the fourth $r=1$, so their terms never shrink.',
-            'Yang pertama punya $r=\\frac{1}{2}$ dan yang kedua $r=-\\frac{1}{3}$, keduanya dengan $|r|<1$. Yang ketiga punya $r=2$ dan yang keempat $r=1$, jadi suku-sukunya tidak pernah mengecil.',
+            '$12+6+3+\\cdots$ has $r=\\frac{1}{2}$ and $1-\\frac{1}{3}+\\frac{1}{9}-\\cdots$ has $r=-\\frac{1}{3}$, both with $|r|<1$. The other two have $r=2$ and $r=1$, so their terms never shrink.',
+            '$12+6+3+\\cdots$ punya $r=\\frac{1}{2}$ dan $1-\\frac{1}{3}+\\frac{1}{9}-\\cdots$ punya $r=-\\frac{1}{3}$, keduanya dengan $|r|<1$. Dua deret lainnya punya $r=2$ dan $r=1$, jadi suku-sukunya tidak pernah mengecil.',
           ),
           hint: L(
             'Find $r$ for each series and compare $|r|$ with 1.',
@@ -371,7 +371,7 @@ export const m4s2: Submodule = {
       },
       {
         prompt: L(
-          'A town has 5 000 residents and grows by 20% every year. How many residents will it have after 3 years?',
+          'A town has 5,000 residents and grows by 20% every year. How many residents will it have after 3 years?',
           'Sebuah kota berpenduduk 5.000 orang dan tumbuh 20% setiap tahun. Berapa penduduknya setelah 3 tahun?',
         ),
         blanks: [{ answer: 8640 }],

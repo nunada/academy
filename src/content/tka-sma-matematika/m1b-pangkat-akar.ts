@@ -242,7 +242,7 @@ export const m1s2: Submodule = {
       },
       {
         prompt: L(
-          'A culture of bacteria doubles every hour. It starts with 500 bacteria and has $500\\cdot2^t$ after $t$ hours. After how many hours are there 8 000 bacteria?',
+          'A culture of bacteria doubles every hour. It starts with 500 bacteria and has $500\\cdot2^t$ after $t$ hours. After how many hours are there 8,000 bacteria?',
           'Biakan bakteri berlipat dua setiap jam. Awalnya ada 500 bakteri dan setelah $t$ jam ada $500\\cdot2^t$. Setelah berapa jam bakteri berjumlah 8.000?',
         ),
         figure: {

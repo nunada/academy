@@ -739,7 +739,7 @@ export const module7: Module = {
               title: L('Look Closely: Outcomes and Events', 'Ayo Amati: Hasil dan Kejadian'),
               body: L(
                 'Budi rolls a fair die. Rolling is an **experiment**: we cannot be sure of the result in advance. Each possible result is an **outcome**, and the set of all outcomes is the **sample space**: $\\{1,2,3,4,5,6\\}$.\n\nAn **event** is a group of outcomes we are interested in. The event "an even number" is $\\{2,4,6\\}$: 3 favorable outcomes out of 6.\n\nWhen all outcomes are **equally likely** (a fair die, a fair coin), the probability of an event $A$ is\n\n$$P(A)=\\frac{\\text{number of favorable outcomes}}{\\text{number of equally likely outcomes}}$$\n\nSo $P(\\text{even})=\\frac{3}{6}=\\frac{1}{2}$.',
-                'Budi melempar sebuah dadu yang adil. Melempar dadu adalah sebuah **percobaan**: kita tidak bisa memastikan hasilnya sebelumnya. Setiap hasil yang mungkin disebut **hasil**, dan himpunan semua hasil disebut **ruang sampel**: $\\{1,2,3,4,5,6\\}$.\n\n**Kejadian** adalah sekelompok hasil yang kita perhatikan. Kejadian "mata dadu genap" adalah $\\{2,4,6\\}$: 3 hasil yang diharapkan dari 6 hasil.\n\nBila semua hasil **sama mungkin** (dadu yang adil, koin yang adil), peluang kejadian $A$ adalah\n\n$$P(A)=\\frac{\\text{banyak hasil yang diharapkan}}{\\text{banyak hasil yang sama mungkin}}$$\n\nJadi $P(\\text{genap})=\\frac{3}{6}=\\frac{1}{2}$.',
+                'Budi melempar sebuah dadu yang adil. Melempar dadu adalah sebuah **percobaan**: kita tidak bisa memastikan hasilnya sebelumnya. Setiap kemungkinan yang dapat terjadi disebut **hasil**, dan himpunan semua hasil disebut **ruang sampel**: $\\{1,2,3,4,5,6\\}$.\n\n**Kejadian** adalah sekelompok hasil yang kita perhatikan. Kejadian "mata dadu genap" adalah $\\{2,4,6\\}$: 3 hasil yang diharapkan dari 6 hasil.\n\nBila semua hasil **sama mungkin** (dadu yang adil, koin yang adil), peluang kejadian $A$ adalah\n\n$$P(A)=\\frac{\\text{banyak hasil yang diharapkan}}{\\text{banyak hasil yang sama mungkin}}$$\n\nJadi $P(\\text{genap})=\\frac{3}{6}=\\frac{1}{2}$.',
               ),
               figure: {
                 ...dieStrip([2, 4, 6]),
@@ -1078,8 +1078,8 @@ export const module7: Module = {
               figure: {
                 ...lineWithRef({ points: ['10', '50', '100', '500', '1000'].map((label, i) => ({ label, value: [30, 24, 20, 18, 17][i] })), max: 40, step: 10 }, (1 / 6) * 100),
                 caption: L(
-                  'The relative frequency of a six after 10, 50, 100, 500 and 1000 rolls. The red dashed line is 1/6, about 16.7%.',
-                  'Frekuensi relatif angka enam setelah 10, 50, 100, 500, dan 1000 lemparan. Garis putus-putus merah adalah 1/6, sekitar 16,7%.',
+                  'The relative frequency of a six after 10, 50, 100, 500 and 1,000 rolls. The red dashed line is 1/6, about 16.7%.',
+                  'Frekuensi relatif angka enam setelah 10, 50, 100, 500, dan 1.000 lemparan. Garis putus-putus merah adalah 1/6, sekitar 16,7%.',
                 ),
               },
               options: [

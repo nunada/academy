@@ -181,7 +181,7 @@ export const m2s1: Submodule = {
           hints: [
             L('Let $x$ be the number of kilometers. Write the cost as an expression in $x$.', 'Misalkan $x$ banyak kilometer. Tulis biayanya sebagai ekspresi dalam $x$.'),
             L('The cost is $8\\,000+3\\,000x$, and it equals $32\\,000$.', 'Biayanya $8\\,000+3\\,000x$, dan sama dengan $32\\,000$.'),
-            L('Subtract 8 000 from both sides, then divide by 3 000.', 'Kurangkan kedua ruas dengan 8.000, lalu bagi dengan 3.000.'),
+            L('Subtract 8,000 from both sides, then divide by 3,000.', 'Kurangkan kedua ruas dengan 8.000, lalu bagi dengan 3.000.'),
           ],
           explain: L(
             '$8\\,000+3\\,000x=32\\,000$ gives $3\\,000x=24\\,000$, so $x=8$ km.',

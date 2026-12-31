@@ -1,5 +1,5 @@
 import type { Loc, MathBlank, Module } from '../types'
-import type { FigColor, FigItem } from '../../lib/figure'
+import type { FigColor, FigItem, Figure } from '../../lib/figure'
 import type { Piece } from './figs'
 import { clockFace, fit, line, numberLine, outline, txt } from './figs'
 
@@ -12,17 +12,25 @@ const L = (en: string, id: string): Loc => ({ en, id })
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
-/** Tick label for a time given in hours: 7.5 -> 07.30. Past 24 it wraps, so 27 -> 03.00. */
+/** Tick label for a time given in hours: 7.5 -> 07:30. Past 24 it wraps, so 27 -> 03:00. */
 const hm = (v: number): string => {
   const total = Math.round(v * 60)
-  return `${pad2(Math.floor(total / 60) % 24)}.${pad2(total % 60)}`
+  return `${pad2(Math.floor(total / 60) % 24)}:${pad2(total % 60)}`
 }
 
 type NL = Parameters<typeof numberLine>[0]
 
 /** A number line of clock times (hours on the line, one label per `labelEvery` ticks). */
-const timeLine = (from: number, to: number, step: number, labelEvery: number, extra: Pick<NL, 'marks' | 'jumps' | 'shade'> = {}): Piece =>
-  numberLine({ from, to, step, labelEvery, fmt: hm, ...extra })
+const timeLine = (from: number, to: number, step: number, labelEvery: number, extra: Pick<NL, 'marks' | 'jumps' | 'shade'> = {}): Piece & Pick<Figure, 'labelsId'> => {
+  const piece = numberLine({ from, to, step, labelEvery, fmt: hm, ...extra })
+  // Indonesian writes a clock time with a dot: 07.30.
+  const labelsId: Record<string, string> = {}
+  for (const i of piece.items) {
+    const t = 'text' in i ? i.text : 'label' in i ? i.label : undefined
+    if (t && /^\d\d:\d\d$/.test(t)) labelsId[t] = t.replace(':', '.')
+  }
+  return { ...piece, labelsId }
+}
 
 /** Number line for one hour, labeled in minutes: 0, 15, 30, 45, 60. */
 const minuteLine = (marks: NL['marks']): Piece =>
@@ -118,7 +126,7 @@ export const module6: Module = {
               id: 'c1',
               title: L('Look Closely: The Units of Time', 'Ayo Amati: Satuan Waktu'),
               body: L(
-                'Every day you use time: school starts at 07.00, break lasts 30 minutes, and you go home at 13.00. Time has different units, and they are all linked.\n\nLook at the clock. The long hand goes once all the way round, from 12 back to 12. That takes 60 **minutes**, which is 1 **hour**.\n\n| Unit | Equals |\n|---|---|\n| 1 minute | 60 seconds |\n| 1 hour | 60 minutes |\n| 1 day | 24 hours |\n| 1 week | 7 days |\n| 1 month | 28 to 31 days (about 4 weeks) |\n| 1 year | 12 months = 365 days |\n\nA **leap year** has 366 days, because February has 29 days. A leap year comes every 4 years.',
+                'Every day you use time: school starts at 07:00, break lasts 30 minutes, and you go home at 13:00. Time has different units, and they are all linked.\n\nLook at the clock. The long hand goes once all the way round, from 12 back to 12. That takes 60 **minutes**, which is 1 **hour**.\n\n| Unit | Equals |\n|---|---|\n| 1 minute | 60 seconds |\n| 1 hour | 60 minutes |\n| 1 day | 24 hours |\n| 1 week | 7 days |\n| 1 month | 28 to 31 days (about 4 weeks) |\n| 1 year | 12 months = 365 days |\n\nA **leap year** has 366 days, because February has 29 days. A leap year comes every 4 years.',
                 'Setiap hari kamu memakai waktu: sekolah mulai pukul 07.00, istirahat 30 menit, dan kamu pulang pukul 13.00. Waktu punya beberapa satuan, dan semuanya saling berhubungan.\n\nLihat jam di bawah. Jarum panjang berputar satu putaran penuh, dari angka 12 kembali ke angka 12. Itu memerlukan 60 **menit**, yaitu 1 **jam**.\n\n| Satuan | Sama dengan |\n|---|---|\n| 1 menit | 60 detik |\n| 1 jam | 60 menit |\n| 1 hari | 24 jam |\n| 1 pekan (satu minggu) | 7 hari |\n| 1 bulan | 28 sampai 31 hari (kira-kira 4 pekan) |\n| 1 tahun | 12 bulan = 365 hari |\n\nTahun **kabisat** punya 366 hari, karena bulan Februari punya 29 hari. Tahun kabisat datang setiap 4 tahun.',
               ),
               figure: {
@@ -134,7 +142,7 @@ export const module6: Module = {
               id: 'c2',
               title: L('Step by Step: Reading the Clock', 'Contoh Bertahap: Membaca Jam'),
               body: L(
-                'What time does the clock show?\n\n1. Step 1: Find the short, thick hand (orange). It has passed 3 but not reached 4, so the hour is 3.\n2. Step 2: Find the long hand (green). It points to 8. Count in fives: $8 \\times 5 = 40$ minutes.\n3. Step 3: Write the hour first, then the minutes: 3:40, which is 40 minutes past 3.\n4. Step 4: If it is afternoon, add 12 for 24-hour time: $3 + 12 = 15$, so the time is 15.40.\n\n**Remember:**\n\n- The short hand shows the hour. The long hand shows the minutes.\n- On the long hand, the numbers 1 to 12 mean 5, 10, 15, ... 60 minutes.\n- Morning is about 04.00 to 10.00, noon is 11.00 to 14.00, afternoon is 15.00 to 17.00, and night is 18.00 to 03.00.',
+                'What time does the clock show?\n\n1. Step 1: Find the short, thick hand (orange). It has passed 3 but not reached 4, so the hour is 3.\n2. Step 2: Find the long hand (green). It points to 8. Count in fives: $8 \\times 5 = 40$ minutes.\n3. Step 3: Write the hour first, then the minutes: 3:40, which is 40 minutes past 3.\n4. Step 4: If it is afternoon, add 12 for 24-hour time: $3 + 12 = 15$, so the time is 15:40.\n\n**Remember:**\n\n- The short hand shows the hour. The long hand shows the minutes.\n- On the long hand, the numbers 1 to 12 mean 5, 10, 15, ... 60 minutes.\n- Morning is about 04:00 to 10:00, noon is 11:00 to 14:00, afternoon is 15:00 to 17:00, and night is 18:00 to 03:00.',
                 'Pukul berapa yang ditunjukkan jam ini?\n\n1. Langkah 1: Cari jarum yang pendek dan tebal (oranye). Jarum itu sudah lewat angka 3 tetapi belum sampai angka 4, jadi jamnya 3.\n2. Langkah 2: Cari jarum panjang (hijau). Jarum itu menunjuk angka 8. Hitung loncat 5: $8 \\times 5 = 40$ menit.\n3. Langkah 3: Tulis jamnya dulu, lalu menitnya: pukul 3.40, dibaca 40 menit lewat pukul 3.\n4. Langkah 4: Kalau waktunya sore, tambahkan 12 untuk jam 24-an: $3 + 12 = 15$, jadi pukul 15.40.\n\n**Ingat:**\n\n- Jarum pendek menunjukkan jam. Jarum panjang menunjukkan menit.\n- Pada jarum panjang, angka 1 sampai 12 berarti 5, 10, 15, ... 60 menit.\n- Pagi kira-kira pukul 04.00 sampai 10.00, siang pukul 11.00 sampai 14.00, sore pukul 15.00 sampai 17.00, dan malam pukul 18.00 sampai 03.00.',
               ),
               figure: {
@@ -150,7 +158,7 @@ export const module6: Module = {
               id: 'c3',
               title: L('Watch Out!: Mixed-Up Hands', 'Awas, Jebakan!: Jarum Tertukar'),
               body: L(
-                'Watch out for these three mistakes.\n\n| Wrong | Right |\n|---|---|\n| ❌ The long hand points to 6, so it is 6 o\'clock (the hands were swapped) | The long hand on 6 means $6 \\times 5 = 30$ minutes. The hour comes from the short hand |\n| ❌ The long hand points to 7, so it is 7 minutes past | The 7 means $7 \\times 5 = 35$ minutes past |\n| ❌ 15.30 is the same as 5:30 in the afternoon | $15 - 12 = 3$, so 15.30 is 3:30 in the afternoon |',
+                'Watch out for these three mistakes.\n\n| Wrong | Right |\n|---|---|\n| ❌ The long hand points to 6, so it is 6 o\'clock (the hands were swapped) | The long hand on 6 means $6 \\times 5 = 30$ minutes. The hour comes from the short hand |\n| ❌ The long hand points to 7, so it is 7 minutes past | The 7 means $7 \\times 5 = 35$ minutes past |\n| ❌ 15:30 is the same as 5:30 in the afternoon | $15 - 12 = 3$, so 15:30 is 3:30 in the afternoon |',
                 'Awas, ada tiga kesalahan yang sering terjadi.\n\n| Salah | Benar |\n|---|---|\n| ❌ Jarum panjang menunjuk angka 6, jadi pukul 6 (jarum tertukar) | Jarum panjang di angka 6 berarti $6 \\times 5 = 30$ menit. Jamnya dilihat dari jarum pendek |\n| ❌ Jarum panjang menunjuk angka 7, jadi lewat 7 menit | Angka 7 berarti lewat $7 \\times 5 = 35$ menit |\n| ❌ Pukul 15.30 sama dengan pukul 5.30 sore | $15 - 12 = 3$, jadi pukul 15.30 adalah pukul 3.30 sore |',
               ),
             },
@@ -215,10 +223,10 @@ export const module6: Module = {
                 ...clockFace({ h: 3, m: 20 }),
                 caption: L('The short hand is just past 3. The long hand points to 4.', 'Jarum pendek baru lewat angka 3. Jarum panjang menunjuk angka 4.'),
               },
-              options: [L('15.20', '15.20'), L('03.20', '03.20'), L('13.20', '13.20'), L('15.04', '15.04')],
+              options: [L('15:20', '15.20'), L('03:20', '03.20'), L('13:20', '13.20'), L('15:04', '15.04')],
               answer: 0,
               explain: L(
-                'The clock reads 3:20 and it is afternoon, so add 12 to the hour: 15.20. The time 03.20 is in the night, 15.04 reads the 4 as 4 minutes (it is $4 \\times 5 = 20$), and 13.20 added only 10 hours.',
+                'The clock reads 3:20 and it is afternoon, so add 12 to the hour: 15:20. The time 03:20 is in the night, 15:04 reads the 4 as 4 minutes (it is $4 \\times 5 = 20$), and 13:20 added only 10 hours.',
                 'Jam terbaca 3.20 dan waktunya sore, jadi jamnya ditambah 12: 15.20. Pukul 03.20 itu malam hari, 15.04 membaca angka 4 sebagai 4 menit (padahal $4 \\times 5 = 20$), dan 13.20 hanya menambah 10 jam.',
               ),
               hint: L(
@@ -282,12 +290,12 @@ export const module6: Module = {
               id: 'c1',
               title: L('Look Closely: How Long Did It Take?', 'Ayo Amati: Berapa Lama?'),
               body: L(
-                'Ani leaves for her grandmother\'s house at 07.30 and arrives at 10.00. How long was the trip? We do not need hard subtraction. We just **jump** along a time line.\n\n- Jump to the next whole hour: from 07.30 to 08.00 is 30 minutes.\n- Jump hour by hour: from 08.00 to 10.00 is 2 hours.\n- Add them up. The **duration** (how long it lasts) is 2 hours 30 minutes.',
+                'Ani leaves for her grandmother\'s house at 07:30 and arrives at 10:00. How long was the trip? We do not need hard subtraction. We just **jump** along a time line.\n\n- Jump to the next whole hour: from 07:30 to 08:00 is 30 minutes.\n- Jump hour by hour: from 08:00 to 10:00 is 2 hours.\n- Add them up. The **duration** (how long it lasts) is 2 hours 30 minutes.',
                 'Ani berangkat ke rumah nenek pukul 07.30 dan tiba pukul 10.00. Berapa lama perjalanannya? Kita tidak perlu mengurangkan dengan cara sulit. Kita cukup **melompat** di garis waktu.\n\n- Lompat ke jam bulat berikutnya: dari 07.30 ke 08.00 ada 30 menit.\n- Lompat jam demi jam: dari 08.00 ke 10.00 ada 2 jam.\n- Jumlahkan. **Lama waktu** (berapa lama sesuatu berlangsung) adalah 2 jam 30 menit.',
               ),
               figure: {
                 ...timeLine(7, 11, 0.25, 4, {
-                  marks: [{ at: 7.5, label: '07.30', color: 'result' }, { at: 10, label: '10.00', color: 'result' }],
+                  marks: [{ at: 7.5, label: '07:30', color: 'result' }, { at: 10, label: '10:00', color: 'result' }],
                   jumps: [{ from: 7.5, to: 8, label: '+30', color: 'b' }, { from: 8, to: 10, label: '+2', color: 'a' }],
                 }),
                 caption: L(
@@ -301,12 +309,12 @@ export const module6: Module = {
               id: 'c2',
               title: L('Step by Step: Adding Up the Jumps', 'Contoh Bertahap: Menjumlah Lompatan'),
               body: L(
-                'A film starts at 14.45 and ends at 17.10. How long is the film?\n\n1. Step 1: Jump to the next whole hour: from 14.45 to 15.00 is 15 minutes.\n2. Step 2: Jump hour by hour: from 15.00 to 17.00 is 2 hours.\n3. Step 3: Jump the minutes that are left: from 17.00 to 17.10 is 10 minutes.\n4. Step 4: Add up: 2 hours and $15 + 10 = 25$ minutes. The film lasts 2 hours 25 minutes.\n\n**Remember:**\n\n- When the minutes reach 60 or more, change them: 75 minutes = 1 hour 15 minutes.\n- Past midnight, 24.00 is the same as 00.00.\n- On a calendar, the same day comes back every 7 days. From a Wednesday, 10 days later is 1 week and 3 days later, which is a Saturday.',
+                'A film starts at 14:45 and ends at 17:10. How long is the film?\n\n1. Step 1: Jump to the next whole hour: from 14:45 to 15:00 is 15 minutes.\n2. Step 2: Jump hour by hour: from 15:00 to 17:00 is 2 hours.\n3. Step 3: Jump the minutes that are left: from 17:00 to 17:10 is 10 minutes.\n4. Step 4: Add up: 2 hours and $15 + 10 = 25$ minutes. The film lasts 2 hours 25 minutes.\n\n**Remember:**\n\n- When the minutes reach 60 or more, change them: 75 minutes = 1 hour 15 minutes.\n- Past midnight, 24:00 is the same as 00:00.\n- On a calendar, the same day comes back every 7 days. From a Wednesday, 10 days later is 1 week and 3 days later, which is a Saturday.',
                 'Sebuah film mulai pukul 14.45 dan selesai pukul 17.10. Berapa lama film itu?\n\n1. Langkah 1: Lompat ke jam bulat berikutnya: dari 14.45 ke 15.00 ada 15 menit.\n2. Langkah 2: Lompat jam demi jam: dari 15.00 ke 17.00 ada 2 jam.\n3. Langkah 3: Lompat menit yang tersisa: dari 17.00 ke 17.10 ada 10 menit.\n4. Langkah 4: Jumlahkan: 2 jam dan $15 + 10 = 25$ menit. Film itu berlangsung 2 jam 25 menit.\n\n**Ingat:**\n\n- Kalau menitnya sudah 60 atau lebih, ubah dulu: 75 menit = 1 jam 15 menit.\n- Melewati tengah malam, pukul 24.00 sama dengan pukul 00.00.\n- Di kalender, hari yang sama datang lagi setiap 7 hari. Dari hari Rabu, 10 hari lagi sama dengan 1 pekan lebih 3 hari, yaitu hari Sabtu.',
               ),
               figure: {
                 ...timeLine(14, 18, 1 / 12, 12, {
-                  marks: [{ at: 14.75, label: '14.45', color: 'result' }, { at: 17 + 1 / 6, label: '17.10', color: 'result' }],
+                  marks: [{ at: 14.75, label: '14:45', color: 'result' }, { at: 17 + 1 / 6, label: '17:10', color: 'result' }],
                   jumps: [
                     { from: 14.75, to: 15, label: '+15', color: 'b' },
                     { from: 15, to: 17, label: '+2', color: 'a' },
@@ -324,7 +332,7 @@ export const module6: Module = {
               id: 'c3',
               title: L('Watch Out!: Time Is Not Counted in Hundreds', 'Awas, Jebakan!: Waktu Tidak Dihitung per Seratus'),
               body: L(
-                'Watch out for these three mistakes.\n\n| Wrong | Right |\n|---|---|\n| ❌ $1.5$ hours = 1 hour 50 minutes | $1.5$ hours = 1 hour + half an hour = 1 hour 30 minutes |\n| ❌ 09.15 $-$ 08.45 = 0.70, so 70 minutes | 08.45 to 09.00 is 15 minutes, and 09.00 to 09.15 is 15 minutes, so 30 minutes |\n| ❌ 1 hour 45 minutes + 30 minutes = 1 hour 75 minutes | $45 + 30 = 75$ minutes = 1 hour 15 minutes, so the answer is 2 hours 15 minutes |',
+                'Watch out for these three mistakes.\n\n| Wrong | Right |\n|---|---|\n| ❌ $1.5$ hours = 1 hour 50 minutes | $1.5$ hours = 1 hour + half an hour = 1 hour 30 minutes |\n| ❌ 09:15 $-$ 08:45 = 0.70, so 70 minutes | 08:45 to 09:00 is 15 minutes, and 09:00 to 09:15 is 15 minutes, so 30 minutes |\n| ❌ 1 hour 45 minutes + 30 minutes = 1 hour 75 minutes | $45 + 30 = 75$ minutes = 1 hour 15 minutes, so the answer is 2 hours 15 minutes |',
                 'Awas, ada tiga kesalahan yang sering terjadi.\n\n| Salah | Benar |\n|---|---|\n| ❌ $1{,}5$ jam = 1 jam 50 menit | $1{,}5$ jam = 1 jam + setengah jam = 1 jam 30 menit |\n| ❌ 09.15 $-$ 08.45 = 0,70, jadi 70 menit | 08.45 ke 09.00 ada 15 menit, dan 09.00 ke 09.15 ada 15 menit, jadi 30 menit |\n| ❌ 1 jam 45 menit + 30 menit = 1 jam 75 menit | $45 + 30 = 75$ menit = 1 jam 15 menit, jadi jawabannya 2 jam 15 menit |',
               ),
             },
@@ -332,12 +340,12 @@ export const module6: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: L(
-                'Rudi leaves for the farm at 08.30 and arrives at 10.15. The time line shows his jumps. How long is the trip?',
+                'Rudi leaves for the farm at 08:30 and arrives at 10:15. The time line shows his jumps. How long is the trip?',
                 'Rudi berangkat ke kebun pukul 08.30 dan tiba pukul 10.15. Garis waktu menunjukkan lompatannya. Berapa lama perjalanan Rudi?',
               ),
               figure: {
                 ...timeLine(8, 11, 1 / 12, 12, {
-                  marks: [{ at: 8.5, label: '08.30', color: 'result' }, { at: 10.25, label: '10.15', color: 'result' }],
+                  marks: [{ at: 8.5, label: '08:30', color: 'result' }, { at: 10.25, label: '10:15', color: 'result' }],
                   jumps: [
                     { from: 8.5, to: 9, label: '+30', color: 'b' },
                     { from: 9, to: 10, label: '+1', color: 'a' },
@@ -357,7 +365,7 @@ export const module6: Module = {
               ],
               answer: 0,
               explain: L(
-                'The minutes are $30 + 15 = 45$, and there is 1 hour: 1 hour 45 minutes. Subtracting 10.15 $-$ 8.30 like ordinary decimals gives 1 hour 85 minutes, which is not possible. Forgetting the first 30 minutes gives 1 hour 15 minutes.',
+                'The minutes are $30 + 15 = 45$, and there is 1 hour: 1 hour 45 minutes. Subtracting 10:15 $-$ 8:30 like ordinary decimals gives 1 hour 85 minutes, which is not possible. Forgetting the first 30 minutes gives 1 hour 15 minutes.',
                 'Menitnya $30 + 15 = 45$, dan ada 1 jam: 1 jam 45 menit. Mengurangkan 10.15 $-$ 8.30 seperti desimal biasa menghasilkan 1 jam 85 menit, dan itu tidak mungkin. Lupa 30 menit yang pertama menghasilkan 1 jam 15 menit.',
               ),
               hint: L(
@@ -370,12 +378,12 @@ export const module6: Module = {
               id: 'f1',
               math: true,
               prompt: L(
-                'Try it together: a scout meeting starts at 09.40 and ends at 11.25. The time line shows the jumps: 20 minutes, 1 hour, 25 minutes. Add them up.',
+                'Try it together: a scout meeting starts at 09:40 and ends at 11:25. The time line shows the jumps: 20 minutes, 1 hour, 25 minutes. Add them up.',
                 'Coba bersama: pertemuan pramuka mulai pukul 09.40 dan selesai pukul 11.25. Garis waktu menunjukkan lompatannya: 20 menit, 1 jam, 25 menit. Jumlahkan semuanya.',
               ),
               figure: {
                 ...timeLine(9, 12, 1 / 12, 12, {
-                  marks: [{ at: 9 + 2 / 3, label: '09.40', color: 'result' }, { at: 11 + 5 / 12, label: '11.25', color: 'result' }],
+                  marks: [{ at: 9 + 2 / 3, label: '09:40', color: 'result' }, { at: 11 + 5 / 12, label: '11:25', color: 'result' }],
                   jumps: [
                     { from: 9 + 2 / 3, to: 10, label: '+20', color: 'b' },
                     { from: 10, to: 11, label: '+1', color: 'a' },
@@ -402,15 +410,15 @@ export const module6: Module = {
               kind: 'quiz',
               id: 'q2',
               prompt: L(
-                'A night train leaves at 22.30 and arrives at 03.00 the next morning. The time line shows both times. How long is the train journey?',
+                'A night train leaves at 22:30 and arrives at 03:00 the next morning. The time line shows both times. How long is the train journey?',
                 'Kereta malam berangkat pukul 22.30 dan tiba pukul 03.00 keesokan paginya. Garis waktu menunjukkan kedua waktu itu. Berapa lama perjalanan kereta?',
               ),
               figure: {
                 ...timeLine(22, 27, 0.25, 4, {
-                  marks: [{ at: 22.5, label: '22.30', color: 'result' }, { at: 27, label: '03.00', color: 'result' }],
+                  marks: [{ at: 22.5, label: '22:30', color: 'result' }, { at: 27, label: '03:00', color: 'result' }],
                 }),
                 caption: L(
-                  'The line goes past midnight: after 23.00 comes 00.00, then 01.00 and so on.',
+                  'The line goes past midnight: after 23:00 comes 00:00, then 01:00 and so on.',
                   'Garis ini melewati tengah malam: setelah 23.00 datang 00.00, lalu 01.00, dan seterusnya.',
                 ),
               },
@@ -422,11 +430,11 @@ export const module6: Module = {
               ],
               answer: 0,
               explain: L(
-                'From 22.30 to 00.00 is 1 hour 30 minutes, and from 00.00 to 03.00 is 3 hours. Together that is 4 hours 30 minutes. Counting 22 to 03 as 5 hours and then adding 30 minutes is wrong, because the 30 minutes were already used up in the first hour.',
+                'From 22:30 to 00:00 is 1 hour 30 minutes, and from 00:00 to 03:00 is 3 hours. Together that is 4 hours 30 minutes. Counting 22 to 03 as 5 hours and then adding 30 minutes is wrong, because the 30 minutes were already used up in the first hour.',
                 'Dari 22.30 ke 00.00 ada 1 jam 30 menit, dan dari 00.00 ke 03.00 ada 3 jam. Jumlahnya 4 jam 30 menit. Menghitung 22 sampai 03 sebagai 5 jam lalu menambah 30 menit itu salah, karena 30 menitnya sudah terpakai di jam pertama.',
               ),
               hint: L(
-                'Jump to midnight first (00.00). Then jump from midnight to 03.00.',
+                'Jump to midnight first (00:00). Then jump from midnight to 03:00.',
                 'Lompat dulu ke tengah malam (00.00). Lalu lompat dari tengah malam ke 03.00.',
               ),
             },
@@ -437,12 +445,12 @@ export const module6: Module = {
               statements: [
                 L('$1.5$ hours is the same as 90 minutes.', '$1{,}5$ jam sama dengan 90 menit.'),
                 L('1 hour 50 minutes is the same as $1.5$ hours.', '1 jam 50 menit sama dengan $1{,}5$ jam.'),
-                L('From 08.45 to 09.30 is 45 minutes.', 'Dari pukul 08.45 sampai pukul 09.30 ada 45 menit.'),
+                L('From 08:45 to 09:30 is 45 minutes.', 'Dari pukul 08.45 sampai pukul 09.30 ada 45 menit.'),
                 L('If today is Wednesday, then 10 days from now is a Friday.', 'Kalau hari ini Rabu, maka 10 hari lagi adalah hari Jumat.'),
               ],
               answer: [true, false, true, false],
               explain: L(
-                '$1.5$ hours = 1 hour + 30 minutes = 90 minutes. But 1 hour 50 minutes is 110 minutes. From 08.45 to 09.00 is 15 minutes and from 09.00 to 09.30 is 30 minutes, so 45 in all. Ten days is 1 week and 3 days, so Wednesday becomes Saturday, not Friday.',
+                '$1.5$ hours = 1 hour + 30 minutes = 90 minutes. But 1 hour 50 minutes is 110 minutes. From 08:45 to 09:00 is 15 minutes and from 09:00 to 09:30 is 30 minutes, so 45 in all. Ten days is 1 week and 3 days, so Wednesday becomes Saturday, not Friday.',
                 '$1{,}5$ jam = 1 jam + 30 menit = 90 menit. Tetapi 1 jam 50 menit adalah 110 menit. Dari 08.45 ke 09.00 ada 15 menit dan dari 09.00 ke 09.30 ada 30 menit, jadi seluruhnya 45. Sepuluh hari adalah 1 pekan lebih 3 hari, jadi Rabu menjadi Sabtu, bukan Jumat.',
               ),
               hint: L(
@@ -455,14 +463,14 @@ export const module6: Module = {
               id: 'o1',
               math: true,
               prompt: L(
-                'Put the steps in order to find how long a film lasts from 13.50 to 15.20.',
+                'Put the steps in order to find how long a film lasts from 13:50 to 15:20.',
                 'Urutkan langkah untuk mencari lama film dari pukul 13.50 sampai 15.20.',
               ),
               lines: {
                 en: [
-                  '13.50 \\rightarrow 14.00: 10 \\text{ minutes}',
-                  '14.00 \\rightarrow 15.00: 1 \\text{ hour}',
-                  '15.00 \\rightarrow 15.20: 20 \\text{ minutes}',
+                  '13{:}50 \\rightarrow 14{:}00: 10 \\text{ minutes}',
+                  '14{:}00 \\rightarrow 15{:}00: 1 \\text{ hour}',
+                  '15{:}00 \\rightarrow 15{:}20: 20 \\text{ minutes}',
                   '10 + 20 = 30 \\text{ minutes, so } 1 \\text{ hour } 30 \\text{ minutes}',
                 ],
                 id: [
@@ -485,14 +493,14 @@ export const module6: Module = {
               kind: 'math',
               id: 'm1',
               prompt: L(
-                'Pak Joko works in a workshop from 07.45 to 16.15. He rests for 45 minutes. How long does he really work? Write the hours and the minutes.',
+                'Pak Joko works in a workshop from 07:45 to 16:15. He rests for 45 minutes. How long does he really work? Write the hours and the minutes.',
                 'Pak Joko bekerja di bengkel dari pukul 07.45 sampai pukul 16.15. Ia istirahat 45 menit. Berapa lama Pak Joko benar-benar bekerja? Tulis jam dan menitnya.',
               ),
               inline: true,
               blanks: [{ ...HOURS(7), after: HR_AFTER }, { ...MINUTES(45), after: MIN_AFTER }],
               hints: [
-                L('First find how long he is at the workshop in all, from 07.45 to 16.15.', 'Cari dulu berapa lama ia ada di bengkel seluruhnya, dari pukul 07.45 sampai 16.15.'),
-                L('Jump: 07.45 to 08.00, then hour by hour to 16.00, then to 16.15. Then take away the rest.', 'Lompat: 07.45 ke 08.00, lalu jam demi jam sampai 16.00, lalu ke 16.15. Setelah itu kurangi dengan waktu istirahat.'),
+                L('First find how long he is at the workshop in all, from 07:45 to 16:15.', 'Cari dulu berapa lama ia ada di bengkel seluruhnya, dari pukul 07.45 sampai 16.15.'),
+                L('Jump: 07:45 to 08:00, then hour by hour to 16:00, then to 16:15. Then take away the rest.', 'Lompat: 07.45 ke 08.00, lalu jam demi jam sampai 16.00, lalu ke 16.15. Setelah itu kurangi dengan waktu istirahat.'),
                 L('In all it is 8 hours 30 minutes. Take 45 minutes away from that.', 'Seluruhnya 8 jam 30 menit. Kurangi dengan 45 menit.'),
               ],
               explain: L(
@@ -552,31 +560,31 @@ export const module6: Module = {
           },
           {
             prompt: L(
-              'A train leaves at 10.40 and arrives at 14.15. How long is the journey? Write the hours and the minutes.',
+              'A train leaves at 10:40 and arrives at 14:15. How long is the journey? Write the hours and the minutes.',
               'Sebuah kereta berangkat pukul 10.40 dan tiba pukul 14.15. Berapa lama perjalanannya? Tulis jam dan menitnya.',
             ),
             inline: true,
             blanks: [{ ...HOURS(3), after: HR_AFTER }, { ...MINUTES(35), after: MIN_AFTER }],
             solution: {
-              en: ['10.40 \\rightarrow 11.00: 20 \\text{ minutes}', '11.00 \\rightarrow 14.00: 3 \\text{ hours}', '14.00 \\rightarrow 14.15: 15 \\text{ minutes}', '20 + 15 = 35 \\text{ minutes}, \\ \\text{so } 3 \\text{ hours } 35 \\text{ minutes}'],
+              en: ['10{:}40 \\rightarrow 11{:}00: 20 \\text{ minutes}', '11{:}00 \\rightarrow 14{:}00: 3 \\text{ hours}', '14{:}00 \\rightarrow 14{:}15: 15 \\text{ minutes}', '20 + 15 = 35 \\text{ minutes}, \\ \\text{so } 3 \\text{ hours } 35 \\text{ minutes}'],
               id: ['10.40 \\rightarrow 11.00: 20 \\text{ menit}', '11.00 \\rightarrow 14.00: 3 \\text{ jam}', '14.00 \\rightarrow 14.15: 15 \\text{ menit}', '20 + 15 = 35 \\text{ menit}, \\ \\text{jadi } 3 \\text{ jam } 35 \\text{ menit}'],
             },
           },
           {
             prompt: L(
-              'The market is open from 05.30 to 14.00 every day except Friday. How many hours is the market open in one week?',
+              'The market is open from 05:30 to 14:00 every day except Friday. How many hours is the market open in one week?',
               'Pasar buka dari pukul 05.30 sampai 14.00 setiap hari kecuali hari Jumat. Berapa jam pasar itu buka dalam satu pekan?',
             ),
             figure: {
               ...timeLine(5, 14, 0.5, 2, {
-                marks: [{ at: 5.5, label: '05.30', color: 'result' }, { at: 14, label: '14.00', color: 'result' }],
+                marks: [{ at: 5.5, label: '05:30', color: 'result' }, { at: 14, label: '14:00', color: 'result' }],
                 shade: [5.5, 14],
               }),
               caption: L('The green stretch is the time the market is open each day.', 'Bagian hijau adalah waktu pasar buka setiap hari.'),
             },
             blanks: [{ answer: 51, after: HR_AFTER }],
             solution: {
-              en: ['05.30 \\rightarrow 14.00 = 8 \\text{ hours } 30 \\text{ minutes} = 8.5 \\text{ hours}', '\\text{open days: } 7 - 1 = 6', '8.5 \\times 6 = 51'],
+              en: ['05{:}30 \\rightarrow 14{:}00 = 8 \\text{ hours } 30 \\text{ minutes} = 8.5 \\text{ hours}', '\\text{open days: } 7 - 1 = 6', '8.5 \\times 6 = 51'],
               id: ['05.30 \\rightarrow 14.00 = 8 \\text{ jam } 30 \\text{ menit} = 8{,}5 \\text{ jam}', '\\text{hari buka: } 7 - 1 = 6', '8{,}5 \\times 6 = 51'],
             },
           },
@@ -828,16 +836,16 @@ export const module6: Module = {
               id: 'c2',
               title: L('Step by Step: Finding the Arrival Time', 'Contoh Bertahap: Mencari Waktu Tiba'),
               body: L(
-                'Pak Rudi leaves at 07.15 on a bus going 60 km/h. His destination is 150 km away. When does he arrive?\n\n1. Step 1: Find the travel time: $t = s \\div v = 150 \\div 60 = 2.5$ hours.\n2. Step 2: Change 2.5 hours: 2 hours + 0.5 hour = 2 hours 30 minutes.\n3. Step 3: Add the hours first: 07.15 plus 2 hours is 09.15.\n4. Step 4: Add the minutes: 09.15 plus 30 minutes is 09.45. Pak Rudi arrives at 09.45.\n\n**Remember:**\n\n- Find the travel time first, then add it to the leaving time.\n- Change part of an hour into minutes: 0.5 hour = 30 minutes and 0.25 hour = 15 minutes.\n- If the speed is in km/h and the time is in minutes, change the unit first.',
+                'Pak Rudi leaves at 07:15 on a bus going 60 km/h. His destination is 150 km away. When does he arrive?\n\n1. Step 1: Find the travel time: $t = s \\div v = 150 \\div 60 = 2.5$ hours.\n2. Step 2: Change 2.5 hours: 2 hours + 0.5 hour = 2 hours 30 minutes.\n3. Step 3: Add the hours first: 07:15 plus 2 hours is 09:15.\n4. Step 4: Add the minutes: 09:15 plus 30 minutes is 09:45. Pak Rudi arrives at 09:45.\n\n**Remember:**\n\n- Find the travel time first, then add it to the leaving time.\n- Change part of an hour into minutes: 0.5 hour = 30 minutes and 0.25 hour = 15 minutes.\n- If the speed is in km/h and the time is in minutes, change the unit first.',
                 'Pak Rudi berangkat pukul 07.15 naik bus berkecepatan 60 km/jam. Tujuannya sejauh 150 km. Pukul berapa ia tiba?\n\n1. Langkah 1: Cari lama perjalanan: $t = s \\div v = 150 \\div 60 = 2{,}5$ jam.\n2. Langkah 2: Ubah 2,5 jam: 2 jam + 0,5 jam = 2 jam 30 menit.\n3. Langkah 3: Tambahkan jamnya dulu: pukul 07.15 ditambah 2 jam menjadi 09.15.\n4. Langkah 4: Tambahkan menitnya: 09.15 ditambah 30 menit menjadi 09.45. Pak Rudi tiba pukul 09.45.\n\n**Ingat:**\n\n- Cari dulu lama perjalanan, lalu tambahkan ke waktu berangkat.\n- Ubah bagian dari satu jam menjadi menit: 0,5 jam = 30 menit dan 0,25 jam = 15 menit.\n- Kalau kecepatannya km/jam dan waktunya menit, ubah dulu satuannya.',
               ),
               figure: {
                 ...timeLine(7, 10, 1 / 12, 12, {
-                  marks: [{ at: 7.25, label: '07.15', color: 'result' }, { at: 9.75, label: '09.45', color: 'result' }],
+                  marks: [{ at: 7.25, label: '07:15', color: 'result' }, { at: 9.75, label: '09:45', color: 'result' }],
                   jumps: [{ from: 7.25, to: 9.25, label: '+2', color: 'a' }, { from: 9.25, to: 9.75, label: '+30', color: 'b' }],
                 }),
                 caption: L(
-                  'From 07.15: jump 2 hours (green), then 30 minutes (orange).',
+                  'From 07:15: jump 2 hours (green), then 30 minutes (orange).',
                   'Dari 07.15: lompat 2 jam (hijau), lalu 30 menit (oranye).',
                 ),
               },
@@ -855,17 +863,17 @@ export const module6: Module = {
               kind: 'quiz',
               id: 'q1',
               prompt: L(
-                'Hasan leaves at 06.45 on a motorbike going 40 km/h. His destination is 100 km away. The red dot shows when he leaves. When does he arrive?',
+                'Hasan leaves at 06:45 on a motorbike going 40 km/h. His destination is 100 km away. The red dot shows when he leaves. When does he arrive?',
                 'Hasan berangkat pukul 06.45 naik sepeda motor berkecepatan 40 km/jam. Tujuannya sejauh 100 km. Titik merah menunjukkan waktu Hasan berangkat. Pukul berapa Hasan tiba?',
               ),
               figure: {
-                ...timeLine(6, 10, 0.25, 4, { marks: [{ at: 6.75, label: '06.45', color: 'result' }] }),
+                ...timeLine(6, 10, 0.25, 4, { marks: [{ at: 6.75, label: '06:45', color: 'result' }] }),
                 caption: L('The red dot is the time Hasan leaves.', 'Titik merah adalah waktu Hasan berangkat.'),
               },
-              options: [L('09.15', 'pukul 09.15'), L('09.35', 'pukul 09.35'), L('08.45', 'pukul 08.45'), L('09.45', 'pukul 09.45')],
+              options: [L('09:15', 'pukul 09.15'), L('09:35', 'pukul 09.35'), L('08:45', 'pukul 08.45'), L('09:45', 'pukul 09.45')],
               answer: 0,
               explain: L(
-                'The travel time is $100 \\div 40 = 2.5$ hours = 2 hours 30 minutes. From 06.45: plus 2 hours is 08.45, plus 30 minutes is 09.15. Reading 2.5 hours as 2 hours 50 minutes gives 09.35, and adding only 2 hours gives 08.45.',
+                'The travel time is $100 \\div 40 = 2.5$ hours = 2 hours 30 minutes. From 06:45: plus 2 hours is 08:45, plus 30 minutes is 09:15. Reading 2.5 hours as 2 hours 50 minutes gives 09:35, and adding only 2 hours gives 08:45.',
                 'Lama perjalanan $100 \\div 40 = 2{,}5$ jam = 2 jam 30 menit. Dari pukul 06.45: ditambah 2 jam menjadi 08.45, ditambah 30 menit menjadi 09.15. Membaca 2,5 jam sebagai 2 jam 50 menit memberi 09.35, dan hanya menambah 2 jam memberi 08.45.',
               ),
               hint: L(
@@ -1026,31 +1034,31 @@ export const module6: Module = {
           },
           {
             prompt: L(
-              'A bus leaves Surabaya at 08.40 and goes 210 km at 60 km/h. At what time does it arrive? Write the hours and the minutes.',
+              'A bus leaves Surabaya at 08:40 and goes 210 km at 60 km/h. At what time does it arrive? Write the hours and the minutes.',
               'Sebuah bus berangkat dari Surabaya pukul 08.40 dan menempuh 210 km dengan kecepatan 60 km/jam. Pukul berapa bus itu tiba? Tulis jam dan menitnya.',
             ),
             inline: true,
             blanks: [HOURS(12), MINUTES(10)],
             solution: {
-              en: ['t = 210 \\div 60 = 3.5 \\text{ hours} = 3 \\text{ hours } 30 \\text{ minutes}', '08.40 + 3 \\text{ hours} = 11.40', '11.40 + 30 \\text{ minutes} = 12.10'],
+              en: ['t = 210 \\div 60 = 3.5 \\text{ hours} = 3 \\text{ hours } 30 \\text{ minutes}', '08{:}40 + 3 \\text{ hours} = 11{:}40', '11{:}40 + 30 \\text{ minutes} = 12{:}10'],
               id: ['t = 210 \\div 60 = 3{,}5 \\text{ jam} = 3 \\text{ jam } 30 \\text{ menit}', '08.40 + 3 \\text{ jam} = 11.40', '11.40 + 30 \\text{ menit} = 12.10'],
             },
           },
           {
             prompt: L(
-              'Pak Eko leaves at 06.30 and arrives at 11.15 after covering 120 km. On the way he rests for 45 minutes. What is his average speed while he is really driving?',
+              'Pak Eko leaves at 06:30 and arrives at 11:15 after covering 120 km. On the way he rests for 45 minutes. What is his average speed while he is really driving?',
               'Pak Eko berangkat pukul 06.30 dan tiba pukul 11.15 setelah menempuh 120 km. Di tengah jalan ia istirahat 45 menit. Berapa kecepatan rata-rata Pak Eko saat benar-benar mengemudi?',
             ),
             figure: {
               ...timeLine(6, 12, 0.25, 4, {
-                marks: [{ at: 6.5, label: '06.30', color: 'result' }, { at: 11.25, label: '11.15', color: 'result' }],
+                marks: [{ at: 6.5, label: '06:30', color: 'result' }, { at: 11.25, label: '11:15', color: 'result' }],
                 shade: [6.5, 11.25],
               }),
               caption: L('The green stretch is the whole time from leaving to arriving, including the rest.', 'Bagian hijau adalah seluruh waktu dari berangkat sampai tiba, termasuk istirahat.'),
             },
             blanks: [{ answer: 30, after: KMH_AFTER }],
             solution: {
-              en: ['06.30 \\rightarrow 11.15 = 4 \\text{ hours } 45 \\text{ minutes}', '4 \\text{ hours } 45 \\text{ minutes} - 45 \\text{ minutes} = 4 \\text{ hours}', 'v = 120 \\div 4 = 30'],
+              en: ['06{:}30 \\rightarrow 11{:}15 = 4 \\text{ hours } 45 \\text{ minutes}', '4 \\text{ hours } 45 \\text{ minutes} - 45 \\text{ minutes} = 4 \\text{ hours}', 'v = 120 \\div 4 = 30'],
               id: ['06.30 \\rightarrow 11.15 = 4 \\text{ jam } 45 \\text{ menit}', '4 \\text{ jam } 45 \\text{ menit} - 45 \\text{ menit} = 4 \\text{ jam}', 'v = 120 \\div 4 = 30'],
             },
           },

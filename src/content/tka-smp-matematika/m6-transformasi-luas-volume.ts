@@ -190,7 +190,7 @@ export const module6: Module = {
               id: 'q1',
               prompt: L(
                 'The point $P(-3,4)$ is reflected in the $x$-axis. What is the image of $P$?',
-                'Titik $P(-3,4)$ dicerminkan terhadap sumbu $x$. Berapa bayangan $P$?',
+                'Titik $P(-3,4)$ dicerminkan terhadap sumbu $x$. Manakah bayangan $P$?',
               ),
               figure: {
                 ...plane([dot([-3, 4], 'P')]),
@@ -664,7 +664,7 @@ export const module6: Module = {
               title: L('Step by Step: An L-Shaped Plan', 'Contoh Bertahap: Denah Berbentuk L'),
               body: L(
                 'Find the perimeter and the area of this L-shaped plan. All lengths are in cm.\n\n1. Step 1: Perimeter. Walk round the edge and add every side: $6+2+4+3+2+5=22$ cm.\n2. Step 2: Area. Split the L into two rectangles with the dashed orange line. The lower one is 6 by 2 and the upper one is 2 by 3.\n3. Step 3: Add the two areas: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Step 4: Check by subtracting. The big rectangle is $6\\times5=30$. The missing corner is $4\\times3=12$. Then $30-12=18\\text{ cm}^2$.\n\n**Remember:**\n\n| Shape | Area |\n|---|---|\n| Rectangle | $\\text{length}\\times\\text{width}$ |\n| Triangle | $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$ |\n| Parallelogram | $\\text{base}\\times\\text{height}$ |\n| Trapezoid | $\\frac{1}{2}\\times(\\text{sum of parallel sides})\\times\\text{height}$ |\n| Kite and rhombus | $\\frac{1}{2}\\times d_1\\times d_2$ (the two diagonals) |',
-                'Cari keliling dan luas denah berbentuk L ini. Semua panjang dalam cm.\n\n1. Langkah 1: Keliling. Susuri tepinya dan jumlahkan setiap sisi: $6+2+4+3+2+5=22$ cm.\n2. Langkah 2: Luas. Bagi bangun L menjadi dua persegi panjang dengan garis putus-putus oranye. Yang bawah berukuran 6 kali 2 dan yang atas berukuran 2 kali 3.\n3. Langkah 3: Jumlahkan kedua luasnya: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Langkah 4: Cek dengan pengurangan. Persegi panjang besarnya $6\\times5=30$. Sudut yang hilang $4\\times3=12$. Maka $30-12=18\\text{ cm}^2$.\n\n**Ingat:**\n\n| Bangun | Luas |\n|---|---|\n| Persegi panjang | $\\text{panjang}\\times\\text{lebar}$ |\n| Segitiga | $\\frac{1}{2}\\times\\text{alas}\\times\\text{tinggi}$ |\n| Jajar genjang | $\\text{alas}\\times\\text{tinggi}$ |\n| Trapesium | $\\frac{1}{2}\\times(\\text{jumlah sisi sejajar})\\times\\text{tinggi}$ |\n| Layang-layang dan belah ketupat | $\\frac{1}{2}\\times d_1\\times d_2$ (kedua diagonalnya) |',
+                'Cari keliling dan luas denah berbentuk L ini. Semua panjang dalam cm.\n\n1. Langkah 1: Keliling. Susuri tepinya dan jumlahkan setiap sisi: $6+2+4+3+2+5=22$ cm.\n2. Langkah 2: Luas. Bagi bangun L menjadi dua persegi panjang dengan garis putus-putus oranye. Yang bawah berukuran 6 kali 2 dan yang atas berukuran 2 kali 3.\n3. Langkah 3: Jumlahkan kedua luasnya: $6\\times2+2\\times3=12+6=18\\text{ cm}^2$.\n4. Langkah 4: Cek dengan pengurangan. Persegi panjang besarnya $6\\times5=30$. Sudut yang hilang $4\\times3=12$. Maka $30-12=18\\text{ cm}^2$.\n\n**Ingat:**\n\n| Bangun | Luas |\n|---|---|\n| Persegi panjang | $\\text{panjang}\\times\\text{lebar}$ |\n| Segitiga | $\\frac{1}{2}\\times\\text{alas}\\times\\text{tinggi}$ |\n| Jajargenjang | $\\text{alas}\\times\\text{tinggi}$ |\n| Trapesium | $\\frac{1}{2}\\times(\\text{jumlah sisi sejajar})\\times\\text{tinggi}$ |\n| Layang-layang dan belah ketupat | $\\frac{1}{2}\\times d_1\\times d_2$ (kedua diagonalnya) |',
               ),
               figure: {
                 ...shape({
@@ -681,7 +681,7 @@ export const module6: Module = {
               title: L('Watch Out!: Height, Units and Slants', 'Awas, Jebakan!: Tinggi, Satuan, dan Sisi Miring'),
               body: L(
                 '| Wrong | Right |\n|---|---|\n| ❌ A parallelogram has base 8 cm, slanted side 5 cm and height 4 cm. Area $=8\\times5=40\\text{ cm}^2$ | The height is the perpendicular distance between the parallel sides, not the slanted side: $8\\times4=32\\text{ cm}^2$ |\n| ❌ A triangle has base 6 cm and height 10 cm. Area $=6\\times10=60\\text{ cm}^2$ | A triangle is half of a rectangle: $\\frac{1}{2}\\times6\\times10=30\\text{ cm}^2$ |\n| ❌ $1\\text{ m}^2=100\\text{ cm}^2$ | $1\\text{ m}=100\\text{ cm}$, so $1\\text{ m}^2=100\\times100=10\\,000\\text{ cm}^2$ |\n| ❌ The perimeter of a $6\\text{ cm}\\times4\\text{ cm}$ rectangle is $20\\text{ cm}^2$ | A perimeter is a length: $20$ cm. Only the area, $24\\text{ cm}^2$, has square units |',
-                '| Salah | Benar |\n|---|---|\n| ❌ Jajar genjang beralas 8 cm, sisi miring 5 cm, dan tinggi 4 cm. Luas $=8\\times5=40\\text{ cm}^2$ | Tinggi adalah jarak tegak lurus antara sisi-sisi sejajar, bukan sisi miring: $8\\times4=32\\text{ cm}^2$ |\n| ❌ Segitiga beralas 6 cm dan tinggi 10 cm. Luas $=6\\times10=60\\text{ cm}^2$ | Segitiga adalah setengah persegi panjang: $\\frac{1}{2}\\times6\\times10=30\\text{ cm}^2$ |\n| ❌ $1\\text{ m}^2=100\\text{ cm}^2$ | $1\\text{ m}=100\\text{ cm}$, jadi $1\\text{ m}^2=100\\times100=10\\,000\\text{ cm}^2$ |\n| ❌ Keliling persegi panjang $6\\text{ cm}\\times4\\text{ cm}$ adalah $20\\text{ cm}^2$ | Keliling adalah panjang: $20$ cm. Hanya luas, $24\\text{ cm}^2$, yang bersatuan persegi |',
+                '| Salah | Benar |\n|---|---|\n| ❌ Jajargenjang beralas 8 cm, sisi miring 5 cm, dan tinggi 4 cm. Luas $=8\\times5=40\\text{ cm}^2$ | Tinggi adalah jarak tegak lurus antara sisi-sisi sejajar, bukan sisi miring: $8\\times4=32\\text{ cm}^2$ |\n| ❌ Segitiga beralas 6 cm dan tinggi 10 cm. Luas $=6\\times10=60\\text{ cm}^2$ | Segitiga adalah setengah persegi panjang: $\\frac{1}{2}\\times6\\times10=30\\text{ cm}^2$ |\n| ❌ $1\\text{ m}^2=100\\text{ cm}^2$ | $1\\text{ m}=100\\text{ cm}$, jadi $1\\text{ m}^2=100\\times100=10\\,000\\text{ cm}^2$ |\n| ❌ Keliling persegi panjang $6\\text{ cm}\\times4\\text{ cm}$ adalah $20\\text{ cm}^2$ | Keliling adalah panjang: $20$ cm. Hanya luas, $24\\text{ cm}^2$, yang bersatuan persegi |',
               ),
             },
             {
@@ -689,7 +689,7 @@ export const module6: Module = {
               id: 'q1',
               prompt: L(
                 'What is the area of this parallelogram?',
-                'Berapa luas jajar genjang ini?',
+                'Berapa luas jajargenjang ini?',
               ),
               figure: {
                 ...shape({
@@ -701,7 +701,7 @@ export const module6: Module = {
                     txt(2.4, 2, '4', 'md', 'result', 'end'),
                   ],
                 }),
-                caption: L('A parallelogram in cm. The dashed red line is the height.', 'Jajar genjang dalam cm. Garis putus-putus merah adalah tingginya.'),
+                caption: L('A parallelogram in cm. The dashed red line is the height.', 'Jajargenjang dalam cm. Garis putus-putus merah adalah tingginya.'),
               },
               options: [
                 L('$32\\text{ cm}^2$', '$32\\text{ cm}^2$'),
@@ -810,14 +810,14 @@ export const module6: Module = {
               ),
               options: [
                 L('A triangle with base 8 cm and height 6 cm', 'Segitiga dengan alas 8 cm dan tinggi 6 cm'),
-                L('A parallelogram with base 6 cm, slanted side 5 cm and height 4 cm', 'Jajar genjang dengan alas 6 cm, sisi miring 5 cm, dan tinggi 4 cm'),
+                L('A parallelogram with base 6 cm, slanted side 5 cm and height 4 cm', 'Jajargenjang dengan alas 6 cm, sisi miring 5 cm, dan tinggi 4 cm'),
                 L('A trapezoid with parallel sides 4 cm and 8 cm and height 6 cm', 'Trapesium dengan sisi sejajar 4 cm dan 8 cm serta tinggi 6 cm'),
                 L('A kite with diagonals 10 cm and 6 cm', 'Layang-layang dengan diagonal 10 cm dan 6 cm'),
               ],
               answer: [0, 1],
               explain: L(
                 'Triangle: $\\frac{1}{2}\\times8\\times6=24$. Parallelogram: $6\\times4=24$ (the slanted side is not used). The trapezoid is $\\frac{1}{2}\\times(4+8)\\times6=36$ and the kite is $\\frac{1}{2}\\times10\\times6=30$.',
-                'Segitiga: $\\frac{1}{2}\\times8\\times6=24$. Jajar genjang: $6\\times4=24$ (sisi miring tidak dipakai). Trapesium $\\frac{1}{2}\\times(4+8)\\times6=36$ dan layang-layang $\\frac{1}{2}\\times10\\times6=30$.',
+                'Segitiga: $\\frac{1}{2}\\times8\\times6=24$. Jajargenjang: $6\\times4=24$ (sisi miring tidak dipakai). Trapesium $\\frac{1}{2}\\times(4+8)\\times6=36$ dan layang-layang $\\frac{1}{2}\\times10\\times6=30$.',
               ),
               hint: L(
                 'Compute each area with the right formula. Remember the half for a triangle, a trapezoid and a kite.',
@@ -1331,7 +1331,7 @@ export const module6: Module = {
               ),
               hint: L(
                 'Count the triangles round the sides, then add the base. Do not forget the apex when you count the vertices.',
-                'Hitung segitiga di sekeliling sisi, lalu tambahkan alasnya. Jangan lupa puncak saat menghitung titik sudut.',
+                'Hitung segitiga di sekelilingnya, lalu tambahkan alasnya. Jangan lupa puncak saat menghitung titik sudut.',
               ),
             },
             {
@@ -1399,8 +1399,8 @@ export const module6: Module = {
               id: 'c2',
               title: L('Step by Step: Pouring Water', 'Contoh Bertahap: Menuang Air'),
               body: L(
-                'A full cylindrical jug has radius 7 cm and height 20 cm. Its water is poured into an empty box with a base of 20 cm by 14 cm. Use $\\pi=\\frac{22}{7}$. How deep is the water in the box?\n\n1. Step 1: Volume of the water: $V=\\pi r^2h=\\frac{22}{7}\\times7\\times7\\times20=3\\,080\\text{ cm}^3$. In liters this is $3\\,080\\div1\\,000=3.08$ L.\n2. Step 2: Pouring does not change the volume, so the water in the box is also $3\\,080\\text{ cm}^3$.\n3. Step 3: The base of the box has area $20\\times14=280\\text{ cm}^2$, so $280\\times h=3\\,080$.\n4. Step 4: Divide: $h=3\\,080\\div280=11$ cm.\n\n**Remember:**\n\n- The volume of the liquid stays the same when it is poured from one container to another.\n- To find a missing height, divide the volume by the base area: $h=V\\div\\text{base area}$.\n- To change $\\text{cm}^3$ into liters, divide by 1 000.',
-                'Sebuah kendi tabung penuh air berjari-jari 7 cm dan tinggi 20 cm. Airnya dituang ke sebuah kotak kosong yang alasnya 20 cm kali 14 cm. Pakai $\\pi=\\frac{22}{7}$. Berapa dalam air di dalam kotak?\n\n1. Langkah 1: Volume air: $V=\\pi r^2h=\\frac{22}{7}\\times7\\times7\\times20=3\\,080\\text{ cm}^3$. Dalam liter ini $3\\,080\\div1\\,000=3{,}08$ L.\n2. Langkah 2: Menuang tidak mengubah volume, jadi air di dalam kotak juga $3\\,080\\text{ cm}^3$.\n3. Langkah 3: Alas kotak luasnya $20\\times14=280\\text{ cm}^2$, jadi $280\\times h=3\\,080$.\n4. Langkah 4: Bagi: $h=3\\,080\\div280=11$ cm.\n\n**Ingat:**\n\n- Volume zat cair tetap sama ketika dituang dari satu wadah ke wadah lain.\n- Untuk mencari tinggi yang hilang, bagi volume dengan luas alas: $h=V\\div\\text{luas alas}$.\n- Untuk mengubah $\\text{cm}^3$ menjadi liter, bagi dengan 1 000.',
+                'A full cylindrical jug has radius 7 cm and height 20 cm. Its water is poured into an empty box with a base of 20 cm by 14 cm. Use $\\pi=\\frac{22}{7}$. How deep is the water in the box?\n\n1. Step 1: Volume of the water: $V=\\pi r^2h=\\frac{22}{7}\\times7\\times7\\times20=3\\,080\\text{ cm}^3$. In liters this is $3\\,080\\div1\\,000=3.08$ L.\n2. Step 2: Pouring does not change the volume, so the water in the box is also $3\\,080\\text{ cm}^3$.\n3. Step 3: The base of the box has area $20\\times14=280\\text{ cm}^2$, so $280\\times h=3\\,080$.\n4. Step 4: Divide: $h=3\\,080\\div280=11$ cm.\n\n**Remember:**\n\n- The volume of the liquid stays the same when it is poured from one container to another.\n- To find a missing height, divide the volume by the base area: $h=V\\div\\text{base area}$.\n- To change $\\text{cm}^3$ into liters, divide by 1,000.',
+                'Sebuah kendi tabung penuh air berjari-jari 7 cm dan tinggi 20 cm. Airnya dituang ke sebuah kotak kosong yang alasnya 20 cm kali 14 cm. Pakai $\\pi=\\frac{22}{7}$. Berapa dalam air di dalam kotak?\n\n1. Langkah 1: Volume air: $V=\\pi r^2h=\\frac{22}{7}\\times7\\times7\\times20=3\\,080\\text{ cm}^3$. Dalam liter ini $3\\,080\\div1\\,000=3{,}08$ L.\n2. Langkah 2: Menuang tidak mengubah volume, jadi air di dalam kotak juga $3\\,080\\text{ cm}^3$.\n3. Langkah 3: Alas kotak luasnya $20\\times14=280\\text{ cm}^2$, jadi $280\\times h=3\\,080$.\n4. Langkah 4: Bagi: $h=3\\,080\\div280=11$ cm.\n\n**Ingat:**\n\n- Volume zat cair tetap sama ketika dituang dari satu wadah ke wadah lain.\n- Untuk mencari tinggi yang hilang, bagi volume dengan luas alas: $h=V\\div\\text{luas alas}$.\n- Untuk mengubah $\\text{cm}^3$ menjadi liter, bagi dengan 1.000.',
               ),
               figure: {
                 ...cylinder2d({ r: 7, h: 20, labels: { r: '7', h: '20' } }),

@@ -53,15 +53,15 @@ export const lessonGrowth: Lesson = {
       id: 'c3',
       title: L('Step by Step: Depreciation and "When Does It Reach?"', 'Contoh Bertahap: Penyusutan dan "Kapan Mencapai?"'),
       body: L(
-        'A machine costs Rp125 million and loses 20% of its value each year. Its value after 3 years:\n\n1. Step 1: Ratio $0.8$.\n2. Step 2: $125\\times0.8^3=125\\times0.512=64$ million.\n\n**How long until it reaches a target?** Start at Rp1,000,000 at 10% compound interest. When does the balance pass 1,500,000?\n\n1. Step 1: We need $1.1^n\\ge1.5$.\n2. Step 2: Try values: $1.1^4=1.46$, $1.1^5=1.61$.\n3. Step 3: The smallest whole number of years is $n=5$.\n\n**Watch out:** a negative rate is a decay (ratio below 1). And percent changes **multiply**; they are not added: two years of 10% growth is $\\times1.21$, not $\\times1.2$.',
-        'Sebuah mesin berharga Rp125 juta dan kehilangan 20% nilainya tiap tahun. Nilainya setelah 3 tahun:\n\n1. Langkah 1: Rasio $0{,}8$.\n2. Langkah 2: $125\\times0{,}8^3=125\\times0{,}512=64$ juta.\n\n**Berapa lama sampai mencapai target?** Mulai dari Rp1.000.000 dengan bunga majemuk 10%. Kapan saldo melewati 1.500.000?\n\n1. Langkah 1: Kita perlu $1{,}1^n\\ge1{,}5$.\n2. Langkah 2: Coba nilai: $1{,}1^4=1{,}46$, $1{,}1^5=1{,}61$.\n3. Langkah 3: Banyak tahun bulat terkecil adalah $n=5$.\n\n**Awas:** laju negatif adalah peluruhan (rasio di bawah 1). Dan perubahan persen **dikalikan**, bukan dijumlahkan: dua tahun pertumbuhan 10% adalah $\\times1{,}21$, bukan $\\times1{,}2$.',
+        'A machine costs Rp125 million and loses 20% of its value each year. Its value after 3 years:\n\n1. Step 1: Ratio $0.8$.\n2. Step 2: $125\\times0.8^3=125\\times0.512=64$ million.\n\n**How long until it reaches a target?** Start at Rp1,000,000 at 10% compound interest. When does the balance pass Rp1,500,000?\n\n1. Step 1: We need $1.1^n\\ge1.5$.\n2. Step 2: Try values: $1.1^4\\approx1.46$, $1.1^5\\approx1.61$.\n3. Step 3: The smallest whole number of years is $n=5$.\n\n**Watch out:** a negative rate is a decay (ratio below 1). And percent changes **multiply**; they are not added: two years of 10% growth is $\\times1.21$, not $\\times1.2$.',
+        'Sebuah mesin berharga Rp125 juta dan kehilangan 20% nilainya tiap tahun. Nilainya setelah 3 tahun:\n\n1. Langkah 1: Rasio $0{,}8$.\n2. Langkah 2: $125\\times0{,}8^3=125\\times0{,}512=64$ juta.\n\n**Berapa lama sampai mencapai target?** Mulai dari Rp1.000.000 dengan bunga majemuk 10%. Kapan saldo melewati Rp1.500.000?\n\n1. Langkah 1: Kita perlu $1{,}1^n\\ge1{,}5$.\n2. Langkah 2: Coba nilai: $1{,}1^4\\approx1{,}46$, $1{,}1^5\\approx1{,}61$.\n3. Langkah 3: Banyak tahun bulat terkecil adalah $n=5$.\n\n**Awas:** laju negatif adalah peluruhan (rasio di bawah 1). Dan perubahan persen **dikalikan**, bukan dijumlahkan: dua tahun pertumbuhan 10% adalah $\\times1{,}21$, bukan $\\times1{,}2$.',
       ),
     },
     {
       kind: 'quiz',
       id: 'q1',
       prompt: L(
-        'The bars show a balance over 4 years: 1 000, 1 100, 1 210 and 1 331. Which description fits?',
+        'The bars show a balance over 4 years: 1,000, 1,100, 1,210 and 1,331. Which description fits?',
         'Batang-batang menunjukkan saldo selama 4 tahun: 1.000, 1.100, 1.210, dan 1.331. Uraian manakah yang cocok?',
       ),
       figure: {
@@ -95,7 +95,7 @@ export const lessonGrowth: Lesson = {
       template: '2\\,000\\,000+3\\times___=___',
       blanks: ['100000', '2300000'],
       explain: L(
-        '5% of 2 000 000 is 100 000 each year, so after 3 years $2\\,000\\,000+3\\times100\\,000=2\\,300\\,000$.',
+        '5% of 2,000,000 is 100,000 each year, so after 3 years $2\\,000\\,000+3\\times100\\,000=2\\,300\\,000$.',
         '5% dari 2.000.000 adalah 100.000 tiap tahun, jadi setelah 3 tahun $2\\,000\\,000+3\\times100\\,000=2\\,300\\,000$.',
       ),
       hint: L(
@@ -119,8 +119,8 @@ export const lessonGrowth: Lesson = {
         'Kehilangan 20% menyisakan 80%, jadi rasionya 0,8. Setelah tepat satu tahun kedua jenis bunga memberi jumlah yang sama.',
       ),
       hint: L(
-        'For the third statement: what fraction of the value is left after losing 20%?',
-        'Untuk pernyataan ketiga: berapa bagian nilai yang tersisa setelah kehilangan 20%?',
+        'For the statement about the 20% loss: what fraction of the value is left?',
+        'Untuk pernyataan tentang kehilangan 20%: berapa bagian nilai yang tersisa?',
       ),
     },
     {

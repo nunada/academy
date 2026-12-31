@@ -259,8 +259,8 @@ export const m10s1: Submodule = {
           id: 'c3',
           title: L('Step by Step: Finding the Rule of a Pattern', 'Contoh Bertahap: Menemukan Aturan Suatu Pola'),
           body: L(
-            'To find a rule, look at the **differences**.\n\n- Constant first differences (like $5,8,11,14$): a **linear** rule, an arithmetic sequence.\n- Constant second differences (like $1,3,6,10$ with differences $2,3,4$): a **quadratic** rule.\n- A constant ratio (like $3,6,12,24$): an **exponential** rule, a geometric sequence.\n\nFind the smallest $n$ with $T_n\\ge100$.\n\n1. Step 1: $T_n=\\frac{n(n+1)}{2}\\ge100$, that is $n(n+1)\\ge200$.\n2. Step 2: Try $n=13$: $13\\times14=182<200$. Not enough.\n3. Step 3: Try $n=14$: $14\\times15=210\\ge200$ ✓.\n4. Step 4: The smallest is $n=14$ (and $T_{14}=105$).\n\nWhen the rule is awkward to solve, **trying values** near an estimate ($n^2\\approx200$, so $n\\approx14$) is a quick and honest method.',
-            'Untuk menemukan aturan, lihat **selisihnya**.\n\n- Selisih pertama konstan (seperti $5,8,11,14$): aturan **linear**, barisan aritmetika.\n- Selisih kedua konstan (seperti $1,3,6,10$ dengan selisih $2,3,4$): aturan **kuadrat**.\n- Rasio konstan (seperti $3,6,12,24$): aturan **eksponensial**, barisan geometri.\n\nCari $n$ terkecil dengan $T_n\\ge100$.\n\n1. Langkah 1: $T_n=\\frac{n(n+1)}{2}\\ge100$, yaitu $n(n+1)\\ge200$.\n2. Langkah 2: Coba $n=13$: $13\\times14=182<200$. Belum cukup.\n3. Langkah 3: Coba $n=14$: $14\\times15=210\\ge200$ ✓.\n4. Langkah 4: Yang terkecil $n=14$ (dan $T_{14}=105$).\n\nBila aturannya sulit diselesaikan, **mencoba nilai** di dekat taksiran ($n^2\\approx200$, jadi $n\\approx14$) adalah cara yang cepat dan jujur.',
+            'To find a rule, look at the **differences**.\n\n- Constant first differences (like $5,8,11,14$): a **linear** rule, an arithmetic sequence.\n- Constant second differences (like $1,3,6,10$ with differences $2,3,4$): a **quadratic** rule.\n- A constant ratio (like $3,6,12,24$): an **exponential** rule, a geometric sequence.\n\nFind the smallest $n$ with $T_n\\ge100$.\n\n1. Step 1: $T_n=\\frac{n(n+1)}{2}\\ge100$, that is $n(n+1)\\ge200$.\n2. Step 2: Try $n=13$: $13\\times14=182<200$. Not enough.\n3. Step 3: Try $n=14$: $14\\times15=210\\ge200$ ✓.\n4. Step 4: The smallest is $n=14$ (and $T_{14}=105$).\n\nWhen the rule is awkward to solve, **trying values** near an estimate ($n^2\\approx200$, so $n\\approx14$) is a quick and valid method.',
+            'Untuk menemukan aturan, lihat **selisihnya**.\n\n- Selisih pertama konstan (seperti $5,8,11,14$): aturan **linear**, barisan aritmetika.\n- Selisih kedua konstan (seperti $1,3,6,10$ dengan selisih $2,3,4$): aturan **kuadrat**.\n- Rasio konstan (seperti $3,6,12,24$): aturan **eksponensial**, barisan geometri.\n\nCari $n$ terkecil dengan $T_n\\ge100$.\n\n1. Langkah 1: $T_n=\\frac{n(n+1)}{2}\\ge100$, yaitu $n(n+1)\\ge200$.\n2. Langkah 2: Coba $n=13$: $13\\times14=182<200$. Belum cukup.\n3. Langkah 3: Coba $n=14$: $14\\times15=210\\ge200$ ✓.\n4. Langkah 4: Yang terkecil $n=14$ (dan $T_{14}=105$).\n\nBila aturannya sulit diselesaikan, **mencoba nilai** di dekat taksiran ($n^2\\approx200$, jadi $n\\approx14$) adalah cara yang cepat dan sah.',
           ),
         },
         {
@@ -358,7 +358,7 @@ export const m10s1: Submodule = {
           id: 'm1',
           prompt: L(
             'Cans are stacked in rows of 1, 2, 3, 4, $\\ldots$ cans. What is the smallest number of rows that holds at least 100 cans?',
-            'Kaleng ditumpuk dalam baris berisi 1, 2, 3, 4, $\\ldots$ kaleng. Berapa banyak baris paling sedikit yang memuat sedikitnya 100 kaleng?',
+            'Kaleng ditumpuk dalam baris berisi 1, 2, 3, 4, $\\ldots$ kaleng. Paling sedikit berapa baris yang diperlukan agar jumlahnya sedikitnya 100 kaleng?',
           ),
           blanks: [{ answer: 14 }],
           hints: [

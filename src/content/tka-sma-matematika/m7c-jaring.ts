@@ -103,7 +103,7 @@ export const lessonNets: Lesson = {
         'The net of a cylinder with $r=7$ and $h=10$ has a rectangle. Find the width of the rectangle and its area. Use $\\pi=\\frac{22}{7}$.',
         'Jaring-jaring tabung dengan $r=7$ dan $t=10$ memiliki sebuah persegi panjang. Cari lebar persegi panjang itu dan luasnya. Pakai $\\pi=\\frac{22}{7}$.',
       ),
-      template: '2\\pi r=___ \\qquad 2\\pi r\\times h=___',
+      template: L('2\\pi r=___ \\qquad 2\\pi r\\times h=___', '2\\pi r=___ \\qquad 2\\pi r\\times t=___'),
       blanks: ['44', '440'],
       explain: L(
         'The width is the circumference $2\\times\\frac{22}{7}\\times7=44$. The area is $44\\times10=440$.',

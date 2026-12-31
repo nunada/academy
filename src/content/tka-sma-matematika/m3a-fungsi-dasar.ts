@@ -10,7 +10,7 @@ export const m3s1: Submodule = {
   title: L('Functions, Composites and Inverses', 'Fungsi, Komposisi, dan Invers'),
   summary: L(
     'Understand a function with its domain and range, write the equation of a line, and combine functions as composites and inverses.',
-    'Memahami fungsi beserta domain dan rentangnya, menulis persamaan garis, serta menggabungkan fungsi sebagai komposisi dan invers.',
+    'Memahami fungsi beserta domain dan daerah hasilnya, menulis persamaan garis, serta menggabungkan fungsi sebagai komposisi dan invers.',
   ),
   lessons: [
     /* ---------------------------------------------------- L1 functions and lines */
@@ -29,7 +29,7 @@ export const m3s1: Submodule = {
           title: L('Look Closely: A Rule With One Answer', 'Ayo Amati: Aturan dengan Satu Jawaban'),
           body: L(
             'A **function** is a rule that gives **exactly one** output to each allowed input. The picture shows $f(x)=2x$: the inputs 1, 2, 3 go to 2, 4, 6. Every input has one arrow.\n\n- The set of allowed inputs is the **domain**. The set of outputs actually produced is the **range**.\n- Here the domain is $\\{1,2,3\\}$ and the range is $\\{2,4,6\\}$. The output 8 is not used, so it is not in the range.\n- On a graph, a rule is a function if **every vertical line** meets the graph at most once.\n\nIf one input had two arrows leaving it, the rule would **not** be a function.',
-            '**Fungsi** adalah aturan yang memberi **tepat satu** output untuk setiap input yang diperbolehkan. Gambar menunjukkan $f(x)=2x$: input 1, 2, 3 menuju 2, 4, 6. Setiap input punya satu panah.\n\n- Himpunan input yang diperbolehkan disebut **domain**. Himpunan output yang benar-benar dihasilkan disebut **rentang** (range).\n- Di sini domainnya $\\{1,2,3\\}$ dan rentangnya $\\{2,4,6\\}$. Output 8 tidak dipakai, jadi tidak termasuk rentang.\n- Pada grafik, sebuah aturan adalah fungsi jika **setiap garis vertikal** memotong grafik paling banyak sekali.\n\nJika satu input punya dua panah, aturan itu **bukan** fungsi.',
+            '**Fungsi** adalah aturan yang memberi **tepat satu** output untuk setiap input yang diperbolehkan. Gambar menunjukkan $f(x)=2x$: input 1, 2, 3 menuju 2, 4, 6. Setiap input punya satu panah.\n\n- Himpunan input yang diperbolehkan disebut **domain**. Himpunan output yang benar-benar dihasilkan disebut **daerah hasil** (range).\n- Di sini domainnya $\\{1,2,3\\}$ dan daerah hasilnya $\\{2,4,6\\}$. Output 8 tidak dipakai, jadi tidak termasuk daerah hasil.\n- Pada grafik, sebuah aturan adalah fungsi jika **setiap garis vertikal** memotong grafik paling banyak sekali.\n\nJika satu input punya dua panah, aturan itu **bukan** fungsi.',
           ),
           figure: {
             ...arrowDiagram({
@@ -67,7 +67,7 @@ export const m3s1: Submodule = {
           title: L('Watch Out!: Where a Function Does Not Exist', 'Awas, Jebakan!: Di Mana Fungsi Tidak Ada'),
           body: L(
             'Unless the question says otherwise, the domain is every real number for which the rule makes sense. Two things to avoid:\n\n- **Dividing by zero.** $f(x)=\\frac{1}{x-3}$ is undefined at $x=3$, so the domain is all $x\\neq3$.\n- **Square root of a negative number.** $f(x)=\\sqrt{x-2}$ needs $x-2\\ge0$, so the domain is $x\\ge2$ and the range is $f(x)\\ge0$.\n\nThe graph of $\\sqrt{x-2}$ begins at the red dot $(2,0)$ and goes to the right. Nothing is drawn to the left of $x=2$.\n\n**Remember:** the output of a square root is never negative, so the range of $\\sqrt{x-2}$ is $[0,\\infty)$, not all real numbers.',
-            'Kecuali soal menyatakan lain, domain adalah semua bilangan real yang membuat aturan itu bermakna. Dua hal yang harus dihindari:\n\n- **Pembagian dengan nol.** $f(x)=\\frac{1}{x-3}$ tidak terdefinisi di $x=3$, jadi domainnya semua $x\\neq3$.\n- **Akar kuadrat dari bilangan negatif.** $f(x)=\\sqrt{x-2}$ memerlukan $x-2\\ge0$, jadi domainnya $x\\ge2$ dan rentangnya $f(x)\\ge0$.\n\nGrafik $\\sqrt{x-2}$ dimulai dari titik merah $(2,0)$ dan menuju ke kanan. Tidak ada gambar di sebelah kiri $x=2$.\n\n**Ingat:** hasil akar kuadrat tidak pernah negatif, jadi rentang $\\sqrt{x-2}$ adalah $[0,\\infty)$, bukan semua bilangan real.',
+            'Kecuali soal menyatakan lain, domain adalah semua bilangan real yang membuat aturan itu bermakna. Dua hal yang harus dihindari:\n\n- **Pembagian dengan nol.** $f(x)=\\frac{1}{x-3}$ tidak terdefinisi di $x=3$, jadi domainnya semua $x\\neq3$.\n- **Akar kuadrat dari bilangan negatif.** $f(x)=\\sqrt{x-2}$ memerlukan $x-2\\ge0$, jadi domainnya $x\\ge2$ dan daerah hasilnya $f(x)\\ge0$.\n\nGrafik $\\sqrt{x-2}$ dimulai dari titik merah $(2,0)$ dan menuju ke kanan. Tidak ada gambar di sebelah kiri $x=2$.\n\n**Ingat:** hasil akar kuadrat tidak pernah negatif, jadi daerah hasil $\\sqrt{x-2}$ adalah $[0,\\infty)$, bukan semua bilangan real.',
           ),
           figure: {
             ...plane(

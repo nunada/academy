@@ -203,7 +203,7 @@ export const m9s2: Submodule = {
           id: 'q1',
           prompt: L(
             'A spinner is cut into 8 equal sections: 3 are labeled R, 2 labeled B and 3 labeled G (the numbers on the picture count sections). What is the probability that it does NOT land on R?',
-            'Sebuah gasing putar dibagi 8 bagian sama: 3 berlabel R, 2 berlabel B, dan 3 berlabel G (bilangan pada gambar menyatakan banyak bagian). Berapa peluang gasing TIDAK berhenti di R?',
+            'Sebuah roda putar dibagi 8 bagian sama: 3 berlabel R, 2 berlabel B, dan 3 berlabel G (bilangan pada gambar menyatakan banyak bagian). Berapa peluang roda TIDAK berhenti di R?',
           ),
           figure: {
             ...pieChart({

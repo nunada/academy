@@ -32,8 +32,8 @@ export const m10s2: Submodule = {
           id: 'c1',
           title: L('Look Closely: Reading a TKA Question', 'Ayo Amati: Membaca Soal TKA'),
           body: L(
-            'A TKA multiple-choice question has a **stem** (the question and any picture) and **options**. Three of the options are usually **distractors**: answers made from a common mistake.\n\n- Read the stem **twice**, and use every number and label in the picture.\n- Decide what you expect **before** you look at the options.\n- Look at the picture below: a parabola with the labeled points on it. Which equation matches it? Read first: it opens **upward**, and its lowest point (the vertex) is at $x=3$.\n\nThe official TKA question forms are: **simple multiple choice** (one correct answer), **complex multiple choice** (choose ALL correct answers, or a table of True/False or Agree/Disagree statements). The complex forms give credit only when every part is right. A question may be **single** or part of a **group** that shares one stimulus (a text, table or picture) with several questions.',
-            'Soal pilihan ganda TKA punya **pokok soal** (pertanyaan dan gambar apa pun) dan **pilihan**. Tiga dari pilihan biasanya adalah **pengecoh**: jawaban yang dibuat dari kesalahan umum.\n\n- Baca pokok soal **dua kali**, dan pakai setiap bilangan dan label pada gambar.\n- Tentukan apa yang kamu harapkan **sebelum** melihat pilihan.\n- Lihat gambar di bawah: parabola dengan titik-titik berlabel di atasnya. Persamaan mana yang cocok? Baca dulu: parabola membuka ke **atas**, dan titik terendahnya (puncak) ada di $x=3$.\n\nBentuk soal TKA yang resmi adalah: **pilihan ganda sederhana** (satu jawaban benar), **pilihan ganda kompleks** (pilih SEMUA jawaban yang benar, atau tabel pernyataan Benar/Salah atau Sesuai/Tidak Sesuai). Bentuk kompleks hanya memberi nilai bila setiap bagian benar. Soal bisa **tunggal** atau bagian dari **grup** yang memakai satu stimulus (teks, tabel, atau gambar) untuk beberapa soal.',
+            'A TKA multiple-choice question has a **stem** (the question and any picture) and **options**. One option is correct. The others are usually **distractors**: answers made from a common mistake.\n\n- Read the stem **twice**, and use every number and label in the picture.\n- Decide what you expect **before** you look at the options.\n- Look at the picture below: a parabola with the labeled points on it. Which equation matches it? Read first: it opens **upward**, and its lowest point (the vertex) is at $x=3$.\n\nThe official TKA question forms are: **simple multiple choice** (one correct answer), **complex multiple choice** (choose ALL correct answers, or a table of True/False or Agree/Disagree statements). The complex forms give credit only when every part is right. A question may be **single** or part of a **group** that shares one stimulus (a text, table or picture) with several questions.',
+            'Soal pilihan ganda TKA punya **pokok soal** (pertanyaan dan gambar apa pun) dan **pilihan**. Satu pilihan benar. Pilihan lainnya biasanya adalah **pengecoh**: jawaban yang dibuat dari kesalahan umum.\n\n- Baca pokok soal **dua kali**, dan pakai setiap bilangan dan label pada gambar.\n- Tentukan apa yang kamu harapkan **sebelum** melihat pilihan.\n- Lihat gambar di bawah: parabola dengan titik-titik berlabel di atasnya. Persamaan mana yang cocok? Baca dulu: parabola membuka ke **atas**, dan titik terendahnya (puncak) ada di $x=3$.\n\nBentuk soal TKA yang resmi adalah: **pilihan ganda sederhana** (satu jawaban benar), **pilihan ganda kompleks** (pilih SEMUA jawaban yang benar, atau tabel pernyataan Benar/Salah atau Sesuai/Tidak Sesuai). Bentuk kompleks hanya memberi nilai bila setiap bagian benar. Soal bisa **tunggal** atau bagian dari **grup** yang memakai satu stimulus (teks, tabel, atau gambar) untuk beberapa soal.',
           ),
           figure: {
             ...parabola([dot([1, 0], undefined, 'result'), dot([5, 0], undefined, 'result'), dot([3, -4], undefined, 'b')]),
@@ -86,8 +86,8 @@ export const m10s2: Submodule = {
           ],
           answer: 0,
           explain: L(
-            'The roots 1 and 5 give the factors $(x-1)(x-5)$, and the upward opening needs a positive coefficient. B has the wrong signs of the roots, C opens downward and D has its vertex at $(3,4)$.',
-            'Akar 1 dan 5 memberi faktor $(x-1)(x-5)$, dan bukaan ke atas memerlukan koefisien positif. B salah tanda akarnya, C membuka ke bawah, dan D berpuncak di $(3,4)$.',
+            'The roots 1 and 5 give the factors $(x-1)(x-5)$, and the upward opening needs a positive coefficient. $y=(x+1)(x+5)$ has the wrong signs of the roots, $y=-(x-1)(x-5)$ opens downward and $y=(x-3)^2+4$ has its vertex at $(3,4)$.',
+            'Akar 1 dan 5 memberi faktor $(x-1)(x-5)$, dan bukaan ke atas memerlukan koefisien positif. $y=(x+1)(x+5)$ salah tanda akarnya, $y=-(x-1)(x-5)$ membuka ke bawah, dan $y=(x-3)^2+4$ berpuncak di $(3,4)$.',
           ),
           hint: L(
             'Eliminate: which options open downward, and which have the wrong roots or the wrong vertex?',
@@ -255,8 +255,8 @@ export const m10s2: Submodule = {
           id: 'c4',
           title: L('Watch Out!: Statements, Time and Nerves', 'Awas, Jebakan!: Pernyataan, Waktu, dan Gugup'),
           body: L(
-            '- **One wrong row ruins the question.** Spend a few seconds on each row, not only on the one that looks hard.\n- **Do not copy a pattern.** After three True rows you may feel the fourth "must" be False. Judge it on its own.\n- **Small words matter.** "Always", "never", "exactly", "only", "at least": reread them.\n- **Sign and unit slips** hide in statements such as "$\\cos120^{\\circ}$ is positive" or "$3\\ \\text{m}^2=300\\ \\text{cm}^2$".\n- **Stay calm.** If your mind goes blank, breathe, read the question again, and write down what is given. A calm start is worth more than a rushed first minute.\n- **Review what you were unsure of**, not everything: that is where the marks are.',
-            '- **Satu baris yang salah merusak soal.** Luangkan beberapa detik untuk tiap baris, bukan hanya untuk yang tampak sulit.\n- **Jangan meniru pola.** Setelah tiga baris Benar kamu mungkin merasa baris keempat "pasti" Salah. Nilai sendiri-sendiri.\n- **Kata kecil itu penting.** "Selalu", "tidak pernah", "tepat", "hanya", "paling sedikit": baca ulang.\n- **Kekeliruan tanda dan satuan** bersembunyi dalam pernyataan seperti "$\\cos120^{\\circ}$ positif" atau "$3\\ \\text{m}^2=300\\ \\text{cm}^2$".\n- **Tetap tenang.** Jika pikiranmu kosong, tarik napas, baca soal lagi, dan tulis yang diketahui. Awal yang tenang lebih berharga daripada menit pertama yang tergesa-gesa.\n- **Tinjau yang kamu ragukan**, bukan semuanya: di situlah nilai berada.',
+            '- **One wrong row ruins the question.** Spend a few seconds on each row, not only on the one that looks hard.\n- **Do not copy a pattern.** After three True rows you may feel the fourth "must" be False. Judge it on its own.\n- **Small words matter.** "Always", "never", "exactly", "only", "at least": reread them.\n- **Sign and unit slips** hide in statements such as "$(-2)^3$ is positive" or "$3\\ \\text{m}^2=300\\ \\text{cm}^2$".\n- **Stay calm.** If your mind goes blank, breathe, read the question again, and write down what is given. A calm start is worth more than a rushed first minute.\n- **Review what you were unsure of**, not everything: that is where the marks are.',
+            '- **Satu baris yang salah merusak soal.** Luangkan beberapa detik untuk tiap baris, bukan hanya untuk yang tampak sulit.\n- **Jangan meniru pola.** Setelah tiga baris Benar kamu mungkin merasa baris keempat "pasti" Salah. Nilai sendiri-sendiri.\n- **Kata kecil itu penting.** "Selalu", "tidak pernah", "tepat", "hanya", "paling sedikit": baca ulang.\n- **Kekeliruan tanda dan satuan** bersembunyi dalam pernyataan seperti "$(-2)^3$ positif" atau "$3\\ \\text{m}^2=300\\ \\text{cm}^2$".\n- **Tetap tenang.** Jika pikiranmu kosong, tarik napas, baca soal lagi, dan tulis yang diketahui. Awal yang tenang lebih berharga daripada menit pertama yang tergesa-gesa.\n- **Tinjau yang kamu ragukan**, bukan semuanya: di situlah nilai berada.',
           ),
         },
         {
@@ -390,7 +390,7 @@ export const m10s2: Submodule = {
             'A test has 20 questions in 60 minutes. You give 4 minutes to each of the 5 hardest questions and keep 10 minutes for checking. The other questions share the remaining time equally. How many minutes does each of the other questions get?',
             'Sebuah tes punya 20 soal dalam 60 menit. Kamu memberi 4 menit untuk masing-masing dari 5 soal tersulit dan menyimpan 10 menit untuk memeriksa. Soal lainnya berbagi sisa waktu sama banyak. Berapa menit untuk tiap soal lainnya?',
           ),
-          blanks: [{ answer: 2, after: '\\text{min}' }],
+          blanks: [{ answer: 2, after: L('\\text{min}', '\\text{menit}') }],
           hints: [
             L('First find how many minutes the 5 hard questions use.', 'Cari dulu berapa menit yang dipakai 5 soal sulit.'),
             L('$5\\times4=20$ minutes. Subtract it and the 10 minutes for checking from 60.', '$5\\times4=20$ menit. Kurangkan itu dan 10 menit pemeriksaan dari 60.'),
@@ -458,7 +458,7 @@ export const m10s2: Submodule = {
           'A test has 30 questions in 80 minutes. You keep 20 minutes for checking and give every question the same time before that. How many minutes does each question get?',
           'Sebuah tes punya 30 soal dalam 80 menit. Kamu menyimpan 20 menit untuk memeriksa dan memberi setiap soal waktu yang sama sebelum itu. Berapa menit untuk tiap soal?',
         ),
-        blanks: [{ answer: 2, after: '\\text{min}' }],
+        blanks: [{ answer: 2, after: L('\\text{min}', '\\text{menit}') }],
         solution: ['80-20=60', '\\frac{60}{30}=2'],
       },
       {

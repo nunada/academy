@@ -243,8 +243,8 @@ export const m5s2: Submodule = {
           id: 'c3',
           title: L('Watch Out!: Skew Lines and a Hidden Triangle', 'Awas, Jebakan!: Garis Bersilangan dan Segitiga Tersembunyi'),
           body: L(
-            '**Skew lines** do not meet and are not parallel, such as $AC$ (on the floor) and $BG$ (on the side face). Their angle is found by sliding one line **parallel** to itself until the two lines meet.\n\n1. Step 1: $BG\\parallel AH$ (opposite edges of the face $ABGH$). Replace $BG$ by $AH$, which meets $AC$ at $A$.\n2. Step 2: Now look at the triangle $ACH$. Its sides are face diagonals: $AC=CH=AH=a\\sqrt{2}$.\n3. Step 3: The triangle is **equilateral**, so every angle is $60^{\\circ}$.\n\nThe angle between $AC$ and $BG$ is $60^{\\circ}$.\n\n**Common slip:** reading the angle straight off the picture. A drawing of a 3D box distorts angles, so always calculate.',
-            '**Garis bersilangan** tidak bertemu dan tidak sejajar, seperti $AC$ (di alas) dan $BG$ (di sisi samping). Sudutnya dicari dengan menggeser salah satu garis **sejajar** dirinya sampai kedua garis bertemu.\n\n1. Langkah 1: $BG\\parallel AH$ (rusuk berhadapan pada sisi $ABGH$). Ganti $BG$ dengan $AH$, yang bertemu $AC$ di $A$.\n2. Langkah 2: Sekarang lihat segitiga $ACH$. Sisi-sisinya adalah diagonal bidang: $AC=CH=AH=a\\sqrt{2}$.\n3. Langkah 3: Segitiga itu **sama sisi**, jadi setiap sudutnya $60^{\\circ}$.\n\nSudut antara $AC$ dan $BG$ adalah $60^{\\circ}$.\n\n**Kesalahan umum:** membaca sudut langsung dari gambar. Gambar balok 3D mengubah sudut, jadi selalu hitung.',
+            '**Skew lines** do not meet and are not parallel, such as $AC$ (on the floor) and $BG$ (on the side face). Their angle is found by sliding one line **parallel** to itself until the two lines meet.\n\n1. Step 1: $BG\\parallel AH$ (opposite sides of the rectangle $ABGH$). Replace $BG$ by $AH$, which meets $AC$ at $A$.\n2. Step 2: Now look at the triangle $ACH$. Its sides are face diagonals: $AC=CH=AH=a\\sqrt{2}$.\n3. Step 3: The triangle is **equilateral**, so every angle is $60^{\\circ}$.\n\nThe angle between $AC$ and $BG$ is $60^{\\circ}$.\n\n**Common slip:** reading the angle straight off the picture. A drawing of a 3D box distorts angles, so always calculate.',
+            '**Garis bersilangan** tidak bertemu dan tidak sejajar, seperti $AC$ (di alas) dan $BG$ (di sisi samping). Sudutnya dicari dengan menggeser salah satu garis **sejajar** dirinya sampai kedua garis bertemu.\n\n1. Langkah 1: $BG\\parallel AH$ (sisi berhadapan pada persegi panjang $ABGH$). Ganti $BG$ dengan $AH$, yang bertemu $AC$ di $A$.\n2. Langkah 2: Sekarang lihat segitiga $ACH$. Sisi-sisinya adalah diagonal bidang: $AC=CH=AH=a\\sqrt{2}$.\n3. Langkah 3: Segitiga itu **sama sisi**, jadi setiap sudutnya $60^{\\circ}$.\n\nSudut antara $AC$ dan $BG$ adalah $60^{\\circ}$.\n\n**Kesalahan umum:** membaca sudut langsung dari gambar. Gambar balok 3D mengubah sudut, jadi selalu hitung.',
           ),
           figure: {
             ...box3d({
@@ -322,8 +322,8 @@ export const m5s2: Submodule = {
           ],
           answer: [0, 1],
           explain: L(
-            'The first two are worked out in this lesson. But $ACH$ is equilateral, so all its angles are $60^{\\circ}$, and the angle between $AC$ and $BG$ is $60^{\\circ}$, not $90^{\\circ}$.',
-            'Dua yang pertama dihitung dalam pelajaran ini. Namun $ACH$ sama sisi, jadi semua sudutnya $60^{\\circ}$, dan sudut antara $AC$ dan $BG$ adalah $60^{\\circ}$, bukan $90^{\\circ}$.',
+            'The two $45^{\\circ}$ angles are worked out in this lesson. But $ACH$ is equilateral, so all its angles are $60^{\\circ}$, and the angle between $AC$ and $BG$ is $60^{\\circ}$, not $90^{\\circ}$.',
+            'Kedua sudut $45^{\\circ}$ dihitung dalam pelajaran ini. Namun $ACH$ sama sisi, jadi semua sudutnya $60^{\\circ}$, dan sudut antara $AC$ dan $BG$ adalah $60^{\\circ}$, bukan $90^{\\circ}$.',
           ),
           hint: L(
             'Triangle $ACH$ has three face diagonals as sides. What kind of triangle is that?',
