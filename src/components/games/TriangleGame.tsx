@@ -13,6 +13,7 @@ import {
   geoOf,
   isSize,
   isStrength,
+  lastLineBy,
   legalMoves,
   makeRng,
   newBoard,
@@ -511,6 +512,7 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
 
   if (!game) return null
   const left = remaining(game)
+  const ender = lastLineBy(game)
   const turnName = snap.turn ? nameOf(snap.turn) : ''
   const status = over
     ? ''
@@ -528,15 +530,15 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
   const headline = (() => {
     if (!over || !snap.ranks) return ''
     const top = winners[0]
-    if (winners.length > 1) return t(`A tie: ${winners.map((w) => nameOf(w.id)).join(' and ')} with ${top.score} triangles each.`, `Seri: ${winners.map((w) => nameOf(w.id)).join(' dan ')} dengan ${top.score} segitiga masing-masing.`)
-    if (me && top.id === me) return t(`You win with ${top.score} triangles!`, `Kamu menang dengan ${top.score} segitiga!`)
-    return t(`${nameOf(top.id)} wins with ${top.score} triangles.`, `${nameOf(top.id)} menang dengan ${top.score} segitiga.`)
+    if (winners.length > 1) return t(`A tie: ${winners.map((w) => nameOf(w.id)).join(' and ')} with ${top.score} points each.`, `Seri: ${winners.map((w) => nameOf(w.id)).join(' dan ')} dengan ${top.score} poin masing-masing.`)
+    if (me && top.id === me) return t(`You win with ${top.score} points!`, `Kamu menang dengan ${top.score} poin!`)
+    return t(`${nameOf(top.id)} wins with ${top.score} points.`, `${nameOf(top.id)} menang dengan ${top.score} poin.`)
   })()
   const mineWon = Boolean(mine && mine.rank === 1 && winners.length === 1)
 
   return (
     <div className="tgtable" ref={tableRef}>
-      <ul className="dmplayers" aria-label={t('Players and their triangles', 'Pemain dan segitiganya')}>
+      <ul className="dmplayers" aria-label={t('Players and their points', 'Pemain dan poinnya')}>
         {snap.players.map((p, i) => (
           <li key={p.id} className={`dmplayer${snap.turn === p.id ? ' turn' : ''}${p.gone ? ' gone' : ''}${p.away && !p.gone ? ' away' : ''}`} aria-current={snap.turn === p.id ? 'true' : undefined}>
             <Pip p={i} />
@@ -544,7 +546,7 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
               {p.name}
               {mark(p.name, p.id === me, t)}
             </span>
-            <span className="dmcount tgscore" aria-label={t(`${p.score} triangles`, `${p.score} segitiga`)}>
+            <span className="dmcount tgscore" aria-label={t(`${p.score} points`, `${p.score} poin`)}>
               {p.score}
             </span>
             {p.gone && <span className="pill">{t('out', 'keluar')}</span>}
@@ -567,6 +569,8 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
 
       <p className="tgleft small muted">
         {t('Lines left', 'Garis tersisa')}: <b>{left.lines}</b> · {t('Triangles left', 'Segitiga tersisa')}: <b>{left.triangles}</b>
+        <br />
+        {ender === null ? t('The last line costs 1 point', 'Garis terakhir dikurangi 1 poin') : t(`Last line: ${snap.players[ender].name}, −1 point`, `Garis terakhir: ${snap.players[ender].name}, −1 poin`)}
       </p>
       <p className={`dmstatus${myTurn ? ' mine' : ''}`} role="status" aria-live="polite">
         {said ? <span className="dmrefusal">{refusalText(said.why, t)}</span> : status}
@@ -598,7 +602,7 @@ function Table({ snap, me, waiting, refusal, thinking, onDraw, after }: TablePro
                       {p?.name ?? '?'}
                       {mark(p?.name ?? '', r.id === me, t)}
                     </span>
-                    <span className="dmcount">{p?.gone ? t('left', 'keluar') : t(`${r.score} triangle${r.score === 1 ? '' : 's'}`, `${r.score} segitiga`)}</span>
+                    <span className="dmcount">{p?.gone ? t('left', 'keluar') : t(`${r.score} point${r.score === 1 ? '' : 's'}`, `${r.score} poin`)}</span>
                   </li>
                 )
               })}

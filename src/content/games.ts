@@ -2177,11 +2177,11 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
     ),
     tagline: L('Draw lines between dots and close triangles before your friends do.', 'Tarik garis di antara titik dan tutup segitiga sebelum temanmu.'),
     answer: L(
-      '**Triangles is a game of dots and lines for two to four players: take turns to draw one straight line between two dots, and score a point each time your line closes a triangle with no dot inside it.** Lines may not cross each other or pass through a dot. When no line can be drawn any more, the player with the most triangles wins. Play the computer, share one screen, or play online with friends.',
-      '**Triangles adalah game titik dan garis untuk dua sampai empat pemain: bergiliran menarik satu garis lurus di antara dua titik, dan dapat satu poin setiap kali garismu menutup sebuah segitiga yang tidak berisi titik di dalamnya.** Garis tidak boleh saling memotong atau melewati sebuah titik. Bila tidak ada garis lagi yang bisa ditarik, pemain dengan segitiga terbanyak menang. Lawan komputer, mainkan bergiliran di satu layar, atau main online dengan teman.',
+      '**Triangles is a game of dots and lines for two to four players: take turns to draw one straight line between two dots, and score a point each time your line closes a triangle with no dot inside it.** Lines may not cross each other or pass through a dot. When no line can be drawn any more, the player with the most points wins; the very last line costs one point. Play the computer, share one screen, or play online with friends.',
+      '**Triangles adalah game titik dan garis untuk dua sampai empat pemain: bergiliran menarik satu garis lurus di antara dua titik, dan dapat satu poin setiap kali garismu menutup sebuah segitiga yang tidak berisi titik di dalamnya.** Garis tidak boleh saling memotong atau melewati sebuah titik. Bila tidak ada garis lagi yang bisa ditarik, pemain dengan poin terbanyak menang; garis yang paling akhir dikurangi satu poin. Lawan komputer, mainkan bergiliran di satu layar, atau main online dengan teman.',
     ),
     published: '2026-12-02',
-    updated: '2026-12-05',
+    updated: '2027-01-01',
     sections: [
       {
         id: 'how-to-play',
@@ -2191,14 +2191,14 @@ Di dalam tiap ukuran teka-tekinya menanjak, yang pertama paling mudah. Semua uku
 2. When it is your turn, **drag a line** from one dot to another with the mouse or a finger. Or **tap a dot**, then tap the dot where the line should end: the dots you can reach are ringed.
 3. With the keyboard, move between dots with **Tab**, press **Enter** on the first dot and then on the second, and **Escape** lets go of a chosen dot.
 4. If your line closes a triangle, the triangle is filled with your color and you score it. **Your turn still ends**: one line a turn, whether or not it scores.
-5. The game ends when no line can be drawn. The player with the most triangles wins.
+5. The game ends when no line can be drawn. Whoever drew the last line loses one point, and the player with the most points wins.
 
 Every player has a color, a shape and a number (blue ●1, gold ■2, green ▲3, purple ◆4), and the number is written inside the triangles that player closed, so the colors are not the only thing that tells them apart. A line that would break a rule is not drawn: the game says why, and a line it crosses blinks red. Dots that no line can start from any more are dimmed.`,
           `1. Pilih **bidang** (9, 12, atau 15 titik) dan cara bermain: melawan komputer, di satu layar dengan 2 sampai 4 pemain, atau online.
 2. Saat giliranmu, **seret garis** dari satu titik ke titik lain dengan mouse atau jari. Atau **ketuk sebuah titik**, lalu ketuk titik tempat garis berakhir: titik yang bisa dijangkau diberi lingkaran.
 3. Dengan keyboard, berpindah antartitik dengan **Tab**, tekan **Enter** pada titik pertama lalu pada titik kedua, dan **Escape** melepaskan titik yang dipilih.
 4. Bila garismu menutup sebuah segitiga, segitiga itu diisi dengan warnamu dan kamu mendapat poinnya. **Gilirannya tetap berakhir**: satu garis per giliran, mendapat poin atau tidak.
-5. Permainan berakhir bila tidak ada garis lagi yang bisa ditarik. Pemain dengan segitiga terbanyak menang.
+5. Permainan berakhir bila tidak ada garis lagi yang bisa ditarik. Penarik garis terakhir dikurangi satu poin, lalu pemain dengan poin terbanyak menang.
 
 Setiap pemain punya warna, bentuk, dan nomor (biru ●1, emas ■2, hijau ▲3, ungu ◆4), dan nomornya tertulis di dalam segitiga yang ditutup pemain itu, jadi warna bukan satu-satunya pembeda. Garis yang melanggar aturan tidak digambar: game menyebutkan alasannya, dan garis yang dipotongnya berkedip merah. Titik yang tidak bisa lagi menjadi awal garis apa pun diredupkan.`,
         ),
@@ -2215,7 +2215,8 @@ Setiap pemain punya warna, bentuk, dan nomor (biru ●1, emas ■2, hijau ▲3, 
 | Three in a row | every field has three dots on one straight line: the long line from end to end would pass through the middle dot, so only the two short lines can be drawn, and those three dots make no triangle |
 | A triangle scores | a triangle is three lines between three dots; it scores for the player whose line closes it, if **no dot is inside** |
 | Two at once | one line can close two triangles, one on each side, and then it scores both |
-| The end | the game is over when no line can be drawn; most triangles wins, and equal numbers are a tie |
+| The last line | the line that ends the game costs one point: if it closes one triangle it scores 0, if it closes two it scores 1 |
+| The end | the game is over when no line can be drawn; most points wins, and equal numbers are a tie |
 
 A triangle with a dot inside it is allowed, it just scores nothing. But the dot inside can then be joined to the corners, and the small triangles that makes do score.`,
           `| Aturan | Artinya |
@@ -2226,7 +2227,8 @@ A triangle with a dot inside it is allowed, it just scores nothing. But the dot 
 | Tiga titik segaris | setiap bidang punya tiga titik pada satu garis lurus: garis panjang dari ujung ke ujung akan melewati titik tengah, jadi hanya dua garis pendeknya yang bisa ditarik, dan ketiga titik itu tidak membentuk segitiga |
 | Segitiga mendapat poin | segitiga adalah tiga garis di antara tiga titik; poinnya untuk pemain yang garisnya menutupnya, bila **tidak ada titik di dalamnya** |
 | Dua sekaligus | satu garis bisa menutup dua segitiga, satu di tiap sisi, dan kemudian mendapat kedua poinnya |
-| Akhir | permainan selesai bila tidak ada garis lagi yang bisa ditarik; segitiga terbanyak menang, dan jumlah yang sama berarti seri |
+| Garis terakhir | garis yang mengakhiri permainan dikurangi satu poin: bila menutup satu segitiga nilainya 0, bila menutup dua nilainya 1 |
+| Akhir | permainan selesai bila tidak ada garis lagi yang bisa ditarik; poin terbanyak menang, dan jumlah yang sama berarti seri |
 
 Segitiga yang berisi sebuah titik diperbolehkan, hanya saja tidak memberi poin. Tetapi titik di dalamnya kemudian bisa dihubungkan ke sudut-sudutnya, dan segitiga-segitiga kecil yang terbentuk memberi poin.`,
         ),
@@ -2237,16 +2239,16 @@ Segitiga yang berisi sebuah titik diperbolehkan, hanya saja tidak memberi poin. 
         text: L(
           `- **Do not draw the second side.** When two sides of an empty triangle are drawn, the third side closes it, and the next player takes the point. Before you draw, look at the triangles your line will half-finish.
 - **Take what is free.** If a triangle is missing only one side, close it, unless that line gives the next player a new triangle to take.
-- **Count the safe lines.** A safe line gives nothing away. Early on there are plenty. The player who has to draw the first line that is *not* safe usually loses points, so count who will run out first and try to leave the other player with the last safe line.
+- **Count the safe lines.** A safe line gives nothing away. Early on there are plenty. The player who has to draw the first line that is **not** safe usually loses points, so count who will run out first and try to leave the other player with the last safe line.
 - **Give a little to get a lot.** Sometimes it pays to hand over one triangle so that the turn comes back to you with a better choice. A line that closes two triangles at once is worth two.
-- **Use the counters.** Under the field the game shows how many **lines** and how many **triangles** are still to come. When the lines left are few, you can count who draws the last ones.
+- **Use the counters.** Under the field the game shows how many **lines** and how many **triangles** are still to come. When the lines left are few, you can count who draws the last ones. Remember that the very last line costs one point.
 
 The computer on **Easy** plays almost at random, on **Medium** takes triangles and tries not to give any away, and on **Hard** also plays the last 16 lines or so perfectly, by trying every possibility.`,
           `- **Jangan tarik sisi kedua.** Bila dua sisi sebuah segitiga kosong sudah ada, sisi ketiga menutupnya, dan pemain berikutnya mengambil poinnya. Sebelum menarik garis, perhatikan segitiga yang akan kamu setengah-jadikan.
 - **Ambil yang gratis.** Bila sebuah segitiga tinggal kurang satu sisi, tutup saja, kecuali garis itu memberi pemain berikutnya segitiga baru untuk diambil.
-- **Hitung garis yang aman.** Garis aman tidak memberi apa-apa. Di awal permainan jumlahnya banyak. Pemain yang harus menarik garis pertama yang *tidak* aman biasanya kehilangan poin, jadi hitung siapa yang kehabisan lebih dulu dan usahakan meninggalkan garis aman terakhir untuk lawanmu.
+- **Hitung garis yang aman.** Garis aman tidak memberi apa-apa. Di awal permainan jumlahnya banyak. Pemain yang harus menarik garis pertama yang **tidak** aman biasanya kehilangan poin, jadi hitung siapa yang kehabisan lebih dulu dan usahakan meninggalkan garis aman terakhir untuk lawanmu.
 - **Beri sedikit untuk mendapat banyak.** Kadang menguntungkan menyerahkan satu segitiga supaya giliran kembali kepadamu dengan pilihan yang lebih baik. Garis yang menutup dua segitiga sekaligus bernilai dua.
-- **Pakai penghitungnya.** Di bawah bidang, game menunjukkan berapa **garis** dan berapa **segitiga** yang masih akan datang. Bila garis yang tersisa sudah sedikit, kamu bisa menghitung siapa yang menarik yang terakhir.
+- **Pakai penghitungnya.** Di bawah bidang, game menunjukkan berapa **garis** dan berapa **segitiga** yang masih akan datang. Bila garis yang tersisa sudah sedikit, kamu bisa menghitung siapa yang menarik yang terakhir. Ingat, garis yang paling akhir dikurangi satu poin.
 
 Komputer pada **Mudah** bermain hampir acak, pada **Sedang** mengambil segitiga dan berusaha tidak memberikannya, dan pada **Sulit** juga bermain sempurna untuk sekitar 16 garis terakhir, dengan mencoba semua kemungkinan.`,
         ),
@@ -2262,7 +2264,7 @@ Komputer pada **Mudah** bermain hampir acak, pada **Sedang** mengambil segitiga 
 
 For example, a field of 12 dots with 6 on the outside ends with $3\\cdot12-3-6=27$ lines and $2\\cdot12-2-6=16$ triangles. Nobody can change that: a game is a way of cutting the area into triangles, and a different cut changes who scores, not how many triangles there are.
 
-The reason is Euler's formula for flat drawings, which says that the corners, the lines and the faces of a connected drawing are tied by one equation. Every inner face of a finished game is a triangle, because as long as a face has more than three sides, a line can still be drawn across it. Counting the faces, the sides and the corners then gives the two numbers above. This is also why the game can show **how many lines and triangles are left**, and why, with two players, an odd number of triangles means nobody can tie.
+The reason is Euler's formula for flat drawings, which says that the corners, the lines and the faces of a connected drawing are tied by one equation. Every inner face of a finished game is a triangle, because as long as a face has more than three sides, a line can still be drawn across it. Counting the faces, the sides and the corners then gives the two numbers above. This is also why the game can show **how many lines and triangles are left**, and why, with two players, an even number of triangles means nobody can tie: the last line costs one point, so the points add up to an odd number.
 
 The shape on the outside is the **convex hull** of the dots; it is what $h$ counts. You can read more about the pieces of this in the article on [triangles](article:triangles).`,
           `Garis tidak pernah boleh melewati sebuah titik, dan bidang dibuat sedemikian rupa sehingga, selain garis panjang sepanjang tiga titik segaris, tidak ada garis yang bahkan dekat dengan titik yang bukan ujungnya. Lalu terjadi hal yang menarik: bagaimanapun para pemain bermain, permainan yang selesai selalu punya jumlah garis dan segitiga yang sama. Dengan $n$ titik, di mana $h$ di antaranya terletak di sisi luar (pada tepi bangun cembung terkecil yang memuat semua titik, termasuk titik di tengah sisi yang lurus), gambar yang selesai punya
@@ -2272,7 +2274,7 @@ The shape on the outside is the **convex hull** of the dots; it is what $h$ coun
 
 Misalnya, bidang dengan 12 titik dan 6 di sisi luar berakhir dengan $3\\cdot12-3-6=27$ garis dan $2\\cdot12-2-6=16$ segitiga. Tidak ada yang bisa mengubahnya: permainan adalah cara memotong daerah menjadi segitiga, dan potongan yang berbeda mengubah siapa yang mendapat poin, bukan banyaknya segitiga.
 
-Alasannya adalah rumus Euler untuk gambar datar, yang mengatakan bahwa titik sudut, garis, dan bidang dari sebuah gambar yang terhubung terikat oleh satu persamaan. Setiap bidang dalam dari permainan yang selesai adalah segitiga, karena selama sebuah bidang punya lebih dari tiga sisi, masih bisa ditarik garis melintasinya. Menghitung bidang, sisi, dan titik sudutnya menghasilkan dua bilangan di atas. Inilah sebabnya game bisa menunjukkan **berapa garis dan segitiga yang tersisa**, dan mengapa, dengan dua pemain, jumlah segitiga yang ganjil berarti tidak ada yang bisa seri.
+Alasannya adalah rumus Euler untuk gambar datar, yang mengatakan bahwa titik sudut, garis, dan bidang dari sebuah gambar yang terhubung terikat oleh satu persamaan. Setiap bidang dalam dari permainan yang selesai adalah segitiga, karena selama sebuah bidang punya lebih dari tiga sisi, masih bisa ditarik garis melintasinya. Menghitung bidang, sisi, dan titik sudutnya menghasilkan dua bilangan di atas. Inilah sebabnya game bisa menunjukkan **berapa garis dan segitiga yang tersisa**, dan mengapa, dengan dua pemain, jumlah segitiga yang genap berarti tidak ada yang bisa seri: garis terakhir dikurangi satu poin, jadi jumlah seluruh poinnya ganjil.
 
 Bangun di sisi luar adalah **selubung cembung** dari titik-titik itu; itulah yang dihitung $h$. Kamu bisa membaca lebih lanjut tentang bagian-bagiannya di artikel tentang [segitiga](article:triangles).`,
         ),
@@ -2302,8 +2304,8 @@ Ruangan online bekerja seperti di Domino Matematika. Browser tuan rumah menyimpa
       {
         q: L('What is Triangles?', 'Apa itu Triangles?'),
         a: L(
-          'Triangles is a game of dots and lines. Players take turns to draw one straight line between two dots, and a player who closes a triangle with no dot inside scores it. When no line can be drawn, the most triangles wins. It is a version of a pencil-and-paper game that many people have played on a sheet of dots.',
-          'Triangles adalah game titik dan garis. Pemain bergiliran menarik satu garis lurus di antara dua titik, dan pemain yang menutup sebuah segitiga tanpa titik di dalamnya mendapat poinnya. Bila tidak ada garis lagi yang bisa ditarik, segitiga terbanyak menang. Ini versi dari permainan kertas dan pensil yang dimainkan banyak orang di selembar kertas bertitik.',
+          'Triangles is a game of dots and lines. Players take turns to draw one straight line between two dots, and a player who closes a triangle with no dot inside scores it. When no line can be drawn, the most points wins. It is a version of a pencil-and-paper game that many people have played on a sheet of dots.',
+          'Triangles adalah game titik dan garis. Pemain bergiliran menarik satu garis lurus di antara dua titik, dan pemain yang menutup sebuah segitiga tanpa titik di dalamnya mendapat poinnya. Bila tidak ada garis lagi yang bisa ditarik, poin terbanyak menang. Ini versi dari permainan kertas dan pensil yang dimainkan banyak orang di selembar kertas bertitik.',
         ),
       },
       {
@@ -2335,10 +2337,17 @@ Ruangan online bekerja seperti di Domino Matematika. Browser tuan rumah menyimpa
         ),
       },
       {
+        q: L('Why does the last line cost one point?', 'Mengapa garis terakhir dikurangi satu poin?'),
+        a: L(
+          'To make the game fair. The number of lines on a field is fixed, so the dots and the starting player already decide who draws the last one, and near the end almost every line closes a triangle. When two equal computer players played thousands of games without this rule, the one with the last line won about 7 in 10. With one point off, it is about half.',
+          'Supaya permainannya adil. Banyaknya garis di sebuah bidang sudah tetap, jadi letak titik dan pemain yang mulai sudah menentukan siapa yang menarik garis terakhir, dan menjelang akhir hampir setiap garis menutup segitiga. Saat dua pemain komputer yang sama kuat memainkan ribuan permainan tanpa aturan ini, penarik garis terakhir menang sekitar 7 dari 10 kali. Dengan dikurangi satu poin, menjadi sekitar separuhnya.',
+        ),
+      },
+      {
         q: L('Can a game end in a tie?', 'Bisakah permainan berakhir seri?'),
         a: L(
-          'Yes, when the players close the same number of triangles. Every game on a field ends with the same total (shown as "triangles left" while you play), so with two players an odd total can never tie and an even total can.',
-          'Bisa, bila para pemain menutup segitiga dalam jumlah yang sama. Setiap permainan di sebuah bidang berakhir dengan total yang sama (ditampilkan sebagai "segitiga tersisa" saat bermain), jadi dengan dua pemain total ganjil tidak mungkin seri dan total genap mungkin.',
+          'Yes, when the players have the same number of points. Every game on a field ends with the same total (shown as "triangles left" while you play), and the last line costs one point. So with two players, an even number of triangles can never tie, and an odd number can.',
+          'Bisa, bila poin para pemain sama. Setiap permainan di sebuah bidang berakhir dengan total yang sama (ditampilkan sebagai "segitiga tersisa" saat bermain), dan garis terakhir dikurangi satu poin. Jadi dengan dua pemain, jumlah segitiga yang genap tidak mungkin seri, dan yang ganjil mungkin.',
         ),
       },
       {

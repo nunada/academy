@@ -2,7 +2,7 @@
  *
  *  Players take turns to draw one straight line between two dots. A line may not cross another line, and may not pass through a dot it does not end in. A line
  *  that closes a triangle, three lines between three dots with no dot inside, scores it for the player who drew it (one line can close two). Once no line can be
- *  drawn any more, the player with the most triangles wins.
+ *  drawn any more, the player with the most points wins: one for each triangle, less one for the line that ends the game (`LAST_LINE`).
  *
  *  The dots lie on integers and every test of the geometry is an exact one (the sign of a cross product), except "does a line pass through a dot", which asks
  *  for a distance (a dot is drawn as a disc, and a line that cuts the disc touches it). Every board has exactly three dots in one straight line, so the long
@@ -261,11 +261,17 @@ export function newBoard(size: SizeId, seed: number): Board {
 
 /* ----------------------------------------------------------------------------------------------- the game */
 
+/** What the line that ends the game costs the player who draws it. The number of lines of a field is fixed, so who draws the last one is settled by the dots and by
+ *  who starts; that player gets about one triangle more than the others, and without this won 7 games in 10 between two equal players. With it, it is about half.
+ *  A last line always closes a triangle or two, so it never scores less than nothing. */
+export const LAST_LINE = 1
+
 export interface Game {
   board: Board
   players: number
   lines: Line[]
   tris: Tri[]
+  /** the points: a player's triangles, less `LAST_LINE` for the one whose line ended the game */
   scores: number[]
   /** a player who has left: skipped, and no longer a winner */
   gone: boolean[]
@@ -365,7 +371,10 @@ export function act(g: Game, p: number, a: number, b: number): ActResult {
   scores[p] += closed
   let next: Game = { ...g, lines: [...g.lines, { a: lo, b: hi, p }], tris, scores, turn: nextPlayer(g, p) }
   next = finish(next)
-  if (next.status === 'over') events.push({ k: 'over' })
+  if (next.status === 'over') {
+    if (closed > 0) scores[p] -= LAST_LINE
+    events.push({ k: 'over' })
+  }
   return { ok: true, g: next, events }
 }
 
@@ -381,13 +390,18 @@ export function removePlayer(g: Game, p: number): { g: Game; events: GameEvent[]
   return { g: next, events }
 }
 
-/** Where each player stands, best first: those still in the game by their triangles (equal numbers share a rank), then those who left. */
+/** Where each player stands, best first: those still in the game by their points (equal numbers share a rank), then those who left. */
 export function standings(g: Game): { p: number; rank: number; score: number }[] {
   const order = Array.from({ length: g.players }, (_, p) => p).sort((x, y) => Number(g.gone[x]) - Number(g.gone[y]) || g.scores[y] - g.scores[x] || x - y)
   return order.map((p, i) => {
     const before = order.slice(0, i).find((q) => g.gone[q] === g.gone[p] && g.scores[q] === g.scores[p])
     return { p, rank: before === undefined ? i + 1 : order.indexOf(before) + 1, score: g.scores[p] }
   })
+}
+
+/** The player whose line ended the game, and so lost `LAST_LINE` for it; null while the game is on, and when it ended because players left. */
+export function lastLineBy(g: Game): number | null {
+  return g.status === 'over' && g.lines.length > 0 && remaining(g).lines === 0 ? g.lines[g.lines.length - 1].p : null
 }
 
 /** How many lines and triangles are still to come when every line can be drawn (the usual case): `finalLines`/`finalTriangles` minus what is there. */
@@ -451,7 +465,8 @@ class Search {
   private memo = new Map<number, number>()
   private nodes = 0
   /** For each of the moves, what it is worth to the player making it against a best-playing opponent: (their triangles - the other's) from here to the end. Null if
-   *  the search is bigger than `limit` positions. */
+   *  the search is bigger than `limit` positions. `LAST_LINE` is left out: whoever draws the last line, it is the same player after every move, so the best moves
+   *  are the same. */
   solve(moves: number[], limit: number): Map<number, number> | null {
     this.memo.clear()
     this.nodes = 0

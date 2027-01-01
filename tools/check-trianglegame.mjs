@@ -10,7 +10,8 @@
  *     there are and who scored each, must be what the reference says;
  *   - the boards: the dots are apart and inside the field; exactly three of them are on one straight line (checked with exact integers), and apart from the long
  *     line of that row every line between two dots is clear of the others; the same seed gives the same board;
- *   - the sum: every finished game, however it was played, has 3n - 3 - h lines and 2n - 2 - h triangles (n dots, h on the outside), the scores add up to that, and every
+ *   - the sum: every finished game, however it was played, has 3n - 3 - h lines and 2n - 2 - h triangles (n dots, h on the outside), the scores add up to one less (the line that ends the game
+ *     costs a point), and every
  *     triangle belongs to the player who drew the last of its three lines;
  *   - hand-made boards: a dot in the way, a dot inside a triangle, a line that closes two triangles at once;
  *   - the computer: it never draws a line the rules refuse, plays the best move in a position it can search to the end (checked against a plain minimax of its own),
@@ -259,7 +260,8 @@ for (const size of T.SIZES) {
       const ref = refTriangles(board, g.lines)
       const mineTris = new Map(g.tris.map((t) => [`${t.a},${t.b},${t.c}`, t.p]))
       ok(mineTris.size === g.tris.length && ref.size === mineTris.size && [...ref].every(([k, p]) => mineTris.get(k) === p), `${size} ${s} step ${step}: the triangles and their owners`)
-      ok(g.scores.every((sc, p) => sc === g.tris.filter((t) => t.p === p).length) && g.scores.reduce((x, y) => x + y, 0) === g.tris.length, `${size} ${s} step ${step}: the scores are the triangles of each player`)
+      ok(g.scores.every((sc, p) => sc === g.tris.filter((t) => t.p === p).length - (g.status === 'over' && g.lines.at(-1).p === p ? 1 : 0)), `${size} ${s} step ${step}: the scores are the triangles of each player, less one for the line that ended the game`)
+      ok(g.scores.every((sc) => sc >= 0) && T.lastLineBy(g) === (g.status === 'over' ? g.lines.at(-1).p : null), `${size} ${s} step ${step}: no score is below zero, and lastLineBy() names who ended the game`)
       if (g.status !== 'play') break
       // draw a random line; once in a while try one that is not allowed, and see that nothing changes
       const before = clone(g)
@@ -292,7 +294,7 @@ for (const size of T.SIZES) {
     // the sum: the same number of lines and triangles whoever plays and however
     ok(g.lines.length === T.finalLines(geo.n, hull) && g.lines.length === 3 * board.dots.length - 3 - hull, `${size} ${s}: ${g.lines.length} lines, 3n-3-h is ${3 * board.dots.length - 3 - hull}`)
     ok(g.tris.length === T.finalTriangles(geo.n, hull) && g.tris.length === 2 * board.dots.length - 2 - hull, `${size} ${s}: ${g.tris.length} triangles, 2n-2-h is ${2 * board.dots.length - 2 - hull}`)
-    ok(g.scores.reduce((x, y) => x + y, 0) === g.tris.length, `${size} ${s}: the scores add up to the triangles`)
+    ok(g.scores.reduce((x, y) => x + y, 0) === g.tris.length - 1, `${size} ${s}: the scores add up to the triangles less one`)
     const left = T.remaining(T.newGame(board, 2))
     ok(left.lines === g.lines.length && left.triangles === g.tris.length, `${size} ${s}: remaining() at the start is what the finished game came to`)
     ok(T.act(g, g.turn, 0, 1).ok === false && T.act(g, g.turn, 0, 1).reason === 'over', `${size} ${s}: nothing can be drawn after the end`)
@@ -353,7 +355,7 @@ for (const size of T.SIZES) {
   ok(g.tris.length === 0 && g.scores[0] === 0 && g.scores[1] === 0, 'a triangle with a dot inside scores nothing')
   ok(T.whyNot(g, 0, 3) === null && T.legalMoves(g).length === 3, 'the dot inside can be joined to the corners')
   for (const [a, b] of [[0, 3], [1, 3], [2, 3]]) g = T.act(g, g.turn, a, b).g
-  ok(g.tris.length === 3 && g.status === 'over' && g.scores[0] + g.scores[1] === 3, 'the three small triangles score, and the game is over')
+  ok(g.tris.length === 3 && g.status === 'over' && g.scores[0] + g.scores[1] === 2 && g.scores[1] === g.tris.filter((t) => t.p === 1).length - 1, 'the three small triangles score, the last line costs a point, and the game is over')
   ok(T.finalLines(4, 3) === 6 && T.finalTriangles(4, 3) === 3 && g.lines.length === 6, 'the formula for a dot inside a triangle: 6 lines, 3 triangles')
   // one line that closes two triangles
   const diamond = mk([[100, 350], [500, 350], [300, 100], [300, 600]])
@@ -361,7 +363,7 @@ for (const size of T.SIZES) {
   for (const [a, b] of [[0, 2], [1, 2], [0, 3], [1, 3]]) g = T.act(g, g.turn, a, b).g
   ok(g.tris.length === 0 && g.turn === 1 && g.lines.length === 4, 'four lines of a diamond close nothing yet')
   const both = T.act(g, 1, 0, 1)
-  ok(both.ok && both.g.tris.length === 2 && both.g.scores[1] === 2 && both.events[0].closed === 2 && both.events.filter((e) => e.k === 'tri').length === 2, 'one line closes two triangles and scores both')
+  ok(both.ok && both.g.tris.length === 2 && both.g.scores[1] === 1 && both.events[0].closed === 2 && both.events.filter((e) => e.k === 'tri').length === 2, 'one line closes two triangles, and as the last line scores one less')
   ok(both.ok && both.g.status === 'over' && both.g.turn === 2 && both.events.at(-1).k === 'over', 'and the game is over, the turn having passed on')
   // the crossing of two lines, and lines that share a dot
   const cross = mk([[100, 100], [500, 500], [100, 500], [500, 100], [300, 650]])
@@ -380,6 +382,15 @@ for (const size of T.SIZES) {
   ok(after.ok && after.g.turn === 1, 'the turn skips the players who left')
   r = T.removePlayer(r.g, 3)
   ok(r.g.status === 'over' && r.events.some((e) => e.k === 'over'), 'one player left: the game is over')
+  ok(T.lastLineBy(r.g) === null && r.g.scores.every((x) => x === 0), 'a game that ends because players left costs nobody a point')
+  {
+    // the same with a line drawn and a triangle closed before the others leave
+    let h = T.newGame(T.newBoard('small', 5), 2)
+    while (h.tris.length === 0) h = T.act(h, h.turn, ...(T.choose(h, 'medium', seedRng(3)) ?? [])).g
+    const points = h.scores.slice()
+    h = T.removePlayer(h, 0).g
+    ok(h.status === 'over' && T.lastLineBy(h) === null && h.scores.join() === points.join(), 'a player who leaves does not change the points')
+  }
   ok(T.removePlayer(r.g, 2).events.length === 0, 'nothing happens to a game that is over')
   // the standings
   const st = T.standings({ ...four, scores: [3, 5, 5, 1], gone: [false, false, false, false] })
@@ -449,6 +460,23 @@ for (const size of T.SIZES) {
       const mv = T.choose(g, 'hard', rand)
       ok(values.get(key(mv[0], mv[1])) === best, `hard at ${total - g.lines.length} lines left chose a move worth ${values.get(key(mv[0], mv[1]))}, the best is ${best}`)
     }
+  }
+
+  // fairness: between two equal players, whoever draws the last line (settled by the dots and the start) wins about half the games, a tie being half a win.
+  // Without LAST_LINE it is about 70 in 100.
+  for (const size of ['small', 'medium']) {
+    const games = FAST ? 400 : 800
+    let won = 0
+    let plain = 0
+    for (let s = 1; s <= games; s++) {
+      let g = T.newGame(T.newBoard(size, 50000 + s), 2)
+      while (g.status === 'play') g = T.act(g, g.turn, ...T.choose(g, 'medium', rand)).g
+      const last = T.lastLineBy(g)
+      const diff = g.scores[last] - g.scores[1 - last]
+      won += diff > 0 ? 1 : diff === 0 ? 0.5 : 0
+      plain += diff + 1 > 0 ? 1 : diff + 1 === 0 ? 0.5 : 0
+    }
+    ok(Math.abs(won / games - 0.5) < 0.08 && plain / games > 0.6, `${size}: the player of the last line won ${((100 * won) / games).toFixed(0)}% (${((100 * plain) / games).toFixed(0)}% without the point off)`)
   }
 
   // who wins: Medium and Hard against Easy, and Hard against Medium once few lines are left
@@ -732,7 +760,7 @@ for (const guests of [1, 2, 3]) {
   const end = room.host.view().snap
   const geo = T.geoOf(end.board)
   ok(end.phase === 'over' && end.lines.length === T.finalLines(geo.n, geo.hull) && end.tris.length === T.finalTriangles(geo.n, geo.hull) && end.turn === null, `${players} players: the game ends with the full number of lines and triangles`)
-  ok(end.ranks && end.ranks.length === players && end.ranks.reduce((s, r) => s + r.score, 0) === end.tris.length && end.ranks[0].rank === 1, `${players} players: the ranks`)
+  ok(end.ranks && end.ranks.length === players && end.ranks.reduce((s, r) => s + r.score, 0) === end.tris.length - 1 && end.ranks[0].rank === 1, `${players} players: the ranks`)
   ok(room.clients.every((c) => c.view().snap.phase === 'over' && c.view().snap.ranks) && sameTable(room), `${players} players: every player sees the result`)
   ok(room.hub.stats.unparsed === 0, `${players} players: every message the sessions sent is one the parser accepts (${room.hub.stats.unparsed} were not)`)
   ok(refused > 0, 'refusals were tried')
