@@ -5,7 +5,7 @@ import type { Loc } from './types'
 
 const L = (en: string, id: string): Loc => ({ en, id })
 
-export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku' | 'triangles' | 'sumplete' | 'nonogram'
+export type GameId = 'real-number-match' | 'number-fish' | 'code-maze' | 'number-line' | 'math-domino' | 'multiplication-house' | 'addition-house' | 'number-maze' | 'nurikabe' | 'hashi' | 'tic-tac-logic' | 'sudoku' | 'sum-sudoku' | 'triangles' | 'sumplete' | 'nonogram' | 'math-snake'
 
 export interface GameMeta {
   id: GameId
@@ -2715,9 +2715,155 @@ Di dalam tiap ukuran teka-tekinya menanjak: yang pertama butuh putaran paling se
       L('Reading numbers as a code for a picture', 'Membaca angka sebagai kode untuk sebuah gambar'),
     ],
   },
+  {
+    id: 'math-snake',
+    slug: { en: 'math-snake', id: 'ular-matematika' },
+    icon: '🐍',
+    title: L('Math Snake: Eat the Right Answer', 'Ular Matematika: Makan Jawaban yang Benar'),
+    seoTitle: L('Math Snake: Free Snake Game with Math Questions', 'Ular Matematika: Game Snake Matematika Gratis'),
+    description: L(
+      'A free snake game for mental math: steer the snake to the number that answers the question. Times tables, division, negative numbers, powers, roots, fractions and percents, on a phone or a computer.',
+      'Game snake matematika gratis untuk melatih hitung cepat: arahkan ular ke bilangan yang menjawab soal. Perkalian, pembagian, bilangan negatif, pangkat, akar, pecahan, dan persen, di HP atau komputer.',
+    ),
+    keywords: L(
+      'math snake, snake math game, snake game with math questions, times table snake game, multiplication snake, mental math game, division snake game, negative numbers snake, math snake on a phone, free snake game for students',
+      'game snake matematika, ular matematika, game ular perkalian, snake perkalian, game ular berhitung, game hitung cepat, game ular pembagian, game ular bilangan negatif, snake matematika di HP, game ular untuk siswa',
+    ),
+    tagline: L('Steer the snake to the number that answers the question.', 'Arahkan ular ke bilangan yang menjawab soal.'),
+    answer: L(
+      '**Math Snake is the classic snake game with a question above the board: the snake has to eat the number that answers it.** For $7\\times8$ you steer to $56$ and stay away from $49$, $54$ and $63$. Every right answer makes the snake longer and brings a new question; three mistakes end the game.',
+      '**Ular Matematika adalah game snake klasik dengan soal di atas papannya: ular harus memakan bilangan yang menjawab soal itu.** Untuk $7\\times8$, arahkan ular ke $56$ dan hindari $49$, $54$, dan $63$. Setiap jawaban benar membuat ular lebih panjang dan mendatangkan soal baru; tiga kesalahan mengakhiri permainan.',
+    ),
+    published: '2027-01-01',
+    updated: '2027-01-01',
+    sections: [
+      {
+        id: 'how-to-play',
+        heading: L('How do you play Math Snake?', 'Bagaimana cara memainkan Ular Matematika?'),
+        text: L(
+          `1. Choose the questions, the level and the speed, then press Start.
+2. Read the question above the board. The snake stands still until you give it a direction, so take your time with the first one.
+3. Steer with a finger anywhere on the screen, with the arrow keys or W A S D, or by clicking the board. The snake turns toward the place you click.
+4. Eat the number that answers the question. The snake grows by two cells and the next question appears with new numbers.
+5. Keep away from the wrong numbers and from your own body. Space or P pauses.
+
+On a phone you do not have to lift your finger between turns: keep it on the screen and draw the way.`,
+          `1. Pilih soal, tingkat, dan kecepatannya, lalu tekan Mulai.
+2. Baca soal di atas papan. Ular diam sampai kamu memberinya arah, jadi soal pertama bisa dipikirkan dengan tenang.
+3. Kemudikan dengan menggeser jari di mana saja di layar, dengan tombol panah atau W A S D, atau dengan mengklik papannya. Ular berbelok ke arah tempat yang kamu klik.
+4. Makan bilangan yang menjawab soal. Ular bertambah panjang dua petak, lalu soal berikutnya muncul dengan bilangan-bilangan baru.
+5. Hindari bilangan yang salah dan badanmu sendiri. Spasi atau P menjeda.
+
+Di HP kamu tidak perlu mengangkat jari di antara dua belokan: biarkan jari di layar dan gambarlah jalannya.`,
+        ),
+      },
+      {
+        id: 'mistakes',
+        heading: L('What happens when you make a mistake?', 'Apa yang terjadi bila kamu salah?'),
+        text: L(
+          `You begin with three lives, and a mistake costs one.
+
+- **A wrong number.** It disappears, the snake stops, and you get a hint for the same question, such as $7\\times7=49$ for $7\\times8$. The hint does not say the answer. The snake moves again when you give it a direction, so you can think as long as you like.
+- **Your own body.** The snake becomes short again, and the question stays.
+- **The edge.** With **Pass through**, a snake that leaves on one side comes back on the other. With **Walls**, running into the edge costs a life too.
+
+When the lives are gone, the questions you missed are listed with their answers.`,
+          `Kamu mulai dengan tiga nyawa, dan satu kesalahan mengurangi satu nyawa.
+
+- **Bilangan yang salah.** Bilangan itu hilang, ular berhenti, dan kamu mendapat petunjuk untuk soal yang sama, misalnya $7\\times7=49$ untuk $7\\times8$. Petunjuknya tidak menyebut jawaban. Ular bergerak lagi setelah kamu memberi arah, jadi kamu bebas berpikir selama yang kamu mau.
+- **Badan sendiri.** Ular menjadi pendek lagi, dan soalnya tetap.
+- **Tepi papan.** Dengan **Tembus**, ular yang keluar di satu sisi muncul lagi di sisi seberangnya. Dengan **Dinding**, menabrak tepi juga mengurangi nyawa.
+
+Saat nyawa habis, soal yang tadi salah ditampilkan beserta jawabannya.`,
+        ),
+      },
+      {
+        id: 'questions',
+        heading: L('Which questions can you practice?', 'Soal apa saja yang bisa dilatih?'),
+        text: L(
+          `| Questions | Easy | Medium | Hard |
+|---|---|---|---|
+| Add and subtract | up to $20$ | two-digit numbers, such as $47+36$ | three-digit numbers, such as $412-158$ |
+| Multiply | tables of $2$ to $5$ | tables of $3$ to $10$ | $11$ to $19$ times one digit, such as $14\\times6$ |
+| Divide | by $2$ to $5$ | by $3$ to $10$ | answers from $11$ to $25$, such as $96\\div6$ |
+| Negative numbers | sums such as $-3+8$ | larger sums, and products | also quotients, such as $-48\\div(-6)$ |
+| Powers and roots | squares up to $10^2$ | squares, square roots, small cubes | also cube roots, powers of $2$ and $n^0$ |
+| Fractions and percents | $\\frac14$ of $20$, $25\\%$ of $80$ | $\\frac34$ of $20$, $30\\%$ of $50$ | $\\frac58$ of $40$, $35\\%$ of $60$ |
+
+**Everything** mixes the six kinds. The answer is always a whole number. There are four numbers on the board, five on Hard, and the wrong ones are the results of usual slips: one row too far in the times table, a lost minus sign, $5^2$ read as $5\\times2$.`,
+          `| Soal | Mudah | Sedang | Sulit |
+|---|---|---|---|
+| Tambah dan kurang | sampai $20$ | bilangan dua angka, seperti $47+36$ | bilangan tiga angka, seperti $412-158$ |
+| Perkalian | tabel $2$ sampai $5$ | tabel $3$ sampai $10$ | $11$ sampai $19$ kali satu angka, seperti $14\\times6$ |
+| Pembagian | dibagi $2$ sampai $5$ | dibagi $3$ sampai $10$ | hasilnya $11$ sampai $25$, seperti $96\\div6$ |
+| Bilangan negatif | jumlah seperti $-3+8$ | jumlah yang lebih besar, dan perkalian | juga pembagian, seperti $-48\\div(-6)$ |
+| Pangkat dan akar | kuadrat sampai $10^2$ | kuadrat, akar kuadrat, pangkat tiga kecil | juga akar pangkat tiga, pangkat dari $2$, dan $n^0$ |
+| Pecahan dan persen | $\\frac14$ dari $20$, $25\\%$ dari $80$ | $\\frac34$ dari $20$, $30\\%$ dari $50$ | $\\frac58$ dari $40$, $35\\%$ dari $60$ |
+
+**Campuran** mencampur keenam jenis itu. Jawabannya selalu bilangan bulat. Ada empat bilangan di papan, lima pada tingkat Sulit, dan yang salah adalah hasil kekeliruan yang biasa terjadi: meleset satu baris di tabel perkalian, tanda minus yang hilang, $5^2$ dibaca $5\\times2$.`,
+        ),
+      },
+      {
+        id: 'tips',
+        heading: L('How do you get a long snake?', 'Bagaimana cara mendapat ular yang panjang?'),
+        text: L(
+          `- **Answer first, steer second.** Work out the answer while the snake crosses an empty part of the board, then look for it.
+- **Cross out.** You may not know $14\\times6$ at once, but its last digit is $4$, because $4\\times6=24$. That often leaves one number.
+- **Mind the sign.** With negative numbers, decide first whether the answer is positive or negative. The rules are in [integers](article:integers).
+- **Use the edges.** With Pass through, the short way to a number may lead off the board.
+- **Begin slowly.** Choose Slow for a table you are still learning and Fast for one you know. After every five right answers the snake gets a little faster by itself.
+
+For powers and roots, see [exponents and radicals](article:exponents-and-radicals); for fractions, see [rational numbers](article:rational-numbers).`,
+          `- **Jawab dulu, baru belok.** Hitung jawabannya saat ular melintasi bagian papan yang kosong, lalu cari bilangannya.
+- **Coret yang tidak mungkin.** Kamu mungkin tidak langsung tahu $14\\times6$, tetapi angka terakhirnya $4$, karena $4\\times6=24$. Sering kali tinggal satu bilangan yang tersisa.
+- **Perhatikan tanda.** Pada bilangan negatif, tentukan dulu apakah jawabannya positif atau negatif. Aturannya ada di [bilangan bulat](article:integers).
+- **Manfaatkan tepi.** Dengan Tembus, jalan terpendek ke sebuah bilangan bisa lewat luar papan.
+- **Mulai pelan.** Pilih Lambat untuk tabel yang masih kamu pelajari dan Cepat untuk yang sudah hafal. Setiap lima jawaban benar, ular bergerak sedikit lebih cepat dengan sendirinya.
+
+Untuk pangkat dan akar, baca [eksponen dan radikal](article:exponents-and-radicals); untuk pecahan, baca [bilangan rasional](article:rational-numbers).`,
+        ),
+      },
+    ],
+    faq: [
+      {
+        q: L('Can I play Math Snake on a phone?', 'Bisakah memainkan Ular Matematika di HP?'),
+        a: L(
+          'Yes. The game fills the screen, and you swipe anywhere on it to steer. You can keep turning without lifting your finger. Turned on its side, the phone shows the board with the question beside it.',
+          'Bisa. Permainannya memenuhi layar, dan kamu menggeser jari di mana saja untuk berbelok. Kamu bisa terus berbelok tanpa mengangkat jari. Bila HP dimiringkan, soalnya tampil di samping papan.',
+        ),
+      },
+      {
+        q: L('Does the snake keep moving while I work out the answer?', 'Apakah ular terus bergerak saat aku menghitung?'),
+        a: L(
+          'Yes, but it stands still at the start and after every mistake until you give a direction. If you want more time, choose the slow speed, or keep Pass through, where the edges cost nothing and the snake can circle while you think.',
+          'Ya, tetapi ular diam di awal permainan dan setelah setiap kesalahan sampai kamu memberi arah. Kalau ingin waktu lebih banyak, pilih kecepatan lambat, atau tetap pakai Tembus: tepi papan tidak mengurangi nyawa, dan ular bisa berputar-putar selagi kamu berpikir.',
+        ),
+      },
+      {
+        q: L('Is there an end to the game?', 'Apakah permainannya ada akhirnya?'),
+        a: L(
+          'The game goes on until the three lives are gone, and the score is the number of right answers. The snake stops growing at 40 cells, so there is always room for the numbers.',
+          'Permainan berlanjut sampai tiga nyawa habis, dan skornya adalah banyaknya jawaban benar. Ular berhenti memanjang pada 40 petak, jadi selalu ada tempat untuk bilangannya.',
+        ),
+      },
+      {
+        q: L('Does Math Snake save my score?', 'Apakah Ular Matematika menyimpan skorku?'),
+        a: L(
+          'The best score for each kind of question and level is kept in this browser. So is the game you are playing: if the phone turns its screen off, the game waits, paused. You need no account and nothing is sent anywhere.',
+          'Skor terbaik untuk setiap jenis soal dan tingkat disimpan di browser ini. Begitu juga permainan yang sedang berjalan: bila layar HP mati, permainannya menunggu dalam keadaan jeda. Tidak perlu akun dan tidak ada yang dikirim ke mana pun.',
+        ),
+      },
+    ],
+    teaches: [
+      L('Fluency with the times tables and division facts', 'Kelancaran perkalian dan pembagian dasar'),
+      L('Mental addition and subtraction', 'Penjumlahan dan pengurangan di luar kepala'),
+      L('Sign rules for negative numbers', 'Aturan tanda pada bilangan negatif'),
+      L('Squares, cubes, roots, fractions and percents of a number', 'Kuadrat, pangkat tiga, akar, pecahan, dan persen dari suatu bilangan'),
+    ],
+  },
 ]
 
 /** The games the home page recommends, in this order: the newest first, then a few that show what the section holds (a puzzle, a math game, a game for two or more). */
-export const HOME_GAMES: GameId[] = ['nonogram', 'sumplete', 'triangles', 'math-domino', 'number-fish', 'sudoku', 'hashi', 'nurikabe']
+export const HOME_GAMES: GameId[] = ['math-snake', 'nonogram', 'sumplete', 'triangles', 'math-domino', 'number-fish', 'sudoku', 'hashi', 'nurikabe']
 
 export const gameById = (id: string): GameMeta | undefined => GAMES.find((g) => g.id === id)

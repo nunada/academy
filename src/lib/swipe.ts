@@ -17,11 +17,12 @@ export function swipeDir(dx: number, dy: number, ended = false): SwipeDir | null
 }
 
 /** Listens for one-finger swipes on a whole element, buttons and text included. One swipe is one call, made as soon as the direction is clear.
- *  A tap still presses what is under it; a swipe that begins on a button does not. `skip` leaves a touch to the browser, for scrolling or when the game is over. */
-export function useSwipe(find: () => HTMLElement | null, onSwipe: (dir: SwipeDir) => void, skip: (target: Element) => boolean) {
-  const now = useRef({ find, onSwipe, skip })
+ *  A tap still presses what is under it; a swipe that begins on a button does not. `skip` leaves a touch to the browser, for scrolling or when the game is over.
+ *  With `repeat`, a finger that stays on the glass can go on: every new stretch of it is another call (for a snake that is steered without lifting the finger). */
+export function useSwipe(find: () => HTMLElement | null, onSwipe: (dir: SwipeDir) => void, skip: (target: Element) => boolean, repeat = false) {
+  const now = useRef({ find, onSwipe, skip, repeat })
   useEffect(() => {
-    now.current = { find, onSwipe, skip }
+    now.current = { find, onSwipe, skip, repeat }
   })
   useEffect(() => {
     const el = now.current.find()
@@ -38,8 +39,12 @@ export function useSwipe(find: () => HTMLElement | null, onSwipe: (dir: SwipeDir
       if (!from) return
       const p = [...e.changedTouches].find((c) => c.identifier === from!.id)
       if (!p) return
-      const dir = done ? null : swipeDir(p.clientX - from.x, p.clientY - from.y, ended)
-      if (dir) done = true
+      const again = now.current.repeat
+      const dir = done && !again ? null : swipeDir(p.clientX - from.x, p.clientY - from.y, ended && !done)
+      if (dir) {
+        done = true
+        if (again) from = { id: from.id, x: p.clientX, y: p.clientY }
+      }
       // without this the page would scroll, or the button under the finger would be pressed
       if ((!ended || done) && e.cancelable) e.preventDefault()
       if (ended) from = null

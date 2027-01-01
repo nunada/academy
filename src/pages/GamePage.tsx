@@ -21,6 +21,7 @@ import NurikabeGame from '../components/games/NurikabeGame'
 import HashiGame from '../components/games/HashiGame'
 import SumpleteGame from '../components/games/SumpleteGame'
 import NonogramGame from '../components/games/NonogramGame'
+import MathSnakeGame from '../components/games/MathSnakeGame'
 import TicTacLogicGame from '../components/games/TicTacLogicGame'
 import SudokuGame, { SumSudokuGame } from '../components/games/SudokuGame'
 import TriangleGame from '../components/games/TriangleGame'
@@ -43,6 +44,7 @@ const PLAYERS: Record<GameId, () => ReactNode> = {
   triangles: () => <TriangleGame />,
   sumplete: () => <SumpleteGame />,
   nonogram: () => <NonogramGame />,
+  'math-snake': () => <MathSnakeGame />,
 }
 
 /** the button that turns the game sounds on and off; the choice holds for every game */

@@ -112,6 +112,7 @@
     "check:trianglegame": "node tools/check-trianglegame.mjs",
     "check:sumplete": "node tools/check-sumplete.mjs",
     "check:nonogram": "node tools/check-nonogram.mjs",
+    "check:mathsnake": "node tools/check-mathsnake.mjs",
     "check:views": "node tools/check-views.mjs",
     "check:puzzletimes": "node tools/check-puzzletimes.mjs",
     "check:puzzlessql": "node tools/check-puzzlessql.mjs",

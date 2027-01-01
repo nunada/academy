@@ -317,6 +317,19 @@ function nonogram(): string {
   return s
 }
 
+/** Math Snake: a snake on its way to 56, the answer of 7 x 8; the other numbers are the products next to it. */
+function mathSnake(): string {
+  let s = ''
+  s += rect(24, 20, 150, 50, 'pa', 12) + text(99, 55, '7 × 8 = ?', 28)
+  const body = 'M40,160 L150,160 Q166,160 166,144 L166,112 Q166,96 182,96 L262,96'
+  s += path(body, 'sm', 30) + path(body, 'sa', 24) + path(body, 'st', 5, '1 15')
+  s += dot(268, 96, 'fa', 19) + dot(276, 88, 'bg', 4.5) + dot(276, 104, 'bg', 4.5)
+  s += rect(312, 68, 62, 56, 'pc', 10) + text(343, 107, '56', 32)
+  s += rect(214, 18, 50, 46, 'pc', 10) + text(239, 50, '54', 25)
+  s += rect(222, 138, 50, 46, 'pc', 10) + text(247, 170, '63', 25)
+  return s
+}
+
 const generic = (): string => rect(120, 50, 160, 100, 'pa', 14) + text(200, 118, '?', 52)
 
 const COVERS: Record<string, () => string> = {
@@ -335,6 +348,7 @@ const COVERS: Record<string, () => string> = {
   'sum-sudoku': sumSudoku,
   triangles,
   sumplete,
+  'math-snake': mathSnake,
   nonogram,
 }
 
