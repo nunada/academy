@@ -2325,6 +2325,34 @@ main:focus, .page:focus { outline: none; }
 .nmnote { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; opacity: 0; }
 .nmnote.on { opacity: 1; color: var(--bad); }
 .nmnote.on.info { color: var(--brand); }
+.nmnote.on.tip { color: var(--muted); }
+/* two lines are kept free, so that a longer message does not push the controls off the screen */
+.gamescreen .nmnote { min-height: 3em; line-height: 1.5; margin-top: 4px; }
+.gamescreen .nmplay { user-select: none; -webkit-user-select: none; }
+/* a level fits on one screen: the chapter and number are already in the bar, the value is on one line, the arrows are in one row */
+.gamescreen .nmname { display: none; }
+.gamescreen .nminfo { margin: 2px 0 0; }
+.gamescreen .nmvalue { flex-direction: row; align-items: baseline; gap: 8px; }
+.gamescreen .nmvalue b { font-size: 1.6rem; }
+.gamescreen .nmgoal { margin: 0 0 6px; }
+.gamescreen .nmcontrols { gap: 8px; margin-top: 2px; }
+.gamescreen .nmdpad { flex: 1 1 100%; grid-template-columns: repeat(4, 1fr); grid-template-rows: 44px; }
+.gamescreen .nmdpad .nmd { grid-row: 1; }
+.gamescreen .nmdpad .nmd.left { grid-column: 1; }
+.gamescreen .nmdpad .nmd.up { grid-column: 2; }
+.gamescreen .nmdpad .nmd.down { grid-column: 3; }
+.gamescreen .nmdpad .nmd.right { grid-column: 4; }
+.gamescreen .nmcontrols .chips { gap: 6px; margin: 0; }
+.gamescreen .nmgame { margin-bottom: 0; }
+.gamescreen .nmcontrols .btn { padding-inline: 10px; }
+.gamescreen .nmcontrols .btn .muted { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .gamescreen .gamescreenbody > .nmgame { max-width: none; margin-top: 4px; }
+  .gamescreen .nmgoal { margin-bottom: 2px; }
+  .gamescreen .nmplay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); grid-template-rows: repeat(8, auto) 1fr; column-gap: 16px; }
+  .gamescreen .nmplay > * { grid-column: 2; min-width: 0; }
+  .gamescreen .nmplay > .nmboardbox { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+}
 .nmcontrols { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
 .nmdpad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 52px); gap: 6px; }
 .nmd { font: inherit; font-size: 1.2rem; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; }

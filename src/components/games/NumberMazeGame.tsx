@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { useI18n } from '../../i18n'
 import { sfx } from '../../lib/sound'
+import { swipeDir, useSwipe } from '../../lib/swipe'
 import { clearSave, isInt, isRecord, locatePuzzle, readSave, savedPuzzleId, useSnapshotSave } from '../../lib/gamesave'
 import { ALL_LEVELS, CHAPTERS, LEVEL_IDS, type MazeChapter, type MazeLevel } from '../../content/numbermaze'
 import {
@@ -127,7 +128,10 @@ function resumeLevel(level: Level, id: string): Game | null {
 }
 
 const KEYS: Record<string, Dir> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' }
-const SWIPE = 22
+
+/** the padding of `.nmboard`, in pixels */
+const BOARD_PAD = 8
+const MIN_CELL = 22
 
 function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { data: MazeLevel; chapter: MazeChapter; index: number; hasNext: boolean; onExit: () => void; onNext: () => void; onSolved: () => void }) {
   const { lang, tc } = useI18n()
@@ -145,6 +149,10 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
   const [hintDir, setHintDir] = useState<Dir | null>(null)
   const [idea, setIdea] = useState(false)
   const [cell, setCell] = useState(48)
+  // on a phone the game fills the screen, and a swipe anywhere on it is a step
+  const [full, setFull] = useState(false)
+  const playRef = useRef<HTMLDivElement>(null)
+  const ideaRef = useRef<HTMLParagraphElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const boardBox = useRef<HTMLDivElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
@@ -164,20 +172,35 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
     return () => window.clearTimeout(id)
   }, [note])
 
-  // the size of a tile: as large as the width of the page (and the height of the window) allows
+  // the size of a tile: as large as the width of the page (and the height of the window) allows; in the full screen everything must fit without scrolling,
+  // because there an upward swipe is a step
   useEffect(() => {
     const el = boardBox.current
     if (!el) return
+    const screen = el.closest<HTMLElement>('.gamescreenbody')
+    setFull(screen !== null)
+    /** the height the board may take */
+    const room = () => {
+      const play = playRef.current
+      if (!screen || !play) return Math.max(320, window.innerHeight - 330)
+      const top = play.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop
+      const idea = ideaRef.current ? ideaRef.current.offsetHeight + 10 : 0
+      // a phone on its side has the board next to everything else, not between it
+      const beside = getComputedStyle(play).display === 'grid'
+      const others = beside ? 0 : play.offsetHeight - idea - el.offsetHeight
+      return screen.clientHeight - top - parseFloat(getComputedStyle(screen).paddingBottom) - others - 2 * BOARD_PAD
+    }
     const fit = () => {
       const w = el.getBoundingClientRect().width
-      if (w === 0) return
-      const byW = (w - gap * (level.width - 1)) / level.width
-      const byH = (Math.max(320, window.innerHeight - 330) - gap * (level.height - 1)) / level.height
-      setCell(Math.max(26, Math.min(64, Math.floor(Math.min(byW, byH)))))
+      if (w === 0 || game.current.won) return
+      const byW = (w - 2 * BOARD_PAD - gap * (level.width - 1)) / level.width
+      const byH = (room() - gap * (level.height - 1)) / level.height
+      setCell(Math.max(MIN_CELL, Math.min(64, Math.floor(Math.min(byW, byH)))))
     }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
+    if (screen) ro.observe(screen)
     window.addEventListener('resize', fit)
     return () => {
       ro.disconnect()
@@ -238,17 +261,28 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
       doUndo()
     } else if (e.key === 'r' || e.key === 'R') doReset()
   }
+  // a finger: anywhere on the full screen, or on the board alone when the game sits in the page
+  useSwipe(
+    () => wrapRef.current?.closest<HTMLElement>('.gamescreen') ?? wrapRef.current,
+    go,
+    (target) => {
+      if (g.won) return true
+      // text that does not fit (a long idea on a small phone) is still reached by scrolling from the controls
+      const screen = target.closest('.gamescreenbody')
+      return screen !== null && screen.scrollHeight - screen.clientHeight > 24 && target.closest('.nmcontrols, .nmidea') !== null
+    },
+  )
+  // a mouse or a pen: a drag on the board
   const down = (e: ReactPointerEvent) => {
+    if (e.pointerType === 'touch') return
     swipe.current = { x: e.clientX, y: e.clientY }
   }
   const up = (e: ReactPointerEvent) => {
     const s = swipe.current
     swipe.current = null
     if (!s) return
-    const dx = e.clientX - s.x
-    const dy = e.clientY - s.y
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) return
-    go(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up')
+    const dir = swipeDir(e.clientX - s.x, e.clientY - s.y, true)
+    if (dir) go(dir)
   }
 
   useEffect(() => {
@@ -260,9 +294,10 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
   const announcement = `${t('Value', 'Nilai')} ${g.value}. ${t('Row', 'Baris')} ${g.pos.y + 1}, ${t('column', 'kolom')} ${g.pos.x + 1}: ${tileView(here, lang, t).sr}.`
   const style = { '--cols': level.width, '--cell': `${cell}px`, '--gap': `${gap}px` } as CSSProperties
   const solved = g.won
+  const tip = full && g.history.length === 0 && !solved
 
   return (
-    <div className="nmplay">
+    <div className="nmplay" ref={playRef}>
       <div className="dmbar">
         <button type="button" className="btn ghost sm" onClick={onExit}>
           {t('All levels', 'Semua level')}
@@ -344,8 +379,8 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
       <p className="sr-only" role="status" aria-live="polite">
         {announcement} {note?.text ?? ''}
       </p>
-      <p className={`nmnote${note ? ` on${note.info ? ' info' : ''}` : ''}`} aria-hidden="true">
-        {note?.text ?? ' '}
+      <p className={`nmnote${note ? ` on${note.info ? ' info' : ''}` : tip ? ' on tip' : ''}`} aria-hidden="true">
+        {note?.text ?? (tip ? t('Swipe anywhere on the screen to move.', 'Geser jari di mana saja di layar untuk bergerak.') : ' ')}
       </p>
 
       <div className="nmcontrols">
@@ -367,11 +402,11 @@ function Maze({ data, chapter, index, hasNext, onExit, onNext, onSolved }: { dat
             {t('Idea', 'Ide')}
           </button>
           <button type="button" className="btn soft sm" onClick={showWay} disabled={solved}>
-            {t('Show next step', 'Lihat langkah berikutnya')}
+            {full ? t('Next step', 'Langkah berikut') : t('Show next step', 'Lihat langkah berikutnya')}
           </button>
         </div>
       </div>
-      {idea && <p className="dmnotice nmidea">{tc(data.hint)}</p>}
+      {idea && <p className="dmnotice nmidea" ref={ideaRef}>{tc(data.hint)}</p>}
     </div>
   )
 }

@@ -21,7 +21,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'numbermaze-'))
 const q = (p) => path.join(ROOT, p).split(path.sep).join('/')
 fs.writeFileSync(
   path.join(tmp, 'e.ts'),
-  [`export * from '${q('src/lib/numbermaze.ts')}'`, `export * from '${q('src/content/numbermaze.ts')}'`, `export { GAMES } from '${q('src/content/games.ts')}'`, `export { COVER_IDS, gameCoverSvg } from '${q('src/content/gamecovers.ts')}'`, `export { makeRng } from '${q('src/lib/domino.ts')}'`].join('\n'),
+  [`export * from '${q('src/lib/numbermaze.ts')}'`, `export * from '${q('src/content/numbermaze.ts')}'`, `export { swipeDir, SWIPE_MIN } from '${q('src/lib/swipe.ts')}'`, `export { GAMES } from '${q('src/content/games.ts')}'`, `export { COVER_IDS, gameCoverSvg } from '${q('src/content/gamecovers.ts')}'`, `export { makeRng } from '${q('src/lib/domino.ts')}'`].join('\n'),
 )
 const outFile = path.join(tmp, 'e.mjs')
 await build({ entryPoints: [path.join(tmp, 'e.ts')], bundle: true, format: 'esm', outfile: outFile, logLevel: 'error' })
@@ -608,6 +608,18 @@ console.log(`levels: ${LEVELS.length}, states searched by the engine: ${totalSta
   ok(LEVELS.every((l) => l.name.en.length <= 32 && l.name.id.length <= 36 && l.hint.en.length <= 260 && l.hint.id.length <= 280), 'names and hints are short enough')
   ok(!lvText.some((x) => /(^|[^*])\*[^*\s][^*]*\*([^*]|$)/.test(x.en + ' ' + x.id)), 'no *word* emphasis')
   ok(new Set(LEVELS.map((l) => l.name.en)).size === 100 && new Set(LEVELS.map((l) => l.name.id)).size === 100, 'every level has a name of its own')
+  // swipes: every direction on the circle, judged by its angle; short ones and, while the finger is still moving, the ones near a diagonal say nothing
+  const DIRS = ['right', 'down', 'left', 'up']
+  for (let deg = 0; deg < 360; deg++) {
+    const a = (deg * Math.PI) / 180
+    const off = Math.abs(((deg + 45) % 90) - 45) // degrees from the nearest axis
+    const want = DIRS[Math.round(deg / 90) % 4]
+    const at = (r, ended) => M.swipeDir(r * Math.cos(a), r * Math.sin(a), ended)
+    if (off < 44.5) ok(at(90, true) === want, `swipe at ${deg} degrees, finger lifted: ${want}`)
+    if (off < 35) ok(at(90, false) === want, `swipe at ${deg} degrees, finger moving: ${want}`)
+    if (off > 36) ok(at(90, false) === null, `swipe at ${deg} degrees is too close to a diagonal to tell while the finger moves`)
+    ok(at(M.SWIPE_MIN - 1, true) === null && at(M.SWIPE_MIN - 1, false) === null, `a movement of ${M.SWIPE_MIN - 1} px at ${deg} degrees is a tap`)
+  }
   // the colors named in a hint are the colors of tiles that are in the level
   for (const lv of LEVELS) {
     const level = parsed.get(lv.id)

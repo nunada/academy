@@ -38,7 +38,7 @@ const TUTORIAL: MazeLevel[] = [
   {
     id: 'ar01',
     name: L('First Step', 'Langkah Pertama'),
-    hint: L('Swipe, or use the arrow keys or the buttons, to move your number to the exit.', 'Geser layar, atau pakai tombol panah atau tombol di layar, untuk menggerakkan angkamu ke pintu keluar.'),
+    hint: L('Swipe anywhere on the screen, or use the arrow keys or the buttons, to move your number to the exit.', 'Geser jari di mana saja di layar, atau pakai tombol panah atau tombol di layar, untuk menggerakkan angkamu ke pintu keluar.'),
     startValue: 0,
     grid: ['#  #  #  #  #  #  #', '#  S  .  .  .  G  #', '#  #  #  #  #  #  #'],
     par: 4,

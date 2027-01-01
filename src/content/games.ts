@@ -1142,21 +1142,21 @@ Langkah yang menang jarang yang pertama kamu lihat: kamu juga memperhatikan apa 
       '**Labirin Angka adalah teka-teki matematika di mana kamu adalah sebuah bilangan yang berjalan di labirin: petak operator mengubah nilaimu, gerbang hanya meloloskanmu bila nilaimu cocok, dan pintu keluar sering menuntut satu angka yang tepat.** Sebagian petak habis sekali pakai, jadi teka-tekinya adalah petak mana yang dibelanjakan dan urutannya. Ada 100 level dalam tujuh bab, dan kamu bermain dengan tombol panah, geseran layar, atau tombol di layar.',
     ),
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2027-01-01',
     sections: [
       {
         id: 'how-to-play',
         heading: L('How do you play Number Maze?', 'Bagaimana cara memainkan Labirin Angka?'),
         text: L(
           `1. Pick a level. You start on the tile marked by your number, with the value shown at the top.
-2. Move one tile at a time with the **arrow keys** (or W A S D), by **swiping** on the maze, or with the **buttons** under it.
+2. Move one tile at a time with the **arrow keys** (or W A S D), by **swiping**, or with the **buttons** under the maze. On a phone you can swipe anywhere on the screen.
 3. Every tile you step on can change your number: an operator such as $+3$ or $\\times2$ does its sum, a gate checks your value, and a wall stops you.
 4. Reach the **exit** (the flag). Many exits only open for one exact value, for example 12.
 5. If you go wrong, press **Undo** (Z) to take back a step or **Restart** (R) to start the level again. **Idea** shows a thought about the level, and **Show next step** points to the next move toward the exit from where you are.
 
 A step that is not allowed is simply not taken, and a short message says why: a wall, a locked gate, a division that does not come out even, or a one-way tile.`,
           `1. Pilih sebuah level. Kamu mulai di petak awal dengan nilai yang tertulis di atas.
-2. Bergerak satu petak setiap kali dengan **tombol panah** (atau W A S D), dengan **menggeser** layar di atas labirin, atau dengan **tombol** di bawahnya.
+2. Bergerak satu petak setiap kali dengan **tombol panah** (atau W A S D), dengan **menggeser** jari, atau dengan **tombol** di bawah labirin. Di HP kamu bisa menggeser di mana saja di layar.
 3. Setiap petak yang kamu injak bisa mengubah angkamu: operator seperti $+3$ atau $\\times2$ menghitung, gerbang memeriksa nilaimu, dan tembok menghentikanmu.
 4. Capai **pintu keluar** (bendera). Banyak pintu keluar hanya terbuka untuk satu nilai yang tepat, misalnya 12.
 5. Kalau salah langkah, tekan **Undo** (Z) untuk menarik satu langkah atau **Ulang** (R) untuk memulai level dari awal. **Ide** menampilkan pikiran tentang level itu, dan **Lihat langkah berikutnya** menunjuk langkah berikutnya menuju pintu keluar dari tempatmu berada.
@@ -1281,8 +1281,8 @@ Level-level awal ramah: tidak ada yang bisa dirusak. Lalu level menjadi teka-tek
       {
         q: L('Can I play it on a phone?', 'Bisakah dimainkan di ponsel?'),
         a: L(
-          'Yes. Swipe on the maze or use the buttons under it. On a computer you can also use the arrow keys or W A S D, Z to undo and R to restart.',
-          'Bisa. Geser layar di atas labirin atau pakai tombol di bawahnya. Di komputer kamu juga bisa memakai tombol panah atau W A S D, Z untuk Undo dan R untuk Ulang.',
+          'Yes. Swipe up, down, left or right anywhere on the screen, or use the buttons under the maze. On a computer you can also use the arrow keys or W A S D, Z to undo and R to restart.',
+          'Bisa. Geser jari ke atas, bawah, kiri, atau kanan di mana saja di layar, atau pakai tombol di bawah labirin. Di komputer kamu juga bisa memakai tombol panah atau W A S D, Z untuk Undo dan R untuk Ulang.',
         ),
       },
       {
